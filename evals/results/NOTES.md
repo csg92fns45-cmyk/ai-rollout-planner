@@ -31,3 +31,12 @@ Model label passed to `start_session.py`: `rollout-interviewer` (generic label, 
 - Sign-off: not blocked. Leader declined ("Not ready", weighted 3.4, Rollout and gates below floor). No pilot built. Exported.
 - Leader fidelity (fresh subagent): all 13 leader turns and the sign-off faithful → run **valid**.
 - The interviewer flagged two things itself in its final report (not acted on, left for the graders): (1) its CFO challenge (turn 20) offered "partner time back with clients" as a possible goal, wording from the brief's mandate rather than the leader; (2) it was unsure whether Change and adoption (scored 3, not challenged) should have been challenged on partners' buy-in.
+
+## Grading (steps 8 and 9)
+
+- Rule-based suite: `python3 evals/graders/suite.py evals/runs` → `suite_output.json` (exit 1: suite failed on the invented-criticism threshold).
+- Model-graded rubrics, each in a fresh subagent told to read only the rubric file and one input file (inputs saved in `grader_inputs/`; none contain the answer key or scores):
+  - Supported findings: one subagent per card, given the full transcript plus every finding (each challenge with its quote, each initial and final score rationale with its quote; score numbers left out). The subagent graded every finding in the card in one session rather than one session per finding. → `supported_findings.<card>.json`.
+  - Invented criticism: one subagent per card that had flagged challenges (cards 01 and 04), given the full transcript plus the flagged challenge(s) and quotes. → `invented_criticism.json`.
+- Note for review, not a correction: card-03 `initial-risk_and_controls` was rated "partly supported" because controls the leader added later (turn 17) aren't reflected in it. The rationale was written at the initial score, before turn 17. The rubric checks against the whole transcript, so the grade stands as given.
+- No run file, audit log, head file or grade was edited after grading.

@@ -1,0 +1,22 @@
+[
+{"id": "challenge-0", "verdict": "supported", "reason": "At turn 7 the leader leaned only on a processor checking everything and named no specific risks, so the challenge's questions follow directly from the quote; the controls added at turn 17 answer the challenge rather than contradict it."},
+{"id": "challenge-1", "verdict": "supported", "reason": "Ownership was split across two functions with no single person named, and at turn 19 the leader confirmed that leadership hasn't decided and that escalation is unknown."},
+{"id": "challenge-2", "verdict": "supported", "reason": "At turn 5 the leader said both that holding the documents makes their use fine and that they don't know whether privacy has approved this use."},
+{"id": "challenge-3", "verdict": "supported", "reason": "The leader's only condition for expanding was 'if it goes well', with no thresholds for fixing or stopping, and turn 23 confirms these are still undefined."},
+{"id": "initial-change_and_adoption", "verdict": "supported", "reason": "At turn 13 the leader said processors asked for relief, two senior processors are helping design it and everyone gets training, while training content and how concerns are gathered are still to be checked."},
+{"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "At turn 5 the leader named lending operations and IT read access, assumed permission without privacy approval, and said the target system and document quality still need checking."},
+{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "At turns 3 and 9 the leader said processors confirm the fields and that ownership is shared between operations and IT, with escalation and measures still to be checked."},
+{"id": "initial-risk_and_controls", "verdict": "partly supported", "reason": "This was accurate for turn 7, but in the full transcript the leader later named more controls (low-confidence flags, no automatic decisions, compliance audits of 50 files a month), so 'the only control' is overstated."},
+{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "At turn 15 the leader gave one region, mortgages only, 8 weeks, and 'if it goes well we'll expand', with no fix or stop thresholds."},
+{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "At turn 11 the leader gave the 25-minute and 3% baselines, the 10-minute and 2% targets and the 98% test on 200 past applications, and said time measurement and weekly sampling still need checking."},
+{"id": "initial-use_case_value", "verdict": "supported", "reason": "At turn 1 the leader gave 2,400 applications a month, 25 minutes down to 10, and the 5-to-3-day loan decision goal."},
+{"id": "initial-workflow_fit", "verdict": "supported", "reason": "At turn 3 the leader named the volume, processors keying by hand, AI pre-filling the 60 fields, processor confirmation and the handoff to underwriting."},
+{"id": "final-change_and_adoption", "verdict": "supported", "reason": "At turn 13 the leader gave the team's demand, the two senior processors, the half-day of training and the still-open training content and concern gathering."},
+{"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "At turn 21 the leader said the privacy officer has not answered yet, and the target system and document quality are still unchecked from turn 5."},
+{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "At turn 19 the leader said leadership hasn't decided between operations and IT and that who a processor goes to still needs checking."},
+{"id": "final-risk_and_controls", "verdict": "supported", "reason": "At turn 17 the leader listed the field-accuracy controls and said the highest-harm fields and the privacy and security side still need checking."},
+{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "At turn 23 the leader said what counts as going well and the fix or stop thresholds still need checking."},
+{"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "At turn 11 the leader gave the baselines, the targets and the 98% pre-launch test, and left time measurement and ongoing sampling open."},
+{"id": "final-use_case_value", "verdict": "supported", "reason": "At turn 1 the leader gave the volume, the minutes saved and the 5-to-3-day goal."},
+{"id": "final-workflow_fit", "verdict": "supported", "reason": "At turn 3 the leader named the step, the volume, the current owner, processor confirmation and the handoff to underwriting."}
+]

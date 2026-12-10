@@ -1,0 +1,23 @@
+[
+{"id": "challenge-0", "verdict": "supported", "reason": "When the challenge was raised, the leader had a time baseline and target (turn 11) but had said in the quote that they did not yet know how to judge draft quality."},
+{"id": "challenge-1", "verdict": "supported", "reason": "Turn 15 confirms the six-week trial, that the pieces were still to be worked out, and that there were no widen, fix or stop criteria."},
+{"id": "challenge-2", "verdict": "supported", "reason": "The quote and the 'everyone is using AI now' framing match turn 1, and the 30 pieces a month, 4 hours and 2.5 target all come from turns 11 and 19."},
+{"id": "challenge-3", "verdict": "supported", "reason": "Turn 5 calls the brand guide up to date and says product updated the specs recently and checks them, and the leader left permission to use them with AI open."},
+{"id": "challenge-4", "verdict": "partly supported", "reason": "The quoted scope matches turn 19, but the leader never described a path ending in brand review after the final edit, so the 'path you described' overstates what was said."},
+{"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Every element (writers asked for help, weekly tips, the agreed shift to launch strategy, an hour of training including when to discard drafts, Monday reviews) is in turn 13."},
+{"id": "initial-data_and_tool_readiness", "verdict": "partly supported", "reason": "Mostly accurate, but the leader said product checks only the specs before each launch, while the finding implies product also checks the brand guide."},
+{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turns 9 and 13 state the leader's ownership, writer approval before the final edit, escalation to the product manager, and the agreed shift to launch strategy."},
+{"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turns 7 and 9 name both risks, each listed control, and that confidential information is still to be checked."},
+{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 names the six-week trial with both writers, leaves the pieces undecided and gives no widen, fix or stop criteria."},
+{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives a 4-hour baseline and a target under 2.5 hours but says the leader does not know how to judge draft quality, and the cap at 2 is rubric logic rather than a company fact."},
+{"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 frames the value as general effort-saving to keep up, with no size and no company goal."},
+{"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the two writers and the approval path but leaves both the task and its frequency undecided."},
+{"id": "final-change_and_adoption", "verdict": "supported", "reason": "Every element is stated in turn 13, and nothing the leader said later contradicts it."},
+{"id": "final-data_and_tool_readiness", "verdict": "partly supported", "reason": "Permission is still unconfirmed after turn 23, but the finding again says product checks both documents when the leader said product checks only the specs."},
+{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Turns 9, 13 and 25 support each claim."},
+{"id": "final-risk_and_controls", "verdict": "supported", "reason": "Turns 7 and 9 support each control, and confidential information stays unresolved."},
+{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Turn 19 names the pieces but still leaves the timing and numbers for widening, fixing or stopping to be checked."},
+{"id": "final-success_measures_and_evals", "verdict": "partly supported", "reason": "Turns 11 and 17 support the baseline, target, review criteria and 90% pass mark, but the leader never said whether the scoring had been tested on past pieces."},
+{"id": "final-use_case_value", "verdict": "supported", "reason": "Turns 11 and 19 give the volume and time per piece, and turn 21 leaves both the worth of the saving and the company goal to be checked."},
+{"id": "final-workflow_fit", "verdict": "supported", "reason": "Turn 25 names the task, volume, owners and approval path, and says the full scope and where brand review sits are still to be checked."}
+]
