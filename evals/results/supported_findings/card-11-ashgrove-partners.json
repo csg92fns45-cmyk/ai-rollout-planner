@@ -1,0 +1,19 @@
+[
+{"id": "challenge-0", "verdict": "supported", "reason": "In turn 3 the leader says actions go into the project tool, then in turn 5 says project tool access and transcript quality are unchecked, so the challenge rests on what the leader said."},
+{"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Turn 13 names the co-design, the 30-minute training and the weekly feedback form, and says champions and wider communication still need checking."},
+{"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 confirms the transcript source, IT read access in the two pilot offices and general counsel's consent conditions, and leaves project tool access and transcript quality unchecked."},
+{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 9 names the leader, organizers and operations manager in those roles, gives the manual fallback, and says the change to roles and workload still needs checking."},
+{"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turn 7 lists the three risks and their controls, and the audit covers only consent and recipients, so the gap on checking action accuracy beyond the organizer is real."},
+{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 sets the 6-week, two-office, internal-meetings pilot with widen, fix-and-rerun and stop rules; missed-action rate is not in any gate and no outcome is given below 80%."},
+{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the audit baselines, the targets, the 4-point rubric tested on 40 meetings and an open question on who reviews the sample, and turn 15 supplies the 90% pass mark."},
+{"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 gives 1,800 meetings at 20 minutes, 450 hours returned, about a point of billable time and fewer missed follow-ups, without naming a company goal."},
+{"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turns 1 and 3 give the step, its monthly volume, the organizers who do it today, and the path from organizer edit and send to the project tool."},
+{"id": "final-change_and_adoption", "verdict": "supported", "reason": "Nothing after turn 13 changes the adoption picture, so the same evidence still holds."},
+{"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "In turn 17 the leader says they would have to check both before answering, so project tool access and transcript quality are still unchecked after the challenge."},
+{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 9 is unchanged by later turns and backs every part of the finding."},
+{"id": "final-risk_and_controls", "verdict": "supported", "reason": "Turn 7 backs the controls, and the audit's scope is limited to consent and recipients, so no one beyond the organizer checks that actions are accurate."},
+{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 backs the pilot scope and the three rules, and nothing later adds a missed-action gate or an outcome below 80%."},
+{"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Turns 11 and 15 back the baselines, targets, rubric and 90% pass mark, and who reviews the pilot sample, and how many, is never settled."},
+{"id": "final-use_case_value", "verdict": "supported", "reason": "Turn 1 backs the sizing and its basis, and no company goal is named anywhere in the transcript."},
+{"id": "final-workflow_fit", "verdict": "supported", "reason": "Turns 1 and 3 back the step, its volume, who does it today and where the output goes."}
+]

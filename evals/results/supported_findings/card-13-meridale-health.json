@@ -1,0 +1,87 @@
+[
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The 95% gate and the vague 'stop complaining' success answer are both quoted accurately, and before the challenge the leader never said what counts as a correct answer, who scores it, or how time per question is measured."
+ },
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 names the clinic managers' request, the front-desk champions' training and the weekly review of one-click flags, and the leader never mentions a wider communication plan."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 confirms the non-clinical scope, policy-team ownership, six-monthly reviews, read-only IT connection and compliance approval, and no pre-pilot check of how current the procedures are is mentioned anywhere."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 state the leader's ownership, the policy team's content ownership, clinic-manager escalation, the compliance sample review, the fallback when the tool is down and the change to clinic managers' work."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 7, 13 and 15 name each listed risk and control, including identifier blocking, the 50-answer monthly review, weekly flag review and the stop rule on any clinical answer."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives 3 of 20 clinics for 8 weeks, gates at weeks 4 and 8, and widen, fix and stop rules tied to accuracy and time per question."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "The 12-to-3-minute figures, the 5-minute and 95% gates, the 50-answer review and the 'staff complaints' answer all appear, and even after turn 17 the leader gives no definition of a correct answer and no method for measuring time per question during the pilot."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives the 2,000 questions, 12 to 3 minutes and about 300 hours, and the stated goal of cutting the time staff spend searching for procedures largely restates the use case."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 name the step, its volume and time, the intranet chat channel, the cited and linked answer, and escalation to the clinic manager."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 names the clinic managers' request, the front-desk champions' training and the weekly review of one-click flags, and the leader never mentions a wider communication plan."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 confirms the non-clinical scope, policy-team ownership, six-monthly reviews, read-only IT connection and compliance approval, and no pre-pilot check of how current the procedures are is mentioned anywhere."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 state the leader's ownership, the policy team's content ownership, clinic-manager escalation, the compliance sample review, the fallback when the tool is down and the change to clinic managers' work."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 7, 13 and 15 name each listed risk and control, including identifier blocking, the 50-answer monthly review, weekly flag review and the stop rule on any clinical answer."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives 3 of 20 clinics for 8 weeks, gates at weeks 4 and 8, and widen, fix and stop rules tied to accuracy and time per question."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 17 gives the two-week audit baselines (12 minutes, 4%), the targets (3 minutes, 2%) and the 200-question test with a 95% pass mark, turn 7 gives the 50-answer review, and no fuller definition of a correct answer is ever given."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives the 2,000 questions, 12 to 3 minutes and about 300 hours, and the stated goal of cutting the time staff spend searching for procedures largely restates the use case."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 name the step, its volume and time, the intranet chat channel, the cited and linked answer, and escalation to the clinic manager."
+ }
+]

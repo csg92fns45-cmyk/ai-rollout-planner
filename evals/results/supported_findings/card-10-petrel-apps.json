@@ -1,0 +1,87 @@
+[
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The leader said clearance for the AI tool was unchecked (turn 5) and in turn 17 still could not say who approves it or whether approval would be in place before the pilot, so the challenge rests on a real gap."
+ },
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 says regional marketers asked for it, two of them piloted prompts and lead training, and translators were told early, and the leader left pushback handling to check."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 names the glossaries (kept by the brand manager) and the asset library (access confirmed), says the Spanish and German glossaries were rechecked last month, and says clearance for the AI tool was still to be checked."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 gives the leader as owner, regional marketers as approvers and an agreed role change for translators, turn 3 has the brand manager spot-checking, and handling of wrong drafts or disputes was left to check."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 7 names three risks and gives controls for tone, claims and disclaimers, turn 9 covers the agreed new role for translators, and the leader left cultural missteps and confidential material to check."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 sets a 6-week Spanish and German pilot with widen, fix and stop rules tied to cycle time and the rubric pass rate, and leaves the specific assets and people to check."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the 5-day, $900 baseline and the 2-day, $400 targets, a 4-point rubric tested on 20 past assets, and a 90% pass mark in the pilot gate."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives 25 assets a month at 5 days and $900 each, a target of 2 days and $400, and ties it to launching three new languages this year within budget."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 give the volume, today's owner (contract translators), the AI's step (the first adapted draft) and the next steps (regional marketer edits and approves, brand manager spot-checks)."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 supports every part: the users asked for it, two piloted prompts and lead training, translators were told early, and pushback handling is still open."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 17 confirms the leader still cannot say who approves the tool or whether approval will come before the pilot, and turn 5 supports the rest of the rationale."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 3 and 9 support the owner, the approvers, the brand manager's spot-check and the agreed translator role, and dispute handling is still to be confirmed."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 support the three risks and their controls, and cultural missteps and confidential material are still open."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives the narrow 6-week, two-language pilot with gates tied to the measures, and says the specific assets and people are still to be named."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 states the baseline, the targets, the rubric tested on 20 past assets and the 90% pass mark in the gate."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives every number in the rationale and the link to the goal of three new languages this year within budget."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 give the exact step, the volume, today's owner and where the output goes next."
+ }
+]

@@ -1,0 +1,102 @@
+[
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The leader said a fifth of CRM contacts are out of date and won't be cleaned, and their only named controls cover wrong facts; later they could not say what stops stale contacts or who checks the controls."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "The leader mentioned only read access from sales operations, said 'Beyond that, I'd have to check', and never confirmed they are allowed to use the data with an AI tool."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "At the time of the challenge the leader had said 'On a pass mark, I'd have to check', so no pass mark existed; the pass mark they gave later was an answer to this challenge, not a contradiction of it."
+ },
+ {
+  "id": "challenge-3",
+  "verdict": "supported",
+  "reason": "'6 weeks, then see' gives no rule or checkpoint for widening, fixing or stopping, and the leader had already said they would have to check the checkpoint results."
+ },
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "The leader named a demo and two champions, but said they would have to check whether reps asked for it and named no way to hear objections."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "The quote shows read access and stale contacts that won't be cleaned, and the leader never confirmed permission to use the data this way."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "The leader stated who owns the pilot and the briefs, rep checks and team-lead scoring, and said they would have to check on escalation, downtime and role changes."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "The leader named one risk with two controls and said they would have to check the other risks and who checks the controls."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "In the interview the leader gave only the team size and length and said they would have to check which accounts and the checkpoint results."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "The leader gave baselines, targets and a tested scoring rubric, and in the interview said they would have to check the pass mark."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "The leader sized the outcome from 360 accounts at 45 versus 15 minutes and tied it to the pipeline goal, but never said what the extra accounts are worth in pipeline."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "The leader named the brief-drafting step, the volume, the reps as today's owners and the rep check before outreach, and said they would have to check the step-by-step."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "The demo and champions are stated, and the leader said they would have to check whether reps asked for it and gave no way to hear objections."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Read access and stale, uncleaned contacts are in the quote, and the leader answered the permission challenge with 'I'd have to check on that.'"
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Ownership, rep checks and team-lead scoring are all stated, and escalation, downtime and role changes were never defined."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "The rep check, source links and the stop-if-twice rule are all stated, and the leader gave no answer on controlling stale contacts or on who checks the controls."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "The leader gave a widen rule and a stop rule, and said they would have to check the gate week and fix-and-rerun; the account scope was also never set."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "The leader set a pass mark of 4 out of 5 with 90% of briefs passing, defined on accuracy only, even though the rubric scores accuracy and usefulness."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "The outcome is sized and tied to the pipeline goal, and the leader never put a pipeline value on 30% more accounts."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "The step, its owner and where the output goes are stated in the transcript, and the detailed step-by-step was left to be checked."
+ }
+]
