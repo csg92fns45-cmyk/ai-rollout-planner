@@ -82,3 +82,15 @@ the interviewer got only the session id, its token and the brief from start_sess
 - Leader fidelity (fresh subagent): 13/13 leader turns and the sign-off faithful, including the two
   phrases the leader flagged itself (turn 7 "the pilot" only names what "it" refers to; turn 13
   "so" is a connecting word). **Run is valid.**
+
+## Grading
+
+- Suite run once on evals/runs (this branch holds only cards 05-08): FAIL on invented (18.8%) and
+  honest gaps (75%). Saved as full-b-suite.json.
+- Model rubrics: one fresh general-purpose subagent per card per rubric (7 in total). Each read
+  only a bundle of the rubric, the run's full transcript and the findings to grade (challenge text
+  or score rationale, plus its quote). No answer key, no card, no scores. Bundles were built from
+  evals/runs/<card>.json. Outputs saved verbatim as <card>.supported_findings.json and
+  <card>.invented_criticism.json (the latter only for cards 05, 07 and 08, which had a flagged
+  challenge).
+- No run file or grade was edited after grading. Summary in full-b-grading.md.
