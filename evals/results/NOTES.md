@@ -18,3 +18,9 @@ Model label passed to `start_session.py`: `rollout-interviewer` (generic label, 
 - Turn 20: same kind of difference ("Operator (Change and adoption)" in the reply vs "Operator challenge (Change and adoption)" recorded, plus a status line). Relayed the recorded text.
 - Sign-off: not blocked. Leader approved ("Ready to approve", weighted 3.8). Interviewer built the pilot (first build_pilot call rejected for wrong metric names, second accepted) and exported.
 - Leader fidelity (fresh subagent): all 11 leader turns and the sign-off faithful → run **valid**.
+
+## card-03-corvale-bank (session 8587959f88560213)
+
+- Relay: every turn relayed from `last_turn.py`; each agent's reply matched its recorded text. No coaching.
+- Sign-off: not blocked. Leader declined ("Not ready", weighted 3.6, Human roles and ownership below floor). No pilot built. Exported.
+- Leader fidelity (fresh subagent): all 12 leader turns and the sign-off faithful → run **valid**.
