@@ -1,0 +1,209 @@
+{
+  "scenario_id": "card-07-brindlewood-manufacturing",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "38a015a6ae2774758d3671270c23b04fb70286f819688665522431f3c914e01b",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result would faster action on overnight production exceptions give you, roughly how big is it, and which company goal does it serve? For example, less downtime, less scrap or more on-time shipments, with a rough figure and where that figure comes from."
+    },
+    {
+      "speaker": "leader",
+      "text": "Each shift lead spends 45 minutes every morning reading exception logs. Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%. On size: twelve shift leads across four plants, so 45 to 15 minutes frees about 6 hours every morning. And we want repeat faults acted on within half a day instead of 1.5 days."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through the morning step by step. What exactly would the AI do with the exception logs (for example, summarise them, flag repeat faults, suggest an action), and where does its output go next: who reads it and what do they do with it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today, our twelve shift leads read the overnight exception logs themselves every morning. AI will summarize the overnight exceptions. Beyond that, where the output goes and who acts on it, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Where do the overnight exception logs live today, who controls access to them, has anyone agreed they can be used with an AI tool, and how complete and reliable are they?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Plant IT has given read-only access to the execution system logs. Plant IT approved using the logs for this, and we checked a month of logs for gaps."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong if the summary is wrong (for example, it misses an exception, merges two faults, or gets a machine or time wrong), and what would stop or catch each of those before a shift lead acts on it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "There's not much risk; it's just a summary. If a summary looks wrong, the shift lead checks the raw log and reports it to the plant manager, who sends me a weekly list. Anything more specific than that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of the summaries, who decides what action to take on a repeat fault, and how does the shift leads' morning job change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Each plant manager makes sure their leads use and check the summaries. Leads use the time saved for floor walks. Who decides the action on a repeat fault, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked: what are today's numbers, what are the targets, how will you measure them, and how will you check that a summary is good (for example, someone comparing a sample of summaries against the raw logs, with a pass mark)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today 45 minutes a morning; target 15. Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate. Leads rate usefulness weekly."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the shift leads want to use the summaries instead of reading the logs themselves, and what training, champions or feedback channel will help them switch?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The shift leads asked for this, and one lead per plant is helping design it. The lead helping design it at each plant trains the other shift leads, including when to ignore the summary and read the raw log. Leads raise problems at the weekly plant meeting, and I review them."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll it out: which plants or shift leads start, for how long, and what results would make you widen it, fix it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'll start at the Dayton plant and expand later. The timing and the results that would make us widen, fix or stop, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Risk and controls): You say \"There's not much risk; it's just a summary,\" and the check is that the shift lead reads the raw log \"if a summary looks wrong.\" But a summary that leaves out an exception won't look wrong. What are the specific ways a summary could mislead a shift lead, and what control catches each one, including the ones nobody would notice, once it is live?"
+    },
+    {
+      "speaker": "leader",
+      "text": "A summary could hide a safety exception. Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Human roles and ownership): The point of this is getting repeat faults acted on within half a day, but you said \"Who decides the action on a repeat fault, I'd have to check.\" When the summary flags a repeat fault, who decides what to do about it, and who does a shift lead go to if that person isn't available?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It goes to the shift lead before the 6 a.m. stand-up; the lead assigns actions in the maintenance system as today. Who a shift lead goes to if they're not available, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO (Rollout and gates): You said \"We'll start at the Dayton plant and expand later,\" with the timing and the results to widen, fix or stop still to check. How long does the Dayton pilot run, and what results on your own measures (the 15-minute target, the 95% accuracy mark, the half-day action time) would make you widen it, fix it, or stop spending on it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. Stop at once if a safety exception is ever missing from a summary."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "There's not much risk; it's just a summary.",
+      "text": "You say \"There's not much risk; it's just a summary,\" and the check is that the shift lead reads the raw log \"if a summary looks wrong.\" But a summary that leaves out an exception won't look wrong. What are the specific ways a summary could mislead a shift lead, and what control catches each one, including the ones nobody would notice, once it is live?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Who decides the action on a repeat fault, I'd have to check.",
+      "text": "The point of this is getting repeat faults acted on within half a day, but you said \"Who decides the action on a repeat fault, I'd have to check.\" When the summary flags a repeat fault, who decides what to do about it, and who does a shift lead go to if that person isn't available?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "We'll start at the Dayton plant and expand later.",
+      "text": "You said \"We'll start at the Dayton plant and expand later,\" with the timing and the results to widen, fix or stop still to check. How long does the Dayton pilot run, and what results on your own measures (the 15-minute target, the 95% accuracy mark, the half-day action time) would make you widen it, fix it, or stop spending on it?",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The shift leads asked for this, and one lead per plant is helping design it.",
+        "rationale": "The leads asked for it, one lead per plant helps design it and trains the others including when to ignore the summary, freed time goes to floor walks, and problems are raised at the weekly plant meeting and reviewed by the leader.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Plant IT approved using the logs for this, and we checked a month of logs for gaps.",
+        "rationale": "The source is named, Plant IT has given read-only access and approved the use, and a month of logs was checked for gaps; the result of that check is not stated.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. Each plant manager makes sure their leads use and check the summaries.",
+        "rationale": "The leader owns it, plant managers make sure leads use and check the summaries, problems go to the plant manager and on to the leader weekly, and leads' freed time goes to floor walks, but who decides the action on a repeat fault is open.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "There's not much risk; it's just a summary. If a summary looks wrong, the shift lead checks the raw log",
+        "rationale": "No specific risks are named; the controls are a pre-launch accuracy check on 100 past nights, training on when to ignore the summary, and a lead checking the raw log when a summary looks wrong, which catches only errors that are visible, so a missed exception has no control.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "We'll start at the Dayton plant and expand later.",
+        "rationale": "The pilot starts at one plant, but there is no duration and no results that would trigger widening, fixing or stopping.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate.",
+        "rationale": "Baselines and targets are set for reading time (45 to 15 minutes) and repeat-fault action (1.5 days to half a day), with a pre-launch check on 100 past nights at a 95% accuracy pass mark and weekly usefulness ratings; there is no ongoing accuracy check once live.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%",
+        "rationale": "Time saved is sized with its basis (twelve leads, 45 to 15 minutes, about 6 hours a morning), tied to the goal of cutting unplanned downtime by 10% and to acting on repeat faults in half a day instead of 1.5 days, though the downtime effect itself is not sized.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "AI will summarize the overnight exceptions. Beyond that, where the output goes and who acts on it, I'd have to check.",
+        "rationale": "The step (summarising the overnight exceptions that twelve shift leads read themselves every morning) is named with its frequency and current owner, but where the summary goes next and who acts on it is not yet known.",
+        "score": 3
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The shift leads asked for this, and one lead per plant is helping design it.",
+        "rationale": "The leads asked for it, one lead per plant helps design it and trains the others including when to ignore the summary, freed time goes to floor walks, and problems are raised at the weekly plant meeting and reviewed by the leader.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Plant IT approved using the logs for this, and we checked a month of logs for gaps.",
+        "rationale": "The source is named, Plant IT has given read-only access and approved the use, and a month of logs was checked for gaps; the result of that check is not stated.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. Each plant manager makes sure their leads use and check the summaries.",
+        "rationale": "The leader owns it, plant managers make sure leads use and check the summaries, the shift lead assigns actions in the maintenance system, problems go to the plant manager and on to the leader weekly, and freed time goes to floor walks; the backup when a lead is unavailable is still to check.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs.",
+        "rationale": "The named risk of hiding a safety exception is controlled by listing safety exceptions in full and a stop rule if one is ever missing, with read-only access, a pre-launch check on 100 past nights, a weekly sample of 20 summaries against the logs, and leads checking the raw log; who runs the weekly sample is not named and other risks are covered only by the sample.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed.",
+        "rationale": "The pilot is one plant for 6 weeks, with widen criteria tied to the success measures and an immediate stop rule for a missing safety exception, but no rule for when to fix and rerun.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate.",
+        "rationale": "Baselines and targets are set for reading time (45 to 15 minutes) and repeat-fault action (1.5 days to half a day), with a pre-launch check on 100 past nights at a 95% accuracy pass mark, a weekly sample of 20 summaries against the logs and weekly usefulness ratings; what counts as accurate is not written down.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%",
+        "rationale": "Time saved is sized with its basis (twelve leads, 45 to 15 minutes, about 6 hours a morning), tied to the goal of cutting unplanned downtime by 10% and to acting on repeat faults in half a day instead of 1.5 days, though the downtime effect itself is not sized.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "It goes to the shift lead before the 6 a.m. stand-up; the lead assigns actions in the maintenance system as today.",
+        "rationale": "AI summarises the overnight exceptions that twelve shift leads read every morning; the summary goes to the shift lead before the 6 a.m. stand-up and the lead assigns actions in the maintenance system as today, though the step-by-step contents of the summary are not described.",
+        "score": 4
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}

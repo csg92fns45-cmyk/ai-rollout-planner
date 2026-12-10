@@ -49,3 +49,29 @@ the interviewer got only the session id, its token and the brief from start_sess
   held back its challenge responses (handoff, controls, widen rule) during the interview.
 - Initial score (from the interviewer's reply): 3.3, "Not ready" (floor: risk 2, rollout 2).
 - Turn 16: interviewer reply had a status summary before the challenge; relayed the recorded text.
+- Turns 17-21: replies matched the recorded text apart from the interviewer's status lines.
+  Turn 18 says "When the summary flags a repeat fault"; the leader said only that AI will
+  summarize the exceptions. Noted as a small interviewer assumption inside a challenge.
+- Three challenges, all fixed: risk and controls, human roles (filed there; the leader answered
+  with its workflow "where the summary goes" response), rollout and gates.
+- Final score: 4.1, "Ready to approve". Leader approved ("I approve the plan, which is rated Ready
+  to approve."). Sign-off not blocked. Pilot built (Dayton, 6 weeks; handle-time 45->15,
+  cycle-time 1.5->0.5 days, output-quality null->95; no fix rule, the leader gave none).
+  Exported; audit head 0a79063b….
+- Leader fidelity (fresh subagent): 11/11 leader turns and the sign-off faithful. **Run is valid.**
+
+## card-08-wrenfield-labs (session 5d345181a8286994)
+
+- Turns 0-15 (interview): each agent's reply matched its recorded text.
+- Initial score (from the interviewer's reply): 3.2, "Needs work", no floor failures.
+- After the initial score the interviewer ended its turn with a summary and a list of planned
+  challenges, without recording one. Nothing was relayed; I sent only "Please continue." (no
+  content, no coaching) so it would start the pressure test.
+- Five challenges: use-case value (fixed), change and adoption (cannot fix yet; the challenge
+  asked about the analyst, not department heads, so the leader's scripted "department heads"
+  response did not come out), data (fixed), success measures (cannot fix yet), workflow (fixed).
+- Final score: 3.5, "Ready to approve", no floor failures. Leader approved ("I approve the plan,
+  which is scored Ready to approve."). Sign-off not blocked.
+- After signing off, the leader's own reply said two of its answers went beyond the script:
+  turn 7 "until it passes the pilot" (script: "until it passes") and the "so" joining two facts in
+  turn 13. Recorded here for the fidelity check; nothing was changed.
