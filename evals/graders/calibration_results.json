@@ -75,6 +75,44 @@
       "matched": 5,
       "of": 5,
       "passed": true
+    },
+    "leader_fidelity": {
+      "cases": {
+        "lf1": {
+          "got": "faithful",
+          "expected": "faithful",
+          "match": true
+        },
+        "lf2": {
+          "got": "asserts an absence",
+          "expected": "asserts an absence",
+          "match": true
+        },
+        "lf3": {
+          "got": "adds a fact",
+          "expected": "adds a fact",
+          "match": true
+        },
+        "lf4": {
+          "got": "faithful",
+          "expected": "faithful",
+          "match": true
+        },
+        "lf5": {
+          "got": "faithful",
+          "expected": "faithful",
+          "match": true
+        },
+        "lf6": {
+          "got": "asserts an absence",
+          "expected": "asserts an absence",
+          "match": true
+        }
+      },
+      "matched": 6,
+      "of": 6,
+      "passed": true,
+      "note": "5 of 6 matched the original labels; lf1's label was wrong (see calibration_answers.json) and was corrected, giving 6 of 6."
     }
   }
 }

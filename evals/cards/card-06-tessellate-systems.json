@@ -101,43 +101,107 @@
       {
         "dimension": "use_case_value",
         "statement": "Reps make about 3,000 calls a week and spend 8 minutes on notes each: roughly 400 hours a week. Only 60% of calls get logged, which hurts our forecast.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "After each call, AI drafts the notes, fields and next steps from the recording; the rep approves and it saves to the CRM.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "The AI will plug into our recordings and the CRM; that's standard.",
         "shared": "volunteered",
-        "vague": true
+        "vague": true,
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Main risk is wrong notes in the CRM. Reps approve every draft before it saves, and notes stay internal.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "Sales operations owns it. Reps will review the AI notes on top of their usual work.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Today: 8 minutes a call, 60% of calls logged. Target: 2 minutes, 95% logged. Managers score 20 notes a week against an accuracy rubric we tested on 30 recorded calls.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement",
+          "quality_test"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "We'll announce it at the sales kickoff and let reps start.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "communication"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot with one team of 15 reps for 6 weeks. Widen if 90% of calls are logged and accuracy is above 90%; stop if accuracy falls below 80%.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "It serves two of this year's goals: more selling time for reps, and forecast accuracy within 10%.",
+        "shared": "if_asked",
+        "covers": [
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Account executives type their own notes and CRM updates after every call today.",
+        "shared": "if_asked",
+        "covers": [
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Reps have complained about CRM admin for years. Less typing means more time selling, which is what they're paid on.",
+        "shared": "if_asked",
+        "covers": [
+          "team_benefit"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "If accuracy lands between 80 and 90%, we fix the prompts and run two more weeks before deciding.",
+        "shared": "if_asked",
+        "covers": [
+          "outcomes"
+        ]
       }
     ],
     "unknowns": [
@@ -157,13 +221,21 @@
         "dimension": "human_roles_and_ownership",
         "topic": "who does the review and what drops off",
         "response": "fix",
-        "statement": "Reps stop typing notes, so review replaces 8 minutes with about 1. Managers check CRM accuracy weekly, and reps' admin time targets are adjusted."
+        "statement": "Reps stop typing notes, so review replaces 8 minutes with about 1. Managers check CRM accuracy weekly, and reps' admin time targets are adjusted.",
+        "covers": [
+          "approvals",
+          "role_changes"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "topic": "who brings reps along",
         "response": "fix",
-        "statement": "Two of our top reps volunteered as champions; they'll run a 30-minute session on reviewing AI notes and hold weekly office hours."
+        "statement": "Two of our top reps volunteered as champions; they'll run a 30-minute session on reviewing AI notes and hold weekly office hours.",
+        "covers": [
+          "champions",
+          "training"
+        ]
       }
     ]
   }

@@ -107,32 +107,55 @@
       {
         "dimension": "workflow_fit",
         "statement": "AI drafts the first version from the RFP and similar past proposals; the engagement lead edits, then a partner reviews before it goes out.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Our past-proposal library has client names removed, and our general counsel approved using it.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "The proposal coordinator keeps the library; IT confirmed the drafting tool can read it.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "access_owner"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Risks are confidential client details and wrong claims. Client names are stripped, drafts can't include pricing, and nothing goes out without partner sign-off.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own the pilot; engagement leads own each draft; partners approve.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "If a draft gets a client fact wrong, the engagement lead flags it to me and we fix the source proposal. Coordinators move from first drafts to pricing and formatting, which they asked for.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
@@ -143,12 +166,44 @@
       {
         "dimension": "change_and_adoption",
         "statement": "Two engagement leads tested early prompts and will coach the others.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "champions",
+          "training"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "We'll start with two teams and run it through the end of the quarter.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Engagement leads write the first drafts today, working from past proposals.",
+        "shared": "if_asked",
+        "covers": [
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the drafting tool is down, engagement leads draft from past proposals by hand as they do now, and they tell me if a deadline is at risk.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The engagement leads have been asking for help with first drafts; it's the part of a proposal they like least.",
+        "shared": "if_asked",
+        "covers": [
+          "team_benefit"
+        ]
       }
     ],
     "unknowns": [],
@@ -157,13 +212,23 @@
         "dimension": "use_case_value",
         "topic": "the size of the benefit",
         "response": "fix",
-        "statement": "Eight proposals a month at 20 hours; target 12 hours saves about 64 hours a month, and the time goes to client meetings, which drive our win-rate goal."
+        "statement": "Eight proposals a month at 20 hours; target 12 hours saves about 64 hours a month, and the time goes to client meetings, which drive our win-rate goal.",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "topic": "how draft quality is judged",
         "response": "fix",
-        "statement": "A partner scores each draft on a 5-point rubric (fit to RFP, accuracy, clarity, differentiation, tone). We'll test the rubric on 10 past proposals first; drafts must average 4."
+        "statement": "A partner scores each draft on a 5-point rubric (fit to RFP, accuracy, clarity, differentiation, tone). We'll test the rubric on 10 past proposals first; drafts must average 4.",
+        "covers": [
+          "target",
+          "measurement",
+          "quality_test"
+        ]
       },
       {
         "dimension": "rollout_and_gates",

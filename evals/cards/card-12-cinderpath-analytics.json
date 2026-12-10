@@ -97,52 +97,100 @@
       {
         "dimension": "use_case_value",
         "statement": "Reps research about 360 accounts a month at 45 minutes each. At 15 minutes they can work 30% more accounts, which serves our pipeline goal.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "AI drafts a one-page brief from public reports and CRM history; the rep checks it and uses it for outreach.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Sources are public reports and our CRM. About a fifth of CRM contacts are out of date; we're not cleaning them first.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Sales operations gave the tool read access to the CRM.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "access_owner"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "The risk is a wrong fact in outreach. Reps check the brief before any outreach and every fact links to its source.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own the pilot, and each rep owns their briefs.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Baseline 45 minutes per account and a 6% reply rate. Target 15 minutes and 8%. Team leads score 15 briefs a week on accuracy and usefulness, using a rubric tested on 20 past accounts.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement",
+          "quality_test"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Reps will get a short demo before the pilot.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "training"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Two reps who already use research tools will be champions and share tips at the weekly team meeting.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "champions",
+          "communication"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot with one team of 6 reps for 6 weeks, then see.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Sales development reps do this research themselves today.",
+        "shared": "if_asked",
+        "covers": [
+          "current_owner"
+        ]
       }
     ],
     "unknowns": [],
@@ -151,7 +199,11 @@
         "dimension": "rollout_and_gates",
         "topic": "when to widen",
         "response": "fix",
-        "statement": "Widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy. Stop if a brief puts a wrong fact into outreach twice."
+        "statement": "Widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy. Stop if a brief puts a wrong fact into outreach twice.",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
       }
     ]
   }

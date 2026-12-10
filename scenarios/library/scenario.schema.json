@@ -359,6 +359,16 @@
                 ],
                 "default": "volunteered",
                 "description": "if_asked: the leader shares this only when a question targets it."
+              },
+              "covers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]{3,20}$"
+                },
+                "maxItems": 5,
+                "uniqueItems": true,
+                "description": "Checklist items from coverage.json this statement covers, for its own dimension."
               }
             }
           },
@@ -416,6 +426,16 @@
               "statement": {
                 "type": "string",
                 "maxLength": 400
+              },
+              "covers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]{3,20}$"
+                },
+                "maxItems": 5,
+                "uniqueItems": true,
+                "description": "Checklist items from coverage.json this statement covers, for its own dimension."
               }
             }
           }

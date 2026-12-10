@@ -104,32 +104,58 @@
       {
         "dimension": "use_case_value",
         "statement": "Staff ask about 2,000 procedure questions a month and spend 12 minutes finding answers: 400 hours. At 3 minutes we return about 300 hours a month to patient-facing work.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "Staff ask in the intranet chat; the answer quotes the procedure and links to it; anything unclear goes to the clinic manager as today.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff",
+          "current_owner"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Answers come only from our non-clinical procedures, which the policy team keeps version-controlled and reviews every six months.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "quality_check"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "IT connected the tool read-only to the procedures site, and compliance approved the use.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "permission"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Risks: wrong answers, compliance gaps and patient data. It answers only non-clinical questions, refuses anything clinical, never sees patient data, always cites the procedure, and compliance reviews 50 answers a month.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_checker"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. The policy team owns the content, and clinic managers handle anything the tool can't answer.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "escalation"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
@@ -140,12 +166,65 @@
       {
         "dimension": "change_and_adoption",
         "statement": "Clinic managers asked for this; front-desk champions in each clinic will run short training.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot in 3 of 20 clinics for 8 weeks. Widen if answers are correct 95% of the time and time per question is under 5 minutes; stop at any clinical answer. Gates at weeks 4 and 8; fix and rerun if 90 to 95% of answers are correct.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "It serves our goal of cutting the time staff spend searching for procedures, and cited answers help us pass every compliance audit.",
+        "shared": "if_asked",
+        "covers": [
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "It's about 2,000 questions a month across our 20 clinics, mostly scheduling and billing.",
+        "shared": "if_asked",
+        "covers": [
+          "volume"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Staff could type patient details into the chat box, so it tells them not to and blocks messages that look like names, dates of birth or record numbers.",
+        "shared": "if_asked",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down, staff use the procedures site or ask their clinic manager as they do today. Clinic managers spend less time on routine questions and more on coaching their staff.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Staff can mark any answer as wrong or unhelpful with one click; the policy team reviews the flags every week and fixes the procedure or the answer.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
       }
     ],
     "unknowns": [],
@@ -154,7 +233,12 @@
         "dimension": "success_measures_and_evals",
         "topic": "how answer quality is tested",
         "response": "fix",
-        "statement": "Baseline from a two-week audit: 12 minutes per question and 4% of answers later corrected. Target: 3 minutes and 2%. We'll test on 200 past questions with known answers before launch; 95% must be correct."
+        "statement": "Baseline from a two-week audit: 12 minutes per question and 4% of answers later corrected. Target: 3 minutes and 2%. We'll test on 200 past questions with known answers before launch; 95% must be correct.",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test"
+        ]
       }
     ]
   }

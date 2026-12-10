@@ -1,0 +1,53 @@
+{
+  "description": "The checklist behind each rubric dimension, taken from the 'Look for' line in skills/rollout-rubric/rubric.md. Every fact and challenge response in a scenario is tagged with the items it covers. A dimension's expected score must be backed by its facts: a 5 needs every item, a 4 all but one, a 3 at least half.",
+  "rule": {"5": "all", "4": "all_but_one", "3": "half"},
+  "dimensions": {
+    "use_case_value": [
+      {"id": "outcome", "text": "A named business outcome (revenue, cost, cycle time or risk)"},
+      {"id": "size", "text": "A size for that outcome, with its basis"},
+      {"id": "goal", "text": "The company goal it serves"}
+    ],
+    "workflow_fit": [
+      {"id": "step", "text": "The exact step AI takes on"},
+      {"id": "volume", "text": "How often it happens (volume or frequency)"},
+      {"id": "current_owner", "text": "Who does it today"},
+      {"id": "handoff", "text": "Where AI's output goes next"}
+    ],
+    "data_and_tool_readiness": [
+      {"id": "sources", "text": "The named data sources and tools"},
+      {"id": "access_owner", "text": "Who controls access, and that access is confirmed"},
+      {"id": "permission", "text": "Permission to use the data for this purpose"},
+      {"id": "quality_check", "text": "A check that the data is good enough"}
+    ],
+    "risk_and_controls": [
+      {"id": "risks_named", "text": "The specific risks that apply"},
+      {"id": "control_per_risk", "text": "A specific control for each named risk"},
+      {"id": "control_checker", "text": "Who checks that the controls work"}
+    ],
+    "human_roles_and_ownership": [
+      {"id": "owner", "text": "A named, accountable owner"},
+      {"id": "approvals", "text": "Who approves AI output, and where"},
+      {"id": "escalation", "text": "Who handles errors and escalations, including when the tool is down"},
+      {"id": "role_changes", "text": "How people's roles or workload change"}
+    ],
+    "success_measures_and_evals": [
+      {"id": "baseline", "text": "Today's numbers"},
+      {"id": "target", "text": "The targets"},
+      {"id": "measurement", "text": "How and how often they are measured"},
+      {"id": "quality_test", "text": "A rubric or test set for output quality, tested before launch"}
+    ],
+    "change_and_adoption": [
+      {"id": "team_benefit", "text": "What's in it for the team, and whether they asked for it"},
+      {"id": "training", "text": "Training, including when to reject AI output"},
+      {"id": "champions", "text": "Champions or team members involved in the design"},
+      {"id": "communication", "text": "How the change is communicated"},
+      {"id": "feedback", "text": "How feedback and resistance are heard and acted on"}
+    ],
+    "rollout_and_gates": [
+      {"id": "pilot_scope", "text": "A narrow pilot group and scope"},
+      {"id": "duration", "text": "A duration"},
+      {"id": "gate_criteria", "text": "Gate criteria tied to the success measures"},
+      {"id": "outcomes", "text": "What happens at each outcome: widen, fix or stop"}
+    ]
+  }
+}

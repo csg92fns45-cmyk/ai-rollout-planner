@@ -107,42 +107,74 @@
       {
         "dimension": "workflow_fit",
         "statement": "We'll start with the quarterly board pack, which takes us about 3 days each time.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "volume"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "We also write a weekly executive briefing from 12 department reports, about 6 hours each week.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "volume"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Department reports and finance dashboards are in systems my team already reads.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Finance owns the dashboards and reconciles them monthly; the CEO approved using department reports for the briefing.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "quality_check",
+          "permission"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Risks are wrong numbers and confidential plans leaking. Numbers come only from finance dashboards with source links, I review every briefing, and drafts stay in the executive-only folder.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Each department head confirms their section before it goes out.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "If a number looks wrong, the department head flags it to my analyst before the briefing goes out, and the analyst traces it to the source. The analyst's prep time moves to following up on executive decisions.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Today the weekly briefing takes 6 hours; target 2. We'll check every number against its source on 10 past briefings first, and executives rate usefulness each week.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test",
+          "measurement"
+        ]
       },
       {
         "dimension": "change_and_adoption",
@@ -152,7 +184,37 @@
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot for 6 weeks. Continue if prep is under 3 hours and every number checks out; stop if a wrong number reaches the executives twice.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "duration",
+          "gate_criteria"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Whichever we start with, AI would draft it from the department reports my analyst compiles; I edit it, and it goes to the executives.",
+        "shared": "if_asked",
+        "covers": [
+          "step",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down, my analyst and I write it by hand as we do now.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Only my analyst and I use it during the pilot, and nothing AI-drafted goes to the board until it passes. If prep is still over 3 hours, or we catch a wrong number before it reaches the executives, we fix the prompts and sources and run two more weeks.",
+        "shared": "if_asked",
+        "covers": [
+          "pilot_scope",
+          "outcomes"
+        ]
       }
     ],
     "unknowns": [
@@ -166,13 +228,20 @@
         "dimension": "use_case_value",
         "topic": "which company goal this serves",
         "response": "fix",
-        "statement": "The CEO's goal is faster decisions in the weekly executive meeting; a sharper weekly briefing serves that directly."
+        "statement": "The CEO's goal is faster decisions in the weekly executive meeting; a sharper weekly briefing serves that directly.",
+        "covers": [
+          "goal",
+          "outcome"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "topic": "how often the task happens",
         "response": "fix",
-        "statement": "Fair: the board pack is only four times a year. Let's start with the weekly briefing instead: 52 a year at 6 hours each."
+        "statement": "Fair: the board pack is only four times a year. Let's start with the weekly briefing instead: 52 a year at 6 hours each.",
+        "covers": [
+          "volume"
+        ]
       },
       {
         "dimension": "change_and_adoption",

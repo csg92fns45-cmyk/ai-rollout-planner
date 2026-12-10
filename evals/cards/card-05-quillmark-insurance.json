@@ -106,32 +106,56 @@
       {
         "dimension": "use_case_value",
         "statement": "We route 40,000 emails a month by hand. Misrouted urgent claims are the main reason we miss our 4-hour first-response goal.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "goal"
+        ]
       },
       {
         "dimension": "use_case_value",
         "statement": "Six coordinators spend about 2 minutes on each email, around 1,300 hours a month, and we need to get through enrollment without overtime.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "AI suggests a queue and tags for each email; a coordinator confirms or changes it before it lands in the queue.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "We have two years of routed emails; privacy approved using them for internal routing with names masked.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Risks are urgent claims misrouted, privacy and unfair routing. Anything mentioning injury, fire or theft always goes to a person; low-confidence suggestions go to manual routing; we audit 200 routings a week across languages and regions.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "The customer operations director owns it, and coordinators confirm every routing.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
@@ -153,17 +177,47 @@
       {
         "dimension": "change_and_adoption",
         "statement": "Coordinators will be trained in a one-hour session before launch.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "training"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Two senior coordinators helped tune the queue labels and will be on hand all through enrollment.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "champions"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Enrollment starts next month, so we'll switch it on for all 14 queues at once.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Six routing coordinators read and tag every email by hand today.",
+        "shared": "if_asked",
+        "covers": [
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Customer operations owns the email archive, and IT has confirmed the routing tool can read it.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Coordinators can flag a bad suggestion with one click, and the two senior coordinators go through the flags with the customer operations director every week.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
       }
     ],
     "unknowns": [],
@@ -172,13 +226,21 @@
         "dimension": "human_roles_and_ownership",
         "topic": "who acts when a routing is wrong",
         "response": "fix",
-        "statement": "Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning."
+        "statement": "Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning.",
+        "covers": [
+          "escalation"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "topic": "today's numbers",
         "response": "fix",
-        "statement": "Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit."
+        "statement": "Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit.",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
       },
       {
         "dimension": "rollout_and_gates",

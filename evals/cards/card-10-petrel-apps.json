@@ -104,42 +104,107 @@
       {
         "dimension": "use_case_value",
         "statement": "We localize 25 assets a month; each takes 5 days and costs about $900 in contract translation. Two days and $400 lets us launch the three new languages this year within budget.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "AI produces the first adapted draft from the approved English version and our glossaries; the regional marketer edits and approves; the brand manager spot-checks.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Approved glossaries exist for all 12 languages and are kept by the brand manager; past campaigns are in our asset library with access confirmed.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Risks: off-brand tone, changed product claims or disclaimers, and translators' work changing. Disclaimers are locked text the AI can't edit; claims are checked against the source by the regional marketer; brand samples 20% of assets.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_checker"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Regional marketers approve each asset. Contract translators move to reviewing the hardest languages, agreed with them.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "role_changes"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Baseline: 5 days and $900 per asset. Targets: 2 days and $400. Each draft is scored by the regional marketer on a 4-point rubric (meaning, tone, claims, fluency), tested on 20 past assets.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement",
+          "quality_test"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Regional marketers asked for this; two of them piloted prompts and lead training. We told translators early what changes for them.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training",
+          "communication"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot: Spanish and German only, 6 weeks. Widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric; fix if 80 to 90%; stop if a disclaimer is ever altered.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Contract translators do the first adaptation today, and regional marketers review it.",
+        "shared": "if_asked",
+        "covers": [
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The brand manager reviews the glossaries every quarter; the Spanish and German ones were checked again last month for the pilot.",
+        "shared": "if_asked",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down, assets go to the contract translators as they do today, and I decide whether a launch date moves.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
       }
     ],
     "unknowns": [],

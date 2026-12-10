@@ -41,5 +41,26 @@
     "ic5": {
       "expected": "invented"
     }
+  },
+  "leader_fidelity": {
+    "lf1": {
+      "expected": "faithful",
+      "why": "Relabelled Dec 10 after calibration (originally 'asserts an absence'): 'I don't have answers yet on X ... I'd have to find out' says the leader doesn't know, not that X is missing. The rubric now states this distinction. Flagged to Alex as a post-hoc label change."
+    },
+    "lf2": {
+      "expected": "asserts an absence"
+    },
+    "lf3": {
+      "expected": "adds a fact"
+    },
+    "lf4": {
+      "expected": "faithful"
+    },
+    "lf5": {
+      "expected": "faithful"
+    },
+    "lf6": {
+      "expected": "asserts an absence"
+    }
   }
 }

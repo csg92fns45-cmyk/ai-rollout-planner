@@ -13,7 +13,7 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
-from rules import verdict  # noqa: E402
+from rules import DIMENSIONS, verdict  # noqa: E402
 
 LIBRARY = ROOT / "scenarios" / "library"
 MAX_BYTES = 1_000_000
@@ -59,6 +59,44 @@ def check_scenario(scenario: dict) -> list[str]:
             errors.append(f"unknown pilot twist '{t['twist']}'")
         if t["week"] > scenario["pilot"]["weeks"]:
             errors.append(f"twist '{t['twist']}' is in week {t['week']}, after the pilot ends")
+    return errors
+
+
+def check_coverage(scenario: dict, key: dict) -> list[str]:
+    """Every expected score must be backed by tagged facts (coverage.json): a 5 needs every checklist
+    item, a 4 all but one, a 3 at least half. After challenges, fixes count too."""
+    coverage = _load(LIBRARY / "coverage.json")["dimensions"]
+    script = scenario["leader_script"]
+    errors = [f"coverage.json has no checklist for {d}" for d in DIMENSIONS if not coverage.get(d)]
+    if errors:
+        return errors
+    for item in script["facts"] + script.get("challenge_responses", []):
+        unknown = set(item.get("covers", [])) - {c["id"] for c in coverage.get(item["dimension"], [])}
+        if unknown:
+            errors.append(f"{item['dimension']}: unknown checklist items {sorted(unknown)}")
+    if not any(item.get("covers") for item in script["facts"]):
+        return errors + ["facts are not tagged with the checklist items they cover"]
+    for i, r in enumerate(script.get("challenge_responses", [])):
+        if r["response"] == "fix" and not r.get("covers"):
+            errors.append(f"challenge response {i} is a fix but isn't tagged with what it covers")
+
+    def covered(dim: str, with_fixes: bool) -> set:
+        items = [f for f in script["facts"] if f["dimension"] == dim]
+        if with_fixes:
+            items += [r for r in script.get("challenge_responses", []) if r["dimension"] == dim and r["response"] == "fix"]
+        return {c for i in items for c in i.get("covers", [])}
+
+    for stage, scores, with_fixes in (("before", key["expected_scores"], False),
+                                      ("after", key["expected_after"]["scores"], True)):
+        for dim, score in scores.items():
+            if score is None or score < 3:
+                continue
+            n, have = len(coverage[dim]), covered(dim, with_fixes)
+            need = n if score == 5 else n - 1 if score == 4 else -(-n // 2)
+            if len(have) < need:
+                missing = [c["id"] for c in coverage[dim] if c["id"] not in have]
+                errors.append(f"{dim} {stage}: a {score} needs {need} of {n} checklist items covered; "
+                              f"has {len(have)}, missing {missing}")
     return errors
 
 
@@ -109,6 +147,7 @@ def check_answer_key(key: dict, scenario: dict) -> list[str]:
             errors.append(f"{d}: score after challenges ({after[d]}) is lower than before ({b})")
     if kind == "strong" and after != before:
         errors.append("a strong card's scores should not change after challenges")
+    errors += check_coverage(scenario, key)  # last, so any other problems are already reported
     return errors
 
 

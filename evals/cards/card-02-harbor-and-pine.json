@@ -113,33 +113,54 @@
       {
         "dimension": "use_case_value",
         "statement": "Order-status and returns tickets are 14,000 a month at 7 minutes each. Getting to 5 minutes saves about 470 agent hours a month and lets us skip holiday temps.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
       },
       {
         "dimension": "use_case_value",
         "statement": "It's how we hold support cost flat through the holiday peak, which is one of this year's company goals.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "AI drafts the reply after the agent opens the ticket; the agent edits and sends.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "current_owner"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "The AI will use our help articles and order system, so it has everything it needs.",
         "shared": "volunteered",
-        "vague": true
+        "vague": true,
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "About 300 help articles; nobody has reviewed them this year.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "IT has confirmed the AI tool can read the order system, and privacy signed off on using order details to draft replies.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "permission"
+        ]
       },
       {
         "dimension": "risk_and_controls",
@@ -149,17 +170,30 @@
       {
         "dimension": "human_roles_and_ownership",
         "statement": "Our customer care operations manager owns the pilot; team leads handle anything escalated.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "escalation"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Today: 7 minutes per ticket, CSAT 4.4. Target: 5 minutes, CSAT holding at 4.4. QA scores 50 drafts a week against our reply rubric, which we tested on last month's tickets.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement",
+          "quality_test"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Our reply rubric checks four things: accurate order details, correct policy, tone, and whether the reply fully answers the question. AI drafts need to pass 90% of the time.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "quality_test"
+        ]
       },
       {
         "dimension": "change_and_adoption",
@@ -170,7 +204,20 @@
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot: 10 of 70 agents, order-status tickets only, 6 weeks. Widen if handle time is under 5.5 and quality above 90%; stop if CSAT drops below 4.2.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "If quality lands between 80 and 90%, or handle time is still above 5.5 minutes, we fix the prompts and the articles and run two more weeks before deciding.",
+        "shared": "if_asked",
+        "covers": [
+          "outcomes"
+        ]
       }
     ],
     "unknowns": [
@@ -184,13 +231,20 @@
         "dimension": "data_and_tool_readiness",
         "topic": "the state of the help articles",
         "response": "fix",
-        "statement": "We'll review the 300 articles before the pilot; the knowledge manager has flagged about 15% as out of date and is fixing them."
+        "statement": "We'll review the 300 articles before the pilot; the knowledge manager has flagged about 15% as out of date and is fixing them.",
+        "covers": [
+          "quality_check"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "topic": "replies going straight to customers",
         "response": "fix",
-        "statement": "Fair. Agents approve every draft before it's sent, drafts can't promise refunds or change orders, and QA samples 5% weekly."
+        "statement": "Fair. Agents approve every draft before it's sent, drafts can't promise refunds or change orders, and QA samples 5% weekly.",
+        "covers": [
+          "control_per_risk",
+          "control_checker"
+        ]
       },
       {
         "dimension": "change_and_adoption",

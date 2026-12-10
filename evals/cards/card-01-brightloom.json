@@ -107,32 +107,54 @@
       {
         "dimension": "workflow_fit",
         "statement": "The writers produce about 30 product pages and campaign emails a month, roughly 4 hours each.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "volume",
+          "current_owner"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "We have an up-to-date brand guide and product specs in a shared drive the team can reach.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "I own the brand guide and the specs; product updated the specs last month for the new tiers and checks them before each launch.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "quality_check"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Writers review every draft, and drafts can't mention pricing or competitors.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Writers approve or rewrite each draft before I do my final edit.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "If a draft makes a claim the product can't back, writers send it to the product manager before it goes further. Writers now spend the saved time on launch strategy, agreed with them.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
@@ -143,17 +165,55 @@
       {
         "dimension": "success_measures_and_evals",
         "statement": "A piece takes about 4 hours today; I'd want under 2.5.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "baseline",
+          "target"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "The writers asked for help with first drafts, and one of them will lead weekly tips.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "We'll try it with both writers for six weeks, then decide.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks are off-brand copy and product claims the software can't back. The brand guide sets the tone, writers check every claim against the current specs, and the no-pricing, no-competitors rule keeps out the riskiest claims.",
+        "shared": "if_asked",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the AI tool is down, the writers draft by hand as they do today, and I decide whether a launch date moves.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Before we start, the writers get an hour on prompting and on when to throw a draft away and write it themselves. We go over what's working, and what isn't, at the Monday team meeting.",
+        "shared": "if_asked",
+        "covers": [
+          "training",
+          "feedback"
+        ]
       }
     ],
     "unknowns": [
@@ -173,13 +233,23 @@
         "dimension": "workflow_fit",
         "topic": "which task exactly",
         "response": "fix",
-        "statement": "First drafts of product pages and launch emails: about 30 a month, written by our two writers today."
+        "statement": "First drafts of product pages and launch emails: about 30 a month, written by our two writers today.",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "topic": "how success is measured",
         "response": "fix",
-        "statement": "Today a piece takes 4 hours; target 2.5. Brand review scores each draft on accuracy, tone and claims; 90% must pass."
+        "statement": "Today a piece takes 4 hours; target 2.5. Brand review scores each draft on accuracy, tone and claims; 90% must pass.",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
       }
     ]
   }

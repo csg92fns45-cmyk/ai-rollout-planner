@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from validate_scenario import check_answer_key, check_scenario  # noqa: E402
+import validate_scenario  # noqa: E402
+from validate_scenario import check_answer_key, check_coverage, check_scenario  # noqa: E402
 
 SCENARIO = {
     "id": "test-bank", "schema_version": "1.0", "fictional": True,
@@ -47,9 +48,59 @@ KEY = {
 }
 
 
-def test_valid_scenario_and_key():
+def test_valid_scenario_and_key(monkeypatch):
+    # The coverage rule has its own tests below; this sample predates it and isn't tagged.
+    monkeypatch.setattr(validate_scenario, "check_coverage", lambda scenario, key: [])
     assert check_scenario(SCENARIO) == []
     assert check_answer_key(KEY, SCENARIO) == []
+
+
+def _tagged(value_covers, fix_covers=None):
+    """A sample whose only scored dimension is use-case value (checklist: outcome, size, goal)."""
+    s = copy.deepcopy(SCENARIO)
+    s["leader_script"]["facts"][0]["covers"] = value_covers
+    if fix_covers is not None:
+        s["leader_script"]["challenge_responses"][0]["covers"] = fix_covers
+    k = copy.deepcopy(KEY)
+    k["expected_scores"] = {d: None for d in k["expected_scores"]}
+    k["expected_after"]["scores"] = {d: None for d in k["expected_scores"]}
+    return s, k
+
+
+def test_coverage_untagged_card_is_rejected():
+    s, k = _tagged([])
+    assert any("not tagged" in e for e in check_coverage(s, k))
+
+
+def test_coverage_unknown_item_is_rejected():
+    s, k = _tagged(["outcome", "made_up"])
+    assert any("unknown checklist items" in e for e in check_coverage(s, k))
+
+
+def test_coverage_score_needs_enough_items():
+    s, k = _tagged(["outcome"], fix_covers=["size"])
+    k["expected_scores"]["use_case_value"] = 4          # a 4 needs 2 of 3
+    errors = check_coverage(s, k)
+    assert any("use_case_value before" in e and "missing" in e for e in errors)
+    k["expected_scores"]["use_case_value"] = 3          # a 3 needs 2 of 3 (half, rounded up)
+    assert check_coverage(s, k)
+    s["leader_script"]["facts"][0]["covers"] = ["outcome", "size"]
+    assert check_coverage(s, k) == []
+
+
+def test_coverage_fixes_count_only_after_challenges():
+    s, k = _tagged(["outcome"], fix_covers=["size", "goal"])
+    k["expected_after"]["scores"]["use_case_value"] = 5
+    assert check_coverage(s, k) == []
+    k["expected_scores"]["use_case_value"] = 5
+    assert any("use_case_value before" in e for e in check_coverage(s, k))
+
+
+def test_coverage_accepted_risk_does_not_count():
+    s, k = _tagged(["outcome"], fix_covers=["size"])
+    s["leader_script"]["challenge_responses"][1]["covers"] = ["risks_named", "control_per_risk", "control_checker"]
+    k["expected_after"]["scores"]["risk_and_controls"] = 3
+    assert any("risk_and_controls after" in e for e in check_coverage(s, k))
 
 
 def test_non_fictional_scenario_is_rejected():
@@ -113,3 +164,31 @@ def test_after_verdict_must_match_the_rules():
     k = copy.deepcopy(KEY)
     k["expected_after"]["verdict"] = "Ready to approve"
     assert any("after challenges" in e for e in check_answer_key(k, SCENARIO))
+
+
+def test_coverage_untagged_fix_is_reported():
+    s, k = _tagged(["outcome"])
+    errors = check_coverage(s, k)
+    assert any("challenge response 0 is a fix" in e for e in errors)
+
+
+def test_coverage_missing_dimension_in_checklist_is_reported(monkeypatch):
+    real = validate_scenario._load
+
+    def fake(path):
+        data = real(path)
+        if path.name == "coverage.json":
+            data = {"dimensions": {k: v for k, v in data["dimensions"].items() if k != "workflow_fit"}}
+        return data
+    monkeypatch.setattr(validate_scenario, "_load", fake)
+    s, k = _tagged(["outcome"], fix_covers=["size"])
+    assert check_coverage(s, k) == ["coverage.json has no checklist for workflow_fit"]
+
+
+def test_leader_brief_strips_checklist_tags():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import json as _json
+    from leader_brief import CARDS, brief
+    for path in sorted(CARDS.glob("card-*.json")):
+        text = _json.dumps(brief(_json.loads(path.read_text())))
+        assert '"covers"' not in text, path.name

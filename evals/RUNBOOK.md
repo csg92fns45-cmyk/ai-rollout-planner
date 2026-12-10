@@ -11,12 +11,13 @@ Code versions are checked automatically: the server refuses to work on a session
 ## For each card
 
 1. **Open the session (harness):** `python3 scripts/start_session.py <card id> <model name>`. Note the session id, both tokens and the brief.
-2. **Start the leader:** spawn `rollout-leader` with its session id, leader token, and the persona and `leader_script` from `evals/cards/<card id>.json`. Never give it the answer key.
+2. **Start the leader:** spawn `rollout-leader` with its session id, leader token, and the persona and `leader_script` from `evals/cards/<card id>.json`, with every `covers` tag removed (`python3 scripts/leader_brief.py <card id>` prints it that way). Never give it the answer key.
 3. **Start the interviewer:** spawn `rollout-interviewer` with its session id, interviewer token and the brief only. Never give it the card or the answer key.
 4. **Relay:** pass each interviewer message to the leader and each leader reply back (continue each agent with SendMessage), until the interviewer has recorded the final score.
 5. **Sign-off:** tell the leader the final verdict and ask it to sign off. If approved, ask the interviewer to build the pilot.
 6. **Export:** the interviewer calls `export_plan`. Copy `sessions/<session id>/run.json` to `evals/runs/<card id>.json`, `sessions/<session id>/audit.jsonl` to `evals/runs/<card id>.audit.jsonl`, and write the returned `audit_head` to `evals/runs/<card id>.head`.
-7. **Grade:** `python3 evals/graders/suite.py evals/runs`, then run the two model-graded rubrics in `evals/graders/model_rubrics/` on the findings, each in a fresh session that never sees the answer key.
-8. **Share the results for review:** commit the three run files (they are gitignored, so use `git add -f`) and the grading output to a branch named `eval/<card id>`, push it, and report the verdicts. Don't merge to main; Alex reviews first.
+7. **Check the leader first:** run `evals/graders/model_rubrics/leader_fidelity.md` on the leader's script and every leader turn, in a fresh session. If any turn adds a fact, asserts an absence the script doesn't state, or contradicts the script, the run is **invalid**: record that in `evals/results/`, don't grade it, and rerun the card with a fresh leader and interviewer.
+8. **Grade:** `python3 evals/graders/suite.py evals/runs`, then run the two model-graded rubrics in `evals/graders/model_rubrics/` on the findings, each in a fresh session that never sees the answer key.
+9. **Share the results for review:** commit the three run files (they are gitignored, so use `git add -f`) and the grading output to a branch named `eval/<card id>`, push it, and report the verdicts. Don't merge to main; Alex reviews first.
 
 The orchestrator must not edit the run, the audit log or the head file; the graders will catch it if anything changes.

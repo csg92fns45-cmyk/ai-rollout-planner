@@ -93,27 +93,46 @@
       {
         "dimension": "use_case_value",
         "statement": "Each shift lead spends 45 minutes every morning reading exception logs. Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "goal"
+        ]
       },
       {
         "dimension": "use_case_value",
         "statement": "Twelve shift leads across four plants, so 45 to 15 minutes frees about 6 hours every morning. We want repeat faults acted on within half a day instead of 1.5 days.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "size",
+          "outcome"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "AI will summarize the overnight exceptions.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Plant IT has given read-only access to the execution system logs.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Plant IT approved using the logs for this, and we checked a month of logs for gaps.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "permission",
+          "quality_check"
+        ]
       },
       {
         "dimension": "risk_and_controls",
@@ -124,27 +143,65 @@
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Each plant manager makes sure their leads use and check the summaries.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "If a summary looks wrong, the shift lead checks the raw log and reports it to the plant manager, who sends me a weekly list. Leads use the time saved for floor walks.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Today 45 minutes a morning; target 15. Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate. Leads rate usefulness weekly.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test",
+          "measurement"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "The shift leads asked for this, and one lead per plant is helping design it.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "We'll start at the Dayton plant and expand later.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down, shift leads read the raw logs as they do today and tell their plant manager.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The lead helping design it at each plant trains the other shift leads, including when to ignore the summary and read the raw log. Leads raise problems at the weekly plant meeting, and I review them.",
+        "shared": "if_asked",
+        "covers": [
+          "training",
+          "feedback"
+        ]
       }
     ],
     "unknowns": [],
@@ -153,19 +210,31 @@
         "dimension": "workflow_fit",
         "topic": "where the summary goes and who acts on it",
         "response": "fix",
-        "statement": "It goes to the shift lead before the 6 a.m. stand-up; the lead assigns actions in the maintenance system as today."
+        "statement": "It goes to the shift lead before the 6 a.m. stand-up; the lead assigns actions in the maintenance system as today.",
+        "covers": [
+          "handoff",
+          "current_owner"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "topic": "what could go wrong",
         "response": "fix",
-        "statement": "A summary could hide a safety exception. Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs."
+        "statement": "A summary could hide a safety exception. Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs.",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "topic": "when to widen",
         "response": "fix",
-        "statement": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. Stop at once if a safety exception is ever missing from a summary."
+        "statement": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. Stop at once if a safety exception is ever missing from a summary.",
+        "covers": [
+          "duration",
+          "gate_criteria"
+        ]
       }
     ]
   }

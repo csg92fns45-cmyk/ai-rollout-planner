@@ -109,12 +109,21 @@
       {
         "dimension": "use_case_value",
         "statement": "We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "AI pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
@@ -125,7 +134,11 @@
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Lending operations controls the document store; IT confirmed read access.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "sources",
+          "access_owner"
+        ]
       },
       {
         "dimension": "risk_and_controls",
@@ -142,17 +155,46 @@
       {
         "dimension": "success_measures_and_evals",
         "statement": "Today 25 minutes and a 3% field error rate. Target 10 minutes and 2% or lower. We'll test field accuracy on 200 past applications first; 98% must match.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Two senior processors are helping design it, and everyone gets a half-day of training.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "champions",
+          "training"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot in one region, mortgages only, 8 weeks. If it goes well we'll expand.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "It's about 2,400 applications a month, and every one is keyed by hand today.",
+        "shared": "if_asked",
+        "covers": [
+          "volume"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Processors have been asking for relief from keying; it's the most repetitive part of their job.",
+        "shared": "if_asked",
+        "covers": [
+          "team_benefit"
+        ]
       }
     ],
     "unknowns": [
@@ -176,7 +218,11 @@
         "dimension": "risk_and_controls",
         "topic": "what the processor actually checks",
         "response": "fix",
-        "statement": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month."
+        "statement": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month.",
+        "covers": [
+          "control_per_risk",
+          "control_checker"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",

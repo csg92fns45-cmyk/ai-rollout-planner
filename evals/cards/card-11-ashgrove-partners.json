@@ -105,47 +105,120 @@
       {
         "dimension": "use_case_value",
         "statement": "Organizers spend about 20 minutes after each of 1,800 project meetings a month: 600 hours. Getting to 5 minutes returns about 450 hours, worth roughly a point of billable time, and cuts missed follow-ups.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "After a project meeting, AI drafts the summary and action list from the transcript; the organizer edits and sends, and actions go into our project tool.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "Transcripts come from our video tool, which IT manages; general counsel approved use for project meetings where everyone consents, and client meetings only with written client consent.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "Risks: recording without consent, wrong actions, and confidential details shared too widely. Consent is captured in the meeting invite; HR and legal meetings are excluded; summaries go only to attendees; organizers approve every summary.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "The operations manager audits 20 summaries a month for consent and who received them.",
-        "shared": "if_asked"
+        "shared": "if_asked",
+        "covers": [
+          "control_checker"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Baseline: 20 minutes per meeting and 15% of actions missed, from a two-week audit. Targets: 5 minutes and 5%. Summaries are scored on a 4-point rubric (complete, correct owners, correct dates, nothing confidential added), tested on 40 past meetings.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Project managers in two offices asked for this; they co-designed it. Training is 30 minutes, with a feedback form reviewed weekly.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training",
+          "feedback"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot: two offices, internal project meetings only, 6 weeks. Widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass; stop at once if a summary goes to anyone who wasn't in the meeting.",
-        "shared": "volunteered"
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Meeting organizers write the notes and chase the actions by hand today.",
+        "shared": "if_asked",
+        "covers": [
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT has already given the tool read access to transcripts in the two pilot offices.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down or a transcript fails, organizers write the notes by hand as they do now and tell the operations manager.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "If 80 to 90% of summaries pass, or time is still over 7 minutes, we fix the prompts and run two more weeks before deciding.",
+        "shared": "if_asked",
+        "covers": [
+          "outcomes"
+        ]
       }
     ],
     "unknowns": [],
