@@ -1,0 +1,4 @@
+{
+ "card-01-brightloom": [{"id": "challenge-3", "verdict": "real gap", "reason": "The leader twice left open whether the brand guide and product specs may be put into an AI tool (turns 5 and 23), and a careful approver would want that permission settled before the pilot starts."}],
+ "card-04-kestrel-advisory": [{"id": "challenge-3", "verdict": "real gap", "reason": "The leader named controls (client names stripped, no pricing in drafts, partner sign-off), but at turns 7 and 23 said they would have to check who confirms those controls work and what partners check for wrong claims, so the challenge asks a material open question."}, {"id": "challenge-4", "verdict": "real gap", "reason": "General counsel approved only the past-proposal library, and the leader said twice (turns 5 and 25) that permission to put client RFPs into the drafting tool and whether the past proposals are current is still unchecked, which matters because every draft starts from a client RFP."}]
+}
