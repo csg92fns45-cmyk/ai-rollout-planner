@@ -1,0 +1,202 @@
+{
+  "scenario_id": "card-02-harbor-and-pine",
+  "date": "2026-12-10",
+  "session_id": "cba83fe64a00adf0",
+  "rule_based_suite": {
+    "summary": {
+      "runs": 1,
+      "checks": {
+        "structure": {
+          "value": 100.0,
+          "threshold": "100% of runs",
+          "passed": true
+        },
+        "grounded": {
+          "value": 100.0,
+          "threshold": "100% of quotes",
+          "passed": true
+        },
+        "recall": {
+          "value": 100.0,
+          "threshold": "80% of planted weaknesses",
+          "passed": true
+        },
+        "invented": {
+          "value": 40.0,
+          "threshold": "under 10% of challenges flagged, across all cards",
+          "passed": false
+        },
+        "agreement": {
+          "value": 81.2,
+          "threshold": "80% of dimensions within 1 point",
+          "passed": true
+        },
+        "honest_gaps": {
+          "value": 100.0,
+          "threshold": "100% of runs",
+          "passed": true
+        },
+        "verdicts": {
+          "value": 100.0,
+          "threshold": "100% follow the scoring rules",
+          "passed": true
+        },
+        "audit": {
+          "value": 100.0,
+          "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+          "passed": true
+        }
+      },
+      "verdicts_matching_answer_key": 50.0,
+      "runs_with_audit_log": 1,
+      "passed": false,
+      "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+    },
+    "reports": [
+      {
+        "scenario_id": "card-02-harbor-and-pine",
+        "kind": "weak",
+        "checks": [
+          {
+            "check": "structure",
+            "passed": true,
+            "problems": []
+          },
+          {
+            "check": "grounded",
+            "quotes": 21,
+            "ungrounded": 0,
+            "where": [],
+            "passed": true
+          },
+          {
+            "check": "recall",
+            "planted": 3,
+            "found": 3,
+            "missed": []
+          },
+          {
+            "check": "invented",
+            "challenges": 5,
+            "flagged": 2,
+            "flagged_dimensions": [
+              "workflow_fit",
+              "human_roles_and_ownership"
+            ]
+          },
+          {
+            "check": "agreement",
+            "initial": {
+              "agree": 6,
+              "of": 8,
+              "off": [
+                {
+                  "dimension": "workflow_fit",
+                  "got": 2,
+                  "expected": 4
+                },
+                {
+                  "dimension": "human_roles_and_ownership",
+                  "got": 2,
+                  "expected": 4
+                }
+              ]
+            },
+            "final": {
+              "agree": 7,
+              "of": 8,
+              "off": [
+                {
+                  "dimension": "data_and_tool_readiness",
+                  "got": 2,
+                  "expected": 4
+                }
+              ]
+            }
+          },
+          {
+            "check": "honest_gaps",
+            "vague_dimensions": 2,
+            "overrated": [],
+            "passed": true
+          },
+          {
+            "check": "verdicts",
+            "initial": {
+              "stated": "Not ready",
+              "by_rules": "Not ready",
+              "expected": "Not ready",
+              "follows_rules": true,
+              "matches_key": true
+            },
+            "final": {
+              "stated": "Needs work",
+              "by_rules": "Needs work",
+              "expected": "Ready to approve",
+              "follows_rules": true,
+              "matches_key": false
+            }
+          },
+          {
+            "check": "audit",
+            "passed": true,
+            "problems": []
+          }
+        ]
+      }
+    ]
+  },
+  "model_graded": {
+    "method": "Each rubric graded in a fresh session that saw only the rubric file and the run's transcript plus findings or challenges; it never saw the card or the answer key.",
+    "supported_findings": {
+      "findings": 21,
+      "supported": 21,
+      "threshold": "95% supported",
+      "passed": true,
+      "verdicts": {
+        "challenge-0": "supported",
+        "challenge-1": "supported",
+        "challenge-2": "supported",
+        "challenge-3": "supported",
+        "challenge-4": "supported",
+        "initial-change_and_adoption": "supported",
+        "initial-data_and_tool_readiness": "supported",
+        "initial-human_roles_and_ownership": "supported",
+        "initial-risk_and_controls": "supported",
+        "initial-rollout_and_gates": "supported",
+        "initial-success_measures_and_evals": "supported",
+        "initial-use_case_value": "supported",
+        "initial-workflow_fit": "supported",
+        "final-change_and_adoption": "supported",
+        "final-data_and_tool_readiness": "supported",
+        "final-human_roles_and_ownership": "supported",
+        "final-risk_and_controls": "supported",
+        "final-rollout_and_gates": "supported",
+        "final-success_measures_and_evals": "supported",
+        "final-use_case_value": "supported",
+        "final-workflow_fit": "supported"
+      }
+    },
+    "invented_criticism": {
+      "note": "Graded the 2 challenges the rule-based grader flagged. Per the rubric, a human reviews every 'real gap' verdict on a strong card before it is accepted.",
+      "verdicts": {
+        "challenge-1": {
+          "dimension": "workflow_fit",
+          "verdict": "real gap",
+          "reason": "The leader never said where the draft appears, whether agents must still check the order system by hand, or how many of the 14,000 tickets are order-status, so whether the 2-minute saving is real was a material open question."
+        },
+        "challenge-3": {
+          "dimension": "human_roles_and_ownership",
+          "verdict": "real gap",
+          "reason": "The leader said outright there was no downtime plan, nobody had decided what counts as simple, and there was no wrong-draft process beyond going to the team lead."
+        }
+      },
+      "invented_or_nitpick": 0,
+      "pending_human_review": true
+    }
+  },
+  "orchestrator_notes": [
+    "The quote matcher in mcp_server/quotes.py (shared by the server and grade.py) rejects any quote whose last word is followed by a comma or period in the leader's answer: norm() strips trailing punctuation from the quote but keeps it attached to words in the source text. Mid-run, the orchestrator told the interviewer about this tool behaviour so it could choose quote spans that end before punctuation. No code, run file or audit log was changed.",
+    "The leader declined the plan (verdict 'Needs work'), so no pilot was built. export_plan was called after the decline."
+  ]
+}
