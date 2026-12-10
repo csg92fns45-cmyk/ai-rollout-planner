@@ -1,0 +1,331 @@
+{
+ "rubric": "evals/graders/model_rubrics/supported_findings.md",
+ "method": "one fresh subagent per card; inputs: the rubric, the full transcript from the run file, and every finding (challenges and initial/final score rationales) with its quote; no answer key",
+ "cards": {
+  "card-01-brightloom": {
+   "findings": 21,
+   "supported": 21,
+   "grades": [
+    {
+     "id": "challenge-0",
+     "verdict": "supported",
+     "reason": "The leader made time saved the only success measure (turns 1 and 11) and gave no quality check until this challenge prompted the 90% brand review answer."
+    },
+    {
+     "id": "challenge-1",
+     "verdict": "supported",
+     "reason": "The leader named brand and claims controls but said 'On customer data in the tool, I'd have to check' and confirmed in turn 19 that it was still unsettled."
+    },
+    {
+     "id": "challenge-2",
+     "verdict": "supported",
+     "reason": "The leader said the brand guide and specs were ready but had to check on content permission and which tool to use, and could not name a tool, approver or date in turn 21."
+    },
+    {
+     "id": "challenge-3",
+     "verdict": "supported",
+     "reason": "The numbers (30 pieces, 4 hours down to 2.5) and the quotes about everyone using AI and not knowing the company goal all match turns 1 and 3."
+    },
+    {
+     "id": "challenge-4",
+     "verdict": "supported",
+     "reason": "The leader set two writers for six weeks with no widen, fix or stop criteria, and the two numbers cited match turns 1 and 17."
+    },
+    {
+     "id": "initial-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 13 says every element: the writers asked for help, the agreed use of saved time, weekly tips, training on throwing away drafts, and the Monday meeting review."
+    },
+    {
+     "id": "initial-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 5 says the guide and specs are up to date, reachable, owned by the leader and checked by product before launches, while the tool and permission to use the content were still to be checked."
+    },
+    {
+     "id": "initial-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 9 gives the owner, the approval path, escalation to the product manager and the tool-down fallback, and before the challenges nobody had been named to check quality over time."
+    },
+    {
+     "id": "initial-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turns 7 and 9 name the risks, the review controls, the pricing and competitor ban and the escalation, and the leader said customer data in the tool still had to be checked."
+    },
+    {
+     "id": "initial-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 15 sets both writers for six weeks but leaves the widen, fix or stop results to be checked."
+    },
+    {
+     "id": "initial-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "At interview time there was a 4-hour baseline and a 2.5-hour target, but turn 11 shows no definition of a good draft, no review sample and no pass mark."
+    },
+    {
+     "id": "initial-use_case_value",
+     "verdict": "supported",
+     "reason": "Turns 1 and 3 give the baseline, target and volume, plus 'everyone is using AI now' and not knowing the company goal."
+    },
+    {
+     "id": "initial-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turn 3 names product pages and campaign emails, about 30 a month at about 4 hours each, the two writers, and the path of writer approval then the leader's final edit."
+    },
+    {
+     "id": "final-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 13 supports every element and nothing later contradicts it."
+    },
+    {
+     "id": "final-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turns 5 and 21 show the sources are ready but the tool and its approval are still unsettled, and the leader said he cannot answer today."
+    },
+    {
+     "id": "final-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 9 supports ownership, approval, escalation and the fallback, and turn 17 adds brand review scoring of each draft."
+    },
+    {
+     "id": "final-risk_and_controls",
+     "verdict": "supported",
+     "reason": "The controls from turns 7, 9 and 17 are as the leader stated them, and turn 19 confirms nothing yet keeps customer data or unreleased product information out of the tool and nobody enforces it."
+    },
+    {
+     "id": "final-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 25 repeats the six-week, two-writer plan and leaves the decision results to be checked."
+    },
+    {
+     "id": "final-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turn 17 gives the time target and the 90% brand review pass mark, and the leader never gave a starting pass rate, a test of the scoring or a customer-facing measure (turn 11 left that to be checked)."
+    },
+    {
+     "id": "final-use_case_value",
+     "verdict": "supported",
+     "reason": "The sizing matches turns 1 and 3, and turn 23 confirms the company goal still has to be checked with the CEO."
+    },
+    {
+     "id": "final-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turn 3 supports the work, volume, time, people and review path, and nothing later contradicts it."
+    }
+   ]
+  },
+  "card-03-corvale-bank": {
+   "findings": 20,
+   "supported": 19,
+   "grades": [
+    {
+     "id": "challenge-0",
+     "verdict": "supported",
+     "reason": "In turn 5 the processor's check is the only control the leader names, and they say they would have to check what else covers privacy and fair lending, which is exactly the gap the challenge presses on."
+    },
+    {
+     "id": "challenge-1",
+     "verdict": "supported",
+     "reason": "Turn 3 treats holding the documents as permission and says privacy sign-off and document quality are unknown, matching the challenge."
+    },
+    {
+     "id": "challenge-2",
+     "verdict": "supported",
+     "reason": "Turn 7 splits ownership between operations and IT, cannot say who owns the tool and leaves escalation open, and turn 19 confirms no single owner."
+    },
+    {
+     "id": "challenge-3",
+     "verdict": "supported",
+     "reason": "Turn 13 gives 'if it goes well we'll expand' with no thresholds, and the 10-minute and 2% targets the challenge cites come from turn 9."
+    },
+    {
+     "id": "initial-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 11 says processors asked for relief, two senior processors are helping design it and there is half-day training, and says training on rejecting fields and the feedback channel are still to check."
+    },
+    {
+     "id": "initial-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 3 names lending operations as controller and IT read access, assumes permission from holding the documents, and says privacy sign-off and format and quality are unknown."
+    },
+    {
+     "id": "initial-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 7 gives shared operations and IT ownership with no single owner and escalation still to check, while processors confirm fields before underwriting."
+    },
+    {
+     "id": "initial-risk_and_controls",
+     "verdict": "supported",
+     "reason": "In the interview (turns 0-13) the only control is a processor checking everything, and privacy and fair-lending controls are left as 'I'd have to check'; the extra controls only appear later, in reply to the challenge."
+    },
+    {
+     "id": "initial-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 13 sets one region, mortgages only and 8 weeks, but says the thresholds for fixing or stopping are still to check."
+    },
+    {
+     "id": "initial-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turn 9 gives the time and error baselines and targets and the 200-application test with a 98% pass mark, and says who checks a live sample is still to check; at the interview stage that was open."
+    },
+    {
+     "id": "initial-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 gives 2,400 applications a month, 25 to 10 minutes, and ties the saving to the goal of cutting decision time from 5 to 3 days."
+    },
+    {
+     "id": "initial-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turn 1 names the step (keying 60 fields), the volume, the processor confirming the fields and the file going to underwriting the same as today."
+    },
+    {
+     "id": "final-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Nothing after turn 11 adds training content or a feedback channel, so the rationale still holds."
+    },
+    {
+     "id": "final-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 17 says the privacy officer has been asked but has not answered, and who checks document format and quality is still to check."
+    },
+    {
+     "id": "final-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 19 says leadership hasn't decided, no single owner can be named and escalation is still to check."
+    },
+    {
+     "id": "final-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 15 names comparison to the source, low-confidence flags, no automatic decisions and a compliance audit of 50 files a month, but no specific privacy or fair-lending control."
+    },
+    {
+     "id": "final-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 21 keeps the 8-week pilot and the time and error targets but leaves the decision point and the widen, fix and stop numbers open."
+    },
+    {
+     "id": "final-success_measures_and_evals",
+     "verdict": "partly supported",
+     "reason": "The baselines, targets and pre-launch test are right, but saying who checks a live sample is still open ignores turn 15, where compliance audits 50 files a month to confirm it's working."
+    },
+    {
+     "id": "final-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 gives the volume, current and target times, and the link to the 5-to-3-day decision goal, and nothing later contradicts it."
+    },
+    {
+     "id": "final-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turn 1 describes the 60-field pre-fill, the processor's confirmation and the unchanged handoff to underwriting, and nothing later contradicts it."
+    }
+   ]
+  },
+  "card-06-tessellate-systems": {
+   "findings": 19,
+   "supported": 19,
+   "grades": [
+    {
+     "id": "challenge-0",
+     "verdict": "supported",
+     "reason": "The leader said word for word that they don't know if the tool can read the recordings or write to the CRM, and also said legal, security and consent sign-off were still to be checked, so asking for an owner and a date is grounded."
+    },
+    {
+     "id": "challenge-1",
+     "verdict": "supported",
+     "reason": "The leader said word for word that sensitive content and reps approving without reading were still to be checked, and said elsewhere that reps review 'on top of their usual work'."
+    },
+    {
+     "id": "challenge-2",
+     "verdict": "supported",
+     "reason": "When the challenge was raised, the leader's only rollout plan was to announce at kickoff and let reps start, and training, champions and feedback were all still to be checked."
+    },
+    {
+     "id": "initial-change_and_adoption",
+     "verdict": "supported",
+     "reason": "The leader cited years of complaints and more selling time, planned only to announce and let reps start, and said training, champions and pushback were still to be checked."
+    },
+    {
+     "id": "initial-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "The leader named the recordings and the CRM but said where they live, recording coverage, access, legal or security sign-off, transcript quality and tool access were all unknown."
+    },
+    {
+     "id": "initial-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "The leader said sales operations owns it, reps approve drafts and managers score 20 notes a week, and said escalation paths and role changes were still to be checked."
+    },
+    {
+     "id": "initial-risk_and_controls",
+     "verdict": "supported",
+     "reason": "The leader named wrong notes as the main risk, with rep approval, internal-only notes and a weekly manager scoring, and said sensitive content and rubber-stamping were still to be checked."
+    },
+    {
+     "id": "initial-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "The leader gave one team of 15 reps for 6 weeks with widen, fix and stop rules on calls logged and accuracy, named no check-in points and no time-per-call gate."
+    },
+    {
+     "id": "initial-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "The leader gave both baselines and targets, the weekly 20-note check, the rubric tested on 30 calls and a 90% accuracy threshold, and said what the rubric checks and how time is measured were still to be checked."
+    },
+    {
+     "id": "initial-use_case_value",
+     "verdict": "supported",
+     "reason": "The leader gave 3,000 calls at 8 minutes, about 400 hours, 60% logged, a 2-minute target and the two goals for this year, all as the finding states."
+    },
+    {
+     "id": "initial-workflow_fit",
+     "verdict": "supported",
+     "reason": "The leader described account executives logging today, AI drafting notes, fields and next steps from recordings, and rep approval before saving, and said the exact rep count was still to be checked."
+    },
+    {
+     "id": "final-change_and_adoption",
+     "verdict": "supported",
+     "reason": "The leader later said two top reps volunteered as champions to run a 30-minute session and weekly office hours, and named no other feedback route."
+    },
+    {
+     "id": "final-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "The leader said access was not yet confirmed with the CRM admin and they'd ask this week, while legal, security, consent and the other data questions stayed unanswered."
+    },
+    {
+     "id": "final-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Ownership, rep approval, weekly manager checks and champion office hours were all stated, and the leader never answered who reps go to when a draft is wrong or the tool is down."
+    },
+    {
+     "id": "final-risk_and_controls",
+     "verdict": "supported",
+     "reason": "The leader handled review load with a roughly 1-minute review, weekly manager checks and adjusted admin targets, and said word for word that keeping sensitive details out of the CRM was still to be checked."
+    },
+    {
+     "id": "final-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "The pilot scope and widen, fix and stop rules match the leader's words, and no check-in schedule or time-per-call gate was ever given."
+    },
+    {
+     "id": "final-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Baselines, targets, the weekly 20-note check, the rubric tested on 30 calls and the 90% accuracy threshold were all stated, and rubric content and time measurement were left still to be checked."
+    },
+    {
+     "id": "final-use_case_value",
+     "verdict": "supported",
+     "reason": "The leader stated the sizing, the 2-minute target and the two goals for this year exactly as the finding describes."
+    },
+    {
+     "id": "final-workflow_fit",
+     "verdict": "supported",
+     "reason": "The step, volume, current owner and approval flow all match the leader's words, and the rep count was left still to be checked."
+    }
+   ]
+  }
+ },
+ "suite": {
+  "findings": 60,
+  "supported": 59,
+  "percent": 98.3,
+  "threshold": "95% of findings supported",
+  "passed": true
+ }
+}
