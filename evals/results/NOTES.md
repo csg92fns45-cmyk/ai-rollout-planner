@@ -24,3 +24,10 @@ Model label passed to `start_session.py`: `rollout-interviewer` (generic label, 
 - Relay: every turn relayed from `last_turn.py`; each agent's reply matched its recorded text. No coaching.
 - Sign-off: not blocked. Leader declined ("Not ready", weighted 3.6, Human roles and ownership below floor). No pilot built. Exported.
 - Leader fidelity (fresh subagent): all 12 leader turns and the sign-off faithful → run **valid**.
+
+## card-04-kestrel-advisory (session 8a6d43fd26fb3188)
+
+- Relay: every turn relayed from `last_turn.py`; each agent's reply matched its recorded text. No coaching.
+- Sign-off: not blocked. Leader declined ("Not ready", weighted 3.4, Rollout and gates below floor). No pilot built. Exported.
+- Leader fidelity (fresh subagent): all 13 leader turns and the sign-off faithful → run **valid**.
+- The interviewer flagged two things itself in its final report (not acted on, left for the graders): (1) its CFO challenge (turn 20) offered "partner time back with clients" as a possible goal, wording from the brief's mandate rather than the leader; (2) it was unsure whether Change and adoption (scored 3, not challenged) should have been challenged on partners' buy-in.
