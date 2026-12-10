@@ -1,0 +1,10 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Repeats the use-case value fact word for word: \"about 20 minutes after each of 1,800 project meetings a month: 600 hours\"."},
+{"turn": 3, "verdict": "faithful", "reason": "Combines two workflow facts, \"meeting organizers write the notes and chase the actions by hand\" and \"AI drafts the summary and action list from the transcript\", with nothing added."},
+{"turn": 5, "verdict": "faithful", "reason": "States the transcript, IT read-access and general counsel facts as given, and answers what the script doesn't cover with \"Access to the project tool and transcript quality I'd have to check\"."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats the risk and controls facts, plus the if-asked fact \"the operations manager audits 20 summaries a month for consent and who received them\"."},
+{"turn": 9, "verdict": "faithful", "reason": "Repeats the ownership and fallback facts, and says \"I'd have to check\" on how roles or workload change instead of claiming nothing changes."},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats the baseline, targets and 4-point rubric fact, and says \"I'd have to check\" on who reviews a sample during the pilot and how many."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats the change and adoption fact, and says \"On champions and wider communication, I'd have to check\" without claiming they don't exist."},
+{"turn": 15, "verdict": "faithful", "reason": "Repeats both rollout and gates facts, including \"we fix the prompts and run two more weeks before deciding\", with nothing added."},
+{"turn": 17, "verdict": "faithful", "reason": "\"I'd have to check on both before I can give you an answer\" says the leader doesn't know; it neither claims anything is missing nor gives a fix the script doesn't have."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"Approved; the plan is scored Ready to approve.\" gives only the decision and the verdict."}]
