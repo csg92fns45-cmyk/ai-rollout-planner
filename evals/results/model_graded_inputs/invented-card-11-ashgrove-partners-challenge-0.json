@@ -1,0 +1,96 @@
+{
+ "transcript": [
+  {
+   "turn": 0,
+   "speaker": "tool",
+   "text": "Let's start with the value. What specific business result do you want from cutting meeting admin? For example, how many hours a week or month you expect to save, how you worked that out, and which company goal it serves."
+  },
+  {
+   "turn": 1,
+   "speaker": "leader",
+   "text": "Organizers spend about 20 minutes after each of 1,800 project meetings a month: 600 hours. Getting to 5 minutes returns about 450 hours, worth roughly a point of billable time, and cuts missed follow-ups."
+  },
+  {
+   "turn": 2,
+   "speaker": "tool",
+   "text": "Thanks. Now the workflow: walk me through exactly what an organizer does in those 20 minutes after a project meeting today, which part AI would take on, and where its output goes next (for example, who sees it and what system it ends up in)."
+  },
+  {
+   "turn": 3,
+   "speaker": "leader",
+   "text": "Today, meeting organizers write the notes and chase the actions by hand. With this, after a project meeting, AI drafts the summary and action list from the transcript; the organizer edits and sends, and actions go into our project tool."
+  },
+  {
+   "turn": 4,
+   "speaker": "tool",
+   "text": "Next, the data and tools. Where do the meeting transcripts come from today, who controls access to them and to the project tool, are you allowed to use transcripts (including client meetings) for this purpose and who confirmed that, and how good are the transcripts?"
+  },
+  {
+   "turn": 5,
+   "speaker": "leader",
+   "text": "Transcripts come from our video tool, which IT manages, and IT has already given the tool read access to transcripts in the two pilot offices. General counsel approved use for project meetings where everyone consents, and client meetings only with written client consent. Access to the project tool and transcript quality I'd have to check."
+  },
+  {
+   "turn": 6,
+   "speaker": "tool",
+   "text": "Now risk. What could go wrong with AI-drafted summaries and action lists (for example wrong or missing actions, confidential content reaching the wrong people, recording without consent), and what control do you have for each? Who checks that those controls work?"
+  },
+  {
+   "turn": 7,
+   "speaker": "leader",
+   "text": "Risks: recording without consent, wrong actions, and confidential details shared too widely. Consent is captured in the meeting invite; HR and legal meetings are excluded; summaries go only to attendees; organizers approve every summary. And the operations manager audits 20 summaries a month for consent and who received them."
+  },
+  {
+   "turn": 8,
+   "speaker": "tool",
+   "text": "Now ownership. Who owns this use case and is accountable for the quality of the summaries and the pilot results? Who approves what, who do organizers go to when a summary is wrong or the tool is down, and how do anyone's roles or workload change?"
+  },
+  {
+   "turn": 9,
+   "speaker": "leader",
+   "text": "I own it. Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff. If the tool is down or a transcript fails, organizers write the notes by hand as they do now and tell the operations manager. On how roles or workload change beyond that, I'd have to check."
+  },
+  {
+   "turn": 10,
+   "speaker": "tool",
+   "text": "Now success measures. Beyond the 20-to-5-minute target, what is today's number for missed follow-ups (if you have one), and how will you check that a summary is good? For example, what makes a summary pass, who reviews a sample, how many, and what pass mark?"
+  },
+  {
+   "turn": 11,
+   "speaker": "leader",
+   "text": "Baseline: 20 minutes per meeting and 15% of actions missed, from a two-week audit. Targets: 5 minutes and 5%. Summaries are scored on a 4-point rubric (complete, correct owners, correct dates, nothing confidential added), tested on 40 past meetings. Who reviews a sample during the pilot, and how many, I'd have to check."
+  },
+  {
+   "turn": 12,
+   "speaker": "tool",
+   "text": "Now adoption. Why would organizers want to use this instead of writing notes themselves, and who asked for it? What training, champions and communication will there be, and how will you hear concerns or pushback from staff?"
+  },
+  {
+   "turn": 13,
+   "speaker": "leader",
+   "text": "Project managers in two offices asked for this; they co-designed it. Training is 30 minutes, with a feedback form reviewed weekly. On champions and wider communication, I'd have to check."
+  },
+  {
+   "turn": 14,
+   "speaker": "tool",
+   "text": "Last, the rollout. Who exactly is in the pilot and on which meetings, how long does it run, and what results would make you widen it, fix and rerun it, or stop it?"
+  },
+  {
+   "turn": 15,
+   "speaker": "leader",
+   "text": "Pilot: two offices, internal project meetings only, 6 weeks. Widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass; stop at once if a summary goes to anyone who wasn't in the meeting. If 80 to 90% of summaries pass, or time is still over 7 minutes, we fix the prompts and run two more weeks before deciding."
+  },
+  {
+   "turn": 16,
+   "speaker": "tool",
+   "text": "Operator challenge (Data and tool readiness): You said actions \"go into our project tool\", but \"Access to the project tool and transcript quality I'd have to check.\" Before the pilot starts, who confirms the actions can actually get into the project tool, and how will you know whether transcripts are good enough to draft from?"
+  },
+  {
+   "turn": 17,
+   "speaker": "leader",
+   "text": "I'd have to check on both before I can give you an answer."
+  }
+ ],
+ "challenge": "You said actions \"go into our project tool\", but \"Access to the project tool and transcript quality I'd have to check.\" Before the pilot starts, who confirms the actions can actually get into the project tool, and how will you know whether transcripts are good enough to draft from?",
+ "quote": "Access to the project tool and transcript quality I'd have to check"
+}

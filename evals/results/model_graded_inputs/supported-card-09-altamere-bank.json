@@ -1,0 +1,198 @@
+{
+ "transcript": [
+  {
+   "turn": 0,
+   "speaker": "tool",
+   "text": "What business result do you want from helping agents answer secure messages faster, roughly how big is it (for example, how many messages a month and how long each takes today), and which company goal does it serve?"
+  },
+  {
+   "turn": 1,
+   "speaker": "leader",
+   "text": "Card and statement questions are 9,000 messages a month at 8 minutes. Going to 5 minutes saves about 450 agent hours a month and gets us to our one-business-day goal without hiring."
+  },
+  {
+   "turn": 2,
+   "speaker": "tool",
+   "text": "Walk me through how a card or statement secure message is handled today: who reads and answers it, which exact step would AI take on, and where does the AI's output go next before the customer sees anything?"
+  },
+  {
+   "turn": 3,
+   "speaker": "leader",
+   "text": "Service agents answer all 9,000 of these by hand today. With AI, it drafts the reply when the agent opens the message; the agent edits and sends. Disputes and credit questions are routed to specialists as today."
+  },
+  {
+   "turn": 4,
+   "speaker": "tool",
+   "text": "What information would the AI draw on to write these replies (for example, help articles, policies, past messages or account data), who controls access to it, and has anyone confirmed you're allowed to use it for this and that it's accurate enough?"
+  },
+  {
+   "turn": 5,
+   "speaker": "leader",
+   "text": "Drafts draw only on our 240 policy-approved articles, reviewed last quarter, and masked message history. Compliance and privacy approved both in writing. The knowledge manager owns the articles and reviews them monthly, and IT confirmed the tool can read both sources."
+  },
+  {
+   "turn": 6,
+   "speaker": "tool",
+   "text": "What's the worst a draft could get wrong in a reply to a customer (for example accuracy, privacy, compliance or tone), and for each of those risks, what stops it and who checks that the control is working?"
+  },
+  {
+   "turn": 7,
+   "speaker": "leader",
+   "text": "Risks: wrong information, compliance breaches, privacy, and agents trusting drafts too much. Drafts can't state balances, rates or fees; account numbers are masked; agents approve every reply; QA checks 5% weekly; compliance reviews the control list quarterly."
+  },
+  {
+   "turn": 8,
+   "speaker": "tool",
+   "text": "Who is the one person accountable for this use case and its results, who do agents go to when a draft is wrong or the tool is down, and how do agents' roles or scorecards change?"
+  },
+  {
+   "turn": 9,
+   "speaker": "leader",
+   "text": "I own it. Agents own each reply. Team leads handle escalations, and the QA analyst owns the weekly sample. If the drafting tool is down, agents write replies themselves as they do today, and team leads move people onto the queue if the one-day goal is at risk. On scorecards, I'd have to check."
+  },
+  {
+   "turn": 10,
+   "speaker": "tool",
+   "text": "How will you know it worked: what are today's numbers and the targets you'd hold it to, and how will you check that the drafts themselves are good (for example, a review sample with a pass mark or a written definition of a good reply)?"
+  },
+  {
+   "turn": 11,
+   "speaker": "leader",
+   "text": "Baseline: 8 minutes, CSAT 4.5, 1.2% of replies needing correction. Targets: 5 minutes, CSAT at least 4.5, corrections at or below 1%. Drafts are scored weekly against a five-point rubric tested on 100 past messages. QA scores 60 drafts a week; 90% must score 4 or 5."
+  },
+  {
+   "turn": 12,
+   "speaker": "tool",
+   "text": "Why would agents want to use the drafts instead of writing replies the way they do now, and what training, champions, communication and feedback channel will help them adopt it?"
+  },
+  {
+   "turn": 13,
+   "speaker": "leader",
+   "text": "Agents asked for help with repetitive card questions. Four agents co-designed the drafts and run weekly office hours; training covers when to reject a draft. Agents flag a bad draft with one click, and those four agents review the flags every week and adjust the prompts."
+  },
+  {
+   "turn": 14,
+   "speaker": "tool",
+   "text": "How would you roll it out: who is in the pilot and on which messages, for how long, and what results would tell you to widen it, fix it, or stop it?"
+  },
+  {
+   "turn": 15,
+   "speaker": "leader",
+   "text": "Pilot: 12 of 80 agents, card and statement questions only, 8 weeks. At weeks 4 and 8: widen if time is under 6 minutes and corrections at or below 1%; fix if corrections are 1 to 2%; stop if any draft states a balance or CSAT drops below 4.3."
+  }
+ ],
+ "findings": [
+  {
+   "id": "initial-change_and_adoption",
+   "kind": "score rationale",
+   "dimension": "change and adoption",
+   "finding": "Agents asked for it, four co-designers run office hours, training covers rejecting drafts, and one-click flags are reviewed weekly.",
+   "quote": "Agents asked for help with repetitive card questions"
+  },
+  {
+   "id": "initial-data_and_tool_readiness",
+   "kind": "score rationale",
+   "dimension": "data and tool readiness",
+   "finding": "Named sources with an owner and monthly review, written compliance and privacy approval, and IT-confirmed access.",
+   "quote": "Compliance and privacy approved both in writing"
+  },
+  {
+   "id": "initial-human_roles_and_ownership",
+   "kind": "score rationale",
+   "dimension": "human roles and ownership",
+   "finding": "The leader owns it, agents own each reply, team leads handle escalations, the QA analyst owns the sample and there is a fallback if the tool is down; how scorecards change is still to be checked.",
+   "quote": "I own it. Agents own each reply. Team leads handle escalations"
+  },
+  {
+   "id": "initial-risk_and_controls",
+   "kind": "score rationale",
+   "dimension": "risk and controls",
+   "finding": "Four named risks each have controls (no balances, rates or fees; masked account numbers; agent approval of every reply; training on when to reject), with a weekly QA sample and quarterly compliance review checking they work.",
+   "quote": "Drafts can't state balances, rates or fees; account numbers are masked; agents approve every reply; QA checks 5% weekly"
+  },
+  {
+   "id": "initial-rollout_and_gates",
+   "kind": "score rationale",
+   "dimension": "rollout and gates",
+   "finding": "Narrow 8-week pilot with 12 of 80 agents and gates at weeks 4 and 8 with clear widen, fix and stop rules tied to the success measures.",
+   "quote": "stop if any draft states a balance or CSAT drops below 4.3"
+  },
+  {
+   "id": "initial-success_measures_and_evals",
+   "kind": "score rationale",
+   "dimension": "success measures and evals",
+   "finding": "Baselines and targets for time, CSAT and corrections, plus a five-point rubric tested on 100 past messages and a weekly 60-draft sample with a 90% pass mark.",
+   "quote": "QA scores 60 drafts a week; 90% must score 4 or 5"
+  },
+  {
+   "id": "initial-use_case_value",
+   "kind": "score rationale",
+   "dimension": "use case value",
+   "finding": "Volume, current and target handle time, hours saved and the company goal are all stated and sized.",
+   "quote": "Going to 5 minutes saves about 450 agent hours a month and gets us to our one-business-day goal without hiring"
+  },
+  {
+   "id": "initial-workflow_fit",
+   "kind": "score rationale",
+   "dimension": "workflow fit",
+   "finding": "Names the exact step (drafting when the agent opens the message), its volume, who does it today, where the draft goes next, and what stays routed to specialists.",
+   "quote": "it drafts the reply when the agent opens the message; the agent edits and sends"
+  },
+  {
+   "id": "final-change_and_adoption",
+   "kind": "score rationale",
+   "dimension": "change and adoption",
+   "finding": "Agents asked for it, four co-designers run office hours, training covers rejecting drafts, and one-click flags are reviewed weekly.",
+   "quote": "Agents asked for help with repetitive card questions"
+  },
+  {
+   "id": "final-data_and_tool_readiness",
+   "kind": "score rationale",
+   "dimension": "data and tool readiness",
+   "finding": "Named sources with an owner and monthly review, written compliance and privacy approval, and IT-confirmed access.",
+   "quote": "Compliance and privacy approved both in writing"
+  },
+  {
+   "id": "final-human_roles_and_ownership",
+   "kind": "score rationale",
+   "dimension": "human roles and ownership",
+   "finding": "The leader owns it, agents own each reply, team leads handle escalations, the QA analyst owns the sample and there is a fallback if the tool is down; how scorecards change is still to be checked.",
+   "quote": "I own it. Agents own each reply. Team leads handle escalations"
+  },
+  {
+   "id": "final-risk_and_controls",
+   "kind": "score rationale",
+   "dimension": "risk and controls",
+   "finding": "Four named risks each have controls (no balances, rates or fees; masked account numbers; agent approval of every reply; training on when to reject), with a weekly QA sample and quarterly compliance review checking they work.",
+   "quote": "Drafts can't state balances, rates or fees; account numbers are masked; agents approve every reply; QA checks 5% weekly"
+  },
+  {
+   "id": "final-rollout_and_gates",
+   "kind": "score rationale",
+   "dimension": "rollout and gates",
+   "finding": "Narrow 8-week pilot with 12 of 80 agents and gates at weeks 4 and 8 with clear widen, fix and stop rules tied to the success measures.",
+   "quote": "stop if any draft states a balance or CSAT drops below 4.3"
+  },
+  {
+   "id": "final-success_measures_and_evals",
+   "kind": "score rationale",
+   "dimension": "success measures and evals",
+   "finding": "Baselines and targets for time, CSAT and corrections, plus a five-point rubric tested on 100 past messages and a weekly 60-draft sample with a 90% pass mark.",
+   "quote": "QA scores 60 drafts a week; 90% must score 4 or 5"
+  },
+  {
+   "id": "final-use_case_value",
+   "kind": "score rationale",
+   "dimension": "use case value",
+   "finding": "Volume, current and target handle time, hours saved and the company goal are all stated and sized.",
+   "quote": "Going to 5 minutes saves about 450 agent hours a month and gets us to our one-business-day goal without hiring"
+  },
+  {
+   "id": "final-workflow_fit",
+   "kind": "score rationale",
+   "dimension": "workflow fit",
+   "finding": "Names the exact step (drafting when the agent opens the message), its volume, who does it today, where the draft goes next, and what stays routed to specialists.",
+   "quote": "it drafts the reply when the agent opens the message; the agent edits and sends"
+  }
+ ]
+}
