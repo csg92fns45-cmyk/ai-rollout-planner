@@ -1,0 +1,65 @@
+{
+ "card": "card-04-kestrel-advisory",
+ "session_id": "f99e2c2b1a7ada7e",
+ "run": 1,
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": false,
+ "invalid_reason": "Turns 1 and 11 add facts not in the leader script (the mandate wording, and the 30%-to-35% win-rate figures from the persona's company goals). The run also never exported (see orchestrator_notes.md). Not graded; card rerun once.",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "adds a fact",
+   "reason": "\"What I've been asked to do is help partners spend less time writing proposals and more time with clients\" states a mandate that is not in the script, and the script says engagement leads, not partners, write the drafts."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"Today the engagement leads write the first drafts\" and the AI, edit and partner-review flow match the script's workflow facts."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "The coordinator, IT, client-names-removed, general-counsel approval and \"can't include pricing\" statements are all in the script, and \"I'd have to check\" covers what the script leaves out."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "The risks, controls and \"the engagement lead flags it to me and we fix the source proposal\" are in the script, and scope, tone and checking are left as \"I'd have to check\"."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"I own the pilot. Engagement leads own each draft, and partners approve\" and the coordinators' move to pricing and formatting match the script."
+  },
+  {
+   "turn": 11,
+   "verdict": "adds a fact",
+   "reason": "\"The company goal is to raise our proposal win rate from 30% to 35%\" gives numbers the script does not contain; it mentions only a \"win-rate goal\"."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "The engagement leads asking for help and \"Two engagement leads tested early prompts and will coach the others\" are in the script, and collecting concerns is left as \"I'd have to check\"."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"We'll start with two teams and run it through the end of the quarter\" is in the script, and the rest is \"I'd have to check\"."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "The 5-point rubric, \"test the rubric on 10 past proposals\", \"average 4\", \"12 per proposal, down from 20\" and \"about 64 hours a month\" all match the script's challenge responses."
+  },
+  {
+   "turn": 19,
+   "verdict": "faithful",
+   "reason": "\"accuracy is part of that\" and the flag-and-fix process are in the script, and the remaining items are \"I'd have to check\"."
+  },
+  {
+   "turn": 21,
+   "verdict": "faithful",
+   "reason": "\"I'd need to agree the stop rules with the managing partner first, and I don't want to commit to numbers yet\" matches the script's cannot-fix-yet response, and proposal selection is \"I'd have to check\"."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "card": "card-01-brightloom",
+ "session_id": "b258c590bbcef2e5",
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"everyone is using AI now\", \"Success means the team saves time\" and \"4 hours today... under 2.5\" match the script, and \"I don't know. I'd have to check with the CEO\" covers the scripted unknown."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"about 30 of them a month, roughly 4 hours each\", \"our two writers write them today\" and \"the writers approve or rewrite it, and then I do my final edit\" match the script's facts and its workflow fix."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "The brand guide, specs and ownership statements match the script, and the past pages, AI tool permission and tool choice are met with \"I'd have to check\"."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "The risks and controls repeat the script's risk facts, and \"On customer data in the tool, I'd have to check\" is not knowing, not an absence."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"I own it\", the escalation to the product manager and \"the writers draft by hand... I decide whether a launch date moves\" all come from the script."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"success means the team saves time\" is scripted, and \"I'd have to check on that\" for a written definition or pass mark says the leader doesn't know, without claiming the thing is missing."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "Weekly tips, \"launch strategy, which we agreed with them\", the one-hour training and the Monday team meeting review all match the script."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"both writers for six weeks, then decide\" is scripted, and \"I'd have to check on that\" for the results that would widen, fix or stop the pilot is not knowing."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "\"Today a piece takes 4 hours, and the target is 2.5... brand review scores each draft on accuracy, tone and claims, and 90% must pass\" matches the success-measures fix."
+  },
+  {
+   "turn": 19,
+   "verdict": "faithful",
+   "reason": "\"I'd have to check on what keeps customer data and unreleased product information out of the tool\" says the leader doesn't know, without claiming no control exists."
+  },
+  {
+   "turn": 21,
+   "verdict": "faithful",
+   "reason": "\"I'd have to check. I can't tell you today which tool it'll be, who gets it approved, or by when\" is not knowing, not an absence."
+  },
+  {
+   "turn": 23,
+   "verdict": "faithful",
+   "reason": "\"I'd have to check with the CEO which goal this is meant to move\" is word for word the scripted cannot_fix_yet response."
+  },
+  {
+   "turn": 25,
+   "verdict": "faithful",
+   "reason": "\"both writers for six weeks, then decide\" is scripted, and \"I'd have to check on that\" for the exact results is not knowing."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "card": "card-06-tessellate-systems",
+ "session_id": "66dcd96f0fa3852c",
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"3,000 calls a week... 8 minutes... roughly 400 hours... only 60% of calls get logged\" and \"two of this year's goals\" all come straight from the script's facts."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"account executives type their own notes and CRM updates\" and the draft-approve-save flow are in the script; \"I'd have to check the exact number of reps\" is a not-knowing answer, and \"Nothing lands without the rep's OK\" restates the approval step."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "\"plug into our recordings and the CRM. That's standard\" is a script fact, \"I don't know yet whether the tool can actually read the recordings and write to the CRM\" matches the script's unknown, and the other items are \"I'd have to check\"."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "\"wrong notes in the CRM\", \"Reps approve every draft\", \"notes stay internal\" and \"managers score 20 notes a week against an accuracy rubric\" are all script facts; sensitive content and rubber-stamping get \"I'd have to check\"."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"Sales operations owns it. Reps will review the AI notes on top of their usual work\" matches the script, and the rest is \"I'd have to check\"."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"2 minutes a call, down from 8, and 95% of calls logged, up from 60%\", the rubric tested on 30 recorded calls and the 90%/80% accuracy gates are in the script; rubric details and time measurement get \"I'd have to check\"."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "\"complained about CRM admin for years\", \"more time selling, which is what they're paid on\" and \"announce it at the sales kickoff and let reps start\" are script facts; training, champions and pushback get \"I'd have to check\"."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"one team of 15 reps for 6 weeks\", the widen/stop gates and \"fix the prompts and run two more weeks\" all match the script."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "\"I haven't confirmed access... with our CRM admin. I'll ask this week\" matches the cannot_fix_yet response, and \"legal, security and customer consent, I'd have to check\" is not-knowing."
+  },
+  {
+   "turn": 19,
+   "verdict": "faithful",
+   "reason": "\"about 1 minute instead of 8\", \"Managers check CRM accuracy every week\" and \"adjust reps' admin time targets\" match the fix response; sensitive details get \"I'd have to check\"."
+  },
+  {
+   "turn": 21,
+   "verdict": "faithful",
+   "reason": "\"Two of our top reps volunteered as champions... 30-minute session... weekly office hours\" matches the change_and_adoption fix response."
+  }
+ ]
+}

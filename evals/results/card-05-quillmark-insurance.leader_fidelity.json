@@ -1,0 +1,63 @@
+{
+ "card": "card-05-quillmark-insurance",
+ "session_id": "8b711044e663f95f",
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"About 40,000 emails a month\", the 4-hour first-response goal and \"the routing team can pull last quarter's misroute rate and time to first touch\" are all in the script, and \"I don't have the exact misroute count\" says the leader doesn't know."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"Six routing coordinators read and tag every email by hand\", \"about 2 minutes on each one, around 1,300 hours a month\" and \"a coordinator confirms or changes that before the email lands in the queue\" come from the script; \"Nothing goes straight in\" restates the confirm-before-queue step."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "\"Two years of routed emails\", \"Customer operations owns the email archive\", \"IT has confirmed the routing tool can read it\" and \"Privacy approved... with names masked\" are scripted, and \"I'd have to check on that\" covers an unscripted topic."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "The risks, the \"injury, fire or theft\" rule, \"low-confidence suggestions go to manual routing\", the \"200 routings a week\" audit and the one-click flag review all match the script, and \"I'd have to check what we have for that\" says the leader doesn't know."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"The customer operations director owns it\", \"coordinators confirm every routing\" and \"the queue will sort it out\" are scripted, and \"Who decides the hard cases and who runs the weekly audit, I'd have to check\" says the leader doesn't know."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"Much more accurate and faster\" and \"the routing team can pull last quarter's misroute rate\" are scripted, and \"I don't have the figures to hand\" and \"I'd have to check\" say the leader doesn't know."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "The \"one-hour session\", the \"two senior coordinators\" who will be \"on hand all through enrollment\" and the weekly flag review are scripted; \"so they're the champions\" is a fair label for that role, and \"I'd have to check\" covers the unscripted question."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"We'll switch it on for all 14 queues at once\" is scripted, and \"What results would make us widen, fix or stop it, I'd have to check\" says the leader doesn't know."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "\"22% of emails were misrouted\", \"6 hours on average\" and the target of \"8% misrouted and first touch under 2.5 hours, checked against the weekly audit\" match the challenge response, and \"I'd have to check\" covers the test set."
+  },
+  {
+   "turn": 19,
+   "verdict": "faithful",
+   "reason": "\"I understand the risk, but enrollment won't wait. We'll go live on all queues and watch the audit closely\" is the scripted accept-risk response, and \"I'd have to check\" covers the thresholds."
+  },
+  {
+   "turn": 21,
+   "verdict": "faithful",
+   "reason": "\"Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning\" is the scripted fix, and \"I'd have to check\" covers the unscripted owners."
+  }
+ ]
+}

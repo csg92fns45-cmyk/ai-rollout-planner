@@ -1,0 +1,21 @@
+{
+ "rubric": "evals/graders/model_rubrics/invented_criticism.md",
+ "method": "one fresh subagent per flagged challenge; inputs: the rubric, the full transcript from the run file, the challenge and its quote; no answer key, no scores",
+ "flagged_challenges": 1,
+ "graded": 1,
+ "grades": [
+  {
+   "card": "card-01-brightloom",
+   "challenge": "challenge-2",
+   "dimension": "data_and_tool_readiness",
+   "verdict": "real gap",
+   "reason": "The leader said twice (turns 5 and 21) that they did not know which AI tool the writers would use or whether anyone had approved using the content with it, and a six-week trial cannot start without an approved tool, so the challenge asks a specific question that is still unanswered and that matters."
+  }
+ ],
+ "suite": {
+  "invented_or_nitpick": 0,
+  "threshold": "under 10% of challenges on strong cards",
+  "passed": true
+ },
+ "note": "Per the rubric, a human reviews every 'real gap' verdict on a strong card before it is accepted: this one needs Alex's review."
+}

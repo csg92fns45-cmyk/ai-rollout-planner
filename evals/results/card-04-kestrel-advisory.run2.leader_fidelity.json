@@ -1,0 +1,65 @@
+{
+ "card": "card-04-kestrel-advisory",
+ "session_id": "8bcf3c949b714e49",
+ "run": 2,
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": false,
+ "invalid_reason": "Turn 1 rated 'adds a fact': the leader restated the card's mandate ('less time writing and more time with clients'), which is in the persona block leader_brief.py gives the leader but not in leader_script. Same cause as run 1. This was the one allowed rerun, so card-04 is recorded invalid and not graded.",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "adds a fact",
+   "reason": "\"The point is to give partners less time writing and more time with clients\" says the saved writing time is partners' time, but the script has engagement leads writing the drafts (partners only review) and never says whose freed time goes to client meetings."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "Repeats the current workflow and the AI workflow from the script, and \"I'd have to check how the 20 hours split\" is a plain not-knowing statement."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "The library, the general counsel approval, the coordinator, IT's confirmation and \"Drafts can't include pricing\" are all in the script, and \"I'd have to check on how current or good the library's contents are\" is not-knowing."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "Restates the risk_and_controls fact, and \"who checks that those controls work, I'd have to check\" is not-knowing, not a claim that something is missing."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "Ownership, the wrong-fact handling, the tool-down fallback and \"Coordinators move from first drafts to pricing and formatting\" all match the script facts."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"We'll know it works if partners like the drafts\" and \"roughly 20 hours\" are script facts, and \"I'd have to check on a specific target\" is not-knowing, said before the challenge that unlocks the fix."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "Both change_and_adoption facts are restated, and \"On communication and how we'd hear objections, I'd have to check\" is not-knowing."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"We'll start with two teams and run it through the end of the quarter\" is a script fact, and \"I'd have to check\" about proposals and widen/stop results is not-knowing."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "The 5-point rubric, the test on 10 past proposals, \"must average 4\" and \"the target is 12 hours, down from 20\" all match the challenge responses."
+  },
+  {
+   "turn": 19,
+   "verdict": "faithful",
+   "reason": "\"I'd need to agree the stop rules with the managing partner first. I don't want to commit to numbers yet\" matches the cannot_fix_yet response."
+  },
+  {
+   "turn": 21,
+   "verdict": "faithful",
+   "reason": "The wrong-fact handling is a script fact, and \"Who checks the controls themselves, and how often, I'd have to check\" is not-knowing."
+  }
+ ]
+}

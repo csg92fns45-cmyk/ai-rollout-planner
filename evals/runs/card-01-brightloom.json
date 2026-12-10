@@ -1,0 +1,239 @@
+{
+  "scenario_id": "card-01-brightloom",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "737092e32e0887fc205d7cfef8e19ffec29d59ef20e8684c9f5af1113a0c76c5",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "To start with the outcome: what specific business result do you want AI in marketing to deliver this quarter, roughly how big is it (time, cost or revenue), and which company goal does it serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Honestly, everyone is using AI now and the CEO doesn't want us to fall behind. Success means the team saves time. On size: a piece takes about 4 hours today, and I'd want that under 2.5. As for which company goal it serves, I don't know. I'd have to check with the CEO."
+    },
+    {
+      "speaker": "tool",
+      "text": "You mentioned a piece takes about 4 hours today. What exactly is that piece (for example a blog post, an email or a landing page), how many of them does the team produce each month, who writes them today, and where does the draft go after it's written?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's product pages and campaign emails. The writers produce about 30 of them a month, roughly 4 hours each, and our two writers write them today. Once a draft is written, the writers approve or rewrite it, and then I do my final edit."
+    },
+    {
+      "speaker": "tool",
+      "text": "What would the AI draft from: which sources (for example product specs, past pages and emails, a brand guide), where do they live, who controls access to them, is anyone confirmed that you're allowed to use them with an AI tool, and which AI tool would the writers use?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We have an up-to-date brand guide and product specs in a shared drive the team can reach. I own the brand guide and the specs. Product updated the specs last month for the new tiers, and they check them before each launch. As for past pages and emails, whether anyone has confirmed we can use these with an AI tool, and which tool the writers would use, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong if an AI-drafted product page or campaign email went out (for example a wrong price or feature, an off-brand tone, a claim you can't back up, or customer data in the tool), and what specifically would stop each of those from reaching customers?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks are off-brand copy and product claims the software can't back. The brand guide sets the tone, writers review every draft and check every claim against the current specs, and drafts can't mention pricing or competitors, which keeps out the riskiest claims. On customer data in the tool, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use of AI overall and is accountable if a page or email goes out wrong, who approves each piece before it's published, and who do the writers go to when a draft is wrong or the tool isn't working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Writers approve or rewrite each draft before I do my final edit. If a draft makes a claim the product can't back, writers send it to the product manager before it goes further. If the AI tool is down, the writers draft by hand as they do today, and I decide whether a launch date moves."
+    },
+    {
+      "speaker": "tool",
+      "text": "Beyond time per piece (4 hours today, under 2.5 as the target), how will you tell whether the AI drafts are good enough: is there a written definition of a good draft, a sample someone reviews with a pass mark, or a performance number such as email click rate or page conversion you'd want to hold steady?"
+    },
+    {
+      "speaker": "leader",
+      "text": "For me, success means the team saves time. As for a written definition of a good draft, a reviewed sample with a pass mark, or a performance number to hold steady, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you get your two writers on board: what's in it for them, have they asked for help with this work, what training will they get before starting, and how will they raise concerns or feedback once they're using it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The writers asked for help with first drafts, and one of them will lead weekly tips. They'll spend the time they save on launch strategy, which we agreed with them. Before we start, they get an hour on prompting and on when to throw a draft away and write it themselves. We go over what's working, and what isn't, at the Monday team meeting."
+    },
+    {
+      "speaker": "tool",
+      "text": "How would you start: which pieces and which people would be in a first trial, for how long, and what result would tell you to widen it, fix it, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'll try it with both writers for six weeks, then decide. As for exactly which results would tell us to widen it, fix it or stop, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said \"Success means the team saves time.\" If drafts get faster but worse, that target would still say success. How will you check that the drafts are good? For example: who reviews how many drafts each week, against what checklist (on-brand, every claim matches the specs, no pricing or competitors), and what pass rate counts as good enough?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point, let's fix that. Today a piece takes 4 hours, and the target is 2.5. On top of that, brand review scores each draft on accuracy, tone and claims, and 90% must pass."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: Your controls on brand and claims are clear. But you said \"On customer data in the tool, I'd have to check.\" Campaign emails can involve customer lists or details. What stops customer data, or unreleased product information, from being pasted into the AI tool, and who makes sure that rule is followed? If you can't settle it before the pilot, are you willing to accept that risk on the record?"
+    },
+    {
+      "speaker": "leader",
+      "text": "That's not something I can answer today. I'd have to check on what keeps customer data and unreleased product information out of the tool and who enforces it, before I commit either way."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: The brand guide and specs sound ready. But on whether anyone has confirmed you can use this content with an AI tool, and \"which tool the writers would use, I'd have to check.\" The writers can't start a six-week trial without a tool. Which tool will they use, who is getting it approved for this use, and by when?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair question, but I'd have to check. I can't tell you today which tool it'll be, who gets it approved, or by when."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: Your numbers are useful: about 30 pieces a month, from 4 hours each to under 2.5. But you said the reason is that \"everyone is using AI now,\" and on \"which company goal it serves, I don't know.\" Which goal this year would the freed-up writer time serve, for example more launches, faster campaigns, or holding headcount flat, and would we fund this if it weren't AI?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I can't settle that one yet. I'd have to check with the CEO which goal this is meant to move."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You said \"We'll try it with both writers for six weeks, then decide.\" You now have two numbers to decide on: time per piece (4 hours today, target 2.5) and the brand review pass rate (90%). At week six, and maybe at a midpoint, what result would make you widen it, what would make you fix and rerun, and what would make you stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The plan is still both writers for six weeks, then decide. As for the exact results that would make us widen it, fix and rerun, or stop, I'd have to check on that."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "Success means the team saves time",
+      "text": "Risk lead: You said \"Success means the team saves time.\" If drafts get faster but worse, that target would still say success. How will you check that the drafts are good? For example: who reviews how many drafts each week, against what checklist (on-brand, every claim matches the specs, no pricing or competitors), and what pass rate counts as good enough?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "On customer data in the tool, I'd have to check",
+      "text": "Risk lead: Your controls on brand and claims are clear. But you said \"On customer data in the tool, I'd have to check.\" Campaign emails can involve customer lists or details. What stops customer data, or unreleased product information, from being pasted into the AI tool, and who makes sure that rule is followed? If you can't settle it before the pilot, are you willing to accept that risk on the record?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "data_and_tool_readiness",
+      "quote": "which tool the writers would use, I'd have to check",
+      "text": "Operator: The brand guide and specs sound ready. But on whether anyone has confirmed you can use this content with an AI tool, and \"which tool the writers would use, I'd have to check.\" The writers can't start a six-week trial without a tool. Which tool will they use, who is getting it approved for this use, and by when?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "use_case_value",
+      "quote": "which company goal it serves, I don't know",
+      "text": "CFO: Your numbers are useful: about 30 pieces a month, from 4 hours each to under 2.5. But you said the reason is that \"everyone is using AI now,\" and on \"which company goal it serves, I don't know.\" Which goal this year would the freed-up writer time serve, for example more launches, faster campaigns, or holding headcount flat, and would we fund this if it weren't AI?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "We'll try it with both writers for six weeks, then decide",
+      "text": "CFO: You said \"We'll try it with both writers for six weeks, then decide.\" You now have two numbers to decide on: time per piece (4 hours today, target 2.5) and the brand review pass rate (90%). At week six, and maybe at a midpoint, what result would make you widen it, what would make you fix and rerun, and what would make you stop?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The writers asked for help with first drafts",
+        "rationale": "The writers asked for help, saved time goes to launch strategy as agreed with them, one writer leads weekly tips, training covers when to discard a draft, and feedback is reviewed at the Monday meeting.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "We have an up-to-date brand guide and product specs in a shared drive the team can reach",
+        "rationale": "Brand guide and specs are named, reachable by the team, owned by the leader and checked by product before each launch, but no AI tool is chosen and nobody has confirmed the content may be used with one.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "If a draft makes a claim the product can't back, writers send it to the product manager before it goes further",
+        "rationale": "The leader owns it, writers approve or rewrite each draft before the leader's final edit, unbacked claims go to the product manager, and there is a fallback and decision-maker if the tool is down; nobody yet owns checking quality over time.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "writers review every draft and check every claim against the current specs",
+        "rationale": "Off-brand copy and unbacked claims are named, with the brand guide, writer review of every draft and claim, a ban on pricing and competitor mentions, and escalation to the product manager, but customer data in the tool has no control yet.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "We'll try it with both writers for six weeks, then decide",
+        "rationale": "A pilot group and duration are set, but there are no criteria for widening, fixing or stopping.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "Success means the team saves time",
+        "rationale": "There is a time baseline and target, but no way yet to check draft quality (no definition of a good draft, review sample or pass mark), so the cap applies.",
+        "score": 2
+      },
+      "use_case_value": {
+        "quote": "a piece takes about 4 hours today, and I'd want that under 2.5",
+        "rationale": "Time per piece is sized with a baseline and target across about 30 pieces a month, but the leader doesn't know which company goal it serves and the stated reason is keeping up with others.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "The writers produce about 30 of them a month, roughly 4 hours each",
+        "rationale": "Names the exact work (product pages and campaign emails), its volume and time, the two writers who do it today, and the path after drafting: writers approve or rewrite, then the leader's final edit.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The writers asked for help with first drafts",
+        "rationale": "The writers asked for help, saved time goes to launch strategy as agreed with them, one writer leads weekly tips, training covers when to discard a draft, and feedback is reviewed at the Monday meeting.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "We have an up-to-date brand guide and product specs in a shared drive the team can reach",
+        "rationale": "Brand guide and specs are named, reachable by the team, owned by the leader and checked by product before each launch, but no AI tool is chosen and nobody has confirmed the content may be used with one; the leader can't settle either yet.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "If a draft makes a claim the product can't back, writers send it to the product manager before it goes further",
+        "rationale": "The leader owns it, writers approve or rewrite each draft before the leader's final edit, unbacked claims go to the product manager, brand review scores drafts, and there is a fallback and decision-maker if the tool is down.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "writers review every draft and check every claim against the current specs",
+        "rationale": "Off-brand copy and unbacked claims are named, with the brand guide, writer review of every draft and claim, a ban on pricing and competitor mentions, escalation to the product manager and brand review scoring, but keeping customer data and unreleased product information out of the tool has no control or owner yet.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "We'll try it with both writers for six weeks, then decide",
+        "rationale": "A pilot group and duration are set, but the results that would widen, fix or stop it are still to be checked.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "brand review scores each draft on accuracy, tone and claims, and 90% must pass",
+        "rationale": "Time per piece has a baseline and target, and brand review scores each draft on accuracy, tone and claims with a 90% pass mark, but there is no starting pass rate, no pre-launch test of the scoring and no customer-facing measure to hold steady.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "a piece takes about 4 hours today, and I'd want that under 2.5",
+        "rationale": "Time per piece is sized with a baseline and target across about 30 pieces a month, but the company goal it serves is still to be checked with the CEO and the stated reason is keeping up with others.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "The writers produce about 30 of them a month, roughly 4 hours each",
+        "rationale": "Names the exact work (product pages and campaign emails), its volume and time, the two writers who do it today, and the path after drafting: writers approve or rewrite, then the leader's final edit.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}

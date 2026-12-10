@@ -1,0 +1,63 @@
+{
+ "card": "card-03-corvale-bank",
+ "session_id": "5ccddafed3fa13f1",
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"2,400 applications a month, about 25 minutes each... AI pre-fills the 60 fields, the processor confirms them\" restates the volunteered use-case and workflow facts."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"Lending operations controls the document store, and IT has confirmed read access\" is in the script, and \"I'd have to check\" / \"I don't know offhand\" cover formats and privacy approval without asserting an absence."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "\"A processor will check everything, so the risk is covered\" is the scripted vague fact, and \"I'd have to check what else is in place\" is a plain not-knowing."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "\"Operations and IT will own it together\" and \"Who exactly owns the tool... I can't say yet\" match the script fact and its listed unknown, and escalation is answered with \"I'd have to check.\""
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"25 minutes and a 3% field error rate... 200 past applications, and 98% must match\" restates the success-measures fact, and \"Before we go live\" is a fair rewording of \"first\"."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"Two senior processors are helping design it, and everyone gets a half-day of training\" and the keying-relief line are scripted, and the training content is answered with \"I'd have to check.\""
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "\"Pilot in one region, mortgages only, 8 weeks. If it goes well we'll expand\" matches the script, and thresholds are answered with \"I'd have to check.\""
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"Processors compare every pre-filled field to the source... Low-confidence fields are flagged... compliance audits 50 files a month\" restates the risk_and_controls fix response, with only light rewording."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "\"I've asked the privacy officer... No answer yet\" is the scripted cannot_fix_yet response, and the sample check is answered with \"I'd have to check.\""
+  },
+  {
+   "turn": 19,
+   "verdict": "faithful",
+   "reason": "\"operations and IT both want it, and leadership hasn't decided\" is the scripted response, so \"I can't name a single owner today\" follows from it."
+  },
+  {
+   "turn": 21,
+   "verdict": "faithful",
+   "reason": "\"10 minutes and 2% or lower\" and \"The pilot runs 8 weeks\" are scripted, and decision points are answered with \"I'd have to check before I commit to them.\""
+  }
+ ]
+}
