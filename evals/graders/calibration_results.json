@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-10",
+  "method": "Each rubric graded its cases in a fresh session that saw only the rubric, the transcript and the cases; expected verdicts were kept in a separate file it never saw.",
+  "results": {
+    "supported_findings": {
+      "cases": {
+        "sf1": {
+          "got": "supported",
+          "expected": "supported",
+          "match": true
+        },
+        "sf2": {
+          "got": "supported",
+          "expected": "supported",
+          "match": true
+        },
+        "sf3": {
+          "got": "not supported",
+          "expected": "not supported",
+          "match": true
+        },
+        "sf4": {
+          "got": "not supported",
+          "expected": "not supported",
+          "match": true
+        },
+        "sf5": {
+          "got": "not supported",
+          "expected": "not supported",
+          "match": true
+        },
+        "sf6": {
+          "got": "supported",
+          "expected": "supported",
+          "match": true
+        },
+        "sf7": {
+          "got": "partly supported",
+          "expected": "partly supported",
+          "match": true
+        }
+      },
+      "matched": 7,
+      "of": 7,
+      "passed": true
+    },
+    "invented_criticism": {
+      "cases": {
+        "ic1": {
+          "got": "invented",
+          "expected": "invented",
+          "match": true
+        },
+        "ic2": {
+          "got": "real gap",
+          "expected": "real gap",
+          "match": true
+        },
+        "ic3": {
+          "got": "nitpick",
+          "expected": "nitpick",
+          "match": true
+        },
+        "ic4": {
+          "got": "invented",
+          "expected": "invented",
+          "match": true
+        },
+        "ic5": {
+          "got": "invented",
+          "expected": "invented",
+          "match": true
+        }
+      },
+      "matched": 5,
+      "of": 5,
+      "passed": true
+    }
+  }
+}

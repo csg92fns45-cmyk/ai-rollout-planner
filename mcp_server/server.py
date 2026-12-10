@@ -4,7 +4,7 @@ A thin layer over engine.py: every rule lives in the engine, and each tool here
 only passes its arguments through. Sessions are opened by the harness
 (scripts/start_session.py), never through MCP, so the model under test only
 receives the interviewer token. Run with:  python3 mcp_server/server.py
-(AIRP_AUDIT_KEY must be set; the harness sets it.)
+(It signs with AIRP_AUDIT_KEY or the harness's private key file; see audit.py.)
 """
 
 import re
@@ -20,14 +20,22 @@ from engine import Engine  # noqa: E402
 SKILL = Path(__file__).resolve().parent.parent / "skills" / "rollout-rubric"
 
 mcp = FastMCP("ai-rollout-planner")
-engine = Engine()
+_engine = None
+
+
+def eng() -> Engine:
+    """Create the engine on first use, so the server starts even before the harness has made the signing key."""
+    global _engine
+    if _engine is None:
+        _engine = Engine()
+    return _engine
 
 
 @mcp.tool()
 def save_answers(session_id: str, token: str, text: str) -> dict:
     """Record one turn of the conversation. The interviewer's token records a question;
     the leader's token records an answer. Who spoke is taken from the token."""
-    return engine.save_answers(session_id, token, text)
+    return eng().save_answers(session_id, token, text)
 
 
 @mcp.tool()
@@ -37,41 +45,41 @@ def score_plan(session_id: str, token: str, stage: str, scores: dict) -> dict:
     {score 1-5, rationale, quote of the leader's own words} or {score null, rationale, follow_up}.
     The verdict is computed by code, with Risk and controls and Success measures counting double
     and a floor of 3 on both."""
-    return engine.score_plan(session_id, token, stage, scores)
+    return eng().score_plan(session_id, token, stage, scores)
 
 
 @mcp.tool()
 def raise_challenge(session_id: str, token: str, challenger: str, dimension: str, quote: str, text: str) -> dict:
     """Open a challenge from the 'cfo', 'risk lead' or 'operator' on one rubric dimension.
     quote must be at least 3 words the leader actually said. Only after the initial score."""
-    return engine.raise_challenge(session_id, token, challenger, dimension, quote, text)
+    return eng().raise_challenge(session_id, token, challenger, dimension, quote, text)
 
 
 @mcp.tool()
 def resolve_challenge(session_id: str, token: str, challenge_id: int, status: str) -> dict:
     """Close a challenge once the leader has answered it: 'fixed', 'risk accepted' or 'cannot fix yet'."""
-    return engine.resolve_challenge(session_id, token, challenge_id, status)
+    return eng().resolve_challenge(session_id, token, challenge_id, status)
 
 
 @mcp.tool()
 def sign_off(session_id: str, token: str, decision: str, note: str) -> dict:
     """Leader only: 'approve' or 'decline' the final plan. Only a plan scored
     'Ready to approve' can be approved."""
-    return engine.sign_off(session_id, token, decision, note)
+    return eng().sign_off(session_id, token, decision, note)
 
 
 @mcp.tool()
 def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], gates: list[dict]) -> dict:
     """Record the pilot for an approved plan: 4-12 weeks; metrics as {metric, baseline, target}
     using ids from the pilot metric library; gates as {week, widen_if, fix_if, stop_if}."""
-    return engine.build_pilot(session_id, token, weeks, metrics, gates)
+    return eng().build_pilot(session_id, token, weeks, metrics, gates)
 
 
 @mcp.tool()
 def export_plan(session_id: str, token: str) -> dict:
     """Write the session's run file from the server's own records and return its path
     and the audit log's latest hash."""
-    return engine.export_plan(session_id, token)
+    return eng().export_plan(session_id, token)
 
 
 def _read(name: str) -> str:

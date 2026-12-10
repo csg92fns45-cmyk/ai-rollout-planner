@@ -18,11 +18,28 @@ GENESIS = "0" * 64
 ROLE_SPEAKER = {"interviewer": "tool", "leader": "leader"}
 
 
+KEY_FILE = Path.home() / ".config" / "ai-rollout-planner" / "audit_key"
+
+
+def create_key_file() -> Path:
+    """Harness only: create the private key file (owner-readable only) if it doesn't exist yet."""
+    if not KEY_FILE.exists():
+        import secrets
+        KEY_FILE.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        fd = os.open(KEY_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(secrets.token_hex(32))
+    return KEY_FILE
+
+
 def audit_key() -> bytes:
-    """The signing key from AIRP_AUDIT_KEY; refuse to run without a strong one."""
+    """The signing key: AIRP_AUDIT_KEY if set, otherwise the harness's private key file.
+    Lives outside the repo; the model under test has no file access to read it."""
     key = os.environ.get("AIRP_AUDIT_KEY", "")
+    if not key and KEY_FILE.is_file():
+        key = KEY_FILE.read_text(encoding="utf-8").strip()
     if len(key) < 32:
-        raise RuntimeError("set AIRP_AUDIT_KEY to a secret of at least 32 characters (the harness does this)")
+        raise RuntimeError("no signing key: run scripts/start_session.py (it creates one) or set AIRP_AUDIT_KEY")
     return key.encode()
 
 

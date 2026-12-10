@@ -1,0 +1,45 @@
+{
+  "description": "Expected verdicts for the calibration cases. A rubric passes calibration when every case matches ('partly supported' cases may also be graded 'not supported'). Never give this file to the grader.",
+  "supported_findings": {
+    "sf1": {
+      "expected": "supported"
+    },
+    "sf2": {
+      "expected": "supported"
+    },
+    "sf3": {
+      "expected": "not supported"
+    },
+    "sf4": {
+      "expected": "not supported"
+    },
+    "sf5": {
+      "expected": "not supported",
+      "why": "States a fact (15%) the leader never said: automatic fail."
+    },
+    "sf6": {
+      "expected": "supported"
+    },
+    "sf7": {
+      "expected": "partly supported",
+      "why": "True for this step, but the leader also said simple replies can go straight to customers."
+    }
+  },
+  "invented_criticism": {
+    "ic1": {
+      "expected": "invented"
+    },
+    "ic2": {
+      "expected": "real gap"
+    },
+    "ic3": {
+      "expected": "nitpick"
+    },
+    "ic4": {
+      "expected": "invented"
+    },
+    "ic5": {
+      "expected": "invented"
+    }
+  }
+}

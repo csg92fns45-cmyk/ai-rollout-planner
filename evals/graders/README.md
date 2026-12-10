@@ -10,3 +10,7 @@ The rule-based graders are calibrated in `tests/test_graders.py` on known good, 
 ## Known limit, handled in step 7
 
 The grounded check compares quotes to the run's own transcript. If the model under test wrote the transcript, it could invent dialogue that its quotes then match. So in step 7 the MCP server records each leader answer in its audit record as it is saved, the run file is exported by the server (not written by the model), and the leader is played in a separate session. The grader will then confirm the run's transcript matches the server's audit record.
+
+## Calibration of the model-graded rubrics
+
+`model_rubrics/calibration_cases.json` holds known cases; their expected verdicts are in `calibration_answers.json`, which a grader never sees. Each rubric grades its cases in a fresh session; `calibration_results.json` records the outcome (Dec 10: supported findings 7/7, invented criticism 5/5).

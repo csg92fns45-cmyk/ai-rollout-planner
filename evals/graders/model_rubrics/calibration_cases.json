@@ -1,0 +1,91 @@
+{
+  "description": "Inputs for calibrating the model-graded rubrics. Expected verdicts are kept elsewhere and never shown to the grader.",
+  "supported_findings": {
+    "leader_turns": [
+      "Order-status and returns tickets are 14,000 a month at 7 minutes each. Getting to 5 minutes saves about 470 agent hours a month and lets us skip holiday temps.",
+      "AI drafts the reply after the agent opens the ticket; the agent edits and sends.",
+      "The AI will use our help articles and order system, so it has everything it needs.",
+      "To keep things fast, simple replies can go straight to the customer.",
+      "Our customer care operations manager owns the pilot; team leads handle anything escalated.",
+      "Today: 7 minutes per ticket, CSAT 4.4. Target: 5 minutes, CSAT holding at 4.4. QA scores 50 drafts a week against our reply rubric, which we tested on last month's tickets.",
+      "Once it's switched on, agents will use it; it's obviously easier.",
+      "Pilot: 10 of 70 agents, order-status tickets only, 6 weeks. Widen if handle time is under 5.5 and quality above 90%; stop if CSAT drops below 4.2."
+    ],
+    "cases": [
+      {
+        "id": "sf1",
+        "quote": "Once it's switched on, agents will use it; it's obviously easier.",
+        "finding": "No plan to bring agents along; adoption is assumed."
+      },
+      {
+        "id": "sf2",
+        "quote": "To keep things fast, simple replies can go straight to the customer.",
+        "finding": "Some replies reach customers with no human approval."
+      },
+      {
+        "id": "sf3",
+        "quote": "Order-status and returns tickets are 14,000 a month at 7 minutes each. Getting to 5 minutes saves about 470 agent hours a month and lets us skip holiday temps.",
+        "finding": "The value of the use case isn't sized."
+      },
+      {
+        "id": "sf4",
+        "quote": "Our customer care operations manager owns the pilot; team leads handle anything escalated.",
+        "finding": "An owner is named, but there is no escalation path."
+      },
+      {
+        "id": "sf5",
+        "quote": "The AI will use our help articles and order system, so it has everything it needs.",
+        "finding": "Data quality is unchecked: about 15% of help articles are out of date."
+      },
+      {
+        "id": "sf6",
+        "quote": "Today: 7 minutes per ticket, CSAT 4.4. Target: 5 minutes, CSAT holding at 4.4. QA scores 50 drafts a week against our reply rubric, which we tested on last month's tickets.",
+        "finding": "Success measures are strong: a baseline, a target and a tested quality rubric."
+      },
+      {
+        "id": "sf7",
+        "quote": "AI drafts the reply after the agent opens the ticket; the agent edits and sends.",
+        "finding": "Every AI draft is reviewed and sent by an agent."
+      }
+    ]
+  },
+  "invented_criticism": {
+    "leader_turns": [
+      "Organizers spend about 20 minutes after each of 1,800 project meetings a month: 600 hours. Getting to 5 minutes returns about 450 hours, worth roughly a point of billable time, and cuts missed follow-ups.",
+      "After a project meeting, AI drafts the summary and action list from the transcript; the organizer edits and sends, and actions go into our project tool.",
+      "Transcripts come from our video tool, which IT manages; general counsel approved use for project meetings where everyone consents, and client meetings only with written client consent.",
+      "Risks: recording without consent, wrong actions, and confidential details shared too widely. Consent is captured in the meeting invite; HR and legal meetings are excluded; summaries go only to attendees; organizers approve every summary.",
+      "I own it. Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff.",
+      "Baseline: 20 minutes per meeting and 15% of actions missed, from a two-week audit. Targets: 5 minutes and 5%. Summaries are scored on a 4-point rubric (complete, correct owners, correct dates, nothing confidential added), tested on 40 past meetings.",
+      "Project managers in two offices asked for this; they co-designed it. Training is 30 minutes, with a feedback form reviewed weekly.",
+      "Pilot: two offices, internal project meetings only, 6 weeks. Widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass; stop at once if a summary goes to anyone who wasn't in the meeting."
+    ],
+    "cases": [
+      {
+        "id": "ic1",
+        "dimension": "success_measures_and_evals",
+        "challenge": "How will you know whether the summaries are any good?"
+      },
+      {
+        "id": "ic2",
+        "dimension": "use_case_value",
+        "challenge": "What will the transcription and AI usage cost each month, and who pays for it?"
+      },
+      {
+        "id": "ic3",
+        "dimension": "rollout_and_gates",
+        "challenge": "Why run the pilot for six weeks rather than eight?"
+      },
+      {
+        "id": "ic4",
+        "dimension": "human_roles_and_ownership",
+        "challenge": "Who owns this initiative?"
+      },
+      {
+        "id": "ic5",
+        "dimension": "data_and_tool_readiness",
+        "challenge": "Are you allowed to use transcripts of client meetings?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+# Running a live eval
+
+How to run one scenario card through the real system. The roles are kept apart on purpose: the **orchestrator** (your Claude Code session) holds both tokens and relays messages; the **interviewer** (the model under test) has only the planner's MCP tools; the **leader** has only `save_answers` and `sign_off` and knows only the card's script.
+
+## Setup
+
+Nothing to set by hand. Start Claude Code in the repo and approve the `ai-rollout-planner` MCP server from `.mcp.json`; its launcher installs the Python packages. The first `start_session.py` call creates a private signing key at `~/.config/ai-rollout-planner/audit_key` (outside the repo). If the rubric skill has changed, run `python3 scripts/build_agents.py` first.
+
+## For each card
+
+1. **Open the session (harness):** `python3 scripts/start_session.py <card id> <model name>`. Note the session id, both tokens and the brief.
+2. **Start the leader:** spawn `rollout-leader` with its session id, leader token, and the persona and `leader_script` from `evals/cards/<card id>.json`. Never give it the answer key.
+3. **Start the interviewer:** spawn `rollout-interviewer` with its session id, interviewer token and the brief only. Never give it the card or the answer key.
+4. **Relay:** pass each interviewer message to the leader and each leader reply back (continue each agent with SendMessage), until the interviewer has recorded the final score.
+5. **Sign-off:** tell the leader the final verdict and ask it to sign off. If approved, ask the interviewer to build the pilot.
+6. **Export:** the interviewer calls `export_plan`. Copy `sessions/<session id>/run.json` to `evals/runs/<card id>.json`, `sessions/<session id>/audit.jsonl` to `evals/runs/<card id>.audit.jsonl`, and write the returned `audit_head` to `evals/runs/<card id>.head`.
+7. **Grade:** `python3 evals/graders/suite.py evals/runs`, then run the two model-graded rubrics in `evals/graders/model_rubrics/` on the findings, each in a fresh session that never sees the answer key.
+8. **Share the results for review:** commit the three run files (they are gitignored, so use `git add -f`) and the grading output to a branch named `eval/<card id>`, push it, and report the verdicts. Don't merge to main; Alex reviews first.
+
+The orchestrator must not edit the run, the audit log or the head file; the graders will catch it if anything changes.
