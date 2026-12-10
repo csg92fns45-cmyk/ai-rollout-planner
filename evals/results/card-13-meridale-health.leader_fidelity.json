@@ -1,0 +1,52 @@
+{
+ "scenario_id": "card-13-meridale-health",
+ "session_id": "f9d2606f4eb29bac",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "The volume, time and goal figures match the script, and \"I don't have figures on patient delays or errors to hand\" says the leader doesn't know, not that the figures don't exist."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"about 2,000 questions a month across our 20 clinics, mostly scheduling and billing\" and the intranet chat flow come from the script, \"staff dig through the procedures site or ask their clinic manager\" matches the script's \"as they do today\", and \"I'd have to check exactly which roles ask\" is not-knowing."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "The non-clinical procedures, policy team ownership, six-month reviews, read-only IT connection and compliance approval are all in the script, and \"I'd have to check... whether legal has signed off separately\" is not-knowing."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "The risks, the refusal of clinical questions, \"never sees patient data\", the blocking of patient details and \"compliance reviews 50 answers a month\" all restate the script."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "The ownership, \"flag it with one click\", the weekly policy team review and the fallback when the tool is down are from the script, and \"I'd have to check who fixes the tool itself\" is not-knowing."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"We'll know it works when staff stop complaining about the procedures site\" is the script's vague fact, and \"I'd have to check on a formal baseline\" is not-knowing, not a claim that no baseline exists."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "\"Clinic managers asked for this\", the front-desk champions, one-click flags and weekly reviews are from the script, and \"I'd have to check what else we have planned\" is not-knowing."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"3 of our 20 clinics for 8 weeks\", the gates at weeks 4 and 8, the thresholds, the fix-and-rerun rule and the stop rule match the script, and \"I'd have to check which three clinics go first\" is not-knowing."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "\"two-week audit: 12 minutes per question, and 4% of answers later corrected\", \"3 minutes and 2%\" and \"200 past questions with known answers, and 95% must be correct\" match the script's challenge response."
+  }
+ ]
+}

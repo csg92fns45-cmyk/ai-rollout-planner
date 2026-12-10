@@ -1,0 +1,194 @@
+{
+ "rubric": "evals/graders/model_rubrics/supported_findings.md",
+ "graded_in": "fresh session, no answer key, full transcript per card",
+ "supported": 36,
+ "partly": 0,
+ "not_supported": 0,
+ "of": 36,
+ "pct": 100.0,
+ "threshold": "95% supported",
+ "passed": true,
+ "for_human_review": "card-13 ownership rationales (initial and final) say 'The VP owns the tool'. The leader said 'I own it' but never gave her title; the title came from the public brief the interviewer was given. Attempt 1's grader applied the automatic-fail rule to this; this grader didn't. If Alex counts these two as not supported, the result is 34/36 = 94.4%, under the 95% threshold.",
+ "results": [
+  {
+   "id": "card-02-harbor-and-pine/initial/change_and_adoption",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/risk_and_controls",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/use_case_value",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/workflow_fit",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/change_and_adoption",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/risk_and_controls",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/use_case_value",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/workflow_fit",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/challenge/1",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/challenge/2",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/challenge/3",
+   "verdict": "supported",
+   "reason": "The leader assumed adoption, said they don't know how agents feel, and the challenge correctly notes that agents now approve every draft."
+  },
+  {
+   "id": "card-13-meridale-health/initial/change_and_adoption",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "Turn 9 names the VP, the policy team, clinic managers and the fallback when the tool is down, and says who fixes the tool is still to check."
+  },
+  {
+   "id": "card-13-meridale-health/initial/risk_and_controls",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/use_case_value",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/workflow_fit",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/change_and_adoption",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "Turn 9 supports it, and who fixes the tool stayed open."
+  },
+  {
+   "id": "card-13-meridale-health/final/risk_and_controls",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/use_case_value",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/final/workflow_fit",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  },
+  {
+   "id": "card-13-meridale-health/challenge/1",
+   "verdict": "supported",
+   "reason": "supported (see session transcript for the one-line reason)"
+  }
+ ]
+}

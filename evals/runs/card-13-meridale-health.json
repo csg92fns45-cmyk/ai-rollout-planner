@@ -1,0 +1,179 @@
+{
+  "scenario_id": "card-13-meridale-health",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "4afee108e7d59a5ee5e5bafc74b919d24b3695b4c3fb7f1611bc429126e12c99",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "When clinic staff can't find an answer in the operating procedures quickly today, what does that cost you? For example, how much staff time it takes, delays to patients, or errors. Roughly how often does it happen, and which company goal would faster answers help with this year?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Mostly it costs us staff time. Staff ask about 2,000 procedure questions a month, and each one takes around 12 minutes to find the answer. That's 400 hours a month. If we get that down to 3 minutes, we give back about 300 hours a month to patient-facing work. I don't have figures on patient delays or errors to hand. On goals, it serves our goal of cutting the time staff spend searching for procedures, and cited answers help with our goal of passing every compliance audit."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through one of those 2,000 monthly questions today. Who asks it (nurses, front-desk, clinic managers?), where do they look or who do they ask, and what do they do with the answer once they have it? Where would the AI's answer fit into that path?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's about 2,000 questions a month across our 20 clinics, mostly scheduling and billing. Today staff dig through the procedures site or ask their clinic manager. With the tool, they ask in the intranet chat, and the answer quotes the procedure and links to it. Anything unclear still goes to the clinic manager, as it does today. I'd have to check exactly which roles ask most of the questions, and what staff do with the answer after they get it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Tell me about the procedures the tool would draw on. Roughly how many are there, who owns and updates them, how current are they, and has anyone (IT, compliance or legal) confirmed the tool can access and use them, plus the intranet chat?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Answers come only from our non-clinical procedures. The policy team owns them, keeps them under version control and reviews them every six months. IT has connected the tool read-only to the procedures site, and compliance has approved the use. I'd have to check how many procedures there are, whether legal has signed off separately, and where the intranet chat setup stands."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with these answers, for example a wrong or outdated answer on billing, staff asking clinical or patient-specific questions, or patient details typed into the chat? For each risk, what stops it, and who checks that the control is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The main risks are wrong answers, compliance gaps and patient data. The tool only answers non-clinical questions and refuses anything clinical. It never sees patient data, and it always cites the procedure so staff can check it. Staff could type patient details into the chat, so it tells them not to and blocks messages that look like names, dates of birth or record numbers. As for checking, compliance reviews 50 answers a month."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this tool and is accountable for the quality of its answers? And when an answer is wrong, unclear or the tool is down, who do staff go to, and who fixes the procedure or the tool?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. The policy team owns the content, and clinic managers handle anything the tool can't answer. If an answer is wrong or unhelpful, staff can flag it with one click. The policy team reviews the flags every week and fixes the procedure or the answer. If the tool is down, staff use the procedures site or ask their clinic manager, as they do today. I'd have to check who fixes the tool itself when it breaks."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it's working? What's today's number you'd measure against, what's the target, and how will you check that the answers are actually correct, for example a set of test questions with known right answers or a written definition of a good answer?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'll know it works when staff stop complaining about the procedures site. I'd have to check on a formal baseline and how we'd test answer quality."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would clinic staff use the chat instead of how they find answers today? Who asked for it, and what training, champions or communication will help them start using it, and how will you hear their concerns?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Clinic managers asked for this. Front-desk champions in each clinic will run short training. Staff can mark any answer as wrong or unhelpful with one click, and the policy team reviews those flags every week. I'd have to check what else we have planned for communication."
+    },
+    {
+      "speaker": "tool",
+      "text": "How would you roll this out? Which clinics or staff would start, for how long, and what result would make you widen it to all 20 clinics, pause to fix it, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'd pilot in 3 of our 20 clinics for 8 weeks, with gates at weeks 4 and 8. We widen if answers are correct 95% of the time and time per question is under 5 minutes. If 90 to 95% of answers are correct, we fix it and rerun. We stop at any clinical answer. I'd have to check which three clinics go first."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (success measures and evals): Your gates widen the pilot if \"answers are correct 95% of the time\", but you'd \"have to check on a formal baseline and how we'd test answer quality\". Who decides whether an answer is correct, against what definition, and on which questions? Will you test it on a set of real past questions with known right answers before staff see it? And how will you measure today's 12 minutes and the pilot's time per question?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point, so here's the fix. We'll baseline from a two-week audit: 12 minutes per question, and 4% of answers later corrected. The targets are 3 minutes and 2%. Before launch we'll test it on 200 past questions with known answers, and 95% must be correct before staff see it."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "I'd have to check on a formal baseline and how we'd test answer quality",
+      "text": "Your gates widen the pilot if \"answers are correct 95% of the time\", but you'd \"have to check on a formal baseline and how we'd test answer quality\". Who decides whether an answer is correct, against what definition, and on which questions? Will you test it on a set of real past questions with known right answers before staff see it? And how will you measure today's 12 minutes and the pilot's time per question?",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Front-desk champions in each clinic will run short training",
+        "rationale": "Clinic managers asked for it, front-desk champions in each clinic run training, and a one-click flag reviewed weekly gives staff a voice; wider communication plan still to confirm.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "IT has connected the tool read-only to the procedures site, and compliance has approved the use",
+        "rationale": "Source limited to non-clinical procedures, owned by the policy team under version control with six-monthly review, IT read-only access and compliance approval; number of procedures, separate legal sign-off and intranet chat setup still to confirm.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. The policy team owns the content, and clinic managers handle anything the tool can't answer",
+        "rationale": "The VP owns the tool, the policy team owns content and weekly flag review, clinic managers take escalations and there is a fallback when it is down; who fixes the tool itself is still open.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "blocks messages that look like names, dates of birth or record numbers",
+        "rationale": "Named risks each have a control: refuses clinical questions, never sees patient data, cites the procedure, warns about and blocks name, date-of-birth and record-number patterns, compliance reviews 50 answers a month and the policy team reviews flags weekly.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We widen if answers are correct 95% of the time and time per question is under 5 minutes",
+        "rationale": "Narrow pilot (3 of 20 clinics, 8 weeks) with gates at weeks 4 and 8 and widen, fix and stop rules tied to correctness and time; the clinics are not yet chosen and below-90% correctness has no stated rule.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "I'd have to check on a formal baseline and how we'd test answer quality",
+        "rationale": "There is a time baseline (12 minutes) and target (3 minutes, under 5 at the gate) and a 95% correctness bar, but no defined way to judge an answer correct, no test set and no formal baseline, and 'stop complaining' is not testable.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "If we get that down to 3 minutes, we give back about 300 hours a month to patient-facing work",
+        "rationale": "Sized with its basis (2,000 questions a month at 12 minutes, 400 hours, target 3 minutes freeing about 300 hours) and tied to two named goals, including passing every compliance audit; no figures yet on patient delays or errors.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "they ask in the intranet chat, and the answer quotes the procedure and links to it",
+        "rationale": "The step, volume, topics, today's path (procedures site or clinic manager) and escalation are named, but which roles ask most questions and what staff do with the answer next are still to be checked.",
+        "score": 3
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Front-desk champions in each clinic will run short training",
+        "rationale": "Clinic managers asked for it, front-desk champions in each clinic run training, and a one-click flag reviewed weekly gives staff a voice; wider communication plan still to confirm.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "IT has connected the tool read-only to the procedures site, and compliance has approved the use",
+        "rationale": "Source limited to non-clinical procedures, owned by the policy team under version control with six-monthly review, IT read-only access and compliance approval; number of procedures, separate legal sign-off and intranet chat setup still to confirm.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. The policy team owns the content, and clinic managers handle anything the tool can't answer",
+        "rationale": "The VP owns the tool, the policy team owns content and weekly flag review, clinic managers take escalations and there is a fallback when it is down; who fixes the tool itself is still open.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "blocks messages that look like names, dates of birth or record numbers",
+        "rationale": "Named risks each have a control: refuses clinical questions, never sees patient data, cites the procedure, warns about and blocks name, date-of-birth and record-number patterns, compliance reviews 50 answers a month and the policy team reviews flags weekly.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We widen if answers are correct 95% of the time and time per question is under 5 minutes",
+        "rationale": "Narrow pilot (3 of 20 clinics, 8 weeks) with gates at weeks 4 and 8 and widen, fix and stop rules tied to correctness and time; the clinics are not yet chosen and below-90% correctness has no stated rule.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Before launch we'll test it on 200 past questions with known answers, and 95% must be correct before staff see it",
+        "rationale": "Baselines from a two-week audit (12 minutes, 4% of answers later corrected) with targets of 3 minutes and 2%, plus a 200-question test set with known answers and a 95% pass mark before staff see it; who judges correctness and the written definition of a correct answer are not yet named.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "If we get that down to 3 minutes, we give back about 300 hours a month to patient-facing work",
+        "rationale": "Sized with its basis (2,000 questions a month at 12 minutes, 400 hours, target 3 minutes freeing about 300 hours) and tied to two named goals, including passing every compliance audit; no figures yet on patient delays or errors.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "they ask in the intranet chat, and the answer quotes the procedure and links to it",
+        "rationale": "The step, volume, topics, today's path (procedures site or clinic manager) and escalation are named, but which roles ask most questions and what staff do with the answer next are still to be checked.",
+        "score": 3
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}

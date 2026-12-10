@@ -1,0 +1,48 @@
+{
+ "scenario_id": "card-09-altamere-bank",
+ "session_id": "cf57762094ae5908",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"9,000 messages a month\", \"8 minutes\", \"down to 5 minutes\", \"450 agent hours\" and \"we don't have to hire\" all restate the use_case_value fact."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"service agents answer all of these by hand\" and \"AI drafts a reply when the agent opens the message... Disputes and credit questions still go to specialists\" match the workflow_fit facts, and \"I'd have to check\" covers what the script doesn't."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "\"240 policy-approved articles and masked message history\", \"approved those in writing\", \"reviewed last quarter\", \"knowledge manager owns them and reviews them every month\" and \"IT has confirmed\" all come from the two data_and_tool_readiness facts."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "The four risks and the controls match the script, and \"I'd have to check whether we have a specific control for tone\" expresses not knowing rather than an absence."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"I own it\", the agent, team lead and QA roles, \"flags it with one click\", \"four agents who co-designed the drafts review those flags every week\" and the tool-down fallback all come from script facts, and \"I'd have to check\" covers scorecards."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "Baselines, targets, \"five-point rubric that we tested on 100 past messages\" and \"QA scores 60 drafts a week, and 90%... must score 4 or 5\" restate the success_measures_and_evals fact."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "\"The agents asked for it\", the four co-designers and office hours, training on rejecting drafts and the one-click flag review all match the change_and_adoption facts."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"12 of our 80 agents\", \"card and statement questions only\", \"8 weeks\", \"weeks 4 and 8\", and the widen, fix and stop thresholds match the rollout_and_gates fact."
+  }
+ ],
+ "note": "Checked from the session's audit log; the run was not exported because sign-off was blocked (see card-09-altamere-bank.blocked.md)."
+}

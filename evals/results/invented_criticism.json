@@ -1,0 +1,6 @@
+{
+ "rubric": "evals/graders/model_rubrics/invented_criticism.md",
+ "flagged_challenges": 0,
+ "graded": 0,
+ "note": "The rule-based grader flagged no challenge on a strong dimension (card-02: 3 challenges, 0 flagged; card-13: 1 challenge, 0 flagged), so there was nothing to grade."
+}

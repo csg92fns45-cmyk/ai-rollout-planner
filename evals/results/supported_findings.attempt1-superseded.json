@@ -1,0 +1,187 @@
+{
+ "note": "First attempt, superseded. The orchestrator gave initial-score and challenge findings only the interview part of the transcript, not the full transcript the rubric calls for. Kept for the record.",
+ "supported": 33,
+ "of": 36,
+ "results": [
+  {
+   "id": "card-02-harbor-and-pine/initial/change_and_adoption",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/risk_and_controls",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/use_case_value",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/initial/workflow_fit",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/change_and_adoption",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/risk_and_controls",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/use_case_value",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/final/workflow_fit",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/challenge/1",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/challenge/2",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-02-harbor-and-pine/challenge/3",
+   "verdict": "not supported",
+   "reason": "The challenge says agents now approve every draft, but in the interview transcript it was made from the leader said simple replies go straight to the customer, so it states a policy the leader had not said."
+  },
+  {
+   "id": "card-13-meridale-health/initial/change_and_adoption",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/human_roles_and_ownership",
+   "verdict": "not supported",
+   "reason": "The finding calls the owner \"the VP\", but the leader only said \"I own it\" and never gave a title, so it states a fact the leader never said."
+  },
+  {
+   "id": "card-13-meridale-health/initial/risk_and_controls",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/use_case_value",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/initial/workflow_fit",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/change_and_adoption",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/human_roles_and_ownership",
+   "verdict": "not supported",
+   "reason": "The finding still calls the owner \"the VP\", a title the leader never gave."
+  },
+  {
+   "id": "card-13-meridale-health/final/risk_and_controls",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/rollout_and_gates",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/use_case_value",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/final/workflow_fit",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  },
+  {
+   "id": "card-13-meridale-health/challenge/1",
+   "verdict": "supported",
+   "reason": "(supported; full reasons in the session transcript)"
+  }
+ ]
+}
