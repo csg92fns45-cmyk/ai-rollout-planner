@@ -71,7 +71,9 @@ def sign_off(session_id: str, token: str, decision: str, note: str) -> dict:
 @mcp.tool()
 def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], gates: list[dict]) -> dict:
     """Record the pilot for an approved plan: 4-12 weeks; metrics as {metric, baseline, target}
-    using ids from the pilot metric library; gates as {week, widen_if, fix_if, stop_if}."""
+    using ids from the pilot metric library (numbers; baseline may be null when the leader has no
+    starting figure, such as a quality pass rate, and is then measured in week 1); gates as
+    {week, widen_if, fix_if, stop_if}. An approved plan can only be exported after this."""
     return eng().build_pilot(session_id, token, weeks, metrics, gates)
 
 

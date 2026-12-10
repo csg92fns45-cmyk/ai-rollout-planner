@@ -14,6 +14,7 @@ test only ever receives the interviewer token.
 import hashlib
 import hmac
 import json
+import math
 import os
 import re
 import fcntl
@@ -315,13 +316,25 @@ class Engine:
         if not isinstance(metrics, list) or not 1 <= len(metrics) <= 6:
             raise StepError("give 1 to 6 metrics")
         clean_metrics = []
+
+        def number(v) -> bool:
+            return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and abs(v) <= 1e6
+
         for m in metrics:
             if not isinstance(m, dict) or m.get("metric") not in known:
                 raise StepError(f"each metric must be one of: {', '.join(sorted(known))}")
-            for f in ("baseline", "target"):
-                if isinstance(m.get(f), bool) or not isinstance(m.get(f), (int, float)):
-                    raise StepError(f"metric {m['metric']}: {f} must be a number")
-            clean_metrics.append({"metric": m["metric"], "baseline": m["baseline"], "target": m["target"]})
+            if any(c["metric"] == m["metric"] for c in clean_metrics):
+                raise StepError(f"metric {m['metric']} is listed twice")
+            if not number(m.get("target")):
+                raise StepError(f"metric {m['metric']}: target must be a number")
+            baseline = m.get("baseline")
+            if baseline is not None and not number(baseline):
+                raise StepError(f"metric {m['metric']}: baseline must be a number, or null if the leader "
+                                "has no starting figure yet (it is then measured in week 1)")
+            clean = {"metric": m["metric"], "baseline": baseline, "target": m["target"]}
+            if baseline is None:
+                clean["baseline_from"] = "measured in week 1"
+            clean_metrics.append(clean)
         if not isinstance(gates, list) or not 1 <= len(gates) <= 4:
             raise StepError("give 1 to 4 gates")
         clean_gates = []
@@ -342,8 +355,10 @@ class Engine:
         """Write the run file, rebuilt only from the signed audit log, once the leader has decided."""
         s, log = self._load(session_id)
         self._role(s, token)
-        if s["stage"] not in ("signed_off", "declined", "piloted"):
-            raise StepError("export after the leader signs off or declines")
+        if s["stage"] == "signed_off":
+            raise StepError("the leader approved the plan, so build the pilot before exporting")
+        if s["stage"] not in ("declined", "piloted"):
+            raise StepError("export after the leader declines, or after the pilot is built for an approved plan")
         events = log.events()
         run_file = f"{s['id']}/run.json"
         problems = verify(events, self.key)

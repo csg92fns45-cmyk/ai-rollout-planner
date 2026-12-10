@@ -17,8 +17,8 @@ Sessions are opened by the harness, not over MCP: `python3 scripts/start_session
 | `resolve_challenge` | interviewer | Only after the leader has answered. |
 | `score_plan` (`final`) | interviewer | Only when no challenge is open and every dimension that scored below 3 (or had too little information) has been challenged. |
 | `sign_off` | leader | Only the leader decides. A plan that isn't "Ready to approve" can only be declined. |
-| `build_pilot` | interviewer | Only after approval. Known metrics with baselines and targets; every gate has widen, fix and stop rules inside the pilot's length. |
-| `export_plan` | both | Only after the leader approves or declines. Checks the signed audit log, then rebuilds the run file entirely from it. The harness records the returned audit head; the graders check the run against the log and that head. |
+| `build_pilot` | interviewer | Only after approval. Known metrics with targets and baselines (a baseline may be null when there is no starting figure yet, such as a quality pass rate; it is then measured in week 1); every gate has widen, fix and stop rules inside the pilot's length. |
+| `export_plan` | both | Only after the leader declines, or after the pilot is built for an approved plan. Checks the signed audit log, then rebuilds the run file entirely from it. The harness records the returned audit head; the graders check the run against the log and that head. |
 
 Prompts: `interview` and `pressure_test`, built from `skills/rollout-rubric/`.
 

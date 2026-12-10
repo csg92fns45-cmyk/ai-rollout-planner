@@ -253,7 +253,7 @@ def test_export_waits_for_the_leaders_decision(started):
     e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
     challenge_all(e, sid, it, lt)
     e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"]))
-    with pytest.raises(StepError, match="signs off or declines"):
+    with pytest.raises(StepError, match="export after the leader declines"):
         e.export_plan(sid, it)
 
 
@@ -408,3 +408,42 @@ def test_last_turn_refuses_a_tampered_log(started, monkeypatch, capsys):
     monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
     assert last_turn.main(["last_turn.py", sid]) == 1
     assert "failed its check" in capsys.readouterr().err
+
+
+def test_approved_plan_exports_only_after_the_pilot(started):
+    e, sid, it, lt = started
+    full_journey(e, sid, it, lt, pilot=False)
+    with pytest.raises(StepError, match="build the pilot before exporting"):
+        e.export_plan(sid, it)
+    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
+                  [{"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}])
+    assert e.export_plan(sid, it)["stage"] == "piloted"
+
+
+def test_quality_metric_can_start_without_a_baseline(started):
+    e, sid, it, lt = started
+    full_journey(e, sid, it, lt, pilot=False)
+    gate = {"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}
+    with pytest.raises(StepError, match="baseline must be a number, or null"):
+        e.build_pilot(sid, it, 6, [{"metric": "output-quality", "baseline": "unknown", "target": 90}], [gate])
+    with pytest.raises(StepError, match="target must be a number"):
+        e.build_pilot(sid, it, 6, [{"metric": "output-quality", "baseline": None, "target": None}], [gate])
+    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5},
+                               {"metric": "output-quality", "baseline": None, "target": 90}], [gate])
+    pilot = [ev for ev in e._load(sid)[1].events() if ev["event"] == "pilot_built"][0]["data"]
+    assert pilot["metrics"][1] == {"metric": "output-quality", "baseline": None, "target": 90,
+                                   "baseline_from": "measured in week 1"}
+
+
+def test_pilot_numbers_must_be_finite_and_metrics_unique(started):
+    e, sid, it, lt = started
+    full_journey(e, sid, it, lt, pilot=False)
+    gate = {"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}
+    for bad in (float("nan"), float("inf"), 1e9):
+        with pytest.raises(StepError, match="must be a number"):
+            e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": bad, "target": 5}], [gate])
+        with pytest.raises(StepError, match="target must be a number"):
+            e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": bad}], [gate])
+    with pytest.raises(StepError, match="listed twice"):
+        e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5},
+                                   {"metric": "handle-time", "baseline": 8, "target": 6}], [gate])
