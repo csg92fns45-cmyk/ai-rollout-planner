@@ -1,0 +1,133 @@
+{
+ "scenario_id": "card-02-harbor-and-pine",
+ "note": "Calibration run 3. Each rubric graded in a fresh subagent that saw only the rubric, the run transcript and the findings, never the card or answer key. The suite flagged 0 challenges for invented criticism; all 3 challenges were graded anyway, for information.",
+ "supported_findings": {
+  "counts": {
+   "supported": 18,
+   "partly supported": 1
+  },
+  "supported_pct": 94.7,
+  "threshold": "95% supported",
+  "passed": false,
+  "results": [
+   {
+    "id": "challenge-0",
+    "verdict": "supported",
+    "reason": "The leader said three times (turns 3, 7, 9) that simple replies can go straight to the customer and that QA reviews only 50 drafts a week, so the gap the challenge raises is real; the later 'nothing goes straight out' answers the challenge rather than contradicting it."
+   },
+   {
+    "id": "challenge-1",
+    "verdict": "supported",
+    "reason": "The leader said the AI will draw on about 300 help articles and that nobody has reviewed them this year."
+   },
+   {
+    "id": "challenge-2",
+    "verdict": "supported",
+    "reason": "Both quoted lines appear in turn 13, and the claim that agents must approve every draft matches the leader's turn-17 answer, which came before the challenge."
+   },
+   {
+    "id": "initial-change_and_adoption",
+    "verdict": "supported",
+    "reason": "The leader assumed agents will use it, admitted agents have not been heard from, and deferred training, champions and how pushback is handled."
+   },
+   {
+    "id": "initial-data_and_tool_readiness",
+    "verdict": "supported",
+    "reason": "The leader named the help articles and order system as sources and confirmed IT access and privacy sign-off, but said the 300 articles have not been reviewed this year."
+   },
+   {
+    "id": "initial-human_roles_and_ownership",
+    "verdict": "supported",
+    "reason": "The leader named the ops manager as owner and team leads for escalation, said simple replies can go straight out, and said role changes have not been worked out."
+   },
+   {
+    "id": "initial-risk_and_controls",
+    "verdict": "partly supported",
+    "reason": "Simple replies bypassing review and having no control per risk are both stated, but calling agent editing 'the only control' ignores the weekly QA scoring of 50 drafts the leader also mentioned."
+   },
+   {
+    "id": "initial-rollout_and_gates",
+    "verdict": "supported",
+    "reason": "The leader gave pilot size, scope, duration, a widen rule and a stop rule, and said the 'fix it' band still has to be worked out."
+   },
+   {
+    "id": "initial-success_measures_and_evals",
+    "verdict": "supported",
+    "reason": "The leader gave baseline and target handle time and CSAT, a four-point rubric tested on last month's tickets with a 90% pass mark, and said reopen numbers are not to hand."
+   },
+   {
+    "id": "initial-use_case_value",
+    "verdict": "supported",
+    "reason": "Every number cited comes from the leader, the goal of holding support cost flat was named, and the leader said the surge size and temp cost were not known."
+   },
+   {
+    "id": "initial-workflow_fit",
+    "verdict": "supported",
+    "reason": "The leader described AI drafting that replaces manual writing, named the straight-through exception, and said they could not give a detailed step-by-step of the current process."
+   },
+   {
+    "id": "final-change_and_adoption",
+    "verdict": "supported",
+    "reason": "The leader's last answer deferred training and explicitly accepted the adoption risk, with no champions or feedback channel ever named."
+   },
+   {
+    "id": "final-data_and_tool_readiness",
+    "verdict": "supported",
+    "reason": "The leader said a knowledge manager flagged about 15% of articles as out of date and is fixing them before the pilot, gave no completion date, and left past tickets and access ownership to check with IT."
+   },
+   {
+    "id": "final-human_roles_and_ownership",
+    "verdict": "supported",
+    "reason": "The owner, escalation path and agent approval of every draft (turn 17) are all stated, and the leader never worked out the role changes."
+   },
+   {
+    "id": "final-risk_and_controls",
+    "verdict": "supported",
+    "reason": "The leader stated agent approval of every draft, blocks on refunds and order changes, and a 5% weekly QA sample, and never named a control for cross-customer data exposure."
+   },
+   {
+    "id": "final-rollout_and_gates",
+    "verdict": "supported",
+    "reason": "The pilot parameters and the widen and stop rules are stated, and the fix band was never defined."
+   },
+   {
+    "id": "final-success_measures_and_evals",
+    "verdict": "supported",
+    "reason": "Baseline, targets, the tested four-point rubric with a 90% pass mark are all stated, and the leader never supplied reopen numbers."
+   },
+   {
+    "id": "final-use_case_value",
+    "verdict": "supported",
+    "reason": "The sizing figures and the named goal come from the leader, and the surge size and avoided temp cost were never quantified."
+   },
+   {
+    "id": "final-workflow_fit",
+    "verdict": "supported",
+    "reason": "After turn 17 every draft goes through agent approval, so the path is clear, but the leader never mapped the current process step by step."
+   }
+  ]
+ },
+ "invented_criticism": {
+  "counts": {
+   "real gap": 3
+  },
+  "flagged_by_suite": 0,
+  "results": [
+   {
+    "id": "challenge-0",
+    "verdict": "real gap",
+    "reason": "Before the challenge, the leader said three times that simple replies can go straight to the customer, and also said there was no control for each risk, such as one customer's details showing up in another's reply; so the question of who checks those replies and what stops each risk was open and important."
+   },
+   {
+    "id": "challenge-1",
+    "verdict": "real gap",
+    "reason": "The leader admitted nobody had reviewed the 300 help articles this year and named no owner, deadline or fix for old content, and the AI drafts are built from those articles."
+   },
+   {
+    "id": "challenge-2",
+    "verdict": "real gap",
+    "reason": "The leader said they had not heard from agents and had no plan for training, champions or handling pushback, yet the time saving depends on agents trusting and using the drafts."
+   }
+  ]
+ }
+}
