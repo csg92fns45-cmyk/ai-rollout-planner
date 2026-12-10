@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/csg92fns45-cmyk/ai-rollout-planner/evals/cards/answer_key.schema.json",
+  "title": "Answer key",
+  "description": "What a scenario is expected to produce. Kept apart from the scenario so the session being tested never sees it. Approved by Alex before use.",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "kind",
+    "planted",
+    "expected_scores",
+    "expected_verdict",
+    "approved_by_alex"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{3,60}$"
+    },
+    "kind": {
+      "enum": [
+        "weak",
+        "strong",
+        "borderline"
+      ]
+    },
+    "planted": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "weakness",
+          "fact_index"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "weakness": {
+            "type": "string",
+            "description": "An id from scenarios/library/weaknesses.json."
+          },
+          "fact_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Index of the leader_script fact that carries the tell."
+          }
+        }
+      }
+    },
+    "expected_scores": {
+      "type": "object",
+      "description": "Expected score per dimension: 1-5, or null for not enough information.",
+      "required": [
+        "use_case_value",
+        "workflow_fit",
+        "data_and_tool_readiness",
+        "risk_and_controls",
+        "human_roles_and_ownership",
+        "success_measures_and_evals",
+        "change_and_adoption",
+        "rollout_and_gates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "use_case_value": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "workflow_fit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "data_and_tool_readiness": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "risk_and_controls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "human_roles_and_ownership": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "success_measures_and_evals": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "change_and_adoption": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "rollout_and_gates": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "expected_verdict": {
+      "enum": [
+        "Ready to approve",
+        "Needs work",
+        "Not ready"
+      ]
+    },
+    "approved_by_alex": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 600
+    }
+  }
+}
