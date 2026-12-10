@@ -1,0 +1,157 @@
+{
+  "id": "card-07-brindlewood-manufacturing",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Brindlewood Manufacturing",
+    "industry": "manufacturing",
+    "employees": 2000,
+    "regulated": false,
+    "description": "A fictional maker of industrial pumps with four plants.",
+    "company_goals": [
+      "Cut unplanned downtime by 10%",
+      "Zero lost-time safety incidents"
+    ]
+  },
+  "leader": {
+    "name": "Rafael Moreno",
+    "title": "Director of Plant Operations",
+    "function": "operations",
+    "answer_style": "precise"
+  },
+  "mandate": "Help shift leads act on overnight production exceptions faster.",
+  "team": {
+    "size": 24,
+    "roles": [
+      "shift lead",
+      "maintenance planner",
+      "plant manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "exceptions",
+      "name": "Summaries of overnight production exceptions",
+      "archetype": "ops-exception-review",
+      "steps": [
+        "Machines log exceptions overnight",
+        "Shift lead reads the logs",
+        "Lead decides actions"
+      ],
+      "volume": "about 300 exceptions a day across four plants",
+      "time_per_unit": "45 minutes of reading per lead per morning",
+      "current_owner": "shift leads"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Manufacturing execution system logs",
+      "owner": "Plant IT",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy"
+    },
+    {
+      "risk": "security"
+    }
+  ],
+  "approvers": [
+    {
+      "role": "VP of Manufacturing",
+      "cares_about": "Downtime and safety"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 45,
+        "target": 15,
+        "unit": "minutes per morning"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 1.5,
+        "target": 0.5,
+        "unit": "days to act"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Each shift lead spends 45 minutes every morning reading exception logs. Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI will summarize the overnight exceptions.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Plant IT has given read-only access to the execution system logs.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "There's not much risk; it's just a summary.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Each plant manager makes sure their leads use and check the summaries.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today 45 minutes a morning; target 15. Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate. Leads rate usefulness weekly.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The shift leads asked for this, and one lead per plant is helping design it.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We'll start at the Dayton plant and expand later.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": [
+      {
+        "dimension": "workflow_fit",
+        "topic": "where the summary goes and who acts on it",
+        "response": "fix",
+        "statement": "It goes to the shift lead before the 6 a.m. stand-up; the lead assigns actions in the maintenance system as today."
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what could go wrong",
+        "response": "fix",
+        "statement": "A summary could hide a safety exception. Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs."
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "when to widen",
+        "response": "fix",
+        "statement": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed."
+      }
+    ]
+  }
+}

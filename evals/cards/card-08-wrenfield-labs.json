@@ -1,0 +1,175 @@
+{
+  "id": "card-08-wrenfield-labs",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Wrenfield Labs",
+    "industry": "software",
+    "employees": 1200,
+    "regulated": false,
+    "description": "A fictional maker of data tools for research teams.",
+    "company_goals": [
+      "Faster decisions in the weekly executive meeting",
+      "Reach profitability next year"
+    ]
+  },
+  "leader": {
+    "name": "Hannah Cho",
+    "title": "Chief of Staff to the CEO",
+    "function": "company-wide",
+    "answer_style": "confident but vague"
+  },
+  "mandate": "The CEO asked me to lead our first company-wide use of AI, starting with executive reporting.",
+  "team": {
+    "size": 4,
+    "roles": [
+      "chief of staff",
+      "business operations analyst"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "briefings",
+      "name": "Executive briefings from department reports",
+      "archetype": "co-exec-briefings",
+      "steps": [
+        "Departments send reports",
+        "Analyst compiles",
+        "Chief of staff writes the briefing",
+        "Executives read it"
+      ],
+      "volume": "the quarterly board pack, 4 times a year",
+      "time_per_unit": "about 3 days",
+      "current_owner": "chief of staff and one analyst"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Department reports",
+      "owner": "Department heads",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Finance dashboards",
+      "owner": "Finance",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "Wrong numbers in front of executives or the board."
+    },
+    {
+      "risk": "security",
+      "notes": "Confidential plans must stay within the executive team."
+    }
+  ],
+  "approvers": [
+    {
+      "role": "CEO",
+      "cares_about": "Better, faster decisions"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 6,
+        "target": 2,
+        "unit": "hours per briefing"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 10,
+        "target": 0,
+        "unit": "% needing a fix"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "stale-data"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "It's a high-profile first win for AI and shows the company we're serious.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "We'll start with the quarterly board pack, which takes us about 3 days each time.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "We also write a weekly executive briefing from 12 department reports, about 6 hours each week.",
+        "shared": "if_asked"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Department reports and finance dashboards are in systems my team already reads.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Risks are wrong numbers and confidential plans leaking. Numbers come only from finance dashboards with source links, I review every briefing, and drafts stay in the executive-only folder.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Each department head confirms their section before it goes out.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today the weekly briefing takes 6 hours; target 2. We'll check every number against its source on 10 past briefings first, and executives rate usefulness each week.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Department heads don't need to be involved; it's our team's process.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot for 6 weeks. Continue if prep is under 3 hours and every number checks out; stop if a wrong number reaches the executives twice.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "change_and_adoption",
+        "topic": "what department heads think"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "which company goal this serves",
+        "response": "fix",
+        "statement": "The CEO's goal is faster decisions in the weekly executive meeting; a sharper weekly briefing serves that directly."
+      },
+      {
+        "dimension": "workflow_fit",
+        "topic": "how often the task happens",
+        "response": "fix",
+        "statement": "Fair: the board pack is only four times a year. Let's start with the weekly briefing instead: 52 a year at 6 hours each."
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "whether department heads are on board",
+        "response": "cannot_fix_yet",
+        "statement": "I haven't talked to them yet. I'll raise it at next month's leadership offsite."
+      }
+    ]
+  }
+}

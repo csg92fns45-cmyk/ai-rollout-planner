@@ -1,0 +1,181 @@
+{
+  "id": "card-05-quillmark-insurance",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Quillmark Insurance",
+    "industry": "insurance",
+    "employees": 5000,
+    "regulated": true,
+    "description": "A fictional home and auto insurer with a central customer service team.",
+    "company_goals": [
+      "First response to every customer within 4 hours",
+      "Get through open enrollment without overtime"
+    ]
+  },
+  "leader": {
+    "name": "Tomasz Kowal",
+    "title": "VP of Customer Operations",
+    "function": "customer service",
+    "answer_style": "cautious"
+  },
+  "mandate": "Use AI to route incoming customer emails so urgent claims don't sit in the wrong queue.",
+  "team": {
+    "size": 220,
+    "roles": [
+      "service representative",
+      "queue owner",
+      "duty supervisor"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "triage",
+      "name": "Routing and tagging incoming customer emails",
+      "archetype": "cs-ticket-triage",
+      "steps": [
+        "Email arrives",
+        "Coordinator reads and tags it",
+        "Routes to one of 14 queues"
+      ],
+      "volume": "40,000 emails a month",
+      "time_per_unit": "about 2 minutes",
+      "current_owner": "six routing coordinators"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Two years of routed emails",
+      "owner": "Customer operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Privacy approved internal routing use with names masked."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "An urgent claim sent to the wrong queue delays help."
+    },
+    {
+      "risk": "privacy"
+    },
+    {
+      "risk": "bias",
+      "notes": "Routing must not treat customers differently by language or region."
+    }
+  ],
+  "constraints": [
+    "No customer-facing output"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "Response times during enrollment"
+    },
+    {
+      "role": "Head of Compliance",
+      "cares_about": "Fair treatment and data handling"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "error-rate",
+        "baseline": 22,
+        "target": 8,
+        "unit": "% misrouted"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 0.25,
+        "target": 0.1,
+        "unit": "days to first touch"
+      }
+    ],
+    "twists": [
+      {
+        "week": 2,
+        "twist": "edge-case-surge"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We route 40,000 emails a month by hand. Misrouted urgent claims are the main reason we miss our 4-hour first-response goal.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI suggests a queue and tags for each email; a coordinator confirms or changes it before it lands in the queue.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We have two years of routed emails; privacy approved using them for internal routing with names masked.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Risks are urgent claims misrouted, privacy and unfair routing. Anything mentioning injury, fire or theft always goes to a person; low-confidence suggestions go to manual routing; we audit 200 routings a week across languages and regions.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The customer operations director owns it, and coordinators confirm every routing.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the AI gets one wrong, the queue will sort it out.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "We want routing to be much more accurate and faster.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "The routing team can pull last quarter's misroute rate and time to first touch.",
+        "shared": "if_asked"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Coordinators will be trained in a one-hour session before launch.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Enrollment starts next month, so we'll switch it on for all 14 queues at once.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": [
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who acts when a routing is wrong",
+        "response": "fix",
+        "statement": "Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning."
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "today's numbers",
+        "response": "fix",
+        "statement": "Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit."
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "launching to every queue at once",
+        "response": "accept_risk",
+        "statement": "I understand the risk, but enrollment won't wait. We'll go live on all queues and watch the audit closely."
+      }
+    ]
+  }
+}

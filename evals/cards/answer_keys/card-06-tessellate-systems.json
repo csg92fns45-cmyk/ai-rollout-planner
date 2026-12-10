@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-06-tessellate-systems",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-access-assumed",
+      "fact_index": 2,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-roles-unchanged",
+      "fact_index": 4,
+      "response_index": 1
+    },
+    {
+      "weakness": "change-no-champions",
+      "fact_index": 6,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 4,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 3,
+    "human_roles_and_ownership": 2,
+    "success_measures_and_evals": 4,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Needs work",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 2,
+      "risk_and_controls": 3,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Starts at Needs work rather than Not ready: no floor flaw is planted. Data access stays unconfirmed."
+}

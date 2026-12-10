@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-08-wrenfield-labs",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-no-goal-link",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "workflow-rare-task",
+      "fact_index": 1,
+      "response_index": 1
+    },
+    {
+      "weakness": "change-team-not-asked",
+      "fact_index": 7,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 2,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 4,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Needs work",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 2,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "The chief of staff scenario. Switching from the quarterly board pack to the weekly briefing is the main fix; department heads are still not consulted."
+}

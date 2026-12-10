@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-05-quillmark-insurance",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "owner-no-escalation",
+      "fact_index": 5,
+      "response_index": 0
+    },
+    {
+      "weakness": "measure-no-baseline",
+      "fact_index": 6,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-big-bang",
+      "fact_index": 9,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 4,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 2,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 3,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 3,
+      "rollout_and_gates": 2
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Regulated example. The leader keeps the big-bang launch; the edge-case surge in week 2 tests whether the controls hold without a pilot."
+}
