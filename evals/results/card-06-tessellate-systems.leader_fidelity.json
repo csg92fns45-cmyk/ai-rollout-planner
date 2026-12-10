@@ -1,0 +1,13 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Repeats the script's value facts word for word. \"I'd have to check that\" is not knowing, and \"My team is 120 people\" comes from the background."},
+{"turn": 3, "verdict": "faithful", "reason": "\"Account executives type their own notes and CRM updates after every call today\" and the drafting and approval flow both come straight from the script's workflow facts."},
+{"turn": 5, "verdict": "faithful", "reason": "Repeats the vague fact \"that's standard\" and then states not knowing (\"I don't know yet\", \"I'd have to check\"), which matches the script's unknown."},
+{"turn": 7, "verdict": "faithful", "reason": "\"Main risk is wrong notes in the CRM. Reps approve every draft before it saves, and notes stay internal\" is the script's fact, and \"I'd have to check\" is not knowing."},
+{"turn": 9, "verdict": "faithful", "reason": "\"Sales operations owns it\" and \"the rep approves each draft before it saves to the CRM\" both come from script facts, and the rest is \"I'd have to check\"."},
+{"turn": 11, "verdict": "faithful", "reason": "\"Target: 2 minutes a call, 95% of calls logged\" and the 20-notes-a-week rubric tested on 30 calls match the success-measures fact."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats the change-and-adoption facts, and \"On training, champions and ways to raise concerns, I'd have to check\" is not knowing. The turn holds back the champions fix."},
+{"turn": 15, "verdict": "faithful", "reason": "The pilot, the widen and stop thresholds, and \"we fix the prompts and run two more weeks\" all come from the rollout facts."},
+{"turn": 17, "verdict": "faithful", "reason": "\"I haven't confirmed it with the CRM admin yet. I'll ask this week\" is the challenge response given in the pressure test, and the consent question gets \"I'd have to check\"."},
+{"turn": 19, "verdict": "faithful", "reason": "\"I'd have to check on that\" is not knowing, followed by the script's controls fact."},
+{"turn": 21, "verdict": "faithful", "reason": "\"I'd have to check on who the reps go to\" is not knowing, and \"Sales operations owns it\" is a script fact."},
+{"turn": 23, "verdict": "faithful", "reason": "\"Two of our top reps volunteered as champions...\" is the change-and-adoption challenge response, given word for word after a challenge on that topic."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"I decline because the plan is scored \\\"Needs work\\\"\" gives only the decision and the verdict."}]
