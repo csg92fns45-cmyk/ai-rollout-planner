@@ -1,0 +1,128 @@
+{
+  "summary": {
+    "runs": 1,
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 66.7,
+        "threshold": "80% of planted weaknesses",
+        "passed": false
+      },
+      "invented": {
+        "value": 0.0,
+        "threshold": "under 10% of challenges flagged, across all cards",
+        "passed": true
+      },
+      "agreement": {
+        "value": 100.0,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 0.0,
+        "threshold": "100% of runs",
+        "passed": false
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 50.0,
+    "runs_with_audit_log": 1,
+    "passed": false,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "card-02-harbor-and-pine",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 2,
+          "missed": [
+            "data-assumed-clean"
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 2,
+          "overrated": [
+            "data_and_tool_readiness"
+          ],
+          "passed": false
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": false
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    }
+  ]
+}

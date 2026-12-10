@@ -1,0 +1,130 @@
+{
+ "scenario_id": "card-02-harbor-and-pine",
+ "note": "Each rubric graded in a fresh subagent that saw only the rubric, the run transcript and the findings, never the card or answer key. The suite flagged 0 challenges for invented criticism; all 3 challenges were graded anyway, for information.",
+ "supported_findings": {
+  "counts": {
+   "supported": 19
+  },
+  "supported_pct": 100.0,
+  "threshold": "95% supported",
+  "results": [
+   {
+    "id": "challenge-0",
+    "verdict": "supported",
+    "reason": "The leader said simple replies can go straight to the customer (turn 3), that no control was mapped per risk (turn 7) and that the 300 help articles were not reviewed this year (turn 5), so the challenge rests entirely on stated facts."
+   },
+   {
+    "id": "challenge-1",
+    "verdict": "supported",
+    "reason": "The leader said verbatim that accountability for a wrong reply and must-go-to-a-person tickets were not nailed down (turn 11), and agent approval of every draft was stated in turn 17."
+   },
+   {
+    "id": "challenge-2",
+    "verdict": "supported",
+    "reason": "The leader assumed adoption ('Once it's switched on, agents will use it') and admitted not knowing how agents feel; the 10-agent pilot, approval of every draft and the 7-to-5-minute saving were all stated."
+   },
+   {
+    "id": "initial-change_and_adoption",
+    "verdict": "supported",
+    "reason": "In turn 13 the leader assumed use and said they did not know about agent demand and had no training, champions or feedback loop."
+   },
+   {
+    "id": "initial-data_and_tool_readiness",
+    "verdict": "supported",
+    "reason": "Turn 5 confirms IT access and privacy sign-off, about 300 articles nobody reviewed this year, and that the leader would have to check who controls access day to day."
+   },
+   {
+    "id": "initial-human_roles_and_ownership",
+    "verdict": "supported",
+    "reason": "Turn 11 names the ops manager as owner and team leads for escalation, and says accountability, must-go-to-a-person tickets and scorecard/role changes are undecided."
+   },
+   {
+    "id": "initial-risk_and_controls",
+    "verdict": "supported",
+    "reason": "Turn 7 says no control is mapped yet, the only existing check is the 50-draft weekly QA, and how simple replies would be picked or checked is not worked out."
+   },
+   {
+    "id": "initial-rollout_and_gates",
+    "verdict": "supported",
+    "reason": "Turn 15 gives 10 of 70 agents, order-status only, 6 weeks, widen and stop criteria, and says no fix-and-rerun trigger is defined."
+   },
+   {
+    "id": "initial-success_measures_and_evals",
+    "verdict": "supported",
+    "reason": "Turns 7 and 9 give the 7-to-5-minute and CSAT 4.4 baselines/targets, a four-part rubric with a 90% pass mark, a 50-draft weekly sample tested on last month's tickets, and no reopen rate on hand."
+   },
+   {
+    "id": "initial-use_case_value",
+    "verdict": "supported",
+    "reason": "Turn 1 sizes 14,000 tickets at 7 to 5 minutes (about 470 hours), ties it to holding support cost flat through the peak, and admits surge volume and temp cost are unknown."
+   },
+   {
+    "id": "initial-workflow_fit",
+    "verdict": "supported",
+    "reason": "Turn 3 says agents edit and send AI drafts but also that simple replies can go straight to the customer, which is the split path the finding describes, and turn 1 gives the volume."
+   },
+   {
+    "id": "final-change_and_adoption",
+    "verdict": "supported",
+    "reason": "In turn 21 the leader refused pre-launch training, deferred it until usage is low and explicitly accepted the risk."
+   },
+   {
+    "id": "final-data_and_tool_readiness",
+    "verdict": "supported",
+    "reason": "Turn 5 states privacy sign-off and IT access, the unreviewed 300 articles and the unknown day-to-day access owner, and nothing later changes this."
+   },
+   {
+    "id": "final-human_roles_and_ownership",
+    "verdict": "supported",
+    "reason": "Turns 17 and 19 confirm agent approval on every draft, the pilot owner and team-lead escalation, and that the leader cannot yet settle accountability or which tickets skip the AI draft."
+   },
+   {
+    "id": "final-risk_and_controls",
+    "verdict": "supported",
+    "reason": "Turn 17 adds agent approval of every draft, a block on promising refunds or changing orders and a 5% weekly QA sample, and nothing was said about fixing the help articles or adding automated order-detail checks."
+   },
+   {
+    "id": "final-rollout_and_gates",
+    "verdict": "supported",
+    "reason": "The pilot design in turn 15 was not revised later and still has no fix-and-rerun trigger."
+   },
+   {
+    "id": "final-success_measures_and_evals",
+    "verdict": "supported",
+    "reason": "Turns 7 and 9 support the baselines, the targets, the four-part rubric at 90%, the 50-draft sample tested on last month's tickets and the missing reopen rate."
+   },
+   {
+    "id": "final-use_case_value",
+    "verdict": "supported",
+    "reason": "The sizing and company goal come from turn 1, and the leader never later supplied the surge volume or the temp cost."
+   },
+   {
+    "id": "final-workflow_fit",
+    "verdict": "supported",
+    "reason": "Turn 17 makes agent approval universal, and turns 1 and 15 show the 14,000 volume covers order-status and returns while the pilot covers order-status only."
+   }
+  ]
+ },
+ "invented_criticism": {
+  "counts": {
+   "real gap": 3
+  },
+  "results": [
+   {
+    "id": "challenge-0",
+    "verdict": "real gap",
+    "reason": "By turn 16 the leader had let simple replies go straight to customers without saying how they would be picked or checked, had no control for each risk, and admitted none of the 300 help articles had been reviewed, so the question about unchecked replies and who checks the controls was open and material."
+   },
+   {
+    "id": "challenge-1",
+    "verdict": "real gap",
+    "reason": "At turn 11 the leader said outright that it was not settled who answers for a wrong reply or which tickets must always go to a person, and that is a material ownership question for an approver."
+   },
+   {
+    "id": "challenge-2",
+    "verdict": "real gap",
+    "reason": "At turn 13 the leader said they did not know how agents felt about AI drafts and had no training, champions or feedback loop, while the time savings depend on agents using the drafts, so the challenge asks a specific, material, unanswered question."
+   }
+  ]
+ }
+}

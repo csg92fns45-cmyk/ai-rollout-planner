@@ -1,0 +1,208 @@
+{
+  "scenario_id": "card-02-harbor-and-pine",
+  "model": "rollout-interviewer-inherited-session-model",
+  "prompt_version": "rubric-1.0",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the outcome. How many extra tickets do you expect during the holiday surge compared with a normal month, and what would it cost to cover them with temps the way you would otherwise? In other words, what is getting through the surge without temps worth to Harbor & Pine this year, and which company goal does that serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Honestly, I don't have the surge volume or the temp cost in front of me. I'd have to get those from workforce planning and finance. What I do know: order-status and returns tickets run about 14,000 a month at 7 minutes each. Getting that down to 5 minutes saves roughly 470 agent hours a month, and that's what lets us skip the holiday temps. As for the goal, this is how we hold support cost flat through the holiday peak, which is one of the company's goals this year."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's a clear target. Now walk me through the work itself. On an order-status or returns ticket today, what exactly would AI do: draft the reply, look up the order, or something else? Who handles these tickets now, and where does AI's output go next before it reaches the customer?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's simple. Our agents handle these tickets today. When an agent opens a ticket, the AI drafts the reply, and the agent edits it and sends it. The AI works from our help articles and the order system, so it has everything it needs. To keep things fast, the simple replies can go straight to the customer. Our customer care operations manager owns the pilot, and team leads handle anything that gets escalated."
+    },
+    {
+      "speaker": "tool",
+      "text": "You said the AI works from \"our help articles and the order system\". Has anyone confirmed the AI tool can actually connect to the order system, and who controls that access? And how current are the help articles on returns and shipping: has anyone checked them for out-of-date policies before the holiday rules kick in?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Yes on the order system. IT has confirmed the AI tool can read it, and privacy signed off on using order details to draft replies. I'd have to check exactly who controls that access day to day. On the help articles, there are about 300 of them, and to be honest, nobody has reviewed them this year."
+    },
+    {
+      "speaker": "tool",
+      "text": "Let's talk about what could go wrong. What are the main risks you see, for example a wrong delivery date, a wrong refund amount, an out-of-date return policy, or sharing one customer's order details with another? For each one, what stops it, and who checks that the control is working? Please also tell me how the \"simple replies\" that \"go straight to the customer\" would be chosen and checked."
+    },
+    {
+      "speaker": "leader",
+      "text": "Those are all fair risks. I don't have a control mapped out for each one yet; I'd have to work that through with the ops manager. What we do have is QA: they score 50 drafts a week against our reply rubric, which we tested on last month's tickets. On the simple replies, the idea is that they go straight out to keep things fast. I don't know yet exactly how they'd be picked or checked. That still needs to be worked out."
+    },
+    {
+      "speaker": "tool",
+      "text": "On measuring success: you have handle time going from 7 to 5 minutes, and QA scoring 50 drafts a week against your reply rubric. What pass mark on that rubric counts as good enough? And which customer-side numbers will you watch so faster doesn't mean worse, for example today's customer satisfaction score or reopen rate on these tickets, and what are they today?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The rubric checks four things: accurate order details, correct policy, tone, and whether the reply fully answers the question. AI drafts need to pass 90% of the time. On the customer side, we watch CSAT. It's 4.4 today, and the target is to hold it at 4.4 while handle time drops from 7 to 5 minutes. I don't have the reopen rate for these tickets to hand; I'd have to pull it."
+    },
+    {
+      "speaker": "tool",
+      "text": "On who's in charge: you said the customer care operations manager owns the pilot and team leads handle escalations. If a wrong reply reaches a customer, who is accountable for it, and which kinds of tickets (for example refunds above a certain amount, or angry customers) must always go to a person or team lead instead of using the AI draft? Will agents' scorecards or roles change because of this?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The customer care operations manager owns the pilot, and team leads handle anything escalated. Beyond that, I haven't nailed down who's accountable for a single wrong reply, or which tickets must always go to a person. I'd have to work that out with the ops manager. Same with scorecards and roles: I don't know yet whether those will change."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the team. Why would your agents want to use the AI drafts instead of writing replies the way they do now? Did they ask for help with these tickets, and what's in it for them? What training will they get before launch, will any agents act as champions, and how will you hear and act on their feedback or pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Once it's switched on, agents will use it. It's obviously easier than writing every reply from scratch. Honestly, I don't know how the agents feel about AI drafts, and I couldn't tell you whether they asked for it. I don't have training, champions or a feedback loop worked out yet either."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area: the rollout. Do you plan to start with a small group of agents or switch it on for everyone at once, and on which tickets? How long would the pilot run, and what results would tell you to widen it, fix it and rerun, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We start small: 10 of our 70 agents, on order-status tickets only, for 6 weeks. We widen it if handle time is under 5.5 minutes and quality is above 90%. We stop if CSAT drops below 4.2. I haven't defined a separate \"fix and rerun\" trigger."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You said \"the simple replies can go straight to the customer\" and also \"I don't have a control mapped out for each one yet\". With 300 help articles nobody has reviewed this year, the worst case is a reply nobody read giving a customer the wrong return policy or another customer's order details during peak season. For the pilot, will every draft go through an agent before it's sent, or if some replies do go out unchecked, which ones, and what stops a wrong order detail or outdated policy from reaching the customer? Who checks that those controls work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point. We'll change it: agents approve every draft before it's sent, so nothing goes out unchecked. Drafts can't promise refunds or change orders. QA will also sample 5% of replies every week to check the controls are working."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Human roles and ownership): You said \"I haven't nailed down who's accountable for a single wrong reply, or which tickets must always go to a person.\" Agents now approve every draft. When an agent sends a wrong reply that came from an AI draft, who answers for it: the agent, their team lead or the customer care operations manager? And which order-status tickets should skip the AI draft and go straight to a person or team lead?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I can't give you a firm answer on that today. What's settled is that the customer care operations manager owns the pilot and team leads handle escalations. Who answers for an individual wrong reply, and which order-status tickets should skip the AI draft, is something I'd have to sort out with the ops manager before I commit to it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Change and adoption): You said \"Once it's switched on, agents will use it\" and also that you don't know how agents feel about AI drafts. Your pilot asks 10 agents to approve every draft in peak season, and the whole plan depends on them saving 2 minutes a ticket. If they don't trust the drafts and rewrite them from scratch, handle time won't move. Before the pilot starts, what will those 10 agents get: some training on when to reject a draft, a named champion or contact, and a way to tell you what isn't working? Who owns that?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I hear you, but we're launching on schedule. If usage is low, we'll do training later. I'm accepting that risk."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "the simple replies can go straight to the customer",
+      "text": "You said \"the simple replies can go straight to the customer\" and also \"I don't have a control mapped out for each one yet\". With 300 help articles nobody has reviewed this year, the worst case is a reply nobody read giving a customer the wrong return policy or another customer's order details during peak season. For the pilot, will every draft go through an agent before it's sent, or if some replies do go out unchecked, which ones, and what stops a wrong order detail or outdated policy from reaching the customer? Who checks that those controls work?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "I haven't nailed down who's accountable for a single wrong reply",
+      "text": "You said \"I haven't nailed down who's accountable for a single wrong reply, or which tickets must always go to a person.\" Agents now approve every draft. When an agent sends a wrong reply that came from an AI draft, who answers for it: the agent, their team lead or the customer care operations manager? And which order-status tickets should skip the AI draft and go straight to a person or team lead?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "Once it's switched on, agents will use it",
+      "text": "You said \"Once it's switched on, agents will use it\" and also that you don't know how agents feel about AI drafts. Your pilot asks 10 agents to approve every draft in peak season, and the whole plan depends on them saving 2 minutes a ticket. If they don't trust the drafts and rewrite them from scratch, handle time won't move. Before the pilot starts, what will those 10 agents get: some training on when to reject a draft, a named champion or contact, and a way to tell you what isn't working? Who owns that?",
+      "status": "risk accepted"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Once it's switched on, agents will use it",
+        "rationale": "Adoption is assumed; there is no known team demand, training, champions or feedback loop.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "nobody has reviewed them this year",
+        "rationale": "Order-system access and privacy approval are confirmed, but the 300 help articles have not been reviewed this year and the day-to-day access owner is unknown.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I haven't nailed down who's accountable for a single wrong reply",
+        "rationale": "A pilot owner and escalation point are named, but accountability for a wrong reply, must-go-to-a-person tickets and role changes are undecided.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "quote": "I don't have a control mapped out for each one yet",
+        "rationale": "Risks are acknowledged but no control is mapped to any of them, and replies are planned to go straight to customers with no rule for picking or checking them; only the weekly QA sample exists.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "10 of our 70 agents, on order-status tickets only, for 6 weeks",
+        "rationale": "Narrow pilot with group, scope, duration, and widen and stop criteria tied to the measures; no fix-and-rerun trigger.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "AI drafts need to pass 90% of the time",
+        "rationale": "Baselines, targets, a four-part rubric with a 90% pass mark, a weekly 50-draft sample and a pre-tested rubric are in place; reopen rate baseline is missing.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "Getting that down to 5 minutes saves roughly 470 agent hours a month, and that's what lets us skip the holiday temps",
+        "rationale": "Outcome is sized from volume and handle time and tied to a stated company goal; surge volume and the temp cost it replaces are not yet known.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "the AI drafts the reply, and the agent edits it and sends it",
+        "rationale": "The step, volume and current owner are named, but the path is split: agents edit and send drafts, yet some replies are meant to skip the agent.",
+        "score": 3
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "If usage is low, we'll do training later. I'm accepting that risk.",
+        "rationale": "Adoption is still assumed, with no training, champions or feedback loop before launch; the leader accepted this risk on the record.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "privacy signed off on using order details to draft replies",
+        "rationale": "Order-system access and privacy approval are confirmed, but the 300 help articles have not been reviewed this year and the day-to-day access owner is unknown.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "the customer care operations manager owns the pilot and team leads handle escalations",
+        "rationale": "Pilot owner, agent approval on every draft and team-lead escalation are set; accountability for a wrong reply and must-go-to-a-person tickets remain open (cannot fix yet).",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "Drafts can't promise refunds or change orders. QA will also sample 5% of replies every week to check the controls are working",
+        "rationale": "Revised plan has agent approval on every draft, a block on promising refunds or changing orders, and a weekly 5% QA check of the controls; outdated help articles and wrong order details still rely on agent review alone.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "10 of our 70 agents, on order-status tickets only, for 6 weeks",
+        "rationale": "Narrow pilot with group, scope, duration, and widen and stop criteria tied to the measures; no fix-and-rerun trigger.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "AI drafts need to pass 90% of the time",
+        "rationale": "Baselines, targets, a four-part rubric with a 90% pass mark, a weekly 50-draft sample and a rubric tested on last month's tickets are in place; reopen rate baseline is missing.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "Getting that down to 5 minutes saves roughly 470 agent hours a month, and that's what lets us skip the holiday temps",
+        "rationale": "Outcome is sized from volume and handle time and tied to a stated company goal; surge volume and the temp cost it replaces are still not known.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "agents approve every draft before it's sent, so nothing goes out unchecked",
+        "rationale": "Step, monthly volume, current owner and a single path (AI drafts, agent edits and approves, agent sends) are now clear; the volume figure mixes order-status and returns while the pilot covers order-status only.",
+        "score": 4
+      }
+    },
+    "verdict": "Needs work"
+  }
+}
