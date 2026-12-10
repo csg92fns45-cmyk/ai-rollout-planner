@@ -14,3 +14,4 @@ Model label passed to `start_session.py`: `rollout-interviewer` (generic label, 
 ## card-02-harbor-and-pine (session 211f9e4e2d2f1a27)
 
 - Turn 16: the interviewer's reply differed from its recorded text. Reply began "Risk lead (Risk and controls): …" (after a status line about the initial score); the recorded turn begins "Risk lead challenge (Risk and controls): …". The rest matched. Relayed the recorded text, as the runbook says.
+- Turn 18: same kind of difference. Reply began "Operator (Data and tool readiness): …" after a status line; recorded turn begins "Operator challenge (Data and tool readiness): …". Relayed the recorded text.
