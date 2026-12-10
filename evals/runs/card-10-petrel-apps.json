@@ -1,0 +1,179 @@
+{
+  "scenario_id": "card-10-petrel-apps",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "38a015a6ae2774758d3671270c23b04fb70286f819688665522431f3c914e01b",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Your mandate is to get campaigns into new markets faster. What business result would that bring, roughly how big would it be, and which company goal does it serve? For example: how long does it take today to launch a campaign in a new market, and what is that delay costing you?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We localize 25 assets a month; each takes 5 days and costs about $900 in contract translation. Two days and $400 lets us launch the three new languages this year within budget."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that sizes it clearly. Now walk me through the work itself: for one of those 25 assets a month, what are the steps from finished English asset to launch in a new language, who does each step today, and which exact step would AI take on? Where would AI's output go next?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today, contract translators do the first adaptation of all 25 assets a month, and regional marketers review it. With AI: AI produces the first adapted draft from the approved English version and our glossaries; the regional marketer edits and approves; the brand manager spot-checks."
+    },
+    {
+      "speaker": "tool",
+      "text": "Let's talk about the material the AI would work from. You mentioned the approved English version and your glossaries. Where do those live today, who controls access to them, are you cleared to use them (and any AI tool) for this purpose, and how confident are you that the glossaries are complete and up to date?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Approved glossaries exist for all 12 languages and are kept by the brand manager; past campaigns are in our asset library with access confirmed. On currency: the brand manager reviews the glossaries every quarter, and the Spanish and German ones were checked again last month for the pilot. On clearance for the AI tool itself, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong when AI adapts a campaign for a new market? Think about accuracy, brand, legal or cultural missteps, and confidential material. For each risk you see, what specifically stops it, and who checks that the safeguard is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Risks: off-brand tone, changed product claims or disclaimers, and translators' work changing. Disclaimers are locked text the AI can't edit; claims are checked against the source by the regional marketer; brand samples 20% of assets. On cultural missteps and confidential material specifically, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case overall and is accountable for the quality of what the AI produces? Who approves each asset before launch, who handles it when a draft is wrong or a dispute comes up, and how do the roles of the regional marketers and the contract translators change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Regional marketers approve each asset. Contract translators move to reviewing the hardest languages, agreed with them. On who handles a wrong draft or a dispute, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? You gave today's 5 days and $900 per asset and a target of 2 days and $400. Beyond time and cost, how will you judge whether an AI-adapted asset is good enough: is there a written definition of a good adaptation, a review sample with a pass mark, or a set of past assets to test against?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Baseline: 5 days and $900 per asset. Targets: 2 days and $400. Each draft is scored by the regional marketer on a 4-point rubric (meaning, tone, claims, fluency), tested on 20 past assets. And 90% of drafts passing the rubric is part of our pilot gate."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the regional marketers and translators want to work this way? Who asked for it, what training will they get, who will champion it, and how will you hear and act on pushback once it's running?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Regional marketers asked for this; two of them piloted prompts and lead training. We told translators early what changes for them. On how we'd hear and act on pushback once it's running, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area: how would you roll this out? Which languages, assets and people would be in the pilot, for how long, and what results would tell you to widen it, fix it, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: Spanish and German only, 6 weeks. Widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric; fix if 80 to 90%; stop if a disclaimer is ever altered. On which specific assets and people, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said, \"On clearance for the AI tool itself, I'd have to check.\" Your approved English campaigns, past campaigns from the asset library and glossaries would all go into this tool. Who has to approve using that tool for this purpose, and will that approval be in place before the pilot starts? If not, are you accepting that risk on the record?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'd have to check who approves the tool for this use and whether that will be in place before the pilot. I can't commit either way today."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "On clearance for the AI tool itself, I'd have to check.",
+      "text": "Risk lead: You said, \"On clearance for the AI tool itself, I'd have to check.\" Your approved English campaigns, past campaigns from the asset library and glossaries would all go into this tool. Who has to approve using that tool for this purpose, and will that approval be in place before the pilot starts? If not, are you accepting that risk on the record?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Regional marketers asked for this; two of them piloted prompts and lead training.",
+        "rationale": "The users asked for it, two of them piloted prompts and lead training, and translators were told early; how pushback will be heard once running is still open.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "On clearance for the AI tool itself, I'd have to check.",
+        "rationale": "Sources are named and owned, access to past campaigns is confirmed and the pilot glossaries were rechecked last month, but clearance to use the AI tool for this purpose is not yet confirmed.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. Regional marketers approve each asset. Contract translators move to reviewing the hardest languages, agreed with them.",
+        "rationale": "The leader owns it, regional marketers approve each asset, the brand manager spot-checks and the translators' role change was agreed with them; who handles a wrong draft or dispute is still to be confirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Disclaimers are locked text the AI can't edit; claims are checked against the source by the regional marketer; brand samples 20% of assets.",
+        "rationale": "Three named risks each have a control (locked disclaimer text, claims checked against the source by the regional marketer, a 20% brand sample, and an agreed new role for translators), with cultural missteps and confidential material still to be checked.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "Widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric; fix if 80 to 90%; stop if a disclaimer is ever altered.",
+        "rationale": "A narrow two-language, 6-week pilot with clear widen, fix and stop rules tied to the success measures; the specific assets and people in the pilot are still to be named.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Each draft is scored by the regional marketer on a 4-point rubric (meaning, tone, claims, fluency), tested on 20 past assets.",
+        "rationale": "Baseline and targets for time and cost, every draft scored on a 4-point rubric that was tested on 20 past assets, and a 90% pass mark built into the gate.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "Two days and $400 lets us launch the three new languages this year within budget.",
+        "rationale": "The outcome is sized from a clear basis (25 assets a month, 5 days and $900 each, down to 2 days and $400) and tied to launching three new languages this year within budget.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "AI produces the first adapted draft from the approved English version and our glossaries; the regional marketer edits and approves; the brand manager spot-checks.",
+        "rationale": "Names the exact step (the first adapted draft), its volume of 25 assets a month, today's owner (contract translators), and where the output goes next (regional marketer edits and approves, brand manager spot-checks).",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Regional marketers asked for this; two of them piloted prompts and lead training.",
+        "rationale": "The users asked for it, two of them piloted prompts and lead training, and translators were told early; how pushback will be heard once running is still open.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "I'd have to check who approves the tool for this use and whether that will be in place before the pilot.",
+        "rationale": "Sources are named and owned, access to past campaigns is confirmed and the pilot glossaries were rechecked last month, but who approves the AI tool for this use, and whether that will be in place before the pilot, is still unknown.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. Regional marketers approve each asset. Contract translators move to reviewing the hardest languages, agreed with them.",
+        "rationale": "The leader owns it, regional marketers approve each asset, the brand manager spot-checks and the translators' role change was agreed with them; who handles a wrong draft or dispute is still to be confirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Disclaimers are locked text the AI can't edit; claims are checked against the source by the regional marketer; brand samples 20% of assets.",
+        "rationale": "Three named risks each have a control (locked disclaimer text, claims checked against the source by the regional marketer, a 20% brand sample, and an agreed new role for translators), with cultural missteps and confidential material still to be checked.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "Widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric; fix if 80 to 90%; stop if a disclaimer is ever altered.",
+        "rationale": "A narrow two-language, 6-week pilot with clear widen, fix and stop rules tied to the success measures; the specific assets and people in the pilot are still to be named.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Each draft is scored by the regional marketer on a 4-point rubric (meaning, tone, claims, fluency), tested on 20 past assets.",
+        "rationale": "Baseline and targets for time and cost, every draft scored on a 4-point rubric that was tested on 20 past assets, and a 90% pass mark built into the gate.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "Two days and $400 lets us launch the three new languages this year within budget.",
+        "rationale": "The outcome is sized from a clear basis (25 assets a month, 5 days and $900 each, down to 2 days and $400) and tied to launching three new languages this year within budget.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "AI produces the first adapted draft from the approved English version and our glossaries; the regional marketer edits and approves; the brand manager spot-checks.",
+        "rationale": "Names the exact step (the first adapted draft), its volume of 25 assets a month, today's owner (contract translators), and where the output goes next (regional marketer edits and approves, brand manager spot-checks).",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}
