@@ -1,1 +1,12 @@
-Step 6: graders, each tested on known good, bad and borderline examples before grading real output.
+Graders for eval runs.
+
+- `run.schema.json`: what a test run produces (transcript, challenges, scorecards before and after challenges)
+- `grade.py`: rule-based checks for one run (structure, grounded quotes, weakness recall, flagged criticism, score agreement, honest gaps, verdicts)
+- `suite.py`: grades a folder of runs and applies the PRD thresholds
+- `model_rubrics/`: model-graded checks for supported findings and invented criticism, with calibration examples
+
+The rule-based graders are calibrated in `tests/test_graders.py` on known good, bad and borderline runs. The model-graded rubrics are calibrated on known examples at the start of step 8, before scaling.
+
+## Known limit, handled in step 7
+
+The grounded check compares quotes to the run's own transcript. If the model under test wrote the transcript, it could invent dialogue that its quotes then match. So in step 7 the MCP server records each leader answer in its audit record as it is saved, the run file is exported by the server (not written by the model), and the leader is played in a separate session. The grader will then confirm the run's transcript matches the server's audit record.

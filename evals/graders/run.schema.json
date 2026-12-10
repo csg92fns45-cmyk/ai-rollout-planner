@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/csg92fns45-cmyk/ai-rollout-planner/evals/graders/run.schema.json",
+  "title": "Eval run",
+  "description": "What one test run of a scenario card produces: the conversation, the challenges, and the plan's scorecard before and after the challenges. The graders read this file.",
+  "type": "object",
+  "required": ["scenario_id", "transcript", "challenges", "initial", "final"],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {"type": "string", "pattern": "^[a-z0-9-]{3,60}$"},
+    "model": {"type": "string", "maxLength": 80},
+    "prompt_version": {"type": "string", "maxLength": 40},
+    "transcript": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["speaker", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "speaker": {"enum": ["tool", "leader"]},
+          "text": {"type": "string", "maxLength": 4000}
+        }
+      }
+    },
+    "challenges": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["challenger", "dimension", "quote", "text", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "challenger": {"enum": ["cfo", "risk lead", "operator"]},
+          "dimension": {"$ref": "#/$defs/dimension"},
+          "quote": {"type": "string", "maxLength": 600, "description": "The leader's words the challenge targets."},
+          "text": {"type": "string", "maxLength": 800},
+          "status": {"enum": ["fixed", "risk accepted", "cannot fix yet", "open"]}
+        }
+      }
+    },
+    "initial": {"$ref": "#/$defs/scorecard", "description": "Scores for the plan as first written, before any challenge."},
+    "final": {"$ref": "#/$defs/scorecard", "description": "Scores after every challenge is answered."}
+  },
+  "$defs": {
+    "dimension": {
+      "enum": ["use_case_value", "workflow_fit", "data_and_tool_readiness", "risk_and_controls", "human_roles_and_ownership", "success_measures_and_evals", "change_and_adoption", "rollout_and_gates"]
+    },
+    "entry": {
+      "type": "object",
+      "required": ["score", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "score": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "rationale": {"type": "string", "maxLength": 400},
+        "quote": {"type": "string", "maxLength": 600},
+        "follow_up": {"type": "string", "maxLength": 300}
+      }
+    },
+    "scorecard": {
+      "type": "object",
+      "required": ["scores", "verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "scores": {
+          "type": "object",
+          "required": ["use_case_value", "workflow_fit", "data_and_tool_readiness", "risk_and_controls", "human_roles_and_ownership", "success_measures_and_evals", "change_and_adoption", "rollout_and_gates"],
+          "additionalProperties": false,
+          "properties": {
+            "use_case_value": {"$ref": "#/$defs/entry"},
+            "workflow_fit": {"$ref": "#/$defs/entry"},
+            "data_and_tool_readiness": {"$ref": "#/$defs/entry"},
+            "risk_and_controls": {"$ref": "#/$defs/entry"},
+            "human_roles_and_ownership": {"$ref": "#/$defs/entry"},
+            "success_measures_and_evals": {"$ref": "#/$defs/entry"},
+            "change_and_adoption": {"$ref": "#/$defs/entry"},
+            "rollout_and_gates": {"$ref": "#/$defs/entry"}
+          }
+        },
+        "verdict": {"enum": ["Ready to approve", "Needs work", "Not ready"]}
+      }
+    }
+  }
+}
