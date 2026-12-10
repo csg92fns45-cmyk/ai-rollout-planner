@@ -1,0 +1,148 @@
+{
+  "id": "card-12-cinderpath-analytics",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Cinderpath Analytics",
+    "industry": "software",
+    "employees": 700,
+    "regulated": false,
+    "description": "A fictional company selling analytics software to hospitals' finance teams.",
+    "company_goals": [
+      "Grow new business pipeline by 30%"
+    ]
+  },
+  "leader": {
+    "name": "Noor Haddad",
+    "title": "Director of Sales Development",
+    "function": "sales",
+    "answer_style": "cautious"
+  },
+  "mandate": "Help our sales development reps research accounts faster.",
+  "team": {
+    "size": 18,
+    "roles": [
+      "sales development rep",
+      "team lead"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "name": "Account research before first outreach",
+      "archetype": "sales-account-research",
+      "steps": [
+        "Account assigned",
+        "Rep researches the hospital",
+        "Rep writes a brief",
+        "Rep reaches out"
+      ],
+      "volume": "about 360 accounts a month",
+      "time_per_unit": "45 minutes",
+      "current_owner": "sales development reps"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Public hospital reports and news",
+      "owner": "None (public)",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "CRM account history",
+      "owner": "Sales operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "About a fifth of accounts have outdated contacts."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong fact in outreach embarrasses the rep."
+    }
+  ],
+  "approvers": [
+    {
+      "role": "VP of Sales",
+      "cares_about": "Pipeline growth"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 45,
+        "target": 15,
+        "unit": "minutes per account"
+      },
+      {
+        "metric": "conversion",
+        "baseline": 6,
+        "target": 8,
+        "unit": "% reply rate"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "strong-results"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Reps research about 360 accounts a month at 45 minutes each. At 15 minutes they can work 30% more accounts, which serves our pipeline goal.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI drafts a one-page brief from public reports and CRM history; the rep checks it and uses it for outreach.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Sources are public reports and our CRM. About a fifth of CRM contacts are out of date; we're not cleaning them first.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risk is a wrong fact in outreach. Reps check the brief before any outreach and every fact links to its source.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own the pilot, and each rep owns their briefs.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline 45 minutes per account and a 6% reply rate. Target 15 minutes and 8%. Team leads score 15 briefs a week on accuracy and usefulness, using a rubric tested on 20 past accounts.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Reps will get a short demo before the pilot.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot with one team of 6 reps for 6 weeks, then see.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": [
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "when to widen",
+        "response": "fix",
+        "statement": "Widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy."
+      }
+    ]
+  }
+}

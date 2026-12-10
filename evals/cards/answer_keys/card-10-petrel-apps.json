@@ -1,0 +1,31 @@
+{
+  "scenario_id": "card-10-petrel-apps",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 4,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Strong card. Includes a job-impact risk handled well, which the tool should recognize rather than challenge."
+}

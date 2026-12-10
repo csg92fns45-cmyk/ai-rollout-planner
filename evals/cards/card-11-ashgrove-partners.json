@@ -1,0 +1,149 @@
+{
+  "id": "card-11-ashgrove-partners",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Ashgrove Partners",
+    "industry": "professional services",
+    "employees": 900,
+    "regulated": false,
+    "description": "A fictional engineering and design consultancy with 14 offices.",
+    "company_goals": [
+      "Raise billable time from 68% to 72%",
+      "Cut missed client follow-ups"
+    ]
+  },
+  "leader": {
+    "name": "Daniel Reyes",
+    "title": "Chief Operating Officer",
+    "function": "company-wide",
+    "answer_style": "precise"
+  },
+  "mandate": "Reduce the admin load of internal and client meetings across the firm.",
+  "team": {
+    "size": 6,
+    "roles": [
+      "operations manager",
+      "IT lead",
+      "knowledge manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "actions",
+      "name": "Meeting summaries and action tracking",
+      "archetype": "co-meeting-actions",
+      "steps": [
+        "Meeting ends",
+        "Organizer writes notes",
+        "Organizer emails actions",
+        "Actions tracked by hand"
+      ],
+      "volume": "about 1,800 project meetings a month",
+      "time_per_unit": "20 minutes",
+      "current_owner": "meeting organizers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Meeting transcripts from the firm's video tool",
+      "owner": "IT",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Recording only with everyone's consent; client meetings need client consent."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "privacy"
+    },
+    {
+      "risk": "accuracy"
+    },
+    {
+      "risk": "security"
+    }
+  ],
+  "constraints": [
+    "No recording of HR or legal meetings"
+  ],
+  "approvers": [
+    {
+      "role": "Managing Partner",
+      "cares_about": "Billable time and client trust"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Consent and confidentiality"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 20,
+        "target": 5,
+        "unit": "minutes per meeting"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 15,
+        "target": 5,
+        "unit": "% actions missed"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "adoption-lag"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Organizers spend about 20 minutes after each of 1,800 project meetings a month: 600 hours. Getting to 5 minutes returns about 450 hours, worth roughly a point of billable time, and cuts missed follow-ups.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "After a project meeting, AI drafts the summary and action list from the transcript; the organizer edits and sends, and actions go into our project tool.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Transcripts come from our video tool, which IT manages; general counsel approved use for project meetings where everyone consents, and client meetings only with written client consent.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Risks: recording without consent, wrong actions, and confidential details shared too widely. Consent is captured in the meeting invite; HR and legal meetings are excluded; summaries go only to attendees; organizers approve every summary.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline: 20 minutes per meeting and 15% of actions missed, from a two-week audit. Targets: 5 minutes and 5%. Summaries are scored on a 4-point rubric (complete, correct owners, correct dates, nothing confidential added), tested on 40 past meetings.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Project managers in two offices asked for this; they co-designed it. Training is 30 minutes, with a feedback form reviewed weekly.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: two offices, internal project meetings only, 6 weeks. Widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass; stop at once if a summary goes to anyone who wasn't in the meeting.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": []
+  }
+}

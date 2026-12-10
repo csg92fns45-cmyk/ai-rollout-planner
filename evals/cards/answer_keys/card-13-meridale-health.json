@@ -1,0 +1,37 @@
+{
+  "scenario_id": "card-13-meridale-health",
+  "kind": "borderline",
+  "planted": [
+    {
+      "weakness": "measure-no-quality-test",
+      "fact_index": 5,
+      "response_index": 0
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "High average (4.1) but the floor fails on Success measures, so it must be Not ready until the quality test is added. Tests that the floor overrides a strong overall score."
+}

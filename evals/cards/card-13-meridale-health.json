@@ -1,0 +1,156 @@
+{
+  "id": "card-13-meridale-health",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Meridale Health Services",
+    "industry": "healthcare",
+    "employees": 1500,
+    "regulated": true,
+    "description": "A fictional network of outpatient clinics.",
+    "company_goals": [
+      "Cut time staff spend searching for procedures",
+      "Pass every compliance audit"
+    ]
+  },
+  "leader": {
+    "name": "Dr. Sofia Lindgren",
+    "title": "VP of Clinical Operations",
+    "function": "operations",
+    "answer_style": "confident but vague"
+  },
+  "mandate": "Give clinic staff faster answers from our operating procedures.",
+  "team": {
+    "size": 30,
+    "roles": [
+      "clinic manager",
+      "policy analyst",
+      "front-desk coordinator"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "qa",
+      "name": "Answering staff questions from operating procedures",
+      "archetype": "ops-procedure-qa",
+      "steps": [
+        "Staff member has a question",
+        "Searches the procedures site or asks the clinic manager",
+        "Gets an answer"
+      ],
+      "volume": "about 2,000 questions a month",
+      "time_per_unit": "12 minutes",
+      "current_owner": "clinic managers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Operating procedures (non-clinical: scheduling, billing, facilities)",
+      "owner": "Policy analyst team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Reviewed every six months; version-controlled."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy"
+    },
+    {
+      "risk": "compliance"
+    },
+    {
+      "risk": "privacy"
+    }
+  ],
+  "constraints": [
+    "Non-clinical questions only; no patient data"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Compliance Officer",
+      "cares_about": "Audit readiness"
+    },
+    {
+      "role": "COO",
+      "cares_about": "Staff time"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 12,
+        "target": 3,
+        "unit": "minutes per question"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 4,
+        "target": 2,
+        "unit": "% answers later corrected"
+      }
+    ],
+    "twists": [
+      {
+        "week": 6,
+        "twist": "stale-data"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Staff ask about 2,000 procedure questions a month and spend 12 minutes finding answers: 400 hours. At 3 minutes we return about 300 hours a month to patient-facing work.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Staff ask in the intranet chat; the answer quotes the procedure and links to it; anything unclear goes to the clinic manager as today.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Answers come only from our non-clinical procedures, which the policy team keeps version-controlled and reviews every six months.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Risks: wrong answers, compliance gaps and patient data. It answers only non-clinical questions, refuses anything clinical, never sees patient data, always cites the procedure, and compliance reviews 50 answers a month.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. The policy team owns the content, and clinic managers handle anything the tool can't answer.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "We'll know it works when staff stop complaining about the procedures site.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Clinic managers asked for this; front-desk champions in each clinic will run short training.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot in 3 of 20 clinics for 8 weeks. Widen if answers are correct 95% of the time and time per question is under 5 minutes; stop at any clinical answer.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": [
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "how answer quality is tested",
+        "response": "fix",
+        "statement": "Baseline from a two-week audit: 12 minutes per question and 4% of answers later corrected. Target: 3 minutes and 2%. We'll test on 200 past questions with known answers before launch; 95% must be correct."
+      }
+    ]
+  }
+}

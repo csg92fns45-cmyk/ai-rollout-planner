@@ -1,0 +1,31 @@
+{
+  "scenario_id": "card-11-ashgrove-partners",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 4,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 4,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Strong company-wide card. Solid 4s across the board rather than 5s, to test that the tool doesn't over-praise either."
+}

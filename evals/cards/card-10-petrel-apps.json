@@ -1,0 +1,148 @@
+{
+  "id": "card-10-petrel-apps",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Petrel Apps",
+    "industry": "software",
+    "employees": 400,
+    "regulated": false,
+    "description": "A fictional maker of budgeting apps sold in 12 countries.",
+    "company_goals": [
+      "Grow revenue outside the US by 25%",
+      "Launch in three new languages this year"
+    ]
+  },
+  "leader": {
+    "name": "Lucas Ferreira",
+    "title": "Director of International Marketing",
+    "function": "marketing",
+    "answer_style": "precise"
+  },
+  "mandate": "Get our campaigns into new markets faster.",
+  "team": {
+    "size": 9,
+    "roles": [
+      "regional marketer",
+      "translator (contract)",
+      "brand manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "localize",
+      "name": "Adapting campaign content for regional markets",
+      "archetype": "mkt-localization",
+      "steps": [
+        "English campaign approved",
+        "Contract translators adapt it",
+        "Regional marketer reviews",
+        "Publish"
+      ],
+      "volume": "25 assets a month",
+      "time_per_unit": "about 5 days end to end",
+      "current_owner": "regional marketers and contract translators"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Brand guide and approved glossaries per language",
+      "owner": "Brand manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Past localized campaigns",
+      "owner": "International marketing",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "brand"
+    },
+    {
+      "risk": "accuracy",
+      "notes": "Product claims and legal disclaimers must not change in translation."
+    },
+    {
+      "risk": "job-impact"
+    }
+  ],
+  "approvers": [
+    {
+      "role": "CMO",
+      "cares_about": "Speed into new markets and brand consistency"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "cycle-time",
+        "baseline": 5,
+        "target": 2,
+        "unit": "days"
+      },
+      {
+        "metric": "cost-per-task",
+        "baseline": 900,
+        "target": 400,
+        "unit": "USD per asset"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "quality-dip"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We localize 25 assets a month; each takes 5 days and costs about $900 in contract translation. Two days and $400 lets us launch the three new languages this year within budget.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI produces the first adapted draft from the approved English version and our glossaries; the regional marketer edits and approves; the brand manager spot-checks.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Approved glossaries exist for all 12 languages and are kept by the brand manager; past campaigns are in our asset library with access confirmed.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Risks: off-brand tone, changed product claims or disclaimers, and translators' work changing. Disclaimers are locked text the AI can't edit; claims are checked against the source by the regional marketer; brand samples 20% of assets.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Regional marketers approve each asset. Contract translators move to reviewing the hardest languages, agreed with them.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline: 5 days and $900 per asset. Targets: 2 days and $400. Each draft is scored by the regional marketer on a 4-point rubric (meaning, tone, claims, fluency), tested on 20 past assets.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Regional marketers asked for this; two of them piloted prompts and lead training. We told translators early what changes for them.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: Spanish and German only, 6 weeks. Widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric; fix if 80 to 90%; stop if a disclaimer is ever altered.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": []
+  }
+}

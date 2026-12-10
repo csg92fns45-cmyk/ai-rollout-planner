@@ -1,0 +1,165 @@
+{
+  "id": "card-09-altamere-bank",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Altamere Bank",
+    "industry": "bank",
+    "employees": 2500,
+    "regulated": true,
+    "description": "A fictional community bank with consumer and small-business accounts.",
+    "company_goals": [
+      "Answer customer messages within one business day",
+      "Keep complaint rates below 0.5%"
+    ]
+  },
+  "leader": {
+    "name": "Grace Mensah",
+    "title": "Head of Customer Service",
+    "function": "customer service",
+    "answer_style": "precise"
+  },
+  "mandate": "Help agents answer secure messages faster without raising risk.",
+  "team": {
+    "size": 80,
+    "roles": [
+      "service agent",
+      "team lead",
+      "QA analyst"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "replies",
+      "name": "Draft replies to secure-message questions about cards and statements",
+      "archetype": "cs-reply-drafts",
+      "steps": [
+        "Message arrives",
+        "Agent reads account history",
+        "Agent writes reply",
+        "Agent sends"
+      ],
+      "volume": "9,000 messages a month",
+      "time_per_unit": "8 minutes",
+      "current_owner": "service agents"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Approved help articles and policy library",
+      "owner": "Knowledge manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "All 240 articles reviewed last quarter; owner reviews monthly."
+    },
+    {
+      "name": "Secure-message history",
+      "owner": "Customer service",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Privacy and compliance approved use with account numbers masked."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy"
+    },
+    {
+      "risk": "compliance"
+    },
+    {
+      "risk": "privacy"
+    },
+    {
+      "risk": "over-reliance"
+    }
+  ],
+  "constraints": [
+    "Drafts never state balances, rates or fees",
+    "No decisions on disputes or credit"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Risk Officer",
+      "cares_about": "Customer harm and compliance"
+    },
+    {
+      "role": "COO",
+      "cares_about": "Service levels"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 8,
+        "target": 5,
+        "unit": "minutes"
+      },
+      {
+        "metric": "csat",
+        "baseline": 4.5,
+        "target": 4.5
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 1.2,
+        "target": 1.0,
+        "unit": "% needing correction"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Card and statement questions are 9,000 messages a month at 8 minutes. Going to 5 minutes saves about 450 agent hours a month and gets us to our one-business-day goal without hiring.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI drafts the reply when the agent opens the message; the agent edits and sends. Disputes and credit questions are routed to specialists as today.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Drafts draw only on our 240 policy-approved articles, reviewed last quarter, and masked message history. Compliance and privacy approved both in writing.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Risks: wrong information, compliance breaches, privacy, and agents trusting drafts too much. Drafts can't state balances, rates or fees; account numbers are masked; agents approve every reply; QA checks 5% weekly; compliance reviews the control list quarterly.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Agents own each reply. Team leads handle escalations, and the QA analyst owns the weekly sample.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline: 8 minutes, CSAT 4.5, 1.2% of replies needing correction. Targets: 5 minutes, CSAT at least 4.5, corrections at or below 1%. Drafts are scored weekly against a five-point rubric tested on 100 past messages.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Agents asked for help with repetitive card questions. Four agents co-designed the drafts and run weekly office hours; training covers when to reject a draft.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 12 of 80 agents, card and statement questions only, 8 weeks. At weeks 4 and 8: widen if time is under 6 minutes and corrections at or below 1%; fix if corrections are 1 to 2%; stop if any draft states a balance or CSAT drops below 4.3.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": []
+  }
+}
