@@ -1,0 +1,21 @@
+# Secrets and local settings
+.env
+.env.*
+*.key
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node (MCP Inspector, page tooling)
+node_modules/
+
+# Eval run output (results worth keeping are copied into evals/ on purpose)
+.promptfoo/
+evals/runs/
+
+# OS
+.DS_Store
