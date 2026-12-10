@@ -84,8 +84,10 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **Typical weakness:** success defined as "saves time"; no way to test quality.
 
-- **Weak (2):** "Success means the team saves time and customers are happier."
-- **Adequate (3):** "Target: handle time from 9 to 6 minutes on billing tickets, with customer satisfaction holding at today's 4.3 out of 5."
+**Cap:** with no way to check the quality of the AI's output (a test set with known answers, a review sample with a pass mark, or a written definition of a good answer), this dimension scores 2 at most, however good the time or cost targets are. A plan that can't tell good output from bad can't pass the floor.
+
+- **Weak (2):** "Success means the team saves time and customers are happier." Also 2: "Handle time from 9 to 6 minutes," with nothing on how good the drafts are.
+- **Adequate (3):** "Target: handle time from 9 to 6 minutes on billing tickets, with customer satisfaction holding at today's 4.3 out of 5. A team lead checks 20 drafts a week for accuracy; 90% must pass."
 - **Strong (5):** "Baseline: 9 minutes, CSAT 4.3, 2% reopen rate. Targets: 6 minutes, CSAT at least 4.3, reopens at most 2%. Draft quality is scored weekly against a 4-point rubric (correct, complete, on-brand, no account figures) on 50 tickets, with a pass mark of 90%. The rubric was tested on 30 past tickets before launch."
 
 ## 7. Change and adoption

@@ -192,3 +192,13 @@ def test_leader_brief_strips_checklist_tags():
     for path in sorted(CARDS.glob("card-*.json")):
         text = _json.dumps(brief(_json.loads(path.read_text())))
         assert '"covers"' not in text, path.name
+
+
+def test_coverage_measures_capped_at_2_without_quality_check():
+    s, k = _tagged(["outcome"], fix_covers=["size"])
+    s["leader_script"]["facts"][2]["covers"] = ["baseline", "target", "measurement"]
+    k["expected_scores"]["success_measures_and_evals"] = 3
+    errors = check_coverage(s, k)
+    assert any("success_measures_and_evals before" in e and "quality_test" in e for e in errors)
+    s["leader_script"]["facts"][2]["covers"] = ["baseline", "quality_test"]
+    assert check_coverage(s, k) == []

@@ -9,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "evals" / "graders"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from audit import _sign, verify  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
 from grade import grade, load_audit  # noqa: E402
@@ -384,3 +385,26 @@ def test_grader_rejects_a_run_made_with_an_older_card(started, tmp_path, monkeyp
     monkeypatch.setattr(grade_module, "file_hash", lambda p: "d" * 64)
     audit = {c["check"]: c for c in grade(run, CARD, KEY, events, SIGNING_KEY, out["audit_head"])["checks"]}["audit"]
     assert not audit["passed"] and any("scenario card" in p for p in audit["problems"])
+
+
+def test_last_turn_prints_exactly_what_was_recorded(started, tmp_path, monkeypatch, capsys):
+    import last_turn
+    e, sid, it, lt = started
+    e.save_answers(sid, it, "What does a slow answer cost you today?")
+    e.save_answers(sid, lt, "About 12 minutes a question.  Two spaces, kept.")
+    monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
+    assert last_turn.main(["last_turn.py", sid]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out == {"turn": 1, "speaker": "leader", "text": "About 12 minutes a question.  Two spaces, kept."}
+    assert last_turn.main(["last_turn.py", "../../etc"]) == 1
+
+
+def test_last_turn_refuses_a_tampered_log(started, monkeypatch, capsys):
+    import last_turn
+    e, sid, it, lt = started
+    e.save_answers(sid, it, "What does a slow answer cost you today?")
+    log = e.dir / sid / "audit.jsonl"
+    log.write_text(log.read_text().replace("slow answer", "fast answer"))
+    monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
+    assert last_turn.main(["last_turn.py", sid]) == 1
+    assert "failed its check" in capsys.readouterr().err

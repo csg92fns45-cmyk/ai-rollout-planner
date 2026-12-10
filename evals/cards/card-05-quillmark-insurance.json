@@ -239,7 +239,8 @@
         "covers": [
           "baseline",
           "target",
-          "measurement"
+          "measurement",
+          "quality_test"
         ]
       },
       {
