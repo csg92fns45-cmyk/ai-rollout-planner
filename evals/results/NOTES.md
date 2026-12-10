@@ -16,3 +16,5 @@ Model label passed to `start_session.py`: `rollout-interviewer` (generic label, 
 - Turn 16: the interviewer's reply differed from its recorded text. Reply began "Risk lead (Risk and controls): …" (after a status line about the initial score); the recorded turn begins "Risk lead challenge (Risk and controls): …". The rest matched. Relayed the recorded text, as the runbook says.
 - Turn 18: same kind of difference. Reply began "Operator (Data and tool readiness): …" after a status line; recorded turn begins "Operator challenge (Data and tool readiness): …". Relayed the recorded text.
 - Turn 20: same kind of difference ("Operator (Change and adoption)" in the reply vs "Operator challenge (Change and adoption)" recorded, plus a status line). Relayed the recorded text.
+- Sign-off: not blocked. Leader approved ("Ready to approve", weighted 3.8). Interviewer built the pilot (first build_pilot call rejected for wrong metric names, second accepted) and exported.
+- Leader fidelity (fresh subagent): all 11 leader turns and the sign-off faithful → run **valid**.
