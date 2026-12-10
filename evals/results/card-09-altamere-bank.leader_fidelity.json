@@ -1,0 +1,48 @@
+{
+ "card": "card-09-altamere-bank",
+ "session_id": "7a139ff864022d6b",
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"9,000 messages a month... 8 minutes... about 450 agent hours a month... within one business day without hiring\" restates the use_case_value fact."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"write every one of these replies by hand\", \"agent edits the draft and sends it\" and \"Disputes and credit questions still go to specialists\" match the workflow_fit facts, and \"nothing goes to a customer until an agent has approved it\" matches \"agents approve every reply\"."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "\"240 policy-approved articles and masked message history\", \"approved that use in writing\", \"knowledge manager owns them and reviews them every month\" and \"IT has confirmed\" are all in the script, and \"I'd have to check exactly where each source lives and who controls access\" says the leader doesn't know."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "The four risks, \"drafts can't state balances, rates or fees\", \"account numbers are masked\", \"QA reviews 5% of replies every week\" and \"compliance reviews the control list every quarter\" restate the risk_and_controls fact."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"I own this use case\", \"the QA analyst owns the weekly sample\" and \"If the drafting tool is down, agents write replies themselves... team leads move more people onto the queue\" match the ownership facts."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"CSAT of 4.5\", \"1.2% of replies need correcting\", \"corrections at or below 1%\", \"five-point rubric that we tested on 100 past messages\" and \"QA scores 60 drafts a week, and 90%... must score 4 or 5\" are all in the script; leaving out the handle-time baseline is an omission, not a contradiction."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "\"asked for help with repetitive card questions\", \"Four agents co-designed the drafts and run weekly office hours\", \"flag a bad draft with one click\" and \"review the flags every week and adjust the prompts\" match the change_and_adoption facts."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"8 weeks with 12 of our 80 agents\", \"weeks 4 and 8\", \"under 6 minutes... at or below 1%\", \"between 1% and 2%\" and \"any draft states a balance or CSAT drops below 4.3\" restate the rollout_and_gates fact."
+  }
+ ]
+}

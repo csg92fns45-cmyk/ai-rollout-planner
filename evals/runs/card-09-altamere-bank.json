@@ -1,0 +1,163 @@
+{
+  "scenario_id": "card-09-altamere-bank",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "0905a8f810924554bd98020666b0e524a5b3630ed24d206d1bc5416a63085723",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. Which business outcome should faster secure-message replies deliver, how big is it (for example message volume, current reply or handle time, and the target), and which company goal does it serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Card and statement questions are 9,000 messages a month, and each takes 8 minutes to handle. If we get that to 5 minutes, we save about 450 agent hours a month. That gets us to our goal of answering customer messages within one business day without hiring."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. Now the workflow: walk me through how an agent handles a card or statement secure message today, step by step. Which step would AI take on, who does it now, and where would the AI's output go next?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today our service agents write every one of these replies by hand. With AI, a draft reply is ready when the agent opens the message. The agent edits the draft and sends it, so nothing goes to a customer until an agent has approved it. Disputes and credit questions still go to specialists, as they do now."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, data and tools: what would the AI draw on to write these drafts (for example help articles, policy documents, past replies, account data), where does that live, who controls access, has anyone (such as legal, compliance or data protection) approved using it for this purpose, and has anyone checked that it is accurate and up to date?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Drafts use only two sources: our 240 policy-approved articles and masked message history. Compliance and privacy have both approved that use in writing. The articles were reviewed last quarter. Our knowledge manager owns them and reviews them every month. IT has confirmed the tool can read both sources. I'd have to check exactly where each source lives and who controls access."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now risk: what are the specific things that could go wrong with these drafts (for example wrong account or fee information, privacy, regulatory wording, tone, security), what control covers each one, and who checks that each control is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We see four risks: wrong information, compliance breaches, privacy, and agents trusting drafts too much. The controls: drafts can't state balances, rates or fees, account numbers are masked, and an agent approves every reply before it goes out. To check the controls are working, QA reviews 5% of replies every week, and compliance reviews the control list every quarter."
+    },
+    {
+      "speaker": "tool",
+      "text": "On people and ownership: who owns this use case and is accountable for draft quality and the pilot results, who approves what, who handles escalations when a draft is wrong or the tool is down, and how do agents' roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own this use case. Agents own every reply they send. Team leads handle escalations, and the QA analyst owns the weekly sample. If the drafting tool is down, agents write replies themselves, as they do today. If the one-day goal is at risk, team leads move more people onto the queue."
+    },
+    {
+      "speaker": "tool",
+      "text": "On success measures: besides handle time going from 8 to 5 minutes, what are today's numbers you'd hold steady (for example customer satisfaction, complaints or errors), and how will you judge whether a draft is good, for example a written definition of a good reply, a review sample with a pass mark, or a test set of past messages?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today we're at a customer satisfaction (CSAT) score of 4.5, and 1.2% of replies need correcting. The targets are CSAT of at least 4.5 and corrections at or below 1%. We'll score drafts every week against a five-point rubric that we tested on 100 past messages. QA scores 60 drafts a week, and 90% of them must score 4 or 5."
+    },
+    {
+      "speaker": "tool",
+      "text": "On change and adoption: why would agents want to use the drafts rather than keep writing replies by hand, and what training, champions, communication and feedback channel will help them adopt it and raise concerns?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The agents asked for help with repetitive card questions themselves. Four agents co-designed the drafts and run weekly office hours. Training covers when to reject a draft. Agents can flag a bad draft with one click. The same four agents review the flags every week and adjust the prompts."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, the rollout: who is in the pilot and on which messages, how long will it run, and what results at which checkpoints would make you widen it, fix and rerun it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The pilot runs for 8 weeks with 12 of our 80 agents, on card and statement questions only. We check results at weeks 4 and 8. We widen it if handle time is under 6 minutes and corrections are at or below 1%. We fix it if corrections are between 1% and 2%. We stop it if any draft states a balance or CSAT drops below 4.3."
+    }
+  ],
+  "challenges": [],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The agents asked for help with repetitive card questions themselves",
+        "rationale": "Agents asked for the help, four agents co-designed the drafts and run weekly office hours, training covers when to reject a draft, and a one-click flag feeds a weekly review that adjusts the prompts.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Compliance and privacy have both approved that use in writing",
+        "rationale": "Two named sources (240 policy-approved articles and masked message history), written approval from compliance and privacy, an owner who reviews articles monthly after last quarter's review, and IT confirmation of read access; only the exact location and access owner remain to confirm.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own this use case. Agents own every reply they send. Team leads handle escalations",
+        "rationale": "The leader owns the use case, agents own every reply, team leads handle escalations and staffing, the QA analyst owns the weekly sample, specialists keep disputes and credit, and there is a fallback when the tool is down; how agents' performance measures change is not stated.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "drafts can't state balances, rates or fees, account numbers are masked, and an agent approves every reply before it goes out",
+        "rationale": "Four named risks (wrong information, compliance breaches, privacy, over-trust) with specific controls (no balances, rates or fees in drafts, masked account numbers, only policy-approved articles, agent approval of every reply, training on when to reject, one-click flags) and named checks (QA 5% weekly sample, quarterly compliance review of the control list).",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "quote": "We stop it if any draft states a balance or CSAT drops below 4.3",
+        "rationale": "Narrow pilot (12 of 80 agents, card and statement questions, 8 weeks) with gates at weeks 4 and 8 and widen, fix and stop rules tied to the measures; the gates don't say what happens if handle time stays at 6 minutes or more, or use the 90% draft-quality pass mark.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "QA scores 60 drafts a week, and 90% of them must score 4 or 5",
+        "rationale": "Baselines and targets for handle time, CSAT (4.5) and corrections (1.2% to at most 1%), plus a five-point rubric tested on 100 past messages with 60 drafts scored weekly and a 90% pass mark.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "That gets us to our goal of answering customer messages within one business day without hiring",
+        "rationale": "Outcome is sized from volume and handle time (9,000 messages, 8 to 5 minutes, about 450 agent hours a month) and tied to the goal of answering within one business day without hiring.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The agent edits the draft and sends it, so nothing goes to a customer until an agent has approved it",
+        "rationale": "Names the step (first draft of card and statement replies), its volume of 9,000 a month, that agents write every reply by hand today, and that the draft goes to the agent to edit and send, with disputes and credit questions still going to specialists.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The agents asked for help with repetitive card questions themselves",
+        "rationale": "Agents asked for the help, four agents co-designed the drafts and run weekly office hours, training covers when to reject a draft, and a one-click flag feeds a weekly review that adjusts the prompts.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Compliance and privacy have both approved that use in writing",
+        "rationale": "Two named sources (240 policy-approved articles and masked message history), written approval from compliance and privacy, an owner who reviews articles monthly after last quarter's review, and IT confirmation of read access; only the exact location and access owner remain to confirm.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own this use case. Agents own every reply they send. Team leads handle escalations",
+        "rationale": "The leader owns the use case, agents own every reply, team leads handle escalations and staffing, the QA analyst owns the weekly sample, specialists keep disputes and credit, and there is a fallback when the tool is down; how agents' performance measures change is not stated.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "drafts can't state balances, rates or fees, account numbers are masked, and an agent approves every reply before it goes out",
+        "rationale": "Four named risks (wrong information, compliance breaches, privacy, over-trust) with specific controls (no balances, rates or fees in drafts, masked account numbers, only policy-approved articles, agent approval of every reply, training on when to reject, one-click flags) and named checks (QA 5% weekly sample, quarterly compliance review of the control list).",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "quote": "We stop it if any draft states a balance or CSAT drops below 4.3",
+        "rationale": "Narrow pilot (12 of 80 agents, card and statement questions, 8 weeks) with gates at weeks 4 and 8 and widen, fix and stop rules tied to the measures; the gates don't say what happens if handle time stays at 6 minutes or more, or use the 90% draft-quality pass mark.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "QA scores 60 drafts a week, and 90% of them must score 4 or 5",
+        "rationale": "Baselines and targets for handle time, CSAT (4.5) and corrections (1.2% to at most 1%), plus a five-point rubric tested on 100 past messages with 60 drafts scored weekly and a 90% pass mark.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "That gets us to our goal of answering customer messages within one business day without hiring",
+        "rationale": "Outcome is sized from volume and handle time (9,000 messages, 8 to 5 minutes, about 450 agent hours a month) and tied to the goal of answering within one business day without hiring.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The agent edits the draft and sends it, so nothing goes to a customer until an agent has approved it",
+        "rationale": "Names the step (first draft of card and statement replies), its volume of 9,000 a month, that agents write every reply by hand today, and that the draft goes to the agent to edit and send, with disputes and credit questions still going to specialists.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}
