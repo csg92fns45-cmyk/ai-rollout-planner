@@ -351,6 +351,14 @@
                 "type": "boolean",
                 "default": false,
                 "description": "True when the leader states this loosely, e.g. 'it will save time'."
+              },
+              "shared": {
+                "enum": [
+                  "volunteered",
+                  "if_asked"
+                ],
+                "default": "volunteered",
+                "description": "if_asked: the leader shares this only when a question targets it."
               }
             }
           },
@@ -376,6 +384,41 @@
             }
           },
           "maxItems": 20
+        },
+        "challenge_responses": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "How the leader reacts when the pressure test challenges a topic. Says nothing about what was planted.",
+          "items": {
+            "type": "object",
+            "required": [
+              "dimension",
+              "topic",
+              "response",
+              "statement"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "$ref": "#/$defs/dimension"
+              },
+              "topic": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "response": {
+                "enum": [
+                  "fix",
+                  "accept_risk",
+                  "cannot_fix_yet"
+                ]
+              },
+              "statement": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          }
         }
       }
     },

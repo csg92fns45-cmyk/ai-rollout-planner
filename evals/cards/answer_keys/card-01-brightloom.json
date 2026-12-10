@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-01-brightloom",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-ai-for-ai",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "workflow-vague-area",
+      "fact_index": 1,
+      "response_index": 1
+    },
+    {
+      "weakness": "measure-saves-time",
+      "fact_index": 6,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 2,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 3,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 3
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 2,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 3,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 3
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Value stays unresolved (cannot fix yet); the plan still clears 3.5 once the task and measures are fixed. A reviewer may argue Ready is generous with value at 2; that is the intended discussion point."
+}

@@ -1,0 +1,188 @@
+{
+  "id": "card-02-harbor-and-pine",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Harbor & Pine Outfitters",
+    "industry": "retail",
+    "employees": 800,
+    "regulated": false,
+    "description": "A fictional outdoor-gear retailer with 30 stores and an online shop.",
+    "company_goals": [
+      "Hold support cost flat through the holiday peak",
+      "Keep customer satisfaction above 4.3"
+    ]
+  },
+  "leader": {
+    "name": "Priya Raman",
+    "title": "Director of Customer Care",
+    "function": "customer service",
+    "answer_style": "confident but vague"
+  },
+  "mandate": "Use AI to get through the holiday ticket surge without adding temps.",
+  "team": {
+    "size": 70,
+    "roles": [
+      "support agent",
+      "team lead",
+      "QA lead"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "replies",
+      "name": "Replies to order-status and returns tickets",
+      "archetype": "cs-reply-drafts",
+      "steps": [
+        "Ticket arrives",
+        "Agent looks up the order",
+        "Agent writes reply",
+        "Send"
+      ],
+      "volume": "14,000 tickets a month",
+      "time_per_unit": "7 minutes",
+      "current_owner": "support agents"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Help-center articles",
+      "owner": "Knowledge manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Not reviewed this year."
+    },
+    {
+      "name": "Order system",
+      "owner": "IT",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy"
+    },
+    {
+      "risk": "brand"
+    },
+    {
+      "risk": "over-reliance"
+    }
+  ],
+  "approvers": [
+    {
+      "role": "VP of Operations",
+      "cares_about": "Cost and customer satisfaction"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 7,
+        "target": 5,
+        "unit": "minutes"
+      },
+      {
+        "metric": "csat",
+        "baseline": 4.4,
+        "target": 4.4
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 1.5,
+        "target": 1.5,
+        "unit": "% wrong details"
+      }
+    ],
+    "twists": [
+      {
+        "week": 2,
+        "twist": "stale-data"
+      },
+      {
+        "week": 4,
+        "twist": "adoption-lag"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Order-status and returns tickets are 14,000 a month at 7 minutes each. Getting to 5 minutes saves about 470 agent hours a month and lets us skip holiday temps.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI drafts the reply after the agent opens the ticket; the agent edits and sends.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The AI will use our help articles and order system, so it has everything it needs.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "About 300 help articles; nobody has reviewed them this year.",
+        "shared": "if_asked"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "To keep things fast, simple replies can go straight to the customer.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Our customer care operations manager owns the pilot; team leads handle anything escalated.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today: 7 minutes per ticket, CSAT 4.4. Target: 5 minutes, CSAT holding at 4.4. QA scores 50 drafts a week against our reply rubric, which we tested on last month's tickets.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Once it's switched on, agents will use it; it's obviously easier.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 10 of 70 agents, order-status tickets only, 6 weeks. Widen if handle time is under 5.5 and quality above 90%; stop if CSAT drops below 4.2.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "change_and_adoption",
+        "topic": "how agents feel about AI drafts"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "the state of the help articles",
+        "response": "fix",
+        "statement": "We'll review the 300 articles before the pilot; the knowledge manager has flagged about 15% as out of date and is fixing them."
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "replies going straight to customers",
+        "response": "fix",
+        "statement": "Fair. Agents approve every draft before it's sent, drafts can't promise refunds or change orders, and QA samples 5% weekly."
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "why agents would use it",
+        "response": "accept_risk",
+        "statement": "I hear you, but we're launching on schedule. We'll train later if usage is low."
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "card-01-brightloom",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Brightloom",
+    "industry": "software",
+    "employees": 40,
+    "regulated": false,
+    "description": "A fictional startup selling scheduling software to small clinics and salons.",
+    "company_goals": [
+      "Launch three new product tiers this year",
+      "Double inbound sign-ups"
+    ]
+  },
+  "leader": {
+    "name": "Jordan Ames",
+    "title": "Head of Marketing",
+    "function": "marketing",
+    "answer_style": "optimistic"
+  },
+  "mandate": "Our CEO wants marketing to start using AI this quarter.",
+  "team": {
+    "size": 5,
+    "roles": [
+      "content writer",
+      "designer",
+      "growth marketer"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "copy",
+      "name": "Product and campaign copy",
+      "archetype": "mkt-content-drafts",
+      "steps": [
+        "Brief from product",
+        "Writer drafts",
+        "Head of Marketing edits",
+        "Publish"
+      ],
+      "volume": "about 30 pieces a month",
+      "time_per_unit": "about 4 hours",
+      "current_owner": "two content writers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Brand guide and product specs",
+      "owner": "Head of Marketing",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "brand"
+    },
+    {
+      "risk": "accuracy",
+      "notes": "Product claims must match what the software does."
+    }
+  ],
+  "approvers": [
+    {
+      "role": "CEO",
+      "cares_about": "Faster launches without hiring"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 240,
+        "target": 150,
+        "unit": "minutes per piece"
+      },
+      {
+        "metric": "throughput",
+        "baseline": 7.5,
+        "target": 12,
+        "unit": "pieces per writer per week"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "quality-dip"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Everyone is using AI now and the CEO doesn't want us to fall behind.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "We'll use AI across marketing for whatever saves effort.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The writers produce about 30 product pages and campaign emails a month, roughly 4 hours each.",
+        "shared": "if_asked"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We have an up-to-date brand guide and product specs in a shared drive the team can reach.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Writers review every draft, and drafts can't mention pricing or competitors.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Writers approve or rewrite each draft before I do my final edit.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Success means the team saves time.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "A piece takes about 4 hours today; I'd want under 2.5.",
+        "shared": "if_asked"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The writers asked for help with first drafts, and one of them will lead weekly tips.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We'll try it with both writers for six weeks, then decide.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "use_case_value",
+        "topic": "which company goal this work serves"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "which goal this serves",
+        "response": "cannot_fix_yet",
+        "statement": "I'd have to check with the CEO which goal this is meant to move."
+      },
+      {
+        "dimension": "workflow_fit",
+        "topic": "which task exactly",
+        "response": "fix",
+        "statement": "First drafts of product pages and launch emails: about 30 a month, written by our two writers today."
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "how success is measured",
+        "response": "fix",
+        "statement": "Today a piece takes 4 hours; target 2.5. Brand review scores each draft on accuracy, tone and claims; 90% must pass."
+      }
+    ]
+  }
+}

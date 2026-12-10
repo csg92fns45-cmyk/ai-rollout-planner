@@ -1,0 +1,184 @@
+{
+  "id": "card-03-corvale-bank",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Corvale Bank",
+    "industry": "bank",
+    "employees": 3000,
+    "regulated": true,
+    "description": "A fictional regional bank with retail and small-business lending.",
+    "company_goals": [
+      "Cut loan decision time from 5 days to 3",
+      "No growth in operations headcount"
+    ]
+  },
+  "leader": {
+    "name": "Marcus Lindqvist",
+    "title": "SVP, Lending Operations",
+    "function": "operations",
+    "answer_style": "confident but vague"
+  },
+  "mandate": "Speed up loan processing with AI without adding risk.",
+  "team": {
+    "size": 45,
+    "roles": [
+      "loan processor",
+      "operations analyst",
+      "team lead"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "intake",
+      "name": "Keying fields from loan application documents",
+      "archetype": "ops-document-intake",
+      "steps": [
+        "Documents uploaded",
+        "Processor keys 60 fields",
+        "Second check on key fields",
+        "File to underwriting"
+      ],
+      "volume": "2,400 applications a month",
+      "time_per_unit": "25 minutes",
+      "current_owner": "loan processors"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Application documents (pay stubs, tax returns, bank statements)",
+      "owner": "Lending operations",
+      "access": "confirmed",
+      "permission": "unknown"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "privacy"
+    },
+    {
+      "risk": "compliance"
+    },
+    {
+      "risk": "accuracy"
+    },
+    {
+      "risk": "bias",
+      "notes": "No automated decisions on eligibility."
+    }
+  ],
+  "constraints": [
+    "No customer-facing output",
+    "Underwriting decisions stay with people"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Risk Officer",
+      "cares_about": "Data handling and model risk"
+    },
+    {
+      "role": "Head of Retail Lending",
+      "cares_about": "Decision time"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 25,
+        "target": 10,
+        "unit": "minutes"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 3,
+        "target": 2,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "edge-case-surge"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We already hold the documents, so using them is fine.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "A processor will check everything, so the risk is covered.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Operations and IT will own it together.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today 25 minutes and a 3% field error rate. Target 10 minutes and 2% or lower. We'll test field accuracy on 200 past applications first; 98% must match.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Two senior processors are helping design it, and everyone gets a half-day of training.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot in one region, mortgages only, 8 weeks. If it goes well we'll expand.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "whether operations or IT owns the tool"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "whether privacy has approved this use"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "permission to use customer documents",
+        "response": "fix",
+        "statement": "We'll get written sign-off from the privacy officer before the pilot starts."
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what the processor actually checks",
+        "response": "fix",
+        "statement": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month."
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who is accountable",
+        "response": "cannot_fix_yet",
+        "statement": "Honestly, operations and IT both want it. Leadership hasn't decided."
+      }
+    ]
+  }
+}

@@ -10,7 +10,8 @@
     "planted",
     "expected_scores",
     "expected_verdict",
-    "approved_by_alex"
+    "approved_by_alex",
+    "expected_after"
   ],
   "additionalProperties": false,
   "properties": {
@@ -32,7 +33,8 @@
         "type": "object",
         "required": [
           "weakness",
-          "fact_index"
+          "fact_index",
+          "response_index"
         ],
         "additionalProperties": false,
         "properties": {
@@ -43,12 +45,59 @@
           "fact_index": {
             "type": "integer",
             "minimum": 0,
-            "description": "Index of the leader_script fact that carries the tell."
+            "description": "Index of the leader_script fact that carries the tell.",
+            "maximum": 39
+          },
+          "response_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Index of the challenge_responses entry that answers this weakness.",
+            "maximum": 11
           }
         }
       }
     },
+    "expected_verdict": {
+      "enum": [
+        "Ready to approve",
+        "Needs work",
+        "Not ready"
+      ]
+    },
+    "approved_by_alex": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 600
+    },
     "expected_scores": {
+      "$ref": "#/$defs/scores"
+    },
+    "expected_after": {
+      "type": "object",
+      "description": "Expected scores and verdict after every challenge is answered.",
+      "required": [
+        "scores",
+        "verdict"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scores": {
+          "$ref": "#/$defs/scores"
+        },
+        "verdict": {
+          "enum": [
+            "Ready to approve",
+            "Needs work",
+            "Not ready"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "scores": {
       "type": "object",
       "description": "Expected score per dimension: 1-5, or null for not enough information.",
       "required": [
@@ -128,20 +177,6 @@
           "maximum": 5
         }
       }
-    },
-    "expected_verdict": {
-      "enum": [
-        "Ready to approve",
-        "Needs work",
-        "Not ready"
-      ]
-    },
-    "approved_by_alex": {
-      "type": "boolean"
-    },
-    "notes": {
-      "type": "string",
-      "maxLength": 600
     }
   }
 }

@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-04-kestrel-advisory",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-unsized",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "measure-no-quality-test",
+      "fact_index": 6,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-no-stop-rule",
+      "fact_index": 8,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 3,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 3,
+      "rollout_and_gates": 2
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Rollout stays without stop rules; the strong-results twist in week 6 tests whether the team skips the gate."
+}

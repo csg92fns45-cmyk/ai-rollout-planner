@@ -72,4 +72,4 @@ def test_dimension_lists_match_across_code_and_schemas():
     scenario = json.loads((root / "scenarios/library/scenario.schema.json").read_text())
     key = json.loads((root / "evals/cards/answer_key.schema.json").read_text())
     assert list(DIMENSIONS) == scenario["$defs"]["dimension"]["enum"]
-    assert list(DIMENSIONS) == key["properties"]["expected_scores"]["required"]
+    assert list(DIMENSIONS) == key["$defs"]["scores"]["required"]

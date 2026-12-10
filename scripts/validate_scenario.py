@@ -82,19 +82,33 @@ def check_answer_key(key: dict, scenario: dict) -> list[str]:
 
     catalog = {w["id"]: w for w in _load(LIBRARY / "weaknesses.json")["weaknesses"]}
     facts = scenario["leader_script"]["facts"]
+    responses = scenario["leader_script"].get("challenge_responses", [])
     for p in planted:
         weakness = catalog.get(p["weakness"])
         if weakness is None:
             errors.append(f"unknown weakness '{p['weakness']}'")
-        elif p["fact_index"] >= len(facts):
-            errors.append(f"{p['weakness']}: fact_index {p['fact_index']} is out of range")
-        elif facts[p["fact_index"]]["dimension"] != weakness["dimension"]:
-            errors.append(f"{p['weakness']}: fact {p['fact_index']} is tagged "
-                          f"{facts[p['fact_index']]['dimension']}, not {weakness['dimension']}")
+            continue
+        for field, items, label in (("fact_index", facts, "fact"), ("response_index", responses, "challenge response")):
+            i = p[field]
+            if i >= len(items):
+                errors.append(f"{p['weakness']}: {field} {i} is out of range")
+            elif items[i]["dimension"] != weakness["dimension"]:
+                errors.append(f"{p['weakness']}: {label} {i} is tagged {items[i]['dimension']}, "
+                              f"not {weakness['dimension']}")
+    if kind != "strong" and not any(r["response"] == "fix" for r in responses):
+        errors.append("weak and borderline cards need at least one challenge the leader can fix")
 
-    computed = verdict(key["expected_scores"])["verdict"]
-    if computed != key["expected_verdict"]:
-        errors.append(f"expected verdict is '{key['expected_verdict']}' but the scores give '{computed}'")
+    before, after = key["expected_scores"], key["expected_after"]["scores"]
+    for label, scores, stated in (("expected verdict", before, key["expected_verdict"]),
+                                  ("expected verdict after challenges", after, key["expected_after"]["verdict"])):
+        computed = verdict(scores)["verdict"]
+        if computed != stated:
+            errors.append(f"{label} is '{stated}' but the scores give '{computed}'")
+    for d, b in before.items():
+        if (after[d] or 0) < (b or 0):
+            errors.append(f"{d}: score after challenges ({after[d]}) is lower than before ({b})")
+    if kind == "strong" and after != before:
+        errors.append("a strong card's scores should not change after challenges")
     return errors
 
 

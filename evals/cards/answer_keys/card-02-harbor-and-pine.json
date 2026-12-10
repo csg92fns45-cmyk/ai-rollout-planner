@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-02-harbor-and-pine",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-assumed-clean",
+      "fact_index": 2,
+      "response_index": 0
+    },
+    {
+      "weakness": "risk-customer-facing-unguarded",
+      "fact_index": 4,
+      "response_index": 1
+    },
+    {
+      "weakness": "change-built-it",
+      "fact_index": 7,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 4,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 4,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 2,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "The leader accepts the adoption risk; the adoption-lag twist in week 4 is where that choice shows up in the pilot."
+}
