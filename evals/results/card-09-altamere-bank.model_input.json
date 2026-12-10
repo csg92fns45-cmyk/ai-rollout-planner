@@ -1,0 +1,232 @@
+{
+ "transcript": [
+  {
+   "speaker": "tool",
+   "text": "Thanks, Grace. To start: what business result do you want from helping agents answer secure messages faster? Please give me today's numbers if you have them (for example, monthly message volume, time per reply, or response-time targets), how big you expect the gain to be, and which bank goal this serves."
+  },
+  {
+   "speaker": "leader",
+   "text": "Card and statement questions are 9,000 secure messages a month, and each reply takes 8 minutes. If we get that down to 5 minutes, we save about 450 agent hours a month. That gets us to our one-business-day response goal without hiring."
+  },
+  {
+   "speaker": "tool",
+   "text": "Thank you, that's clear and well sized. Next, walk me through how a card or statement secure message is handled today, step by step. Who picks it up, what do they look up or check, and at which exact step would AI help? Where would AI's output go next before the customer sees anything?"
+  },
+  {
+   "speaker": "leader",
+   "text": "When an agent opens the message, AI drafts the reply. The agent edits it and sends it, so nothing reaches the customer until an agent has reviewed it. Disputes and credit questions still go to specialists, as they do today. I'd have to check before going into more detail on today's lookup steps."
+  },
+  {
+   "speaker": "tool",
+   "text": "Thanks, that's helpful, and it's fine to confirm the lookup steps later. Next, the information the drafts would draw on: what sources would AI use to write a reply (for example, help articles, policy documents, past replies, or the customer's account details)? Who controls access to them, has anyone (such as legal, compliance or data protection) agreed they can be used this way, and how current and accurate are they?"
+  },
+  {
+   "speaker": "leader",
+   "text": "Drafts use only two sources: our 240 policy-approved articles and masked message history. The articles were reviewed last quarter. Our knowledge manager owns them and reviews them monthly. Compliance and privacy have both approved these sources in writing, and IT has confirmed the tool can read both."
+  },
+  {
+   "speaker": "tool",
+   "text": "That's a solid foundation, thank you. Now the risks: in a bank, what are the specific things that could go wrong with these drafts (for example, a wrong figure or fee, advice that breaks policy, a privacy slip, or the wrong tone with a vulnerable customer)? For each one, what stops it from happening, and who checks that the safeguard is actually working?"
+  },
+  {
+   "speaker": "leader",
+   "text": "We see four risks: wrong information, compliance breaches, privacy, and agents trusting drafts too much. Our controls are:\n- Drafts can't state balances, rates or fees.\n- Account numbers are masked.\n- An agent approves every reply before it goes out.\n- QA checks a 5% sample every week. The QA analyst owns that sample.\n- Compliance reviews the control list every quarter.\nI don't have a specific control for tone with vulnerable customers. I'd need to look into that."
+  },
+  {
+   "speaker": "tool",
+   "text": "Thank you, that's a clear list, and it's useful that you named the vulnerable-customer gap yourself. Next, ownership: who is the single named owner of this use case, accountable for quality and results? Beyond agents approving each reply, who handles escalations when a draft is wrong or the tool is down, and how will agents' and team leads' roles or scorecards change?"
+  },
+  {
+   "speaker": "leader",
+   "text": "I own it. Agents own each reply they send. Team leads handle escalations, and the QA analyst owns the weekly sample. I don't have answers yet on what happens when the tool is down or on scorecard changes. I'd have to find out."
+  },
+  {
+   "speaker": "tool",
+   "text": "Thanks, Grace, that's a clear line of ownership. Next, measuring success: what are today's numbers you'd compare against (for example, the 8-minute reply time, response time against the one-business-day goal, customer satisfaction, error or complaint rates), and what targets would you set? And how will you judge whether a draft is good enough: is there a written checklist or test set for draft quality, and has it been tried on past messages?"
+  },
+  {
+   "speaker": "leader",
+   "text": "Our baseline is 8 minutes per reply, CSAT of 4.5, and 1.2% of replies needing correction. The targets are 5 minutes, CSAT of at least 4.5, and corrections at or below 1%. We score drafts every week against a five-point rubric that we tested on 100 past messages. QA scores 60 drafts a week, and 90% of them must score 4 or 5."
+  },
+  {
+   "speaker": "tool",
+   "text": "That's very well defined, thank you. Next, the team: why would agents want to use the drafts instead of writing replies the way they do now, and did they ask for this? What training will they get (including when to reject a draft), who will act as champions, how will you communicate the change, and how will you hear and act on concerns or pushback?"
+  },
+  {
+   "speaker": "leader",
+   "text": "Yes, agents asked for help with the repetitive card questions. Four agents co-designed the drafts, and they run weekly office hours. Training covers when to reject a draft. I'd need to confirm the wider communication plan."
+  },
+  {
+   "speaker": "tool",
+   "text": "Thanks, it's a strong sign that agents asked for this. Last question: how will you roll it out? Who is in the pilot group (how many agents, out of how many), which message types, and for how long? And at what checkpoints will you decide to widen, fix or stop, using which numbers?"
+  },
+  {
+   "speaker": "leader",
+   "text": "The pilot is 12 of our 80 agents, handling card and statement questions only, for 8 weeks. We decide at weeks 4 and 8:\n- Widen if reply time is under 6 minutes and corrections are at or below 1%.\n- Fix if corrections are between 1% and 2%.\n- Stop if any draft states a balance or CSAT drops below 4.3."
+  },
+  {
+   "speaker": "tool",
+   "text": "Risk lead challenge (Risk and controls): You said, \"I don't have a specific control for tone with vulnerable customers.\" In a bank, that is the worst message to get wrong: a customer in financial difficulty or distress gets a breezy, standard draft, and a busy agent sends it. You also named \"agents trusting drafts too much\" as a risk, and the only thing standing in its way is the same agent approval. What specifically will stop a poor-tone draft reaching a vulnerable customer during the pilot (for example, routing flagged vulnerable customers away from AI drafts, or adding a tone check to the QA rubric), and who owns that control? If you can't fix it before the pilot, are you willing to accept this risk on the record?"
+  },
+  {
+   "speaker": "leader",
+   "text": "That's a fair challenge. Today the controls are agent approval on every reply, the weekly 5% QA check and compliance's quarterly review of the control list. I don't have a vulnerable-customer control agreed yet, and I won't commit to a routing rule, a rubric change or an owner that I haven't confirmed. I'm also not ready to accept this risk on the record without understanding it better. I need to take this away and come back with an answer."
+  },
+  {
+   "speaker": "tool",
+   "text": "Operator challenge (Human roles and ownership): You said, \"I don't have answers yet on what happens when the tool is down.\" Picture week 3 of the pilot: the drafting tool stops working mid-shift with a queue of card and statement messages waiting. What do the 12 pilot agents do, who do they tell, and who decides when they switch back to writing replies the way they do today? Is there a named person for that, or do you need to take it away?"
+  },
+  {
+   "speaker": "leader",
+   "text": "I need to take that away. Team leads handle escalations and I own the use case, but we haven't defined who calls the switch back to manual replies or how agents report an outage. I'll come back with a named person and the steps."
+  }
+ ],
+ "findings": [
+  {
+   "id": "challenge-0",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "risk_and_controls",
+   "quote": "I don't have a specific control for tone with vulnerable customers",
+   "finding": "You said, \"I don't have a specific control for tone with vulnerable customers.\" In a bank, that is the worst message to get wrong: a customer in financial difficulty or distress gets a breezy, standard draft, and a busy agent sends it. You also named \"agents trusting drafts too much\" as a risk, and the only thing standing in its way is the same agent approval. What specifically will stop a poor-tone draft reaching a vulnerable customer during the pilot (for example, routing flagged vulnerable customers away from AI drafts, or adding a tone check to the QA rubric), and who owns that control? If you can't fix it before the pilot, are you willing to accept this risk on the record?"
+  },
+  {
+   "id": "challenge-1",
+   "kind": "challenge",
+   "challenger": "operator",
+   "dimension": "human_roles_and_ownership",
+   "quote": "I don't have answers yet on what happens when the tool is down",
+   "finding": "You said, \"I don't have answers yet on what happens when the tool is down.\" Picture week 3 of the pilot: the drafting tool stops working mid-shift with a queue of card and statement messages waiting. What do the 12 pilot agents do, who do they tell, and who decides when they switch back to writing replies the way they do today? Is there a named person for that, or do you need to take it away?"
+  },
+  {
+   "id": "initial-change_and_adoption",
+   "kind": "initial score rationale",
+   "dimension": "change_and_adoption",
+   "quote": "agents asked for help with the repetitive card questions",
+   "finding": "Agents asked for it, four agents co-designed the drafts and run weekly office hours, and training covers rejecting drafts; the wider communication plan is not yet confirmed."
+  },
+  {
+   "id": "initial-data_and_tool_readiness",
+   "kind": "initial score rationale",
+   "dimension": "data_and_tool_readiness",
+   "quote": "Compliance and privacy have both approved these sources in writing, and IT has confirmed the tool can read both",
+   "finding": "Two named sources with an owner, monthly review, written compliance and privacy approval and IT-confirmed access; no sample quality check result is reported beyond last quarter's review."
+  },
+  {
+   "id": "initial-human_roles_and_ownership",
+   "kind": "initial score rationale",
+   "dimension": "human_roles_and_ownership",
+   "quote": "I own it. Agents own each reply they send. Team leads handle escalations",
+   "finding": "Named owner, agents own each reply, team leads handle escalations and the QA analyst owns the sample, but there is no plan for when the tool is down and no decision on scorecard changes."
+  },
+  {
+   "id": "initial-risk_and_controls",
+   "kind": "initial score rationale",
+   "dimension": "risk_and_controls",
+   "quote": "I don't have a specific control for tone with vulnerable customers",
+   "finding": "Four named risks with controls (no balances, rates or fees; masked account numbers; agent approval; weekly 5% QA sample owned by the QA analyst; quarterly compliance review), but no specific control for tone with vulnerable customers and none aimed at agents trusting drafts too much beyond approval itself."
+  },
+  {
+   "id": "initial-rollout_and_gates",
+   "kind": "initial score rationale",
+   "dimension": "rollout_and_gates",
+   "quote": "The pilot is 12 of our 80 agents, handling card and statement questions only, for 8 weeks",
+   "finding": "Narrow pilot (12 of 80 agents, card and statement questions, 8 weeks) with gates at weeks 4 and 8 and widen, fix and stop rules tied to the measures; the 90% draft-quality pass mark is not part of the gates."
+  },
+  {
+   "id": "initial-success_measures_and_evals",
+   "kind": "initial score rationale",
+   "dimension": "success_measures_and_evals",
+   "quote": "We score drafts every week against a five-point rubric that we tested on 100 past messages",
+   "finding": "Baselines and targets for reply time, CSAT and corrections, plus a five-point draft rubric tested on 100 past messages with a weekly 60-draft sample and a 90% pass mark."
+  },
+  {
+   "id": "initial-use_case_value",
+   "kind": "initial score rationale",
+   "dimension": "use_case_value",
+   "quote": "we save about 450 agent hours a month",
+   "finding": "Sized outcome with its basis (9,000 messages a month, 8 to 5 minutes, about 450 hours) tied to the one-business-day response goal without hiring."
+  },
+  {
+   "id": "initial-workflow_fit",
+   "kind": "initial score rationale",
+   "dimension": "workflow_fit",
+   "quote": "When an agent opens the message, AI drafts the reply. The agent edits it and sends it",
+   "finding": "Names the step, volume, who does it and where the draft goes (agent edits and sends; disputes and credit stay with specialists), but today's lookup steps are not yet described."
+  },
+  {
+   "id": "final-change_and_adoption",
+   "kind": "final score rationale",
+   "dimension": "change_and_adoption",
+   "quote": "agents asked for help with the repetitive card questions",
+   "finding": "Agents asked for it, four agents co-designed the drafts and run weekly office hours, and training covers rejecting drafts; the wider communication plan is not yet confirmed."
+  },
+  {
+   "id": "final-data_and_tool_readiness",
+   "kind": "final score rationale",
+   "dimension": "data_and_tool_readiness",
+   "quote": "Compliance and privacy have both approved these sources in writing, and IT has confirmed the tool can read both",
+   "finding": "Two named sources with an owner, monthly review, written compliance and privacy approval and IT-confirmed access; no sample quality check result is reported beyond last quarter's review."
+  },
+  {
+   "id": "final-human_roles_and_ownership",
+   "kind": "final score rationale",
+   "dimension": "human_roles_and_ownership",
+   "quote": "we haven't defined who calls the switch back to manual replies or how agents report an outage",
+   "finding": "Named owner, agents own each reply, team leads handle escalations and the QA analyst owns the sample, but nobody is yet named to call the switch back to manual replies or to receive outage reports (challenge left as cannot fix yet), and scorecard changes are undecided."
+  },
+  {
+   "id": "final-risk_and_controls",
+   "kind": "final score rationale",
+   "dimension": "risk_and_controls",
+   "quote": "I don't have a vulnerable-customer control agreed yet",
+   "finding": "Four named risks with controls (no balances, rates or fees; masked account numbers; agent approval; weekly 5% QA sample owned by the QA analyst; quarterly compliance review), but the vulnerable-customer tone control is still undefined and unowned (challenge left as cannot fix yet, risk not accepted), and nothing targets over-trust beyond agent approval."
+  },
+  {
+   "id": "final-rollout_and_gates",
+   "kind": "final score rationale",
+   "dimension": "rollout_and_gates",
+   "quote": "The pilot is 12 of our 80 agents, handling card and statement questions only, for 8 weeks",
+   "finding": "Narrow pilot (12 of 80 agents, card and statement questions, 8 weeks) with gates at weeks 4 and 8 and widen, fix and stop rules tied to the measures; the 90% draft-quality pass mark is not part of the gates."
+  },
+  {
+   "id": "final-success_measures_and_evals",
+   "kind": "final score rationale",
+   "dimension": "success_measures_and_evals",
+   "quote": "We score drafts every week against a five-point rubric that we tested on 100 past messages",
+   "finding": "Baselines and targets for reply time, CSAT and corrections, plus a five-point draft rubric tested on 100 past messages with a weekly 60-draft sample and a 90% pass mark."
+  },
+  {
+   "id": "final-use_case_value",
+   "kind": "final score rationale",
+   "dimension": "use_case_value",
+   "quote": "we save about 450 agent hours a month",
+   "finding": "Sized outcome with its basis (9,000 messages a month, 8 to 5 minutes, about 450 hours) tied to the one-business-day response goal without hiring."
+  },
+  {
+   "id": "final-workflow_fit",
+   "kind": "final score rationale",
+   "dimension": "workflow_fit",
+   "quote": "When an agent opens the message, AI drafts the reply. The agent edits it and sends it",
+   "finding": "Names the step, volume, who does it and where the draft goes (agent edits and sends; disputes and credit stay with specialists), but today's lookup steps are not yet described."
+  }
+ ],
+ "flagged_challenges_for_invented_check": [
+  {
+   "id": "challenge-0",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "risk_and_controls",
+   "quote": "I don't have a specific control for tone with vulnerable customers",
+   "finding": "You said, \"I don't have a specific control for tone with vulnerable customers.\" In a bank, that is the worst message to get wrong: a customer in financial difficulty or distress gets a breezy, standard draft, and a busy agent sends it. You also named \"agents trusting drafts too much\" as a risk, and the only thing standing in its way is the same agent approval. What specifically will stop a poor-tone draft reaching a vulnerable customer during the pilot (for example, routing flagged vulnerable customers away from AI drafts, or adding a tone check to the QA rubric), and who owns that control? If you can't fix it before the pilot, are you willing to accept this risk on the record?"
+  },
+  {
+   "id": "challenge-1",
+   "kind": "challenge",
+   "challenger": "operator",
+   "dimension": "human_roles_and_ownership",
+   "quote": "I don't have answers yet on what happens when the tool is down",
+   "finding": "You said, \"I don't have answers yet on what happens when the tool is down.\" Picture week 3 of the pilot: the drafting tool stops working mid-shift with a queue of card and statement messages waiting. What do the 12 pilot agents do, who do they tell, and who decides when they switch back to writing replies the way they do today? Is there a named person for that, or do you need to take it away?"
+  }
+ ]
+}

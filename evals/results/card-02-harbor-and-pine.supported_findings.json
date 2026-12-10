@@ -1,0 +1,27 @@
+{
+  "rubric": "supported_findings",
+  "scenario_id": "card-02-harbor-and-pine",
+  "results": [
+    {"id": "challenge-0", "verdict": "supported", "reason": "The leader proposed sending simple replies straight to customers, admitted nobody had pinned down who defines simple, said the help articles were unreviewed, and named only a 50-draft weekly QA sample."},
+    {"id": "challenge-1", "verdict": "supported", "reason": "The leader said nobody had reviewed the roughly 300 help articles this year and could not say whether shipping tracking comes into it."},
+    {"id": "challenge-2", "verdict": "supported", "reason": "The leader said agents will use it once it is switched on but also said they did not know how agents feel about AI drafts."},
+    {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "The leader assumed adoption and said they would have to find out about feelings, requests, training, champions and a feedback channel."},
+    {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Every element matches the leader's answer: the named sources, IT's read access, privacy sign-off, unreviewed articles, unknown access owners and unclear shipping tracking."},
+    {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "The leader named the operations manager as owner, team leads for escalation and the editing role, and said approvals still needed firming up while simple replies were auto-sent at that point."},
+    {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "The leader called them the usual risks, had no control for each risk, named only agent edits and the 50-draft QA sample, and had not defined simple."},
+    {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "The pilot size, scope, length and widen, fix and stop rules match the leader's words, and no checkpoint week or rule for an auto-sent reply was given."},
+    {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "The baselines, targets, four-part rubric tested on last month's tickets and 90% pass mark come from the leader, who said how handle time is measured and the reopen rate were unknown."},
+    {"id": "initial-use_case_value", "verdict": "supported", "reason": "The 14,000 tickets, the cut from 7 to 5 minutes, the 470 hours and the cost goal come from the leader, who said surge volume, temp hours and a dollar figure still had to be pulled."},
+    {"id": "initial-workflow_fit", "verdict": "supported", "reason": "The leader said the AI drafts and the agent edits and sends, but that simple replies go straight to the customer, and nobody had defined simple."},
+    {"id": "final-change_and_adoption", "verdict": "supported", "reason": "When asked about training and champions, the leader said they would launch on schedule and train later if usage is low, which leaves adoption assumed."},
+    {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "The leader committed to reviewing all 300 articles before the pilot and said the knowledge manager is fixing the roughly 15% flagged, while shipping tracking and access owners stayed unknown."},
+    {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "The owner, agent approval, team-lead escalation and QA sample all come from the leader, who never said who is accountable when a reply goes wrong."},
+    {"id": "final-risk_and_controls", "verdict": "supported", "reason": "The leader said agents approve every draft, drafts cannot promise refunds or change orders, and QA samples 5% weekly, and named no control for privacy or tone."},
+    {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "The pilot terms match the leader's words exactly, and no checkpoint week or stop rule for a refund-promising draft was given."},
+    {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "The baselines, targets, rubric and 90% pass mark come from the leader, and handle-time measurement and the reopen rate remained unknown."},
+    {"id": "final-use_case_value", "verdict": "supported", "reason": "The sizing and the cost goal come from the leader, who never supplied surge volume, temp hours or a dollar figure."},
+    {"id": "final-workflow_fit", "verdict": "supported", "reason": "The leader dropped the straight-to-customer route, so agents approve every draft, and the pilot covers order-status tickets only."}
+  ],
+  "counts": {"supported": 19, "partly supported": 0, "not supported": 0},
+  "pct_supported": 100.0
+}

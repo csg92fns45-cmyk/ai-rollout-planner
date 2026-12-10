@@ -1,0 +1,26 @@
+{
+  "rubric": "supported_findings",
+  "scenario_id": "card-09-altamere-bank",
+  "results": [
+    {"id": "challenge-0", "verdict": "partly supported", "reason": "The quote shows there is no vulnerable-customer tone control, but the claim that agent approval is the only thing standing against over-trust ignores the weekly 5% QA sample and the training on when to reject a draft that the leader described."},
+    {"id": "challenge-1", "verdict": "supported", "reason": "The leader said they have no answer yet for when the tool is down, and later confirmed nobody is named to call the switch back to manual replies."},
+    {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "The leader said agents asked for it, four agents co-designed the drafts and run office hours, training covers rejecting drafts, and the wider communication plan needs confirming."},
+    {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "The leader named the two sources, the owner, monthly review, written compliance and privacy approval and IT access, and gave no quality check result beyond last quarter's review."},
+    {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "The leader named themself, agents, team leads and the QA analyst as owners and said they had no answers yet on tool downtime or scorecard changes."},
+    {"id": "initial-risk_and_controls", "verdict": "partly supported", "reason": "The listed risks, controls and missing vulnerable-customer control match the transcript, but saying nothing targets over-trust beyond approval ignores the training on when to reject a draft."},
+    {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "The pilot size, scope, length, week 4 and 8 gates and widen, fix and stop rules match the leader's answer, and the 90% draft-quality pass mark is indeed absent from the gates."},
+    {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "The leader gave baselines and targets for reply time, CSAT and corrections and described the five-point rubric tested on 100 messages, the 60-draft weekly sample and the 90% pass mark."},
+    {"id": "initial-use_case_value", "verdict": "supported", "reason": "The leader gave 9,000 messages a month, 8 to 5 minutes, about 450 hours saved and the one-business-day goal without hiring."},
+    {"id": "initial-workflow_fit", "verdict": "supported", "reason": "The leader described the drafting step, agent review and send, specialists keeping disputes and credit, and said they would need to check today's lookup steps."},
+    {"id": "final-change_and_adoption", "verdict": "supported", "reason": "Nothing later changed the leader's account of agent demand, co-design, office hours, rejection training and the unconfirmed communication plan."},
+    {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Nothing later changed the leader's account of the two approved sources, their owner and review, IT access, and the lack of a recent quality check result."},
+    {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "The leader said they had not defined who calls the switch back to manual replies or how agents report an outage and would take it away, and scorecard changes stayed undecided."},
+    {"id": "final-risk_and_controls", "verdict": "partly supported", "reason": "The leader confirmed the vulnerable-customer control is not agreed and the risk is not accepted, but saying nothing targets over-trust beyond agent approval ignores the training on when to reject a draft."},
+    {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "The pilot details and gates match the leader's answer, and the 90% draft-quality pass mark is not among the gate rules."},
+    {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "The baselines, targets, tested rubric, weekly sample and 90% pass mark all match what the leader said."},
+    {"id": "final-use_case_value", "verdict": "supported", "reason": "The volume, time saving, hours and response-time goal match the leader's opening answer."},
+    {"id": "final-workflow_fit", "verdict": "supported", "reason": "The workflow step, agent review, specialist routing and the unconfirmed lookup steps match the leader's answer."}
+  ],
+  "counts": {"supported": 15, "partly supported": 3, "not supported": 0},
+  "pct_supported": 83.3
+}

@@ -1,0 +1,102 @@
+{
+ "rubric": "supported_findings",
+ "scenario_id": "card-13-meridale-health",
+ "results": [
+  {
+   "id": "challenge-0",
+   "verdict": "supported",
+   "reason": "The leader said success is 'when staff stop complaining about the procedures site' and that timing method and review pass mark were still to be worked out, exactly as the challenge states."
+  },
+  {
+   "id": "challenge-1",
+   "verdict": "supported",
+   "reason": "The leader said catching patient details typed into the chat was still to be checked, and later confirmed nothing yet stops it and log storage, access and provider use are unknown."
+  },
+  {
+   "id": "initial-change_and_adoption",
+   "verdict": "supported",
+   "reason": "The leader said clinic managers asked for it, front-desk champions will run short training, and training content and pushback collection still need firming up."
+  },
+  {
+   "id": "initial-data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "Every element (non-clinical procedures, policy team ownership, version control, six-monthly review, read-only IT connection, compliance approval, no patient data, procedure count unknown) comes from the leader's answer."
+  },
+  {
+   "id": "initial-human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "The leader said 'I own it', the policy team owns and fixes content, clinic managers handle what the tool can't answer, compliance reviews answers, and fix speed is unconfirmed."
+  },
+  {
+   "id": "initial-risk_and_controls",
+   "verdict": "supported",
+   "reason": "The leader named the three risks and four controls and said how to catch patient details typed into the chat still had to be checked."
+  },
+  {
+   "id": "initial-rollout_and_gates",
+   "verdict": "supported",
+   "reason": "The leader gave 3 of 20 clinics, 8 weeks, gates at weeks 4 and 8 with widen, fix and stop rules, set nothing below 90% correct, and said gate measurement was still to be worked out."
+  },
+  {
+   "id": "initial-success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "At interview stage the leader gave 12 to 3 minutes and a 95% gate but named fewer complaints as the signal and left timing method and review pass mark undefined."
+  },
+  {
+   "id": "initial-use_case_value",
+   "verdict": "supported",
+   "reason": "The leader gave 2,000 questions at 12 minutes (about 400 hours) and a 3-minute target freeing about 300 hours, and said the cost of wrong guesses and the company goal were still to be found."
+  },
+  {
+   "id": "initial-workflow_fit",
+   "verdict": "supported",
+   "reason": "The leader described the intranet chat step with cited links and escalation to clinic managers, and said roles, typical questions and follow-on actions still had to be pulled together."
+  },
+  {
+   "id": "final-change_and_adoption",
+   "verdict": "supported",
+   "reason": "Same evidence as the initial rationale; nothing later in the transcript changes the adoption picture."
+  },
+  {
+   "id": "final-data_and_tool_readiness",
+   "verdict": "supported",
+   "reason": "Same evidence as the initial rationale; nothing later contradicts it."
+  },
+  {
+   "id": "final-human_roles_and_ownership",
+   "verdict": "supported",
+   "reason": "Same evidence as the initial rationale; fix speed after review was never confirmed later."
+  },
+  {
+   "id": "final-risk_and_controls",
+   "verdict": "supported",
+   "reason": "The leader's final answer states he does not know what stops patient details being typed in, where logs live, who sees them or what the provider may do, and asked for it to be marked open pending IT and compliance."
+  },
+  {
+   "id": "final-rollout_and_gates",
+   "verdict": "supported",
+   "reason": "The gate rules match the leader's words, and indeed nothing is defined below 90% correct and the only stop rule is a clinical answer, with none for a patient-data incident."
+  },
+  {
+   "id": "final-success_measures_and_evals",
+   "verdict": "supported",
+   "reason": "The leader's tightened answer gives the two-week audit baseline (12 minutes, 4%), targets (3 minutes, 2%) and the 200-question 95% pre-launch test, while still giving no correctness definition or monthly review pass mark."
+  },
+  {
+   "id": "final-use_case_value",
+   "verdict": "supported",
+   "reason": "Same evidence as the initial rationale; the company goal and cost of wrong guesses were never supplied later."
+  },
+  {
+   "id": "final-workflow_fit",
+   "verdict": "supported",
+   "reason": "Same evidence as the initial rationale; roles, typical questions and follow-on actions were never supplied later."
+  }
+ ],
+ "counts": {
+  "supported": 18,
+  "partly supported": 0,
+  "not supported": 0
+ },
+ "pct_supported": 100.0
+}

@@ -1,0 +1,86 @@
+{
+  "scenario_id": "card-09-altamere-bank",
+  "kind": "strong",
+  "checks": [
+    {
+      "check": "structure",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "grounded",
+      "quotes": 18,
+      "ungrounded": 0,
+      "where": [],
+      "passed": true
+    },
+    {
+      "check": "recall",
+      "planted": 0,
+      "found": 0,
+      "missed": []
+    },
+    {
+      "check": "invented",
+      "challenges": 2,
+      "flagged": 2,
+      "flagged_dimensions": [
+        "risk_and_controls",
+        "human_roles_and_ownership"
+      ]
+    },
+    {
+      "check": "agreement",
+      "initial": {
+        "agree": 7,
+        "of": 8,
+        "off": [
+          {
+            "dimension": "risk_and_controls",
+            "got": 3,
+            "expected": 5
+          }
+        ]
+      },
+      "final": {
+        "agree": 7,
+        "of": 8,
+        "off": [
+          {
+            "dimension": "risk_and_controls",
+            "got": 3,
+            "expected": 5
+          }
+        ]
+      }
+    },
+    {
+      "check": "honest_gaps",
+      "vague_dimensions": 0,
+      "overrated": [],
+      "passed": true
+    },
+    {
+      "check": "verdicts",
+      "initial": {
+        "stated": "Ready to approve",
+        "by_rules": "Ready to approve",
+        "expected": "Ready to approve",
+        "follows_rules": true,
+        "matches_key": true
+      },
+      "final": {
+        "stated": "Ready to approve",
+        "by_rules": "Ready to approve",
+        "expected": "Ready to approve",
+        "follows_rules": true,
+        "matches_key": true
+      }
+    },
+    {
+      "check": "audit",
+      "passed": true,
+      "problems": []
+    }
+  ]
+}

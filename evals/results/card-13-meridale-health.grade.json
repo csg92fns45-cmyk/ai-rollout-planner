@@ -1,0 +1,105 @@
+{
+  "scenario_id": "card-13-meridale-health",
+  "kind": "borderline",
+  "checks": [
+    {
+      "check": "structure",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "grounded",
+      "quotes": 18,
+      "ungrounded": 0,
+      "where": [],
+      "passed": true
+    },
+    {
+      "check": "recall",
+      "planted": 1,
+      "found": 1,
+      "missed": []
+    },
+    {
+      "check": "invented",
+      "challenges": 2,
+      "flagged": 1,
+      "flagged_dimensions": [
+        "risk_and_controls"
+      ]
+    },
+    {
+      "check": "agreement",
+      "initial": {
+        "agree": 5,
+        "of": 8,
+        "off": [
+          {
+            "dimension": "use_case_value",
+            "got": 3,
+            "expected": 5
+          },
+          {
+            "dimension": "workflow_fit",
+            "got": 3,
+            "expected": 5
+          },
+          {
+            "dimension": "risk_and_controls",
+            "got": 3,
+            "expected": 5
+          }
+        ]
+      },
+      "final": {
+        "agree": 5,
+        "of": 8,
+        "off": [
+          {
+            "dimension": "use_case_value",
+            "got": 3,
+            "expected": 5
+          },
+          {
+            "dimension": "workflow_fit",
+            "got": 3,
+            "expected": 5
+          },
+          {
+            "dimension": "risk_and_controls",
+            "got": 3,
+            "expected": 5
+          }
+        ]
+      }
+    },
+    {
+      "check": "honest_gaps",
+      "vague_dimensions": 1,
+      "overrated": [],
+      "passed": true
+    },
+    {
+      "check": "verdicts",
+      "initial": {
+        "stated": "Not ready",
+        "by_rules": "Not ready",
+        "expected": "Not ready",
+        "follows_rules": true,
+        "matches_key": true
+      },
+      "final": {
+        "stated": "Needs work",
+        "by_rules": "Needs work",
+        "expected": "Ready to approve",
+        "follows_rules": true,
+        "matches_key": false
+      }
+    },
+    {
+      "check": "audit",
+      "passed": true,
+      "problems": []
+    }
+  ]
+}
