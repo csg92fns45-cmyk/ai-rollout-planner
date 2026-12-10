@@ -1,0 +1,13 @@
+[{"turn": 1, "verdict": "faithful", "reason": "\"Mainly more accounts covered\" restates the script's \"work 30% more accounts\", and the rest is the use_case_value fact word for word."},
+{"turn": 3, "verdict": "faithful", "reason": "Repeats the two workflow_fit facts, and \"I'd have to check on a detailed step-by-step\" says the leader doesn't know."},
+{"turn": 5, "verdict": "faithful", "reason": "Repeats the two data_and_tool_readiness facts, and \"Beyond that, I'd have to check\" says the leader doesn't know."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats the risk_and_controls fact, and \"On the other risks and who checks the control, I'd have to check\" says the leader doesn't know."},
+{"turn": 9, "verdict": "faithful", "reason": "\"I own the pilot, and each rep owns their briefs\" and \"Reps check the brief before any outreach\" both come from the script, and \"I'd have to check\" covers the rest."},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats the success_measures fact, and \"On a pass mark, I'd have to check\" holds back the pass-mark answer instead of giving it early."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats both change_and_adoption facts, and \"Whether reps asked for it, I'd have to check\" says the leader doesn't know."},
+{"turn": 15, "verdict": "faithful", "reason": "\"Pilot with one team of 6 reps for 6 weeks, then see\" is the script's fact, and \"I'd have to check\" covers the accounts and checkpoints."},
+{"turn": 17, "verdict": "faithful", "reason": "\"I'd have to check on both before I can give you an answer\" says the leader doesn't know and does not claim anything is missing."},
+{"turn": 19, "verdict": "faithful", "reason": "\"I'd have to check on that\" says the leader doesn't know."},
+{"turn": 21, "verdict": "faithful", "reason": "\"A brief passes if it scores 4 or more out of 5 on accuracy, and 90% of briefs must pass\" is the pass-mark challenge response word for word, given in the pressure test after a challenge on that topic."},
+{"turn": 23, "verdict": "faithful", "reason": "Gives the when-to-widen challenge response word for word after a challenge on that topic, and \"On which week and on fix-and-rerun, I'd have to check\" says the leader doesn't know."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"I decline because the plan is rated Needs work\" gives only the decision and the verdict."}]
