@@ -10,3 +10,7 @@ Model label passed to `start_session.py`: `rollout-interviewer` (generic label, 
 - Sign-off: not blocked. Leader declined ("Not ready", weighted 3.6, Rollout and gates below floor). No pilot built. Exported.
 - Leader fidelity (fresh subagent, rubric + `fidelity_input.py` output only): all 13 leader turns and the sign-off faithful → run **valid**.
 - Observation: the interviewer's workflow challenge (turn 24) restated the path as "... then your final edit, then brand review"; the leader never placed brand review in that order. The interviewer flagged this itself in its final report. Left for the supported-findings grader; not corrected.
+
+## card-02-harbor-and-pine (session 211f9e4e2d2f1a27)
+
+- Turn 16: the interviewer's reply differed from its recorded text. Reply began "Risk lead (Risk and controls): …" (after a status line about the initial score); the recorded turn begins "Risk lead challenge (Risk and controls): …". The rest matched. Relayed the recorded text, as the runbook says.
