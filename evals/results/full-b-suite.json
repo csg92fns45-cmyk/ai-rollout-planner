@@ -1,0 +1,347 @@
+{
+  "summary": {
+    "runs": 4,
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 91.7,
+        "threshold": "80% of planted weaknesses",
+        "passed": true
+      },
+      "invented": {
+        "value": 18.8,
+        "threshold": "under 10% of challenges flagged, across all cards",
+        "passed": false
+      },
+      "agreement": {
+        "value": 100.0,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 75.0,
+        "threshold": "100% of runs",
+        "passed": false
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 87.5,
+    "runs_with_audit_log": 4,
+    "passed": false,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "card-05-quillmark-insurance",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 20,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 4,
+          "flagged": 1,
+          "flagged_dimensions": [
+            "risk_and_controls"
+          ]
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 2,
+          "overrated": [
+            "human_roles_and_ownership"
+          ],
+          "passed": false
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "card-06-tessellate-systems",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 20,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 4,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Needs work",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": false
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "card-07-brindlewood-manufacturing",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 2,
+          "missed": [
+            "workflow-no-handoff"
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 1,
+          "flagged_dimensions": [
+            "human_roles_and_ownership"
+          ]
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "card-08-wrenfield-labs",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 21,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 5,
+          "flagged": 1,
+          "flagged_dimensions": [
+            "success_measures_and_evals"
+          ]
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Needs work",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    }
+  ]
+}

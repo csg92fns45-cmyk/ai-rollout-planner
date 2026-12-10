@@ -75,3 +75,10 @@ the interviewer got only the session id, its token and the brief from start_sess
 - After signing off, the leader's own reply said two of its answers went beyond the script:
   turn 7 "until it passes the pilot" (script: "until it passes") and the "so" joining two facts in
   turn 13. Recorded here for the fidelity check; nothing was changed.
+- Pilot built from the leader's words: 6 weeks, weekly briefing, leader and analyst only;
+  cycle-time 6->2 hours, output-quality null->100 (measured in week 1); widen / fix / stop rules
+  recorded; the executive usefulness rating was left out (no scale or pass mark). Exported;
+  audit head 931410d3….
+- Leader fidelity (fresh subagent): 13/13 leader turns and the sign-off faithful, including the two
+  phrases the leader flagged itself (turn 7 "the pilot" only names what "it" refers to; turn 13
+  "so" is a connecting word). **Run is valid.**
