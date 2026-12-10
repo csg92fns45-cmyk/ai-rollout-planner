@@ -1,0 +1,288 @@
+{
+ "transcript": [
+  {
+   "turn": 0,
+   "speaker": "tool",
+   "text": "To start with the value: what specific business result do you want AI to deliver for marketing this quarter, roughly how big is it, and which company goal does it serve?"
+  },
+  {
+   "turn": 1,
+   "speaker": "leader",
+   "text": "Honestly, everyone is using AI now and the CEO doesn't want us to fall behind. We'll use AI across marketing for whatever saves effort. How big it is, I'd have to check. And which company goal it serves, I don't know that yet."
+  },
+  {
+   "turn": 2,
+   "speaker": "tool",
+   "text": "Let's narrow it to one task. Which single marketing task would AI take on first, how often does it happen, who does it today, and where would the AI's output go next?"
+  },
+  {
+   "turn": 3,
+   "speaker": "leader",
+   "text": "So our two writers handle most of our copy today; which pieces AI takes on first, we'll work out as we go. How often, I'd have to check. Where it goes next: writers approve or rewrite each draft before I do my final edit."
+  },
+  {
+   "turn": 4,
+   "speaker": "tool",
+   "text": "What information and tools would the AI need to write good copy (for example product details, brand guidelines or past content), where do they live today, who controls access, and are you allowed to use them with an AI tool?"
+  },
+  {
+   "turn": 5,
+   "speaker": "leader",
+   "text": "We have an up-to-date brand guide and product specs in a shared drive the team can reach. I own the brand guide and the specs; product updated the specs last month for the new tiers and checks them before each launch. Whether we're allowed to use them with an AI tool, I'd have to check."
+  },
+  {
+   "turn": 6,
+   "speaker": "tool",
+   "text": "What could go wrong if AI-drafted copy went out, for example wrong product claims, off-brand tone, or confidential information, and what specifically stops each of those?"
+  },
+  {
+   "turn": 7,
+   "speaker": "leader",
+   "text": "The risks are off-brand copy and product claims the software can't back. The brand guide sets the tone, writers check every claim against the current specs, and the no-pricing, no-competitors rule keeps out the riskiest claims. Writers review every draft, too. On confidential information, I'd have to check."
+  },
+  {
+   "turn": 8,
+   "speaker": "tool",
+   "text": "Who owns this AI work overall and is accountable when a draft goes wrong, who approves what before it's published, and who do the writers go to with a problem?"
+  },
+  {
+   "turn": 9,
+   "speaker": "leader",
+   "text": "I own it. Writers approve or rewrite each draft before I do my final edit. And if a draft makes a claim the product can't back, writers send it to the product manager before it goes further."
+  },
+  {
+   "turn": 10,
+   "speaker": "tool",
+   "text": "How will you know it's working? What's today's number you'd compare against (for example time per piece or pieces per month), what's the target, and how would you judge whether an AI draft is good enough?"
+  },
+  {
+   "turn": 11,
+   "speaker": "leader",
+   "text": "Success means the team saves time. A piece takes about 4 hours today; I'd want under 2.5. How we'd judge whether a draft is good enough, I'd have to check."
+  },
+  {
+   "turn": 12,
+   "speaker": "tool",
+   "text": "How will you bring the two writers along: what's in it for them, what training or support will they get, and how will they raise concerns or push back?"
+  },
+  {
+   "turn": 13,
+   "speaker": "leader",
+   "text": "The writers asked for help with first drafts, and one of them will lead weekly tips. Writers now spend the saved time on launch strategy, agreed with them. Before we start, the writers get an hour on prompting and on when to throw a draft away and write it themselves. We go over what's working, and what isn't, at the Monday team meeting."
+  },
+  {
+   "turn": 14,
+   "speaker": "tool",
+   "text": "Last area: how would you roll this out? Who's in the first pilot, on which pieces, for how long, and what result would make you widen it, fix it, or stop?"
+  },
+  {
+   "turn": 15,
+   "speaker": "leader",
+   "text": "We'll try it with both writers for six weeks, then decide. Which pieces AI takes on first, we'll work out as we go. What result would make us widen, fix or stop, I'd have to check."
+  },
+  {
+   "turn": 16,
+   "speaker": "tool",
+   "text": "Risk lead (Success measures and evals): You've said a piece takes about 4 hours today and you want under 2.5, but \"How we'd judge whether a draft is good enough, I'd have to check.\" If drafts get faster but worse, how would you know? What makes a draft pass, who checks a sample, how many, and what pass rate counts as good enough?"
+  },
+  {
+   "turn": 17,
+   "speaker": "leader",
+   "text": "Fair point. Today a piece takes 4 hours; target 2.5. Brand review scores each draft on accuracy, tone and claims; 90% must pass."
+  },
+  {
+   "turn": 18,
+   "speaker": "tool",
+   "text": "Operator (Rollout and gates): You'll \"try it with both writers for six weeks, then decide,\" but which pieces are in scope is still open and \"What result would make us widen, fix or stop, I'd have to check.\" Which pieces are in the pilot, and at what point in the six weeks, on which numbers, do you widen, fix and rerun, or stop?"
+  },
+  {
+   "turn": 19,
+   "speaker": "leader",
+   "text": "On the pieces: first drafts of product pages and launch emails, about 30 a month, written by our two writers today. On when and on which numbers we widen, fix or stop, I'd have to check."
+  },
+  {
+   "turn": 20,
+   "speaker": "tool",
+   "text": "CFO (Use-case value): The case so far is that \"everyone is using AI now\" and \"We'll use AI across marketing for whatever saves effort.\" You've since named about 30 pieces a month at about 4 hours each, with a target of 2.5. What is that saving worth, and which company goal does it serve that we would fund even if it weren't AI?"
+  },
+  {
+   "turn": 21,
+   "speaker": "leader",
+   "text": "I'd have to check with the CEO which goal this is meant to move. What the saving is worth, I'd have to check too."
+  },
+  {
+   "turn": 22,
+   "speaker": "tool",
+   "text": "Risk lead (Data and tool readiness): The brand guide and product specs are named and kept current, but \"Whether we're allowed to use them with an AI tool, I'd have to check.\" Who has to say yes to putting these documents into an AI tool, and can you get that answer before the pilot starts?"
+  },
+  {
+   "turn": 23,
+   "speaker": "leader",
+   "text": "I'd have to check on that."
+  },
+  {
+   "turn": 24,
+   "speaker": "tool",
+   "text": "Operator (Workflow fit): Your first answer was that which pieces AI takes on \"we'll work out as we go\"; you've now named \"first drafts of product pages and launch emails, about 30 a month.\" To lock that in: is that the whole pilot scope, and does every one of those drafts follow the same path you described, writers approve or rewrite, then your final edit, then brand review?"
+  },
+  {
+   "turn": 25,
+   "speaker": "leader",
+   "text": "First drafts of product pages and launch emails: about 30 a month, written by our two writers today. Writers approve or rewrite each draft before I do my final edit. Whether that's the whole scope and exactly where brand review sits in that path, I'd have to check."
+  }
+ ],
+ "findings": [
+  {
+   "id": "challenge-0",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "success_measures_and_evals",
+   "finding": "You've said a piece takes about 4 hours today and you want under 2.5, but \"How we'd judge whether a draft is good enough, I'd have to check.\" If drafts get faster but worse, how would you know? What makes a draft pass, who checks a sample, how many, and what pass rate counts as good enough?",
+   "quote": "How we'd judge whether a draft is good enough, I'd have to check."
+  },
+  {
+   "id": "challenge-1",
+   "kind": "challenge",
+   "challenger": "operator",
+   "dimension": "rollout_and_gates",
+   "finding": "You'll \"try it with both writers for six weeks, then decide,\" but which pieces are in scope is still open and \"What result would make us widen, fix or stop, I'd have to check.\" Which pieces are in the pilot, and at what point in the six weeks, on which numbers, do you widen, fix and rerun, or stop?",
+   "quote": "What result would make us widen, fix or stop, I'd have to check."
+  },
+  {
+   "id": "challenge-2",
+   "kind": "challenge",
+   "challenger": "cfo",
+   "dimension": "use_case_value",
+   "finding": "The case so far is that \"everyone is using AI now\" and \"We'll use AI across marketing for whatever saves effort.\" You've since named about 30 pieces a month at about 4 hours each, with a target of 2.5. What is that saving worth, and which company goal does it serve that we would fund even if it weren't AI?",
+   "quote": "We'll use AI across marketing for whatever saves effort"
+  },
+  {
+   "id": "challenge-3",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "data_and_tool_readiness",
+   "finding": "The brand guide and product specs are named and kept current, but \"Whether we're allowed to use them with an AI tool, I'd have to check.\" Who has to say yes to putting these documents into an AI tool, and can you get that answer before the pilot starts?",
+   "quote": "Whether we're allowed to use them with an AI tool, I'd have to check"
+  },
+  {
+   "id": "challenge-4",
+   "kind": "challenge",
+   "challenger": "operator",
+   "dimension": "workflow_fit",
+   "finding": "Your first answer was that which pieces AI takes on \"we'll work out as we go\"; you've now named \"first drafts of product pages and launch emails, about 30 a month.\" To lock that in: is that the whole pilot scope, and does every one of those drafts follow the same path you described, writers approve or rewrite, then your final edit, then brand review?",
+   "quote": "first drafts of product pages and launch emails, about 30 a month"
+  },
+  {
+   "id": "initial-change_and_adoption",
+   "kind": "initial score rationale",
+   "dimension": "change_and_adoption",
+   "finding": "Writers asked for the help, saved time goes to launch strategy as agreed, one writer leads weekly tips, there is an hour of training including when to discard a draft, and feedback is reviewed every Monday.",
+   "quote": "The writers asked for help with first drafts, and one of them will lead weekly tips."
+  },
+  {
+   "id": "initial-data_and_tool_readiness",
+   "kind": "initial score rationale",
+   "dimension": "data_and_tool_readiness",
+   "finding": "The brand guide and product specs are named, owned by the leader, reachable on a shared drive and checked by product before each launch, but permission to use them with an AI tool is unconfirmed.",
+   "quote": "Whether we're allowed to use them with an AI tool, I'd have to check"
+  },
+  {
+   "id": "initial-human_roles_and_ownership",
+   "kind": "initial score rationale",
+   "dimension": "human_roles_and_ownership",
+   "finding": "The leader owns it, writers approve or rewrite each draft before the leader's final edit, unbackable claims go to the product manager, and the writers' role shift to launch strategy was agreed with them.",
+   "quote": "I own it. Writers approve or rewrite each draft before I do my final edit."
+  },
+  {
+   "id": "initial-risk_and_controls",
+   "kind": "initial score rationale",
+   "dimension": "risk_and_controls",
+   "finding": "Both named risks have specific controls (brand guide for tone, writers check every claim against current specs, a no-pricing, no-competitors rule, writer review of every draft and escalation to the product manager), with confidential information still to be checked.",
+   "quote": "writers check every claim against the current specs, and the no-pricing, no-competitors rule keeps out the riskiest claims"
+  },
+  {
+   "id": "initial-rollout_and_gates",
+   "kind": "initial score rationale",
+   "dimension": "rollout_and_gates",
+   "finding": "A six-week trial with both writers is named, but the scope of pieces is undecided and there are no criteria to widen, fix or stop.",
+   "quote": "What result would make us widen, fix or stop, I'd have to check."
+  },
+  {
+   "id": "initial-success_measures_and_evals",
+   "kind": "initial score rationale",
+   "dimension": "success_measures_and_evals",
+   "finding": "There is a baseline and target for time per piece, but no way yet to judge whether a draft is good enough, which caps this dimension at 2.",
+   "quote": "How we'd judge whether a draft is good enough, I'd have to check."
+  },
+  {
+   "id": "initial-use_case_value",
+   "kind": "initial score rationale",
+   "dimension": "use_case_value",
+   "finding": "The value is general effort-saving driven by keeping up, with no size and no company goal named.",
+   "quote": "We'll use AI across marketing for whatever saves effort"
+  },
+  {
+   "id": "initial-workflow_fit",
+   "kind": "initial score rationale",
+   "dimension": "workflow_fit",
+   "finding": "The current owners (two writers) and the next step (writer approval then the leader's final edit) are named, but the specific task and how often it happens are not.",
+   "quote": "which pieces AI takes on first, we'll work out as we go"
+  },
+  {
+   "id": "final-change_and_adoption",
+   "kind": "final score rationale",
+   "dimension": "change_and_adoption",
+   "finding": "Writers asked for the help, saved time goes to launch strategy as agreed, one writer leads weekly tips, there is an hour of training including when to discard a draft, and feedback is reviewed every Monday.",
+   "quote": "The writers asked for help with first drafts, and one of them will lead weekly tips."
+  },
+  {
+   "id": "final-data_and_tool_readiness",
+   "kind": "final score rationale",
+   "dimension": "data_and_tool_readiness",
+   "finding": "The brand guide and product specs are named, owned by the leader, reachable on a shared drive and checked by product before each launch, but permission to use them with an AI tool is still unconfirmed.",
+   "quote": "Whether we're allowed to use them with an AI tool, I'd have to check"
+  },
+  {
+   "id": "final-human_roles_and_ownership",
+   "kind": "final score rationale",
+   "dimension": "human_roles_and_ownership",
+   "finding": "The leader owns it, writers approve or rewrite each draft before the leader's final edit, unbackable claims go to the product manager, and the writers' shift to launch strategy was agreed with them.",
+   "quote": "I own it. Writers approve or rewrite each draft before I do my final edit."
+  },
+  {
+   "id": "final-risk_and_controls",
+   "kind": "final score rationale",
+   "dimension": "risk_and_controls",
+   "finding": "Both named risks have specific controls (brand guide for tone, writers check every claim against current specs, a no-pricing, no-competitors rule, writer review of every draft and escalation to the product manager), with confidential information still to be checked.",
+   "quote": "writers check every claim against the current specs, and the no-pricing, no-competitors rule keeps out the riskiest claims"
+  },
+  {
+   "id": "final-rollout_and_gates",
+   "kind": "final score rationale",
+   "dimension": "rollout_and_gates",
+   "finding": "A six-week pilot with both writers on product pages and launch emails is named, but there are still no criteria or checkpoints to widen, fix or stop.",
+   "quote": "On when and on which numbers we widen, fix or stop, I'd have to check."
+  },
+  {
+   "id": "final-success_measures_and_evals",
+   "kind": "final score rationale",
+   "dimension": "success_measures_and_evals",
+   "finding": "There is a baseline of 4 hours, a target of 2.5, and brand review scores each draft on accuracy, tone and claims with a 90% pass mark, though the scoring has not been tested on past pieces.",
+   "quote": "Brand review scores each draft on accuracy, tone and claims; 90% must pass."
+  },
+  {
+   "id": "final-use_case_value",
+   "kind": "final score rationale",
+   "dimension": "use_case_value",
+   "finding": "The volume and time per piece are now known, but what the saving is worth and which company goal it serves are still to be checked.",
+   "quote": "I'd have to check with the CEO which goal this is meant to move"
+  },
+  {
+   "id": "final-workflow_fit",
+   "kind": "final score rationale",
+   "dimension": "workflow_fit",
+   "finding": "The task (first drafts of product pages and launch emails), its volume (about 30 a month), today's owners (the two writers) and the next step (writer approval, then the leader's final edit) are named, with the full scope and where brand review sits still to confirm.",
+   "quote": "First drafts of product pages and launch emails: about 30 a month, written by our two writers today."
+  }
+ ]
+}

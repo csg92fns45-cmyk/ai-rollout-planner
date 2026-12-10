@@ -1,0 +1,288 @@
+{
+ "transcript": [
+  {
+   "turn": 0,
+   "speaker": "tool",
+   "text": "Let's start with the value. What business result do you want from this, and roughly how big is it? For example, how many proposals do partners write, how long does each take today, and what would the time saved be worth? Which company goal does it serve?"
+  },
+  {
+   "turn": 1,
+   "speaker": "leader",
+   "text": "It will make proposals faster and better. On volume, we write about 8 proposals a month at roughly 20 hours each. What the time saved would be worth and which company goal it ties to, I'd have to check before I give you a number."
+  },
+  {
+   "turn": 2,
+   "speaker": "tool",
+   "text": "Thanks. Now the work itself. Of the roughly 20 hours a proposal takes, which part exactly would AI take on (for example, a first draft of certain sections), who does that part today, and where does AI's output go next before the proposal reaches the client?"
+  },
+  {
+   "turn": 3,
+   "speaker": "leader",
+   "text": "AI drafts the first version from the RFP and similar past proposals; the engagement lead edits, then a partner reviews before it goes out. Today, engagement leads write the first drafts, working from past proposals. How much of the 20 hours that first draft takes, I'd have to check."
+  },
+  {
+   "turn": 4,
+   "speaker": "tool",
+   "text": "Next, the data and tools. Where do the past proposals live today, who controls access to them, and are you allowed to use them (and the client RFPs) with an AI tool for this purpose? Has anyone checked whether the past proposals are current and good enough to draft from?"
+  },
+  {
+   "turn": 5,
+   "speaker": "leader",
+   "text": "Our past-proposal library has client names removed, and our general counsel approved using it. The proposal coordinator keeps the library; IT confirmed the drafting tool can read it. On the client RFPs and whether the past proposals are current and good enough to draft from, I'd have to check."
+  },
+  {
+   "turn": 6,
+   "speaker": "tool",
+   "text": "Now the risks. What could go wrong with an AI-drafted proposal (for example, wrong facts, prices or commitments, client confidentiality, or tone), and what specific control stops each one? Who checks that those controls are working?"
+  },
+  {
+   "turn": 7,
+   "speaker": "leader",
+   "text": "Risks are confidential client details and wrong claims. Client names are stripped, drafts can't include pricing, and nothing goes out without partner sign-off. Who checks that those controls are working, I'd have to check."
+  },
+  {
+   "turn": 8,
+   "speaker": "tool",
+   "text": "On ownership: who is the one person accountable for this use case and its results? Beyond the engagement lead editing and the partner reviewing, who handles it when a draft is wrong or the tool is down, and how do anyone's roles change?"
+  },
+  {
+   "turn": 9,
+   "speaker": "leader",
+   "text": "I own the pilot; engagement leads own each draft; partners approve. If a draft gets a client fact wrong, the engagement lead flags it to me and we fix the source proposal. If the drafting tool is down, engagement leads draft from past proposals by hand as they do now, and they tell me if a deadline is at risk. Coordinators move from first drafts to pricing and formatting, which they asked for."
+  },
+  {
+   "turn": 10,
+   "speaker": "tool",
+   "text": "How will you know it worked? What is today's number you'd measure against (you mentioned about 20 hours per proposal), what's the target, and how will you check that AI drafts are good enough, for example a review of a sample against a pass mark or a written definition of a good draft?"
+  },
+  {
+   "turn": 11,
+   "speaker": "leader",
+   "text": "We'll know it works if partners like the drafts. Today's number is roughly 20 hours a proposal. The target and how we'd check draft quality, I'd have to check."
+  },
+  {
+   "turn": 12,
+   "speaker": "tool",
+   "text": "On the people side: why would engagement leads and partners want to work this way, who asked for it, and what training, champions or communication will help them adopt it? How will you hear concerns or pushback?"
+  },
+  {
+   "turn": 13,
+   "speaker": "leader",
+   "text": "The engagement leads have been asking for help with first drafts; it's the part of a proposal they like least. Two engagement leads tested early prompts and will coach the others. On partners' view and how we'd hear concerns or pushback, I'd have to check."
+  },
+  {
+   "turn": 14,
+   "speaker": "tool",
+   "text": "Last one: how would you roll this out? Who would be in a first pilot, which proposals, for how long, and what result would tell you to widen it, fix it, or stop?"
+  },
+  {
+   "turn": 15,
+   "speaker": "leader",
+   "text": "We'll start with two teams and run it through the end of the quarter. Which proposals, and what result would tell us to widen, fix or stop, I'd have to check."
+  },
+  {
+   "turn": 16,
+   "speaker": "tool",
+   "text": "Risk lead: You said \"We'll know it works if partners like the drafts.\" How will you test draft quality in a way you can count? What makes a draft good (for example, correct claims, answers the RFP, no pricing), who checks a sample of drafts, and what pass mark must they hit? And what target do you set against today's roughly 20 hours a proposal?"
+  },
+  {
+   "turn": 17,
+   "speaker": "leader",
+   "text": "Fair challenge. A partner scores each draft on a 5-point rubric (fit to RFP, accuracy, clarity, differentiation, tone). We'll test the rubric on 10 past proposals first; drafts must average 4. On the hours target against today's 20, I'd have to check."
+  },
+  {
+   "turn": 18,
+   "speaker": "tool",
+   "text": "Operator: You said \"We'll start with two teams and run it through the end of the quarter.\" Which proposals are in the pilot, and when will you check results along the way? What result widens it, what result means fix and rerun, and what result stops it? For example, how does the partner's rubric average of 4 decide each outcome?"
+  },
+  {
+   "turn": 19,
+   "speaker": "leader",
+   "text": "I'd need to agree stop rules with the managing partner; I don't want to commit to numbers yet."
+  },
+  {
+   "turn": 20,
+   "speaker": "tool",
+   "text": "CFO: You said \"It will make proposals faster and better,\" at about 8 proposals a month and roughly 20 hours each. By how much faster, measured how, and what are those hours worth? Which company goal does this serve: is it partner time back with clients, more proposals, a better win rate, or something else?"
+  },
+  {
+   "turn": 21,
+   "speaker": "leader",
+   "text": "Eight proposals a month at 20 hours; target 12 hours saves about 64 hours a month, and the time goes to client meetings, which drive our win-rate goal."
+  },
+  {
+   "turn": 22,
+   "speaker": "tool",
+   "text": "Risk lead: You named wrong claims as a risk and said \"nothing goes out without partner sign-off.\" What exactly does the partner check for wrong claims, and what happens when partners are busy near a deadline? You also said who checks that the controls are working is still open: who will confirm that client names stay stripped and pricing stays out of drafts?"
+  },
+  {
+   "turn": 23,
+   "speaker": "leader",
+   "text": "I'd have to check on that: what partners check for wrong claims, what happens near a deadline, and who confirms client names stay stripped and pricing stays out."
+  },
+  {
+   "turn": 24,
+   "speaker": "tool",
+   "text": "Risk lead: General counsel approved the past-proposal library, but you said \"On the client RFPs and whether the past proposals are current and good enough to draft from, I'd have to check.\" Every draft starts from a client RFP: who will confirm we're allowed to put client RFPs into the drafting tool? And who will check that the past proposals the AI draws on are current before drafts are built from them?"
+  },
+  {
+   "turn": 25,
+   "speaker": "leader",
+   "text": "I'd have to check on both: who confirms we can put client RFPs into the drafting tool, and who checks the past proposals are current."
+  }
+ ],
+ "findings": [
+  {
+   "id": "challenge-0",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "success_measures_and_evals",
+   "finding": "Risk lead: You said \"We'll know it works if partners like the drafts.\" How will you test draft quality in a way you can count? What makes a draft good (for example, correct claims, answers the RFP, no pricing), who checks a sample of drafts, and what pass mark must they hit? And what target do you set against today's roughly 20 hours a proposal?",
+   "quote": "We'll know it works if partners like the drafts"
+  },
+  {
+   "id": "challenge-1",
+   "kind": "challenge",
+   "challenger": "operator",
+   "dimension": "rollout_and_gates",
+   "finding": "Operator: You said \"We'll start with two teams and run it through the end of the quarter.\" Which proposals are in the pilot, and when will you check results along the way? What result widens it, what result means fix and rerun, and what result stops it? For example, how does the partner's rubric average of 4 decide each outcome?",
+   "quote": "We'll start with two teams and run it through the end of the quarter"
+  },
+  {
+   "id": "challenge-2",
+   "kind": "challenge",
+   "challenger": "cfo",
+   "dimension": "use_case_value",
+   "finding": "CFO: You said \"It will make proposals faster and better,\" at about 8 proposals a month and roughly 20 hours each. By how much faster, measured how, and what are those hours worth? Which company goal does this serve: is it partner time back with clients, more proposals, a better win rate, or something else?",
+   "quote": "It will make proposals faster and better"
+  },
+  {
+   "id": "challenge-3",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "risk_and_controls",
+   "finding": "Risk lead: You named wrong claims as a risk and said \"nothing goes out without partner sign-off.\" What exactly does the partner check for wrong claims, and what happens when partners are busy near a deadline? You also said who checks that the controls are working is still open: who will confirm that client names stay stripped and pricing stays out of drafts?",
+   "quote": "nothing goes out without partner sign-off"
+  },
+  {
+   "id": "challenge-4",
+   "kind": "challenge",
+   "challenger": "risk lead",
+   "dimension": "data_and_tool_readiness",
+   "finding": "Risk lead: General counsel approved the past-proposal library, but you said \"On the client RFPs and whether the past proposals are current and good enough to draft from, I'd have to check.\" Every draft starts from a client RFP: who will confirm we're allowed to put client RFPs into the drafting tool? And who will check that the past proposals the AI draws on are current before drafts are built from them?",
+   "quote": "On the client RFPs and whether the past proposals are current and good enough to draft from, I'd have to check"
+  },
+  {
+   "id": "initial-change_and_adoption",
+   "kind": "initial score rationale",
+   "dimension": "change_and_adoption",
+   "finding": "Engagement leads asked for help with the part they like least and two of them tested prompts and will coach others, but partners' view and a channel for concerns are not yet set.",
+   "quote": "Two engagement leads tested early prompts and will coach the others"
+  },
+  {
+   "id": "initial-data_and_tool_readiness",
+   "kind": "initial score rationale",
+   "dimension": "data_and_tool_readiness",
+   "finding": "The past-proposal library is named, has client names removed, is approved by general counsel, kept by the proposal coordinator and readable by the tool per IT, but permission to use client RFPs and a check that past proposals are current and good enough are not yet confirmed.",
+   "quote": "Our past-proposal library has client names removed, and our general counsel approved using it"
+  },
+  {
+   "id": "initial-human_roles_and_ownership",
+   "kind": "initial score rationale",
+   "dimension": "human_roles_and_ownership",
+   "finding": "The leader owns the pilot, engagement leads own each draft, partners approve, escalation paths for wrong facts and tool outages are set, and coordinators' role change is agreed; no one is yet named to own a regular quality sample.",
+   "quote": "I own the pilot; engagement leads own each draft; partners approve"
+  },
+  {
+   "id": "initial-risk_and_controls",
+   "kind": "initial score rationale",
+   "dimension": "risk_and_controls",
+   "finding": "Two risks are named with controls (client names stripped, no pricing in drafts, engagement lead edits and partner sign-off on everything), but wrong claims rely only on human review and nobody yet checks that the controls work.",
+   "quote": "Client names are stripped, drafts can't include pricing, and nothing goes out without partner sign-off"
+  },
+  {
+   "id": "initial-rollout_and_gates",
+   "kind": "initial score rationale",
+   "dimension": "rollout_and_gates",
+   "finding": "The pilot is limited to two teams through the end of the quarter, but the proposals in scope and the criteria to widen, fix or stop are not set.",
+   "quote": "We'll start with two teams and run it through the end of the quarter"
+  },
+  {
+   "id": "initial-success_measures_and_evals",
+   "kind": "initial score rationale",
+   "dimension": "success_measures_and_evals",
+   "finding": "There is a baseline of roughly 20 hours a proposal, but no target and no way to check draft quality beyond partners liking the drafts, which caps this dimension at 2.",
+   "quote": "We'll know it works if partners like the drafts"
+  },
+  {
+   "id": "initial-use_case_value",
+   "kind": "initial score rationale",
+   "dimension": "use_case_value",
+   "finding": "Volume and effort are known (about 8 proposals a month at roughly 20 hours each), but the outcome is stated as 'faster and better' with no sized saving and no company goal named.",
+   "quote": "It will make proposals faster and better"
+  },
+  {
+   "id": "initial-workflow_fit",
+   "kind": "initial score rationale",
+   "dimension": "workflow_fit",
+   "finding": "The step (first draft from the RFP and similar past proposals), today's owner (engagement leads), the volume (about 8 a month) and the next steps (engagement lead edits, partner reviews) are all named; only the share of the 20 hours the first draft takes is unknown.",
+   "quote": "AI drafts the first version from the RFP and similar past proposals; the engagement lead edits, then a partner reviews before it goes out"
+  },
+  {
+   "id": "final-change_and_adoption",
+   "kind": "final score rationale",
+   "dimension": "change_and_adoption",
+   "finding": "Engagement leads asked for help with the part they like least and two of them tested prompts and will coach others, but partners' view and a channel for concerns are not yet set.",
+   "quote": "Two engagement leads tested early prompts and will coach the others"
+  },
+  {
+   "id": "final-data_and_tool_readiness",
+   "kind": "final score rationale",
+   "dimension": "data_and_tool_readiness",
+   "finding": "The past-proposal library has client names removed, general counsel approved it, the proposal coordinator keeps it and IT confirmed the tool can read it, but who confirms client RFPs may go into the tool and who checks past proposals are current are still open.",
+   "quote": "Our past-proposal library has client names removed, and our general counsel approved using it"
+  },
+  {
+   "id": "final-human_roles_and_ownership",
+   "kind": "final score rationale",
+   "dimension": "human_roles_and_ownership",
+   "finding": "The leader owns the pilot, engagement leads own each draft, partners approve and score drafts, escalation paths for wrong facts and tool outages are set, and coordinators' agreed move to pricing and formatting is named.",
+   "quote": "I own the pilot; engagement leads own each draft; partners approve"
+  },
+  {
+   "id": "final-risk_and_controls",
+   "kind": "final score rationale",
+   "dimension": "risk_and_controls",
+   "finding": "Confidential client details and wrong claims each have controls (names stripped, no pricing in drafts, engagement lead edits, partner sign-off and a partner rubric score that includes accuracy), but what partners check for wrong claims, what happens near a deadline and who confirms the controls work are still open.",
+   "quote": "Client names are stripped, drafts can't include pricing, and nothing goes out without partner sign-off"
+  },
+  {
+   "id": "final-rollout_and_gates",
+   "kind": "final score rationale",
+   "dimension": "rollout_and_gates",
+   "finding": "The pilot is limited to two teams through the end of the quarter, but the proposals in scope and the rules to widen, fix or stop are not set; the leader will agree stop rules with the managing partner first.",
+   "quote": "I'd need to agree stop rules with the managing partner; I don't want to commit to numbers yet"
+  },
+  {
+   "id": "final-success_measures_and_evals",
+   "kind": "final score rationale",
+   "dimension": "success_measures_and_evals",
+   "finding": "Baseline of 20 hours and a target of 12 hours a proposal, plus a partner-scored 5-point rubric (fit to RFP, accuracy, clarity, differentiation, tone) tested on 10 past proposals with a pass mark of an average of 4.",
+   "quote": "A partner scores each draft on a 5-point rubric (fit to RFP, accuracy, clarity, differentiation, tone). We'll test the rubric on 10 past proposals first; drafts must average 4"
+  },
+  {
+   "id": "final-use_case_value",
+   "kind": "final score rationale",
+   "dimension": "use_case_value",
+   "finding": "The saving is now sized (8 proposals a month from 20 to 12 hours, about 64 hours a month) and tied to the win-rate goal through more client meetings; only a money value for the hours is missing.",
+   "quote": "target 12 hours saves about 64 hours a month, and the time goes to client meetings, which drive our win-rate goal"
+  },
+  {
+   "id": "final-workflow_fit",
+   "kind": "final score rationale",
+   "dimension": "workflow_fit",
+   "finding": "The step (first draft from the RFP and similar past proposals), today's owner (engagement leads), the volume (about 8 a month) and the next steps (engagement lead edits, partner reviews) are all named; only the share of the 20 hours the first draft takes is unknown.",
+   "quote": "AI drafts the first version from the RFP and similar past proposals; the engagement lead edits, then a partner reviews before it goes out"
+  }
+ ]
+}

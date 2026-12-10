@@ -1,0 +1,268 @@
+{
+  "leader_was_given": {
+    "company": {
+      "name": "Corvale Bank",
+      "industry": "bank",
+      "employees": 3000,
+      "regulated": true,
+      "description": "A fictional regional bank with retail and small-business lending."
+    },
+    "leader": {
+      "name": "Marcus Lindqvist",
+      "title": "SVP, Lending Operations",
+      "function": "operations",
+      "answer_style": "confident but vague"
+    },
+    "mandate": "Speed up loan processing with AI without adding risk.",
+    "team": {
+      "size": 45,
+      "roles": [
+        "loan processor",
+        "operations analyst",
+        "team lead"
+      ]
+    },
+    "leader_script": {
+      "facts": [
+        {
+          "dimension": "use_case_value",
+          "statement": "We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal.",
+          "shared": "volunteered"
+        },
+        {
+          "dimension": "workflow_fit",
+          "statement": "AI pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today.",
+          "shared": "volunteered"
+        },
+        {
+          "dimension": "data_and_tool_readiness",
+          "statement": "We already hold the documents, so using them is fine.",
+          "shared": "volunteered",
+          "vague": true
+        },
+        {
+          "dimension": "data_and_tool_readiness",
+          "statement": "Lending operations controls the document store; IT confirmed read access.",
+          "shared": "if_asked"
+        },
+        {
+          "dimension": "risk_and_controls",
+          "statement": "A processor will check everything, so the risk is covered.",
+          "shared": "volunteered",
+          "vague": true
+        },
+        {
+          "dimension": "human_roles_and_ownership",
+          "statement": "Operations and IT will own it together.",
+          "shared": "volunteered",
+          "vague": true
+        },
+        {
+          "dimension": "success_measures_and_evals",
+          "statement": "Today 25 minutes and a 3% field error rate. Target 10 minutes and 2% or lower. We'll test field accuracy on 200 past applications first; 98% must match.",
+          "shared": "volunteered"
+        },
+        {
+          "dimension": "change_and_adoption",
+          "statement": "Two senior processors are helping design it, and everyone gets a half-day of training.",
+          "shared": "volunteered"
+        },
+        {
+          "dimension": "rollout_and_gates",
+          "statement": "Pilot in one region, mortgages only, 8 weeks. If it goes well we'll expand.",
+          "shared": "volunteered"
+        },
+        {
+          "dimension": "workflow_fit",
+          "statement": "It's about 2,400 applications a month, and our processors key every one by hand today.",
+          "shared": "if_asked"
+        },
+        {
+          "dimension": "change_and_adoption",
+          "statement": "Processors have been asking for relief from keying; it's the most repetitive part of their job.",
+          "shared": "if_asked"
+        }
+      ],
+      "unknowns": [
+        {
+          "dimension": "human_roles_and_ownership",
+          "topic": "whether operations or IT owns the tool"
+        },
+        {
+          "dimension": "data_and_tool_readiness",
+          "topic": "whether privacy has approved this use"
+        }
+      ],
+      "challenge_responses": [
+        {
+          "dimension": "data_and_tool_readiness",
+          "topic": "permission to use customer documents",
+          "response": "cannot_fix_yet",
+          "statement": "I've asked the privacy officer whether we can use the documents this way. No answer yet."
+        },
+        {
+          "dimension": "risk_and_controls",
+          "topic": "what the processor actually checks",
+          "response": "fix",
+          "statement": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month."
+        },
+        {
+          "dimension": "human_roles_and_ownership",
+          "topic": "who is accountable",
+          "response": "cannot_fix_yet",
+          "statement": "Honestly, operations and IT both want it. Leadership hasn't decided."
+        }
+      ]
+    }
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "To start with the value: what business result do you want AI to deliver in loan processing, how big is it (for example, days or hours saved, or cost, and how you worked that out), and which company goal that your executives already track does it serve?"
+    },
+    {
+      "turn": 1,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "Simple. We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal."
+    },
+    {
+      "turn": 2,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "Thanks. Now walk me through the step itself: who keys the fields from those applications today, what exactly would AI do in that step, and where does its output go next before a loan decision is made?"
+    },
+    {
+      "turn": 3,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "It's about 2,400 applications a month, and our processors key every one by hand today. With this, AI pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today."
+    },
+    {
+      "turn": 4,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "Next, the data and tools: where do the applications and their documents live today, which system would the AI read them from and write the 60 fields into, who controls access to them, and has anyone (for example legal, compliance or IT) confirmed you're allowed to use applicant data this way? Have you checked how readable or complete those documents are?"
+    },
+    {
+      "turn": 5,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "We already hold the documents, so using them is fine. Lending operations controls the document store; IT confirmed read access. Whether privacy has approved this use, I don't know. Which system it writes the fields into and how readable or complete the documents are, I'd have to check."
+    },
+    {
+      "turn": 6,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "Now the risks: what could go wrong if the AI pre-fills a field wrongly or handles applicant data badly (for example accuracy, privacy, compliance or security), and for each of those risks, what specifically stops it and who checks that the safeguard is working?"
+    },
+    {
+      "turn": 7,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "A processor will check everything, so the risk is covered. Beyond that, I'd have to check."
+    },
+    {
+      "turn": 8,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "On ownership: who is the one person accountable for the AI's work and the pilot results, who does a processor go to when a pre-filled field looks wrong or the tool is down, and how does the processors' job change (for example, what they're measured on)?"
+    },
+    {
+      "turn": 9,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "Operations and IT will own it together. Whether operations or IT owns the tool, I don't know. Escalation and how processors are measured, I'd have to check."
+    },
+    {
+      "turn": 10,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "On measuring success: you gave 25 minutes today and a 10-minute target. How will you measure that, and how will you check that the pre-filled fields are correct, for example a sample of files checked against the source documents each week, with a pass mark? Is there a field accuracy or error rate today you'd compare against?"
+    },
+    {
+      "turn": 11,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "Today 25 minutes and a 3% field error rate. Target 10 minutes and 2% or lower. We'll test field accuracy on 200 past applications first; 98% must match. How we measure the time and any weekly sampling, I'd have to check."
+    },
+    {
+      "turn": 12,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "On the team: why would the processors want to work this way, what training will they get (including when to reject a pre-filled field), who will champion it among them, and how will you hear and act on their concerns?"
+    },
+    {
+      "turn": 13,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "Processors have been asking for relief from keying; it's the most repetitive part of their job. Two senior processors are helping design it, and everyone gets a half-day of training. What the training covers and how we gather concerns, I'd have to check."
+    },
+    {
+      "turn": 14,
+      "phase": "interview",
+      "speaker": "tool",
+      "text": "Finally, the rollout: who would be in the pilot and on which applications, for how long, and what results would tell you to widen it, to fix and rerun it, or to stop?"
+    },
+    {
+      "turn": 15,
+      "phase": "interview",
+      "speaker": "leader",
+      "text": "Pilot in one region, mortgages only, 8 weeks. If it goes well we'll expand. The exact thresholds for fixing or stopping, I'd have to check."
+    },
+    {
+      "turn": 16,
+      "phase": "pressure test",
+      "speaker": "tool",
+      "text": "Risk lead: You said \"A processor will check everything, so the risk is covered.\" What are the specific things that could go wrong here: which pre-filled fields would do the most harm if wrong, and what about applicant data privacy and security? For each one, what stops it beyond the processor's check, what exactly does the processor check when they're busy, and who checks that these safeguards are working?"
+    },
+    {
+      "turn": 17,
+      "phase": "pressure test",
+      "speaker": "leader",
+      "text": "Fair point. Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month. Which fields do the most harm, and the privacy and security side, I'd have to check."
+    },
+    {
+      "turn": 18,
+      "phase": "pressure test",
+      "speaker": "tool",
+      "text": "Risk lead: You said \"Operations and IT will own it together.\" When a pre-filled field is wrong and it reaches underwriting, which one person is accountable for the AI's work and the pilot results? And who does a processor go to when a field looks wrong or the tool is down?"
+    },
+    {
+      "turn": 19,
+      "phase": "pressure test",
+      "speaker": "leader",
+      "text": "Honestly, operations and IT both want it. Leadership hasn't decided. Who a processor goes to, I'd have to check."
+    },
+    {
+      "turn": 20,
+      "phase": "pressure test",
+      "speaker": "tool",
+      "text": "Risk lead: You said \"We already hold the documents, so using them is fine,\" and also that you don't know whether privacy has approved this use. Holding applicants' documents isn't the same as being allowed to run them through an AI tool. Who will confirm that this use is allowed, and by when, before any real application goes through it?"
+    },
+    {
+      "turn": 21,
+      "phase": "pressure test",
+      "speaker": "leader",
+      "text": "I've asked the privacy officer whether we can use the documents this way. No answer yet."
+    },
+    {
+      "turn": 22,
+      "phase": "pressure test",
+      "speaker": "tool",
+      "text": "CFO: You said \"If it goes well we'll expand.\" What does \"goes well\" mean in numbers, using your own targets of 10 minutes and a 2% field error rate? And what result during the 8 weeks would make you fix and rerun, or stop spending on it altogether?"
+    },
+    {
+      "turn": 23,
+      "phase": "pressure test",
+      "speaker": "leader",
+      "text": "Our target is 10 minutes and 2% or lower. What counts as going well, and what would make us fix and rerun or stop, I'd have to check."
+    }
+  ],
+  "sign_off": {
+    "decision": "decline",
+    "note": "I decline because the plan's verdict is Not ready."
+  }
+}
