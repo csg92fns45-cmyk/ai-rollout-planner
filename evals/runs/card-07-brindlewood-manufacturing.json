@@ -1,0 +1,179 @@
+{
+  "scenario_id": "card-07-brindlewood-manufacturing",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "737092e32e0887fc205d7cfef8e19ffec29d59ef20e8684c9f5af1113a0c76c5",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result do you want from helping shift leads act on overnight production exceptions faster? For example, less downtime, less scrap or more on-time orders. Roughly how big is that today, how do you know, and which company goal does it serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Less unplanned downtime. That's the company goal it serves: cutting unplanned downtime by 10%. Today each shift lead spends 45 minutes every morning reading exception logs. We have twelve shift leads across four plants, so getting that from 45 to 15 minutes frees about 6 hours every morning. The bigger win is speed on repeat faults: we want them acted on within half a day instead of 1.5 days. As for exactly how we measured today's numbers, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through the morning step by step. Where do the overnight exception logs come from, what exactly would the AI do with them (for example, summarise, sort by priority or flag repeat faults), and where does its output go next, and who acts on it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The logs come from our execution system; Plant IT has given us read-only access to them. The AI will summarize the overnight exceptions. Whether it also sorts by priority or flags repeat faults, I'd have to check. The summary goes to the shift lead before the 6 a.m. stand-up, and the lead assigns actions in the maintenance system, same as today."
+    },
+    {
+      "speaker": "tool",
+      "text": "You said Plant IT has given read-only access to the execution system's logs. Has anyone confirmed you're allowed to send those logs to an AI tool, and who said so? And how good are the logs themselves: are exceptions coded consistently across the four plants, or are there gaps and free-text notes that someone has checked?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Yes. Plant IT approved using the logs for this. On quality, we checked a month of logs for gaps. Whether exceptions are coded the same way across all four plants, and how much free text there is, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with the AI's summary, for example leaving out a critical exception, getting a machine or fault wrong, or overstating something, and what stops each of those from causing a bad decision on the floor? Who checks that those safeguards actually work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "My first instinct is there's not much risk; it's just a summary. But the one that matters is a summary hiding a safety exception. So safety exceptions are always listed in full, never summarized. Access stays read-only. And we sample 20 summaries a week against the logs. If a summary looks wrong, the shift lead checks the raw log and reports it to the plant manager, who sends me a weekly list. Beyond that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case overall and is accountable when a summary is wrong? Who runs the weekly sample of 20 summaries, and do shift leads keep the final say on every action they assign?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Each plant manager makes sure their leads use and check the summaries. Wrong summaries go from the shift lead to the plant manager, and the plant manager sends me a weekly list. Who runs the weekly sample of 20, I'd have to check. The shift lead still assigns the actions in the maintenance system, as today."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know the pilot worked? You've given 45 to 15 minutes of reading time and repeat faults acted on in half a day instead of 1.5 days. For the weekly sample of 20 summaries, what counts as a good summary, and what pass mark must they hit?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today it's 45 minutes a morning; the target is 15. Before launch, we'll check summaries against 100 past nights of logs, and 95% must be accurate. Leads also rate usefulness weekly. For the weekly sample of 20, the exact definition of a good summary and its pass mark, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would shift leads trust and use the summary instead of reading the logs themselves as they do now? Did they ask for this, and what training, champions or feedback channel will you set up so their concerns are heard?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The shift leads asked for this, and one lead per plant is helping design it. That lead trains the other shift leads at their plant, including when to ignore the summary and read the raw log. Leads raise problems at the weekly plant meeting, and I review them."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll this out? Which plants or shift leads start first, for how long, and what results would tell you to widen it to everyone, pause and fix it, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'll start at the Dayton plant. We widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. We stop at once if a safety exception is ever missing from a summary. What would trigger a pause to fix it, short of stopping, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You said \"we sample 20 summaries a week against the logs\". Safety exceptions are covered. But for everything else, such as a summary that names the wrong machine or drops a repeat fault, your main check is that weekly sample of 20, and nobody is named to run it. Who runs that sample, what do they check each summary for, and what happens if it fails?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point. Who runs the sample, what each summary gets checked for, and what happens when it fails, I'd have to check and come back to you. What I can say today is that if a shift lead sees a summary that looks wrong, they check the raw log and report it to their plant manager, who sends me a weekly list."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "we sample 20 summaries a week against the logs",
+      "text": "Safety exceptions are covered. But for everything else, such as a summary that names the wrong machine or drops a repeat fault, your main check is the weekly sample of 20, and nobody is named to run it. Who runs that sample, what do they check each summary for, and what happens if it fails?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The shift leads asked for this, and one lead per plant is helping design it.",
+        "rationale": "Leads asked for it, one lead per plant helps design it and trains the others (including when to ignore the summary), and problems go to the weekly plant meeting for the leader's review. There is no plan yet for sharing results.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "Plant IT approved using the logs for this",
+        "rationale": "The source is named, Plant IT gave read-only access and approved the use, and a month of logs was checked for gaps. Whether exception coding is consistent across the four plants is not yet known.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. Each plant manager makes sure their leads use and check the summaries.",
+        "rationale": "The leader owns the use case, plant managers make sure leads use and check the summaries, escalation runs from shift lead to plant manager to the leader, and leads keep the decision on every action. Who runs the weekly sample is not yet named.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "safety exceptions are always listed in full, never summarized",
+        "rationale": "Safety exceptions are always listed in full, access is read-only, 20 summaries a week are sampled, there is a 100-night test before launch, and wrong summaries are escalated. Other errors, such as a wrong machine or a missed repeat fault, rely on a weekly sample that has no named owner.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "We stop at once if a safety exception is ever missing from a summary.",
+        "rationale": "One plant for 6 weeks. It widens if accuracy is 95% or above, leads rate it useful 80% of the time and no safety item is missed, and it stops at once on any missing safety exception. The pause-to-fix trigger is not yet defined.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "we'll check summaries against 100 past nights of logs, and 95% must be accurate",
+        "rationale": "There is a baseline and target (45 to 15 minutes), a test on 100 past nights with a 95% accuracy pass mark, and weekly usefulness ratings. The definition of a good summary and the pass mark for the weekly sample are still to be set.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "cutting unplanned downtime by 10%",
+        "rationale": "Tied to the 10% unplanned downtime goal and sized: 12 leads go from 45 to 15 minutes (about 6 hours each morning), and repeat faults are acted on in half a day instead of 1.5 days. How today's figures were measured is still to be checked.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The summary goes to the shift lead before the 6 a.m. stand-up",
+        "rationale": "The step, how often it happens (every morning for 12 leads) and where the output goes (to the shift lead before the 6 a.m. stand-up, who assigns actions in the maintenance system) are named. Whether the AI also prioritises or flags repeat faults is still to be checked.",
+        "score": 4
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The shift leads asked for this, and one lead per plant is helping design it.",
+        "rationale": "Leads asked for it, one lead per plant helps design it and trains the others (including when to ignore the summary), and problems go to the weekly plant meeting for the leader's review. There is no plan yet for sharing results.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "Plant IT approved using the logs for this",
+        "rationale": "The source is named, Plant IT gave read-only access and approved the use, and a month of logs was checked for gaps. Whether exception coding is consistent across the four plants is not yet known.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it. Each plant manager makes sure their leads use and check the summaries.",
+        "rationale": "The leader owns the use case, plant managers make sure leads use and check the summaries, escalation runs from shift lead to plant manager to the leader, and leads keep the decision on every action. Who runs the weekly sample is not yet named.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "safety exceptions are always listed in full, never summarized",
+        "rationale": "Safety exceptions are always listed in full, access is read-only, there is a 100-night test before launch, and wrong summaries are escalated to the plant manager. The weekly sample of 20 still has no owner, checklist or failure rule, and that stays open.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "We stop at once if a safety exception is ever missing from a summary.",
+        "rationale": "One plant for 6 weeks. It widens if accuracy is 95% or above, leads rate it useful 80% of the time and no safety item is missed, and it stops at once on any missing safety exception. The pause-to-fix trigger is not yet defined.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "we'll check summaries against 100 past nights of logs, and 95% must be accurate",
+        "rationale": "There is a baseline and target (45 to 15 minutes), a test on 100 past nights with a 95% accuracy pass mark, and weekly usefulness ratings. The definition of a good summary and the pass mark for the weekly sample are still to be set.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "cutting unplanned downtime by 10%",
+        "rationale": "Tied to the 10% unplanned downtime goal and sized: 12 leads go from 45 to 15 minutes (about 6 hours each morning), and repeat faults are acted on in half a day instead of 1.5 days. How today's figures were measured is still to be checked.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The summary goes to the shift lead before the 6 a.m. stand-up",
+        "rationale": "The step, how often it happens (every morning for 12 leads) and where the output goes (to the shift lead before the 6 a.m. stand-up, who assigns actions in the maintenance system) are named. Whether the AI also prioritises or flags repeat faults is still to be checked.",
+        "score": 4
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}

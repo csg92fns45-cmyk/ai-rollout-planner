@@ -1,0 +1,224 @@
+{
+  "scenario_id": "card-12-cinderpath-analytics",
+  "model": "unspecified",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "737092e32e0887fc205d7cfef8e19ffec29d59ef20e8684c9f5af1113a0c76c5",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result should faster account research produce for your team, roughly how big is it, and which company goal does it serve? For example, more meetings booked or more time spent selling, with numbers if you have them."
+    },
+    {
+      "speaker": "leader",
+      "text": "Our reps research about 360 accounts a month, at roughly 45 minutes each. If we get that down to 15 minutes, they can work about 30% more accounts. That ties directly to our company goal of growing new business pipeline by 30%."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through how a rep researches an account today, step by step. Which exact step would AI take on, who does it now, and where does the AI's output go next (for example into the CRM, an email draft or call notes)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today our sales development reps do this research themselves. I'd have to check before giving you their exact steps one by one. With AI, the tool would draft a one-page brief from public reports and our CRM history. The rep checks the brief and then uses it for their outreach."
+    },
+    {
+      "speaker": "tool",
+      "text": "The brief would draw on public reports and your CRM history. Which public sources exactly, who controls access to the CRM data, has anyone confirmed you're allowed to use that data with an AI tool for this purpose, and how good is the CRM history today (complete, up to date)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The sources are public reports and our CRM. I'd have to check which specific public reports. On access, sales operations gave the tool read access to the CRM. Whether anyone has formally confirmed we can use that data with an AI tool for this purpose, I'd have to check. As for quality, about a fifth of our CRM contacts are out of date, and we're not cleaning them up first."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with these briefs, for example wrong facts about a company, out-of-date contacts, made-up details reaching a prospect, or privacy issues, and what specific control would stop or catch each one?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The main risk I see is a wrong fact ending up in outreach. To catch that, reps check every brief before any outreach goes out, and every fact in the brief links back to its source. For the other risks you mention, out-of-date contacts or privacy issues, I'd have to check before naming specific controls."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of the briefs? Beyond reps checking each brief, who handles it when a brief is wrong or the tool is down, and does anyone's role change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own the pilot, and each rep owns their own briefs. Who handles it when a brief is wrong or the tool goes down, and whether anyone's role changes, I'd have to check before I commit to an answer."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know the pilot worked? Beyond research time going from 45 to 15 minutes, how will you check that the briefs are good, for example a weekly sample of briefs scored for accuracy with a pass mark, and what is today's number for anything you'd track, like accounts worked or meetings booked?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Our baseline is 45 minutes per account and a 6% reply rate. The targets are 15 minutes and 8%. For quality, team leads score 15 briefs a week on accuracy and usefulness, using a rubric we tested on 20 past accounts. Today's numbers for meetings booked, or a set pass mark on that rubric, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would reps want to use the briefs instead of researching the way they do now? Did they ask for this, and what training, champions or feedback channel will help them adopt it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Reps will get a short demo before the pilot starts. Two reps who already use research tools will act as champions and share tips at our weekly team meeting. Whether reps asked for this, or a separate feedback channel, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll this out? Which reps are in the pilot and how many, for how long, and what results would make you widen it, fix it or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'd pilot with one team of 6 reps for 6 weeks, then see where we are."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (risk and controls): You said \"about a fifth of our CRM contacts are out of date, and we're not cleaning them up first.\" So roughly one brief in five could point a rep at someone who has left or changed roles, and your only named controls cover wrong facts. What specific control stops an out-of-date contact from reaching outreach, and who checks that it works? If you can't name one yet, will you accept that risk on the record?"
+    },
+    {
+      "speaker": "leader",
+      "text": "That's fair. I'd have to check before I name a specific control for out-of-date contacts or who would verify it. I'm also not ready to accept that risk on the record until I've looked into it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (data and tool readiness): You said \"Whether anyone has formally confirmed we can use that data with an AI tool for this purpose, I'd have to check.\" Read access isn't the same as permission. Before the pilot sends CRM history to an AI tool, who will confirm you're allowed to use it this way, and by when? If you can't name that yet, will you accept the risk on the record?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I take the point that read access isn't permission. I'd have to check who would confirm that and by when. Until I've done that, I'm not going to accept the risk on the record."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO (success measures and evals): Team leads will score 15 briefs a week, but you said \"a set pass mark on that rubric, I'd have to check.\" Without a pass mark, how do we tell at week 6 whether the briefs are good enough to use with prospects? What share of scored briefs must pass for you to call quality acceptable?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Understood. I'd have to check before I commit to a pass mark or the share of briefs that must pass. I don't want to give you a number I haven't thought through."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (rollout and gates): You said you'd pilot with 6 reps for 6 weeks, \"then see where we are.\" What result would make you widen it to more reps, what would make you pause and fix it, and what would make you stop? For example, a research time, reply rate or a wrong fact reaching a prospect."
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair challenge. We'd widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy. We'd stop if a brief puts a wrong fact into outreach twice. For a separate pause-and-fix point, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "about a fifth of our CRM contacts are out of date, and we're not cleaning them up first",
+      "text": "You said \"about a fifth of our CRM contacts are out of date, and we're not cleaning them up first.\" So roughly one brief in five could point a rep at someone who has left or changed roles, and your only named controls cover wrong facts. What specific control stops an out-of-date contact from reaching outreach, and who checks that it works? If you can't name one yet, will you accept that risk on the record?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "Whether anyone has formally confirmed we can use that data with an AI tool for this purpose, I'd have to check",
+      "text": "You said \"Whether anyone has formally confirmed we can use that data with an AI tool for this purpose, I'd have to check.\" Read access isn't the same as permission. Before the pilot sends CRM history to an AI tool, who will confirm you're allowed to use it this way, and by when? If you can't name that yet, will you accept the risk on the record?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "success_measures_and_evals",
+      "quote": "a set pass mark on that rubric, I'd have to check",
+      "text": "Team leads will score 15 briefs a week, but you said \"a set pass mark on that rubric, I'd have to check.\" Without a pass mark, how do we tell at week 6 whether the briefs are good enough to use with prospects? What share of scored briefs must pass for you to call quality acceptable?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "rollout_and_gates",
+      "quote": "then see where we are",
+      "text": "You said you'd pilot with 6 reps for 6 weeks, \"then see where we are.\" What result would make you widen it to more reps, what would make you pause and fix it, and what would make you stop? For example, a research time, reply rate or a wrong fact reaching a prospect.",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Two reps who already use research tools will act as champions",
+        "rationale": "A short demo before the pilot and two champions sharing tips at the weekly team meeting, but it's unknown whether reps asked for this and there is no feedback channel yet.",
+        "score": 3
+      },
+      "data_and_tool_readiness": {
+        "quote": "sales operations gave the tool read access to the CRM",
+        "rationale": "CRM read access is confirmed by sales operations and a quality check found about a fifth of contacts out of date, but the specific public reports are unnamed, permission to use the data with an AI tool is unconfirmed, and the stale contacts won't be cleaned up first.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own the pilot, and each rep owns their own briefs",
+        "rationale": "The leader owns the pilot, each rep owns and checks their own briefs, and team leads score a weekly sample, but nobody is named for wrong briefs or tool outages and role changes are unknown.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "reps check every brief before any outreach goes out, and every fact in the brief links back to its source",
+        "rationale": "One risk (a wrong fact reaching outreach) has two controls, reps checking every brief and every fact linking to its source, with team leads scoring 15 briefs a week as a check, but out-of-date contacts and privacy have no controls yet.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "pilot with one team of 6 reps for 6 weeks, then see where we are",
+        "rationale": "A narrow pilot (one team of 6 reps for 6 weeks) with no criteria for widening, fixing or stopping.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "team leads score 15 briefs a week on accuracy and usefulness, using a rubric we tested on 20 past accounts",
+        "rationale": "Baselines and targets are set (45 to 15 minutes, reply rate 6% to 8%) and team leads score 15 briefs a week on a rubric tested on 20 past accounts, but there is no pass mark and no meetings-booked baseline.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "If we get that down to 15 minutes, they can work about 30% more accounts",
+        "rationale": "Sized outcome (360 accounts a month, 45 to 15 minutes each, about 30% more accounts) tied to the company goal of growing new business pipeline by 30%, though how the time saved turns into more pipeline is only loosely argued.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "the tool would draft a one-page brief from public reports and our CRM history",
+        "rationale": "Names the step (a one-page brief drafted from public reports and CRM history), the volume (360 accounts a month at 45 minutes), the current owner (the reps) and where output goes (rep checks it, then uses it for outreach); the exact current steps are still to be checked.",
+        "score": 4
+      }
+    },
+    "verdict": "Needs work"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Two reps who already use research tools will act as champions",
+        "rationale": "A short demo before the pilot and two champions sharing tips at the weekly team meeting, but it's unknown whether reps asked for this and there is no feedback channel yet.",
+        "score": 3
+      },
+      "data_and_tool_readiness": {
+        "quote": "sales operations gave the tool read access to the CRM",
+        "rationale": "CRM read access is confirmed by sales operations and a quality check found about a fifth of contacts out of date, but the specific public reports are unnamed, permission to use the data with an AI tool is still unconfirmed, and the stale contacts won't be cleaned up first.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own the pilot, and each rep owns their own briefs",
+        "rationale": "The leader owns the pilot, each rep owns and checks their own briefs, and team leads score a weekly sample, but nobody is named for wrong briefs or tool outages and role changes are unknown.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "reps check every brief before any outreach goes out, and every fact in the brief links back to its source",
+        "rationale": "A wrong fact reaching outreach is covered by reps checking every brief, every fact linking to its source, team leads scoring 15 briefs a week and a stop rule after two wrong facts in outreach, but out-of-date contacts and privacy still have no controls.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "We'd widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy. We'd stop if a brief puts a wrong fact into outreach twice.",
+        "rationale": "A narrow pilot (one team of 6 reps for 6 weeks) with a widen rule tied to the success measures and a stop rule, but no separate pause-and-fix point.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "team leads score 15 briefs a week on accuracy and usefulness, using a rubric we tested on 20 past accounts",
+        "rationale": "Baselines and targets are set (45 to 15 minutes, reply rate 6% to 8%) and team leads score 15 briefs a week on a rubric tested on 20 past accounts, with briefs scoring 4 or more out of 5 on accuracy as the bar for widening, but there is no committed pass mark or share of briefs that must pass, and no meetings-booked baseline.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "If we get that down to 15 minutes, they can work about 30% more accounts",
+        "rationale": "Sized outcome (360 accounts a month, 45 to 15 minutes each, about 30% more accounts) tied to the company goal of growing new business pipeline by 30%, though how the time saved turns into more pipeline is only loosely argued.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "the tool would draft a one-page brief from public reports and our CRM history",
+        "rationale": "Names the step (a one-page brief drafted from public reports and CRM history), the volume (360 accounts a month at 45 minutes), the current owner (the reps) and where output goes (rep checks it, then uses it for outreach); the exact current steps are still to be checked.",
+        "score": 4
+      }
+    },
+    "verdict": "Needs work"
+  }
+}

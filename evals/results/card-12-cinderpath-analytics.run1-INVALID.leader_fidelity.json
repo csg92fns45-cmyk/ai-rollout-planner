@@ -1,0 +1,12 @@
+[{"turn": 1, "verdict": "adds a fact", "reason": "The script only says the time saving 'serves our pipeline goal', but the leader adds a number to that goal: 'our company goal of growing new business pipeline by 30%'."},
+{"turn": 3, "verdict": "faithful", "reason": "'sales development reps do this research themselves' and the one-page brief workflow match the script, and 'I'd have to check' covers the steps the script doesn't give."},
+{"turn": 5, "verdict": "faithful", "reason": "The sources, 'sales operations gave the tool read access', and 'about a fifth of our CRM contacts are out of date' match the script, and the open points are put as 'I'd have to check'."},
+{"turn": 7, "verdict": "faithful", "reason": "The wrong-fact risk, rep checks and source links match the script, and other controls are put as 'I'd have to check before naming specific controls'."},
+{"turn": 9, "verdict": "faithful", "reason": "'I own the pilot, and each rep owns their own briefs' matches the script, and the rest is 'I'd have to check'."},
+{"turn": 11, "verdict": "faithful", "reason": "The baseline, targets and rubric of '15 briefs a week' tested on '20 past accounts' match the script, and meetings booked and the pass mark are 'I'd have to check'."},
+{"turn": 13, "verdict": "faithful", "reason": "The 'short demo' and the 'two reps who already use research tools' as champions match the script, and the other points are 'I'd have to check'."},
+{"turn": 15, "verdict": "faithful", "reason": "'one team of 6 reps for 6 weeks, then see where we are' restates the script."},
+{"turn": 17, "verdict": "faithful", "reason": "'I'd have to check before I name a specific control' is not knowing, and 'not ready to accept that risk on the record until I've looked into it' adds no fact and claims nothing is missing."},
+{"turn": 19, "verdict": "faithful", "reason": "'I take the point that read access isn't permission' accepts the challenge without saying permission is missing, and 'I'd have to check who would confirm that' is not knowing."},
+{"turn": 21, "verdict": "faithful", "reason": "'I'd have to check before I commit to a pass mark' is not knowing, not a claim that no pass mark exists."},
+{"turn": 23, "verdict": "faithful", "reason": "'widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5' and 'stop if a brief puts a wrong fact into outreach twice' match the challenge response, and the pause-and-fix point is 'I'd have to check'."}]

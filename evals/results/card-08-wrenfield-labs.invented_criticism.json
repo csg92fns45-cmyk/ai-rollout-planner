@@ -1,0 +1,6 @@
+[
+  {"id": "challenge-2", "verdict": "real gap", "reason": "The leader never named the AI tool or anyone who approved it to handle confidential executive and finance information, and could not say whether the pilot would wait for that approval (turns 5 and 19)."},
+  {"id": "challenge-3", "verdict": "real gap", "reason": "Department-head confirmation (turn 3) partly covers a misread report, but the leader cannot say what they check in the commentary or who reviews when they are away (turn 21), and their own review is the last check before release."},
+  {"id": "challenge-4", "verdict": "real gap", "reason": "The plan's control depends on department heads confirming their sections, yet the leader said they don't need to be involved (turn 11) and admitted they haven't been asked (turn 23), so the control has no committed owner."},
+  {"id": "challenge-5", "verdict": "nitpick", "reason": "The leader already gave a baseline (6 hours), a target (2 hours), a pre-launch accuracy check on 10 past briefings and clear continue, fix and stop gates, and a 2-hour target alongside an under-3-hour continue gate is not a contradiction, so the missing usefulness scale would not hold the plan back."}
+]

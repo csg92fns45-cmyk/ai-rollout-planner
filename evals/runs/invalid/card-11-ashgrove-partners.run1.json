@@ -1,0 +1,155 @@
+{
+  "scenario_id": "card-11-ashgrove-partners",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "737092e32e0887fc205d7cfef8e19ffec29d59ef20e8684c9f5af1113a0c76c5",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "To start with the value: which meeting admin task do you want AI to take on first, what does it cost the firm today in time or money, and which company goal would cutting it serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The write-up after project meetings. Organizers spend about 20 minutes after each meeting, and we run 1,800 a month, so that's 600 hours. If we get it down to 5 minutes, we get back about 450 hours. That's worth roughly a point of billable time against our goal of going from 68% to 72%, and it cuts missed client follow-ups. How it would work: AI drafts the summary and action list from the transcript, the organizer edits and sends it, and the actions go into our project tool."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's clear on value and on how the write-up works. Now the data and tools: where do the meeting transcripts come from today, who controls access to them and to the project tool, and has anyone confirmed that the firm is allowed to use client meeting transcripts this way, for example under client contracts or with meeting attendees' consent?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Transcripts come from our video tool, which IT manages. IT has already given the tool read access to transcripts in the two pilot offices. I'd have to check who controls access to the project tool. On permission, general counsel approved it for project meetings where everyone consents. Client meetings are allowed only with written client consent."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, the risks. What could go wrong with these AI-drafted summaries (for example a wrong action or deadline, a client's confidential detail going to the wrong people, or a client meeting summarized without written consent), and what stops each one, beyond the organizer editing before sending? Who checks that those controls actually work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks are recording without consent, wrong actions, and confidential details shared too widely. Consent is captured in the meeting invite. HR and legal meetings are excluded. Summaries go only to attendees, and organizers approve every summary. To check the controls work, the operations manager audits 20 summaries a month for consent and who received them."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now ownership. Who owns this use case and is accountable for summary quality and the pilot results, who handles it when a summary is wrong or the tool is down, and does anyone's role or expectations change, for example the organizers'?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff. If the tool is down or a transcript fails, organizers write the notes by hand as they do now and tell the operations manager. On the organizers' role: today they write the notes and chase the actions by hand. With this, they edit and send the AI draft instead."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now success measures. Beyond write-up time going from 20 to 5 minutes, how will you know the summaries are good enough? Is there a written definition of a good summary, a review sample with a pass mark, or a set of past meetings to test against? And do you have today's figure for missed client follow-ups?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Yes. Summaries are scored on a 4-point rubric: complete, correct owners, correct dates, and nothing confidential added. We tested it on 40 past meetings. Our baseline comes from a two-week audit: 20 minutes per meeting and 15% of actions missed. The targets are 5 minutes and 5%. The pass mark to widen the pilot is 90% of summaries. I'd have to check whether we have a separate figure for client follow-ups alone."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now adoption. Why would organizers use this instead of writing notes the way they do today: did they ask for it, what training will they get, are there champions, and how will you hear and act on their feedback or pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Project managers in two offices asked for this, and they co-designed it. Training is 30 minutes. There's a feedback form that we review weekly. I'd have to check whether we've named champions."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area, the rollout. Who exactly is in the pilot (which offices, how many organizers, which meeting types), how long does it run, and what results would make you widen it, fix and rerun it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The pilot covers two offices and internal project meetings only, and it runs for 6 weeks. I'd have to check the exact number of organizers. We widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass. If 80 to 90% of summaries pass, or time is still over 7 minutes, we fix the prompts and run two more weeks before deciding. We stop at once if a summary goes to anyone who wasn't in the meeting."
+    }
+  ],
+  "challenges": [],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Project managers in two offices asked for this, and they co-designed it.",
+        "rationale": "The users asked for it and co-designed it, with 30-minute training and a feedback form reviewed weekly; champions have not yet been confirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "general counsel approved it for project meetings where everyone consents",
+        "rationale": "The source is named, IT has granted read access in the pilot offices, and general counsel approved use with consent (written consent for client meetings); minor gaps are who controls project-tool access and no check on transcript quality.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff.",
+        "rationale": "The leader owns the use case, organizers own and approve each summary, the operations manager runs the pilot and handles staff issues, there is a manual fallback when the tool fails, and the organizers' role change is described.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "quote": "the operations manager audits 20 summaries a month for consent and who received them",
+        "rationale": "Three named risks each have controls (consent in the invite, HR and legal meetings excluded, summaries only to attendees, organizers approve every summary), and the operations manager audits 20 summaries a month; wrong actions rely mainly on organizer approval and the quality rubric.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass.",
+        "rationale": "The pilot is narrow (two offices, internal project meetings, 6 weeks) with widen, fix-and-rerun and stop rules tied to the success measures; the number of organizers is still to be confirmed.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Summaries are scored on a 4-point rubric: complete, correct owners, correct dates, and nothing confidential added. We tested it on 40 past meetings.",
+        "rationale": "The baseline comes from a two-week audit (20 minutes, 15% of actions missed) with targets of 5 minutes and 5%, plus a 4-point quality rubric tested on 40 past meetings with a 90% pass mark; minor gaps are how many summaries are scored each week and by whom.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "That's worth roughly a point of billable time against our goal of going from 68% to 72%",
+        "rationale": "The outcome is sized from its basis (1,800 meetings, 20 minutes each, 600 hours, about 450 hours back) and tied to the billable-time goal of 68% to 72%, plus fewer missed client follow-ups.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "AI drafts the summary and action list from the transcript, the organizer edits and sends it, and the actions go into our project tool",
+        "rationale": "The exact step (the post-meeting write-up), its volume (1,800 a month), today's owner (organizers, 20 minutes each) and where the output goes next (organizer edits and sends, actions into the project tool) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Project managers in two offices asked for this, and they co-designed it.",
+        "rationale": "The users asked for it and co-designed it, with 30-minute training and a feedback form reviewed weekly; champions have not yet been confirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "general counsel approved it for project meetings where everyone consents",
+        "rationale": "The source is named, IT has granted read access in the pilot offices, and general counsel approved use with consent (written consent for client meetings); minor gaps are who controls project-tool access and no check on transcript quality.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff.",
+        "rationale": "The leader owns the use case, organizers own and approve each summary, the operations manager runs the pilot and handles staff issues, there is a manual fallback when the tool fails, and the organizers' role change is described.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "quote": "the operations manager audits 20 summaries a month for consent and who received them",
+        "rationale": "Three named risks each have controls (consent in the invite, HR and legal meetings excluded, summaries only to attendees, organizers approve every summary), and the operations manager audits 20 summaries a month; wrong actions rely mainly on organizer approval and the quality rubric.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We widen to client meetings and more offices if time is under 7 minutes and 90% of summaries pass.",
+        "rationale": "The pilot is narrow (two offices, internal project meetings, 6 weeks) with widen, fix-and-rerun and stop rules tied to the success measures; the number of organizers is still to be confirmed.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Summaries are scored on a 4-point rubric: complete, correct owners, correct dates, and nothing confidential added. We tested it on 40 past meetings.",
+        "rationale": "The baseline comes from a two-week audit (20 minutes, 15% of actions missed) with targets of 5 minutes and 5%, plus a 4-point quality rubric tested on 40 past meetings with a 90% pass mark; minor gaps are how many summaries are scored each week and by whom.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "That's worth roughly a point of billable time against our goal of going from 68% to 72%",
+        "rationale": "The outcome is sized from its basis (1,800 meetings, 20 minutes each, 600 hours, about 450 hours back) and tied to the billable-time goal of 68% to 72%, plus fewer missed client follow-ups.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "AI drafts the summary and action list from the transcript, the organizer edits and sends it, and the actions go into our project tool",
+        "rationale": "The exact step (the post-meeting write-up), its volume (1,800 a month), today's owner (organizers, 20 minutes each) and where the output goes next (organizer edits and sends, actions into the project tool) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}

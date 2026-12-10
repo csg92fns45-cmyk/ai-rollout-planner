@@ -1,0 +1,19 @@
+[
+{"id": "challenge-0", "verdict": "supported", "reason": "The leader names the weekly sample of 20 as the check for non-safety errors, says in turns 9 and 17 that they don't know who runs it, and gives no checklist or failure rule."},
+{"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Turn 13 says leads asked for it, one lead per plant designs it and trains the others (including when to ignore the summary), problems go to the weekly plant meeting and the leader reviews them; the leader never mentions sharing results."},
+{"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turns 3 and 5 name the execution system, Plant IT's read-only access and approval, and the one-month gap check, and say consistent coding across plants is still to be checked."},
+{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 9 says the leader owns it, plant managers make sure leads use and check the summaries, problems go from shift lead to plant manager to the leader, shift leads still assign the actions, and who runs the sample is unknown."},
+{"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turns 7, 11 and 17 give each control listed (full safety listing, read-only access, the weekly sample of 20, the 100-night test, escalation) and confirm the sample has no named owner."},
+{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 gives the Dayton start, the 6-week window, the widen criteria (95% accuracy, 80% useful, no missed safety item), the stop rule, and says the pause trigger is still to be checked."},
+{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the 45-to-15-minute baseline and target, the 100-night test with a 95% pass mark and the weekly usefulness ratings, and says the definition of a good summary and the sample's pass mark are still to be checked."},
+{"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 gives the 10% downtime goal, 12 leads going from 45 to 15 minutes (about 6 hours each morning) and the half-day versus 1.5-day target, and says how today's figures were measured is still to be checked."},
+{"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turns 1 and 3 give the daily morning step for 12 leads, the summary going to the shift lead before the 6 a.m. stand-up and actions in the maintenance system, and say whether the AI prioritises or flags repeat faults is still to be checked."},
+{"id": "final-change_and_adoption", "verdict": "supported", "reason": "Same as the initial rationale: turn 13 supports each point, and nothing later contradicts it."},
+{"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Same as the initial rationale: turns 3 and 5 support each point, and nothing later contradicts it."},
+{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Same as the initial rationale: turn 9 supports each point, and turn 17 confirms the sample still has no named owner."},
+{"id": "final-risk_and_controls", "verdict": "supported", "reason": "The controls listed come from turns 7 and 11, and turn 17 confirms the weekly sample still has no owner, checklist or failure rule."},
+{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Same as the initial rationale: turn 15 supports each point."},
+{"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Same as the initial rationale: turn 11 supports each point."},
+{"id": "final-use_case_value", "verdict": "supported", "reason": "Same as the initial rationale: turn 1 supports each point."},
+{"id": "final-workflow_fit", "verdict": "supported", "reason": "Same as the initial rationale: turns 1 and 3 support each point."}
+]

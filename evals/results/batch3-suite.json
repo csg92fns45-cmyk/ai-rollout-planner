@@ -1,0 +1,214 @@
+{
+  "summary": {
+    "runs": 2,
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 66.7,
+        "threshold": "80% of planted weaknesses",
+        "passed": false
+      },
+      "invented": {
+        "value": 50.0,
+        "threshold": "under 10% of challenges flagged, across all cards",
+        "passed": false
+      },
+      "agreement": {
+        "value": 93.8,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 50.0,
+    "runs_with_audit_log": 2,
+    "passed": false,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "card-07-brindlewood-manufacturing",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 17,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 1,
+          "missed": [
+            "workflow-no-handoff",
+            "rollout-no-widen-rule"
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 1,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 6,
+            "of": 8,
+            "off": [
+              {
+                "dimension": "workflow_fit",
+                "got": 4,
+                "expected": 2
+              },
+              {
+                "dimension": "rollout_and_gates",
+                "got": 4,
+                "expected": 2
+              }
+            ]
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": false
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "card-08-wrenfield-labs",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 23,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 7,
+          "flagged": 4,
+          "flagged_dimensions": [
+            "data_and_tool_readiness",
+            "risk_and_controls",
+            "human_roles_and_ownership",
+            "success_measures_and_evals"
+          ]
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Needs work",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": false
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ]
+    }
+  ]
+}
