@@ -27,6 +27,7 @@ Prompts: `interview` and `pressure_test`, built from `skills/rollout-rubric/`.
 - `engine.py`: every rule above
 - `rules.py`: weights, floor and verdict
 - `quotes.py`: quote matching, shared with the graders
+- `fingerprint.py`: a fingerprint of the engine, rubric skill and eval agents, recorded in the signed log; the server refuses sessions opened with different code, and the graders reject runs made with it
 - `audit.py`: the signed (HMAC) hash-chained audit log, its checker, and the run rebuilt from it
 - `server.py`: the thin FastMCP layer
 

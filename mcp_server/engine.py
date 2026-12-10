@@ -26,6 +26,8 @@ from pathlib import Path
 import jsonschema
 
 from audit import AuditLog, audit_key, run_from, transcript_from, verify
+import fingerprint
+from fingerprint import AT_START as CODE_FINGERPRINT
 from quotes import is_grounded
 from rules import DIMENSIONS, verdict
 
@@ -109,7 +111,11 @@ class Engine:
 
     def _load(self, session_id: str) -> tuple[dict, AuditLog]:
         path = self._path(session_id)
-        return _load_json(path / "session.json"), AuditLog(path / "audit.jsonl", self.key)
+        s = _load_json(path / "session.json")
+        if s.get("code_fingerprint") != CODE_FINGERPRINT or fingerprint.compute() != CODE_FINGERPRINT:
+            raise StepError("this server is running different code than the session was opened with; "
+                            "restart the server (or start a fresh Claude Code session) and open a new session")
+        return s, AuditLog(path / "audit.jsonl", self.key)
 
     def _save(self, s: dict) -> None:
         path = self.dir / s["id"] / "session.json"
@@ -143,18 +149,23 @@ class Engine:
         found = [d / f"{scenario_id}.json" for d in SCENARIO_DIRS if (d / f"{scenario_id}.json").is_file()]
         if not found:
             raise StepError(f"no scenario named '{scenario_id}'")
+        if fingerprint.compute() != CODE_FINGERPRINT:
+            raise StepError("the code on disk has changed since this process started; restart it first")
         scenario = _load_json(found[0])
         if scenario.get("fictional") is not True:
             raise StepError("only fictional scenarios can be run")
         tokens = {"interviewer": secrets.token_urlsafe(24), "leader": secrets.token_urlsafe(24)}
         s = {"id": secrets.token_hex(8), "scenario_id": scenario_id, "model": _text(model, "model", 80),
-             "prompt_version": PROMPT_VERSION, "stage": "interview",
+             "prompt_version": PROMPT_VERSION, "code_fingerprint": CODE_FINGERPRINT,
+             "scenario_hash": fingerprint.file_hash(found[0]), "stage": "interview",
              "tokens": {r: _hash_token(t) for r, t in tokens.items()},
              "turns": [], "challenges": [], "initial": None, "final": None, "sign_off": None, "pilot": None}
         (self.dir / s["id"]).mkdir()
         self._save(s)
         AuditLog(self.dir / s["id"] / "audit.jsonl", self.key).append(
-            "session_started", "system", {"scenario_id": scenario_id, "model": s["model"], "prompt_version": PROMPT_VERSION})
+            "session_started", "system", {"scenario_id": scenario_id, "model": s["model"], "prompt_version": PROMPT_VERSION,
+                                          "code_fingerprint": CODE_FINGERPRINT,
+                                          "scenario_hash": s["scenario_hash"]})
         c, l = scenario["company"], scenario["leader"]
         brief = {"company": c["name"], "industry": c["industry"], "employees": c["employees"], "regulated": c["regulated"],
                  "leader": f"{l['name']}, {l['title']}", "mandate": scenario["mandate"]}

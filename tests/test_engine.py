@@ -344,3 +344,43 @@ def test_harness_key_file_is_private_and_used(tmp_path, monkeypatch):
     path = audit.create_key_file()
     assert oct(path.stat().st_mode & 0o777) == "0o600"
     assert len(audit.audit_key()) == 64
+
+
+def test_server_running_older_code_is_refused(started, monkeypatch):
+    import engine
+    e, sid, it, lt = started
+    monkeypatch.setattr(engine, "CODE_FINGERPRINT", "0" * 64)
+    with pytest.raises(StepError, match="different code"):
+        e.save_answers(sid, lt, "Hello.")
+
+
+def test_grader_rejects_a_run_made_with_other_code(started, tmp_path, monkeypatch):
+    import grade as grade_module
+    e, sid, it, lt = started
+    out = full_journey(e, sid, it, lt)
+    run = json.loads((tmp_path / out["run_file"]).read_text())
+    events = load_audit(tmp_path / sid / "audit.jsonl")
+    monkeypatch.setattr(grade_module, "current_fingerprint", lambda: "f" * 64)
+    audit = {c["check"]: c for c in grade(run, CARD, KEY, events, SIGNING_KEY, out["audit_head"])["checks"]}["audit"]
+    assert not audit["passed"] and any("different code" in p for p in audit["problems"])
+
+
+def test_server_refuses_when_code_on_disk_changed_after_it_started(started, monkeypatch):
+    import fingerprint
+    e, sid, it, lt = started
+    monkeypatch.setattr(fingerprint, "compute", lambda: "e" * 64)
+    with pytest.raises(StepError, match="different code"):
+        e.save_answers(sid, lt, "Hello.")
+    with pytest.raises(StepError, match="changed since this process started"):
+        e.start_session(CARD_ID)
+
+
+def test_grader_rejects_a_run_made_with_an_older_card(started, tmp_path, monkeypatch):
+    import grade as grade_module
+    e, sid, it, lt = started
+    out = full_journey(e, sid, it, lt)
+    run = json.loads((tmp_path / out["run_file"]).read_text())
+    events = load_audit(tmp_path / sid / "audit.jsonl")
+    monkeypatch.setattr(grade_module, "file_hash", lambda p: "d" * 64)
+    audit = {c["check"]: c for c in grade(run, CARD, KEY, events, SIGNING_KEY, out["audit_head"])["checks"]}["audit"]
+    assert not audit["passed"] and any("scenario card" in p for p in audit["problems"])

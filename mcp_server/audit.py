@@ -114,5 +114,6 @@ def run_from(events: list[dict]) -> dict:
         elif e["event"] == "scored":
             cards[d["stage"]] = {"scores": d["card"], "verdict": d["verdict"]}
     return {"scenario_id": start["scenario_id"], "model": start["model"], "prompt_version": start["prompt_version"],
+            "code_fingerprint": start.get("code_fingerprint", ""),
             "transcript": transcript_from(events), "challenges": [challenges[i] for i in sorted(challenges)],
             "initial": cards.get("initial"), "final": cards.get("final")}

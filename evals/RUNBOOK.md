@@ -6,6 +6,8 @@ How to run one scenario card through the real system. The roles are kept apart o
 
 Nothing to set by hand. Start Claude Code in the repo and approve the `ai-rollout-planner` MCP server from `.mcp.json`; its launcher installs the Python packages. The first `start_session.py` call creates a private signing key at `~/.config/ai-rollout-planner/audit_key` (outside the repo). If the rubric skill has changed, run `python3 scripts/build_agents.py` first.
 
+Code versions are checked automatically: the server refuses to work on a session opened with different code, and the graders reject a run made with a different engine, rubric skill or agent files than the repo has. After any change to those, open a fresh Claude Code session so the server restarts with the new code.
+
 ## For each card
 
 1. **Open the session (harness):** `python3 scripts/start_session.py <card id> <model name>`. Note the session id, both tokens and the brief.

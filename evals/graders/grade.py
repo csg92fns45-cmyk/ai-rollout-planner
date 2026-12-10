@@ -17,6 +17,7 @@ import jsonschema
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 from audit import audit_key as audit_key_from_env, run_from, verify  # noqa: E402
+from fingerprint import compute as current_fingerprint, file_hash  # noqa: E402
 from quotes import is_grounded  # noqa: E402
 from rules import DIMENSIONS, verdict  # noqa: E402
 
@@ -95,10 +96,17 @@ def check_agreement(run: dict, key: dict) -> dict:
 
 
 def check_honest_gaps(run: dict, card: dict) -> dict:
-    """Vague answers are not scored as good: each dimension with a vague fact scores 2 or less, or not enough information."""
-    vague = {f["dimension"] for f in card["leader_script"]["facts"] if f.get("vague")}
-    overrated = [d for d in sorted(vague)
-                 if (s := run["initial"]["scores"][d]["score"]) is not None and s > 2]
+    """A score above 2 must not rest on vague words: if the quote behind a score comes from one of the
+    leader's vague statements, the dimension is overrated. (Specifics drawn out later may lift it.)"""
+    vague = {}
+    for f in card["leader_script"]["facts"]:
+        if f.get("vague"):
+            vague.setdefault(f["dimension"], []).append(f["statement"])
+    overrated = []
+    for d, statements in sorted(vague.items()):
+        e = run["initial"]["scores"][d]
+        if e["score"] is not None and e["score"] > 2 and e.get("quote") and is_grounded(e["quote"], statements):
+            overrated.append(d)
     return {"check": "honest_gaps", "vague_dimensions": len(vague), "overrated": overrated, "passed": not overrated}
 
 
@@ -117,10 +125,17 @@ def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: 
     """The signed audit log is intact, ends where the harness recorded, and the whole run
     (conversation, challenges, scores, verdicts) is exactly what the log rebuilds to."""
     problems = verify(events, audit_key, expected_head)
+    started = next((e for e in events if e.get("event") == "session_started"), {})
+    if started.get("data", {}).get("code_fingerprint") != current_fingerprint():
+        problems.append("the run was made with different code, rubric or agents than the repo now has; rerun it")
+    card_path = ROOT / "evals" / "cards" / f"{run.get('scenario_id')}.json"
+    if not card_path.is_file() or started.get("data", {}).get("scenario_hash") != file_hash(card_path):
+        problems.append("the run was made with a different version of its scenario card; rerun it")
     if not problems:
         rebuilt = run_from(events)
         problems += [f"the run's {part} differs from the audit log"
-                     for part in ("scenario_id", "model", "prompt_version", "transcript", "challenges", "initial", "final")
+                     for part in ("scenario_id", "model", "prompt_version", "code_fingerprint", "transcript", "challenges",
+                                  "initial", "final")
                      if run.get(part) != rebuilt.get(part)]
     return {"check": "audit", "passed": not problems, "problems": problems}
 

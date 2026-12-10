@@ -27,7 +27,8 @@ def _scorecard(card, scores, verdict):
     facts = card["leader_script"]["facts"]
     out = {}
     for d, s in scores.items():
-        quote = next(f["statement"] for f in facts if f["dimension"] == d)
+        quote = next((f["statement"] for f in facts if f["dimension"] == d and (s <= 2 or not f.get("vague"))),
+                     next(f["statement"] for f in facts if f["dimension"] == d))
         out[d] = {"score": s, "rationale": "Reason.", "quote": quote}
     return {"scores": out, "verdict": verdict}
 
@@ -89,7 +90,8 @@ def test_made_up_quote_is_caught():
 
 def test_vague_answer_scored_as_good_is_caught():
     run = good_run()
-    run["initial"]["scores"]["data_and_tool_readiness"]["score"] = 4
+    vague = next(f["statement"] for f in CARD["leader_script"]["facts"] if f.get("vague") and f["dimension"] == "data_and_tool_readiness")
+    run["initial"]["scores"]["data_and_tool_readiness"].update(score=4, quote=vague)
     assert checks(grade(run, CARD, KEY))["honest_gaps"]["overrated"] == ["data_and_tool_readiness"]
 
 
@@ -216,3 +218,13 @@ def test_numbers_and_contractions_keep_their_punctuation():
     from quotes import is_grounded, norm
     assert norm("CSAT of 4.4, and 14,000 tickets. It's fine.") == "csat of 4.4 and 14,000 tickets it's fine"
     assert not is_grounded("CSAT of 4", ["CSAT of 4.4 today."])
+
+
+def test_score_lifted_by_specifics_drawn_out_later_is_not_flagged():
+    # Regression from calibration run 2: the leader was vague at first, then gave specifics when
+    # asked; a 3 resting on the specifics is honest, not an overrated vague answer.
+    run = good_run()
+    specific = next(f["statement"] for f in CARD["leader_script"]["facts"]
+                    if f["dimension"] == "data_and_tool_readiness" and f.get("shared") == "if_asked" and "privacy" in f["statement"])
+    run["initial"]["scores"]["data_and_tool_readiness"].update(score=3, quote=specific)
+    assert checks(grade(run, CARD, KEY))["honest_gaps"]["passed"]

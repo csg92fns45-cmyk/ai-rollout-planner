@@ -69,7 +69,7 @@
     },
     "notes": {
       "type": "string",
-      "maxLength": 600
+      "maxLength": 2000
     },
     "expected_scores": {
       "$ref": "#/$defs/scores"
