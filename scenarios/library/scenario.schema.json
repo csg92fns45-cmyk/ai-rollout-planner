@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/csg92fns45-cmyk/ai-rollout-planner/scenarios/library/scenario.schema.json",
+  "title": "Scenario",
+  "description": "One fictional company and the leader asked to plan an AI rollout. The same shape is used for demo scenarios, eval cards and real sessions. The answer key (planted weaknesses and expected scores) is never stored here; it lives in evals/cards/answer_keys/ so the session being tested never sees it.",
+  "type": "object",
+  "required": ["id", "schema_version", "fictional", "company", "leader", "mandate", "team", "workflows", "data_sources", "risks", "approvers", "leader_script", "pilot"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]{3,60}$"},
+    "schema_version": {"const": "1.0"},
+    "fictional": {"const": true, "description": "Every scenario is invented. Must be true."},
+    "company": {
+      "type": "object",
+      "required": ["name", "industry", "employees", "regulated", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "maxLength": 80},
+        "industry": {"enum": ["bank", "software", "professional services", "retail", "insurance", "healthcare", "manufacturing", "other"]},
+        "employees": {"type": "integer", "minimum": 1},
+        "regulated": {"type": "boolean"},
+        "description": {"type": "string", "maxLength": 600},
+        "company_goals": {"type": "array", "items": {"type": "string", "maxLength": 200}, "maxItems": 5}
+      }
+    },
+    "leader": {
+      "type": "object",
+      "required": ["name", "title", "function", "answer_style"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "maxLength": 80},
+        "title": {"type": "string", "maxLength": 80},
+        "function": {"enum": ["marketing", "sales", "customer service", "operations", "finance", "hr", "product", "company-wide"]},
+        "answer_style": {"enum": ["precise", "confident but vague", "cautious", "optimistic"], "description": "How the simulated leader answers. Shapes tone only; facts come from leader_script."}
+      }
+    },
+    "helper": {
+      "type": "object",
+      "description": "Optional person helping the leader, such as a chief of staff or AI lead.",
+      "required": ["name", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "maxLength": 80},
+        "role": {"enum": ["chief of staff", "AI or transformation lead", "program manager", "consultant"]}
+      }
+    },
+    "mandate": {"type": "string", "maxLength": 600, "description": "What the leader has been asked to do, in their words."},
+    "team": {
+      "type": "object",
+      "required": ["size", "roles"],
+      "additionalProperties": false,
+      "properties": {
+        "size": {"type": "integer", "minimum": 1},
+        "roles": {"type": "array", "items": {"type": "string", "maxLength": 80}, "minItems": 1, "maxItems": 10}
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "archetype", "volume", "current_owner"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]{2,40}$"},
+          "name": {"type": "string", "maxLength": 120},
+          "archetype": {"type": "string", "description": "An id from workflows.json."},
+          "steps": {"type": "array", "items": {"type": "string", "maxLength": 160}, "maxItems": 10},
+          "volume": {"type": "string", "maxLength": 120, "description": "How often it happens, e.g. '12,000 tickets a month'."},
+          "time_per_unit": {"type": "string", "maxLength": 60},
+          "current_owner": {"type": "string", "maxLength": 80}
+        }
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "owner", "access", "permission"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "maxLength": 120},
+          "owner": {"type": "string", "maxLength": 80},
+          "access": {"enum": ["confirmed", "assumed", "none"]},
+          "permission": {"enum": ["approved", "pending", "unknown", "not allowed"]},
+          "quality_notes": {"type": "string", "maxLength": 300}
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk"],
+        "additionalProperties": false,
+        "properties": {
+          "risk": {"type": "string", "description": "An id from risks.json."},
+          "notes": {"type": "string", "maxLength": 300}
+        }
+      }
+    },
+    "constraints": {"type": "array", "items": {"type": "string", "maxLength": 200}, "maxItems": 8},
+    "approvers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "cares_about"],
+        "additionalProperties": false,
+        "properties": {
+          "role": {"type": "string", "maxLength": 80},
+          "cares_about": {"type": "string", "maxLength": 200}
+        }
+      }
+    },
+    "leader_script": {
+      "type": "object",
+      "description": "Everything the simulated leader knows. The leader answers only from here; anything not listed is unknown to them.",
+      "required": ["facts", "unknowns"],
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["dimension", "statement"],
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {"$ref": "#/$defs/dimension"},
+              "statement": {"type": "string", "maxLength": 400},
+              "vague": {"type": "boolean", "default": false, "description": "True when the leader states this loosely, e.g. 'it will save time'."}
+            }
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["dimension", "topic"],
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {"$ref": "#/$defs/dimension"},
+              "topic": {"type": "string", "maxLength": 200}
+            }
+          }
+        }
+      }
+    },
+    "pilot": {
+      "type": "object",
+      "required": ["weeks", "metrics"],
+      "additionalProperties": false,
+      "properties": {
+        "weeks": {"type": "integer", "minimum": 4, "maximum": 12},
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["metric", "baseline", "target"],
+            "additionalProperties": false,
+            "properties": {
+              "metric": {"type": "string", "description": "An id from pilot_metrics.json."},
+              "baseline": {"type": "number"},
+              "target": {"type": "number"},
+              "unit": {"type": "string", "maxLength": 30}
+            }
+          }
+        },
+        "twists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["week", "twist"],
+            "additionalProperties": false,
+            "properties": {
+              "week": {"type": "integer", "minimum": 1, "maximum": 12},
+              "twist": {"type": "string", "description": "An id from pilot_metrics.json twists."}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "enum": ["use_case_value", "workflow_fit", "data_and_tool_readiness", "risk_and_controls", "human_roles_and_ownership", "success_measures_and_evals", "change_and_adoption", "rollout_and_gates"]
+    }
+  }
+}

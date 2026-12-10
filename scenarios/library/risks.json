@@ -1,0 +1,15 @@
+{
+  "description": "Risks and the controls that address them. The pressure test uses these to judge whether a plan's controls are specific.",
+  "risks": [
+    {"id": "accuracy", "name": "Wrong or made-up information", "controls": ["Ground answers in named sources", "Sample and score outputs weekly", "Block statements of figures the tool can't verify"]},
+    {"id": "privacy", "name": "Personal data exposed or misused", "controls": ["Remove names and identifiers before processing", "Confirm permission to use the data", "Limit who can see inputs and outputs"]},
+    {"id": "compliance", "name": "Output breaks a rule or regulation", "controls": ["Compliance reviews the control list before the pilot", "Block regulated topics by design", "Keep an audit record of outputs"]},
+    {"id": "brand", "name": "Off-brand or inappropriate tone", "controls": ["Brand guide in the instructions", "Human approval before anything is published", "Weekly tone sample"]},
+    {"id": "security", "name": "Data leaves approved systems", "controls": ["Use only approved tools and connections", "Read-only access by default", "Security review of each connection"]},
+    {"id": "over-reliance", "name": "People stop checking the output", "controls": ["Train reviewers on when to reject output", "Track how often drafts are edited", "Spot-check approved outputs"]},
+    {"id": "bias", "name": "Unfair treatment of people or groups", "controls": ["Test outputs across customer groups", "Human decision for anything affecting eligibility or pricing", "Review complaints for patterns"]},
+    {"id": "cost-overrun", "name": "Usage costs more than planned", "controls": ["Spending cap for the pilot", "Default to a mid-range model", "Weekly cost review"]},
+    {"id": "vendor-dependency", "name": "Locked into one tool or supplier", "controls": ["Keep prompts, rubrics and data in our own systems", "Review the contract's exit terms"]},
+    {"id": "job-impact", "name": "Team fears for roles or workload", "controls": ["Say plainly what changes and what doesn't", "Involve the team in design", "Count review time in workloads"]}
+  ]
+}

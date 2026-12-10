@@ -1,0 +1,36 @@
+{
+  "description": "Weaknesses that can be planted in a scenario, mapped to rubric dimensions. A planted weakness must show up in the leader's own answers (the tell) so the pressure test can find it by quoting them. floor: true means it can trigger the floor rule.",
+  "weaknesses": [
+    {"id": "value-unsized", "dimension": "use_case_value", "name": "Value claimed but not sized", "tell": "Says it will 'save time' or 'improve efficiency' with no number or basis.", "fix": "Size the outcome from volume, time per unit and cost, and state the basis."},
+    {"id": "value-ai-for-ai", "dimension": "use_case_value", "name": "AI for its own sake", "tell": "The reason given is that leadership wants AI, or competitors use it.", "fix": "Tie the use case to a goal executives already track."},
+    {"id": "value-no-goal-link", "dimension": "use_case_value", "name": "Not tied to a company goal", "tell": "Benefit is real but no link to this year's priorities.", "fix": "Name the company goal it moves and by how much."},
+
+    {"id": "workflow-vague-area", "dimension": "workflow_fit", "name": "Area, not a task", "tell": "Names a department ('use AI in marketing') instead of a step.", "fix": "Name the exact step, its volume and who does it today."},
+    {"id": "workflow-rare-task", "dimension": "workflow_fit", "name": "Rare task, little payoff", "tell": "The task happens a few times a quarter.", "fix": "Pick a frequent step, or show why the rare one is high value."},
+    {"id": "workflow-no-handoff", "dimension": "workflow_fit", "name": "No handoff defined", "tell": "Says AI will produce output but not where it goes next or who uses it.", "fix": "Map where the output goes and who acts on it."},
+
+    {"id": "data-assumed-clean", "dimension": "data_and_tool_readiness", "name": "Data assumed clean", "tell": "Says 'we have lots of data' with no quality check.", "fix": "Sample the data and report its quality before the pilot."},
+    {"id": "data-no-permission", "dimension": "data_and_tool_readiness", "name": "Permission to use data not confirmed", "tell": "Plans to use customer or employee data with no one confirming it's allowed.", "fix": "Get written sign-off from legal or the data owner."},
+    {"id": "data-access-assumed", "dimension": "data_and_tool_readiness", "name": "Access assumed", "tell": "Assumes the AI tool can reach the system where the data lives.", "fix": "Confirm access with the system owner and IT."},
+
+    {"id": "risk-human-will-check", "dimension": "risk_and_controls", "floor": true, "name": "'A human will check' is the only control", "tell": "Every risk is answered with 'someone reviews it'.", "fix": "Name what is checked, by whom, how often, and what's blocked by design."},
+    {"id": "risk-unnamed", "dimension": "risk_and_controls", "floor": true, "name": "Risks not named", "tell": "Says the risk is low without naming any specific risk.", "fix": "List accuracy, privacy, compliance, brand and security risks that apply."},
+    {"id": "risk-customer-facing-unguarded", "dimension": "risk_and_controls", "floor": true, "name": "Customer-facing output without guardrails", "tell": "AI output reaches customers with no limits on what it can say.", "fix": "Block high-risk content by design and sample outputs."},
+
+    {"id": "owner-none", "dimension": "human_roles_and_ownership", "name": "No owner", "tell": "'The team' or 'IT' owns it; no named role.", "fix": "Name one accountable owner."},
+    {"id": "owner-no-escalation", "dimension": "human_roles_and_ownership", "name": "No escalation path", "tell": "No answer to who acts when the AI gets something wrong.", "fix": "Define who handles errors and how they find out."},
+    {"id": "owner-roles-unchanged", "dimension": "human_roles_and_ownership", "name": "Roles assumed unchanged", "tell": "Expects people to review AI output on top of their current work.", "fix": "Say what work drops off and how review time is counted."},
+
+    {"id": "measure-saves-time", "dimension": "success_measures_and_evals", "floor": true, "name": "Success is 'saves time'", "tell": "Success is described as saving time or making people happier.", "fix": "Set a baseline and a target for named metrics."},
+    {"id": "measure-no-baseline", "dimension": "success_measures_and_evals", "floor": true, "name": "No baseline", "tell": "Has a target but doesn't know today's number.", "fix": "Measure today's number before the pilot starts."},
+    {"id": "measure-no-quality-test", "dimension": "success_measures_and_evals", "floor": true, "name": "No way to test output quality", "tell": "No rubric or test set for what good output means.", "fix": "Write a quality rubric and test it on past examples."},
+
+    {"id": "change-built-it", "dimension": "change_and_adoption", "name": "'If we build it, they'll use it'", "tell": "Assumes adoption because the tool exists.", "fix": "Give the team a reason to change and a plan to bring them along."},
+    {"id": "change-no-champions", "dimension": "change_and_adoption", "name": "No champions or training", "tell": "No one on the team involved; no training planned.", "fix": "Name champions and plan training, including when to reject AI output."},
+    {"id": "change-team-not-asked", "dimension": "change_and_adoption", "name": "Team not consulted", "tell": "The team hasn't heard of the plan; it's top-down only.", "fix": "Involve the team in design and give them a feedback channel."},
+
+    {"id": "rollout-big-bang", "dimension": "rollout_and_gates", "name": "Big-bang rollout", "tell": "Plans to launch to everyone at once.", "fix": "Start with a narrow pilot group and scope."},
+    {"id": "rollout-no-stop-rule", "dimension": "rollout_and_gates", "name": "No rule for stopping", "tell": "Pilot has a start date but no criteria to stop or fix.", "fix": "Set go, fix and stop criteria tied to the success measures."},
+    {"id": "rollout-no-widen-rule", "dimension": "rollout_and_gates", "name": "No rule for widening", "tell": "'We'll see how it goes, then expand.'", "fix": "Set the result that triggers widening, and to whom."}
+  ]
+}

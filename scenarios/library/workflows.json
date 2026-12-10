@@ -1,0 +1,23 @@
+{
+  "description": "Typical AI use cases by function. Scenarios pick one or more as the starting point for their workflows.",
+  "workflows": [
+    {"id": "mkt-content-drafts", "function": "marketing", "name": "First drafts of product and campaign copy", "typical_volume": "20-60 pieces a month", "output_goes_to": "writer, then brand review"},
+    {"id": "mkt-campaign-analysis", "function": "marketing", "name": "Weekly campaign performance summaries", "typical_volume": "weekly", "output_goes_to": "marketing lead"},
+    {"id": "mkt-localization", "function": "marketing", "name": "Adapting content for regional markets", "typical_volume": "10-30 assets a month", "output_goes_to": "regional marketer"},
+
+    {"id": "sales-account-research", "function": "sales", "name": "Account research before first calls", "typical_volume": "50-200 accounts a month", "output_goes_to": "account executive"},
+    {"id": "sales-proposal-drafts", "function": "sales", "name": "First drafts of proposals and RFP answers", "typical_volume": "5-20 a month", "output_goes_to": "deal team, then legal"},
+    {"id": "sales-crm-notes", "function": "sales", "name": "Call notes and CRM updates", "typical_volume": "hundreds of calls a month", "output_goes_to": "rep, then CRM"},
+
+    {"id": "cs-reply-drafts", "function": "customer service", "name": "Draft replies to customer tickets", "typical_volume": "thousands of tickets a month", "output_goes_to": "agent approves, then customer"},
+    {"id": "cs-ticket-triage", "function": "customer service", "name": "Ticket routing and tagging", "typical_volume": "thousands of tickets a month", "output_goes_to": "queue owner"},
+    {"id": "cs-knowledge-upkeep", "function": "customer service", "name": "Keeping help articles current", "typical_volume": "20-50 articles a month", "output_goes_to": "knowledge manager"},
+
+    {"id": "ops-document-intake", "function": "operations", "name": "Extracting fields from incoming documents", "typical_volume": "hundreds to thousands a month", "output_goes_to": "operations analyst"},
+    {"id": "ops-exception-review", "function": "operations", "name": "Summarizing exceptions for review", "typical_volume": "daily", "output_goes_to": "team lead"},
+    {"id": "ops-procedure-qa", "function": "operations", "name": "Answering staff questions from procedures", "typical_volume": "hundreds of questions a month", "output_goes_to": "staff member"},
+
+    {"id": "co-exec-briefings", "function": "company-wide", "name": "Executive briefings from internal reports", "typical_volume": "weekly", "output_goes_to": "chief of staff, then executives"},
+    {"id": "co-meeting-actions", "function": "company-wide", "name": "Meeting summaries and action tracking", "typical_volume": "hundreds of meetings a month", "output_goes_to": "meeting owner"}
+  ]
+}
