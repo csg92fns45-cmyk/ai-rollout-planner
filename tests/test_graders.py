@@ -228,3 +228,14 @@ def test_score_lifted_by_specifics_drawn_out_later_is_not_flagged():
                     if f["dimension"] == "data_and_tool_readiness" and f.get("shared") == "if_asked" and "privacy" in f["statement"])
     run["initial"]["scores"]["data_and_tool_readiness"].update(score=3, quote=specific)
     assert checks(grade(run, CARD, KEY))["honest_gaps"]["passed"]
+
+
+def test_suite_grades_only_run_files(tmp_path, capsys):
+    import suite
+    (tmp_path / "card-02-harbor-and-pine.json").write_text(json.dumps(good_run()))
+    (tmp_path / "card-02-harbor-and-pine.model_rubrics.json").write_text("{}")
+    (tmp_path / "notes.json").write_text("{}")
+    suite.main(["suite.py", str(tmp_path)])
+    out = capsys.readouterr()
+    assert "Could not grade" not in out.err
+    assert json.loads(out.out)["summary"]["runs"] == 1

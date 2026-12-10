@@ -2,7 +2,7 @@
 """Grade every run in a folder and apply the PRD's pass thresholds across the suite.
 
 Usage: python3 evals/graders/suite.py RUNS_DIR
-Each run file is named <scenario id>.json; its card and answer key are found in evals/cards/.
+Each run file is named <scenario id>.json (other files in the folder, such as saved grading output, are ignored); its card and answer key are found in evals/cards/.
 Every run needs <scenario id>.audit.jsonl (the server's signed log) and <scenario id>.head
 (the audit head the harness recorded at export) next to it; a run without them fails.
 Needs AIRP_AUDIT_KEY.
@@ -80,7 +80,8 @@ def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print(__doc__.strip(), file=sys.stderr)
         return 2
-    runs = sorted(p for p in Path(argv[1]).glob("*.json") if p.is_file() and not p.is_symlink())
+    runs = sorted(p for p in Path(argv[1]).glob("*.json")
+                  if p.is_file() and not p.is_symlink() and (CARDS / p.name).is_file())  # run files only, named after a card
     if not runs:
         print("No run files found.", file=sys.stderr)
         return 2
