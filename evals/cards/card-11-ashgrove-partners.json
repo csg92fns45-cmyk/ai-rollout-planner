@@ -123,6 +123,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "risk_and_controls",
+        "statement": "The operations manager audits 20 summaries a month for consent and who received them.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Organizers own each summary. The operations manager runs the pilot and handles issues raised by staff.",
         "shared": "volunteered"

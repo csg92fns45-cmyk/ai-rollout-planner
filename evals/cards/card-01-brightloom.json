@@ -115,6 +115,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "I own the brand guide and the specs; product updated the specs last month for the new tiers and checks them before each launch.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "Writers review every draft, and drafts can't mention pricing or competitors.",
         "shared": "volunteered"
@@ -123,6 +128,11 @@
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Writers approve or rewrite each draft before I do my final edit.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a draft makes a claim the product can't back, writers send it to the product manager before it goes further. Writers now spend the saved time on launch strategy, agreed with them.",
+        "shared": "if_asked"
       },
       {
         "dimension": "success_measures_and_evals",

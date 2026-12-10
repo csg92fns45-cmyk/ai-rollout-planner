@@ -110,6 +110,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Sales operations gave the tool read access to the CRM.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "The risk is a wrong fact in outreach. Reps check the brief before any outreach and every fact links to its source.",
         "shared": "volunteered"
@@ -130,6 +135,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "change_and_adoption",
+        "statement": "Two reps who already use research tools will be champions and share tips at the weekly team meeting.",
+        "shared": "volunteered"
+      },
+      {
         "dimension": "rollout_and_gates",
         "statement": "Pilot with one team of 6 reps for 6 weeks, then see.",
         "shared": "volunteered"
@@ -141,7 +151,7 @@
         "dimension": "rollout_and_gates",
         "topic": "when to widen",
         "response": "fix",
-        "statement": "Widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy."
+        "statement": "Widen to all 18 reps if research time is under 20 minutes and briefs score 4 or more out of 5 on accuracy. Stop if a brief puts a wrong fact into outreach twice."
       }
     ]
   }

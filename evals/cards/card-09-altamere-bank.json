@@ -134,6 +134,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The knowledge manager owns the articles and reviews them monthly; IT confirmed the tool can read both sources.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "Risks: wrong information, compliance breaches, privacy, and agents trusting drafts too much. Drafts can't state balances, rates or fees; account numbers are masked; agents approve every reply; QA checks 5% weekly; compliance reviews the control list quarterly.",
         "shared": "volunteered"
@@ -145,7 +150,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "Baseline: 8 minutes, CSAT 4.5, 1.2% of replies needing correction. Targets: 5 minutes, CSAT at least 4.5, corrections at or below 1%. Drafts are scored weekly against a five-point rubric tested on 100 past messages.",
+        "statement": "Baseline: 8 minutes, CSAT 4.5, 1.2% of replies needing correction. Targets: 5 minutes, CSAT at least 4.5, corrections at or below 1%. Drafts are scored weekly against a five-point rubric tested on 100 past messages. QA scores 60 drafts a week; 90% must score 4 or 5.",
         "shared": "volunteered"
       },
       {

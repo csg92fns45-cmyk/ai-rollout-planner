@@ -14,7 +14,7 @@
     },
     {
       "weakness": "measure-saves-time",
-      "fact_index": 6,
+      "fact_index": 8,
       "response_index": 2
     }
   ],
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Value stays unresolved (cannot fix yet); the plan still clears 3.5 once the task and measures are fixed. A reviewer may argue Ready is generous with value at 2; that is the intended discussion point."
+  "notes": "Value stays unresolved (cannot fix yet); the plan still clears 3.5 once the task and measures are fixed. A reviewer may argue Ready is generous with value at 2; that is the intended discussion point. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts so the script supports the expected 4s on Human roles and Data."
 }

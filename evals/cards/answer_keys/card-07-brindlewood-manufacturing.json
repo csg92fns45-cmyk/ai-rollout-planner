@@ -4,17 +4,17 @@
   "planted": [
     {
       "weakness": "workflow-no-handoff",
-      "fact_index": 1,
+      "fact_index": 2,
       "response_index": 0
     },
     {
       "weakness": "risk-unnamed",
-      "fact_index": 3,
+      "fact_index": 5,
       "response_index": 1
     },
     {
       "weakness": "rollout-no-widen-rule",
-      "fact_index": 7,
+      "fact_index": 10,
       "response_index": 2
     }
   ],
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Every flaw is fixable here: this card shows the full path from Not ready to a clean plan. The week-4 near miss tests the safety control."
+  "notes": "Every flaw is fixable here: this card shows the full path from Not ready to a clean plan. The week-4 near miss tests the safety control. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for sized value, data permission and checks, and escalation; the widen rule now has a stop rule."
 }

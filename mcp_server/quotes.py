@@ -10,9 +10,11 @@ MIN_QUOTE_WORDS = 3
 
 
 def norm(text: str) -> str:
-    """Lowercase, unify quote marks and collapse whitespace and punctuation."""
+    """Lowercase, unify quote marks, and keep only words: punctuation inside a word or number stays
+    ("it's", "4.4", "14,000"); punctuation around a word goes, so a quote that stops before a
+    comma or period still matches."""
     text = text.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    return " ".join(re.findall(r"[a-z0-9$%'.,]+", text)).strip(" .,")
+    return " ".join(re.findall(r"[a-z0-9$%]+(?:[.,'][a-z0-9$%]+)*", text))
 
 
 def is_grounded(quote: str, leader_turns: list[str]) -> bool:

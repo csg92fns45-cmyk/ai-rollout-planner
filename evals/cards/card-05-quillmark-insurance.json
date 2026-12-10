@@ -109,6 +109,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "use_case_value",
+        "statement": "Six coordinators spend about 2 minutes on each email, around 1,300 hours a month, and we need to get through enrollment without overtime.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "workflow_fit",
         "statement": "AI suggests a queue and tags for each email; a coordinator confirms or changes it before it lands in the queue.",
         "shared": "volunteered"
@@ -148,6 +153,11 @@
       {
         "dimension": "change_and_adoption",
         "statement": "Coordinators will be trained in a one-hour session before launch.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Two senior coordinators helped tune the queue labels and will be on hand all through enrollment.",
         "shared": "volunteered"
       },
       {

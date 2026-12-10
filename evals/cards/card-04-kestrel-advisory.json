@@ -115,6 +115,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The proposal coordinator keeps the library; IT confirmed the drafting tool can read it.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "Risks are confidential client details and wrong claims. Client names are stripped, drafts can't include pricing, and nothing goes out without partner sign-off.",
         "shared": "volunteered"
@@ -123,6 +128,11 @@
         "dimension": "human_roles_and_ownership",
         "statement": "I own the pilot; engagement leads own each draft; partners approve.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a draft gets a client fact wrong, the engagement lead flags it to me and we fix the source proposal. Coordinators move from first drafts to pricing and formatting, which they asked for.",
+        "shared": "if_asked"
       },
       {
         "dimension": "success_measures_and_evals",

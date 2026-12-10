@@ -123,6 +123,11 @@
         "vague": true
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Lending operations controls the document store; IT confirmed read access.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "A processor will check everything, so the risk is covered.",
         "shared": "volunteered",
@@ -164,8 +169,8 @@
       {
         "dimension": "data_and_tool_readiness",
         "topic": "permission to use customer documents",
-        "response": "fix",
-        "statement": "We'll get written sign-off from the privacy officer before the pilot starts."
+        "response": "cannot_fix_yet",
+        "statement": "I've asked the privacy officer whether we can use the documents this way. No answer yet."
       },
       {
         "dimension": "risk_and_controls",

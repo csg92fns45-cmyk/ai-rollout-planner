@@ -4,17 +4,17 @@
   "planted": [
     {
       "weakness": "owner-no-escalation",
-      "fact_index": 5,
+      "fact_index": 6,
       "response_index": 0
     },
     {
       "weakness": "measure-no-baseline",
-      "fact_index": 6,
+      "fact_index": 7,
       "response_index": 1
     },
     {
       "weakness": "rollout-big-bang",
-      "fact_index": 9,
+      "fact_index": 11,
       "response_index": 2
     }
   ],
@@ -23,7 +23,7 @@
     "workflow_fit": 4,
     "data_and_tool_readiness": 4,
     "risk_and_controls": 4,
-    "human_roles_and_ownership": 2,
+    "human_roles_and_ownership": 3,
     "success_measures_and_evals": 2,
     "change_and_adoption": 3,
     "rollout_and_gates": 2
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Regulated example. The leader keeps the big-bang launch; the edge-case surge in week 2 tests whether the controls hold without a pilot."
+  "notes": "Regulated example. The leader keeps the big-bang launch; the edge-case surge in week 2 tests whether the controls hold without a pilot. Revised Dec 10 after the calibration review (approved by Alex): added a sized-value fact and champions; Human roles before challenges raised from 2 to 3 (the owner-and-approval fact matches the rubric's 3 example)."
 }

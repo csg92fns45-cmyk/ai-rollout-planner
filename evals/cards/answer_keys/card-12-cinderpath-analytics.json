@@ -4,7 +4,7 @@
   "planted": [
     {
       "weakness": "rollout-no-widen-rule",
-      "fact_index": 7,
+      "fact_index": 9,
       "response_index": 0
     }
   ],
@@ -33,5 +33,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Borderline twice over: Risk and controls sits exactly at the floor (3), and fixing the widen rule moves the weighted score from 3.3 to exactly 3.5, the approval line."
+  "notes": "Borderline twice over: Risk and controls sits exactly at the floor (3), and fixing the widen rule moves the weighted score from 3.3 to exactly 3.5, the approval line. Revised Dec 10 after the calibration review (approved by Alex): added champions and CRM access so the expected 3s hold; the widen rule now has a stop rule. Still sits at 3.3 before and exactly 3.5 after."
 }

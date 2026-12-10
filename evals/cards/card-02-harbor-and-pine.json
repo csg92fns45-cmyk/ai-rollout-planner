@@ -116,6 +116,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "use_case_value",
+        "statement": "It's how we hold support cost flat through the holiday peak, which is one of this year's company goals.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "workflow_fit",
         "statement": "AI drafts the reply after the agent opens the ticket; the agent edits and sends.",
         "shared": "volunteered"
@@ -132,6 +137,11 @@
         "shared": "if_asked"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT has confirmed the AI tool can read the order system, and privacy signed off on using order details to draft replies.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "To keep things fast, simple replies can go straight to the customer.",
         "shared": "volunteered"
@@ -145,6 +155,11 @@
         "dimension": "success_measures_and_evals",
         "statement": "Today: 7 minutes per ticket, CSAT 4.4. Target: 5 minutes, CSAT holding at 4.4. QA scores 50 drafts a week against our reply rubric, which we tested on last month's tickets.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Our reply rubric checks four things: accurate order details, correct policy, tone, and whether the reply fully answers the question. AI drafts need to pass 90% of the time.",
+        "shared": "if_asked"
       },
       {
         "dimension": "change_and_adoption",

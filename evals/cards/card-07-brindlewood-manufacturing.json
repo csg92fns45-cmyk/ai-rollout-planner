@@ -96,6 +96,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "use_case_value",
+        "statement": "Twelve shift leads across four plants, so 45 to 15 minutes frees about 6 hours every morning. We want repeat faults acted on within half a day instead of 1.5 days.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "workflow_fit",
         "statement": "AI will summarize the overnight exceptions.",
         "shared": "volunteered"
@@ -104,6 +109,11 @@
         "dimension": "data_and_tool_readiness",
         "statement": "Plant IT has given read-only access to the execution system logs.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Plant IT approved using the logs for this, and we checked a month of logs for gaps.",
+        "shared": "if_asked"
       },
       {
         "dimension": "risk_and_controls",
@@ -115,6 +125,11 @@
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Each plant manager makes sure their leads use and check the summaries.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a summary looks wrong, the shift lead checks the raw log and reports it to the plant manager, who sends me a weekly list. Leads use the time saved for floor walks.",
+        "shared": "if_asked"
       },
       {
         "dimension": "success_measures_and_evals",
@@ -150,7 +165,7 @@
         "dimension": "rollout_and_gates",
         "topic": "when to widen",
         "response": "fix",
-        "statement": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed."
+        "statement": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. Stop at once if a safety exception is ever missing from a summary."
       }
     ]
   }

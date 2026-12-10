@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "evals" / "graders"))
 from grade import grade  # noqa: E402
 from suite import summarize  # noqa: E402
+sys.path.insert(0, str(ROOT / "mcp_server"))
 
 CARD = json.loads((ROOT / "evals/cards/card-02-harbor-and-pine.json").read_text())
 KEY = json.loads((ROOT / "evals/cards/answer_keys/card-02-harbor-and-pine.json").read_text())
@@ -142,7 +143,7 @@ def test_too_short_quote_is_not_accepted():
 
 def test_score_one_point_off_agrees_two_points_off_does_not():
     run = good_run()
-    run["final"]["scores"]["workflow_fit"]["score"] = 5
+    run["final"]["scores"]["workflow_fit"]["score"] = 4
     run["final"]["scores"]["change_and_adoption"]["score"] = 4
     off = checks(grade(run, CARD, KEY))["agreement"]["final"]["off"]
     assert [o["dimension"] for o in off] == ["change_and_adoption"]
@@ -198,3 +199,20 @@ def test_duplicate_scenarios_in_a_suite_are_rejected():
 def test_suite_fails_a_run_without_its_audit_log():
     summary = summarize([grade(good_run(), CARD, KEY)])
     assert not summary["checks"]["audit"]["passed"] and not summary["passed"]
+
+
+def test_quote_ending_before_a_comma_or_period_is_grounded():
+    # Regression: the live card-02 run found exact quotes rejected when the leader's
+    # sentence continued with a comma or ended with a period after the last quoted word.
+    from quotes import is_grounded
+    turn = "The AI pulls from our help articles and the order system, so it has everything it needs."
+    assert is_grounded("the order system", [turn])
+    assert is_grounded("it has everything it needs", [turn])
+    assert is_grounded("help articles and the order system,", [turn])
+    assert not is_grounded("the order syst", [turn])
+
+
+def test_numbers_and_contractions_keep_their_punctuation():
+    from quotes import is_grounded, norm
+    assert norm("CSAT of 4.4, and 14,000 tickets. It's fine.") == "csat of 4.4 and 14,000 tickets it's fine"
+    assert not is_grounded("CSAT of 4", ["CSAT of 4.4 today."])

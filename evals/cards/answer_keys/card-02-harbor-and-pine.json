@@ -4,26 +4,26 @@
   "planted": [
     {
       "weakness": "data-assumed-clean",
-      "fact_index": 2,
+      "fact_index": 3,
       "response_index": 0
     },
     {
       "weakness": "risk-customer-facing-unguarded",
-      "fact_index": 4,
+      "fact_index": 6,
       "response_index": 1
     },
     {
       "weakness": "change-built-it",
-      "fact_index": 7,
+      "fact_index": 10,
       "response_index": 2
     }
   ],
   "expected_scores": {
     "use_case_value": 4,
-    "workflow_fit": 4,
+    "workflow_fit": 3,
     "data_and_tool_readiness": 2,
     "risk_and_controls": 2,
-    "human_roles_and_ownership": 4,
+    "human_roles_and_ownership": 3,
     "success_measures_and_evals": 4,
     "change_and_adoption": 2,
     "rollout_and_gates": 4
@@ -32,10 +32,10 @@
   "expected_after": {
     "scores": {
       "use_case_value": 4,
-      "workflow_fit": 4,
+      "workflow_fit": 3,
       "data_and_tool_readiness": 4,
       "risk_and_controls": 4,
-      "human_roles_and_ownership": 4,
+      "human_roles_and_ownership": 3,
       "success_measures_and_evals": 4,
       "change_and_adoption": 2,
       "rollout_and_gates": 4
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "The leader accepts the adoption risk; the adoption-lag twist in week 4 is where that choice shows up in the pilot."
+  "notes": "The leader accepts the adoption risk; the adoption-lag twist in week 4 is where that choice shows up in the pilot. Answer key corrected Dec 10 after the live calibration run (approved by Alex): Workflow fit and Human roles lowered from 4 to 3 in both stages, because the script names the step and the owner but not where drafts appear, what happens when the tool is down, or who collects bad drafts. Three missing if-asked facts were added to the leader script (company goal, order-system access and privacy sign-off, what the reply rubric checks)."
 }

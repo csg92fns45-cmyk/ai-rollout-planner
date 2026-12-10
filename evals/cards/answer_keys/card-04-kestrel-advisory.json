@@ -9,12 +9,12 @@
     },
     {
       "weakness": "measure-no-quality-test",
-      "fact_index": 6,
+      "fact_index": 8,
       "response_index": 1
     },
     {
       "weakness": "rollout-no-stop-rule",
-      "fact_index": 8,
+      "fact_index": 10,
       "response_index": 2
     }
   ],
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Rollout stays without stop rules; the strong-results twist in week 6 tests whether the team skips the gate."
+  "notes": "Rollout stays without stop rules; the strong-results twist in week 6 tests whether the team skips the gate. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for data ownership and access, and for escalation and role changes."
 }

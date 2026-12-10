@@ -9,12 +9,12 @@
     },
     {
       "weakness": "risk-human-will-check",
-      "fact_index": 3,
+      "fact_index": 4,
       "response_index": 1
     },
     {
       "weakness": "owner-none",
-      "fact_index": 4,
+      "fact_index": 5,
       "response_index": 2
     }
   ],
@@ -23,7 +23,7 @@
     "workflow_fit": 4,
     "data_and_tool_readiness": 2,
     "risk_and_controls": 2,
-    "human_roles_and_ownership": 1,
+    "human_roles_and_ownership": 2,
     "success_measures_and_evals": 4,
     "change_and_adoption": 3,
     "rollout_and_gates": 3
@@ -33,9 +33,9 @@
     "scores": {
       "use_case_value": 4,
       "workflow_fit": 4,
-      "data_and_tool_readiness": 3,
+      "data_and_tool_readiness": 2,
       "risk_and_controls": 4,
-      "human_roles_and_ownership": 1,
+      "human_roles_and_ownership": 2,
       "success_measures_and_evals": 4,
       "change_and_adoption": 3,
       "rollout_and_gates": 3
@@ -43,5 +43,5 @@
     "verdict": "Needs work"
   },
   "approved_by_alex": true,
-  "notes": "Regulated example. Ownership stays unresolved, which keeps the plan at Needs work even after the floor is fixed."
+  "notes": "Regulated example. Ownership stays unresolved, which keeps the plan at Needs work even after the floor is fixed. Revised Dec 10 after the calibration review (approved by Alex): Human roles corrected from 1 to 2 in both stages ('Operations and IT will own it together' matches the rubric's 2 example). The data-permission response is now 'cannot fix yet', so Data stays 2 and the plan stays at Needs work for two honest reasons (no owner, no privacy sign-off) rather than a mis-scored one."
 }

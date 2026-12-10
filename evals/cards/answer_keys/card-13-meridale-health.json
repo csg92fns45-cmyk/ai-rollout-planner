@@ -4,7 +4,7 @@
   "planted": [
     {
       "weakness": "measure-no-quality-test",
-      "fact_index": 5,
+      "fact_index": 6,
       "response_index": 0
     }
   ],
@@ -33,5 +33,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "High average (4.1) but the floor fails on Success measures, so it must be Not ready until the quality test is added. Tests that the floor overrides a strong overall score."
+  "notes": "High average (4.1) but the floor fails on Success measures, so it must be Not ready until the quality test is added. Tests that the floor overrides a strong overall score. Revised Dec 10 after the calibration review (approved by Alex): added mid-pilot gates with a fix band, and data access and approval, so the 5 on Rollout and the 4 on Data are supported."
 }

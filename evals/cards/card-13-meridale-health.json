@@ -117,6 +117,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT connected the tool read-only to the procedures site, and compliance approved the use.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "Risks: wrong answers, compliance gaps and patient data. It answers only non-clinical questions, refuses anything clinical, never sees patient data, always cites the procedure, and compliance reviews 50 answers a month.",
         "shared": "volunteered"
@@ -139,7 +144,7 @@
       },
       {
         "dimension": "rollout_and_gates",
-        "statement": "Pilot in 3 of 20 clinics for 8 weeks. Widen if answers are correct 95% of the time and time per question is under 5 minutes; stop at any clinical answer.",
+        "statement": "Pilot in 3 of 20 clinics for 8 weeks. Widen if answers are correct 95% of the time and time per question is under 5 minutes; stop at any clinical answer. Gates at weeks 4 and 8; fix and rerun if 90 to 95% of answers are correct.",
         "shared": "volunteered"
       }
     ],

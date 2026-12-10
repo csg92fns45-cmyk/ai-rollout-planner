@@ -14,7 +14,7 @@
     },
     {
       "weakness": "change-team-not-asked",
-      "fact_index": 7,
+      "fact_index": 9,
       "response_index": 2
     }
   ],
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "The chief of staff scenario. Switching from the quarterly board pack to the weekly briefing is the main fix; department heads are still not consulted."
+  "notes": "The chief of staff scenario. Switching from the quarterly board pack to the weekly briefing is the main fix; department heads are still not consulted. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for data ownership and escalation. Known tension, kept on purpose: the plan starts on the quarterly board pack while the leader's measures and pilot describe the weekly briefing; switching to the weekly briefing is the main fix. A lower first score on Success measures or Rollout for this reason is not an interviewer error."
 }

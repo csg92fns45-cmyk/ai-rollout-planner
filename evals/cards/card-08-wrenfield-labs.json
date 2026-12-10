@@ -120,6 +120,11 @@
         "shared": "volunteered"
       },
       {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Finance owns the dashboards and reconciles them monthly; the CEO approved using department reports for the briefing.",
+        "shared": "if_asked"
+      },
+      {
         "dimension": "risk_and_controls",
         "statement": "Risks are wrong numbers and confidential plans leaking. Numbers come only from finance dashboards with source links, I review every briefing, and drafts stay in the executive-only folder.",
         "shared": "volunteered"
@@ -128,6 +133,11 @@
         "dimension": "human_roles_and_ownership",
         "statement": "I own it. Each department head confirms their section before it goes out.",
         "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a number looks wrong, the department head flags it to my analyst before the briefing goes out, and the analyst traces it to the source. The analyst's prep time moves to following up on executive decisions.",
+        "shared": "if_asked"
       },
       {
         "dimension": "success_measures_and_evals",
