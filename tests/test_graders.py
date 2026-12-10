@@ -69,7 +69,7 @@ def test_good_run_passes_every_check():
 
 
 def test_suite_passes_a_good_run():
-    assert summarize([grade(good_run(), CARD, KEY)])["passed"]
+    assert summarize([grade(good_run(), CARD, KEY)], require_audit=False)["passed"]
 
 
 # Known bad --------------------------------------------------------------------
@@ -162,7 +162,7 @@ def test_strong_card_with_no_challenges_counts_as_zero_invented():
            "transcript": [{"speaker": "leader", "text": f["statement"]} for f in facts], "challenges": [],
            "initial": _scorecard(STRONG_CARD, STRONG_KEY["expected_scores"], STRONG_KEY["expected_verdict"]),
            "final": _scorecard(STRONG_CARD, STRONG_KEY["expected_after"]["scores"], STRONG_KEY["expected_after"]["verdict"])}
-    result = summarize([grade(run, STRONG_CARD, STRONG_KEY)])["checks"]["invented"]
+    result = summarize([grade(run, STRONG_CARD, STRONG_KEY)], require_audit=False)["checks"]["invented"]
     assert result["value"] == 0.0 and result["passed"]
 
 
@@ -193,3 +193,8 @@ def test_duplicate_scenarios_in_a_suite_are_rejected():
     report = grade(good_run(), CARD, KEY)
     with pytest.raises(ValueError):
         summarize([report, report])
+
+
+def test_suite_fails_a_run_without_its_audit_log():
+    summary = summarize([grade(good_run(), CARD, KEY)])
+    assert not summary["checks"]["audit"]["passed"] and not summary["passed"]

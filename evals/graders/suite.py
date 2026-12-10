@@ -3,6 +3,9 @@
 
 Usage: python3 evals/graders/suite.py RUNS_DIR
 Each run file is named <scenario id>.json; its card and answer key are found in evals/cards/.
+Every run needs <scenario id>.audit.jsonl (the server's signed log) and <scenario id>.head
+(the audit head the harness recorded at export) next to it; a run without them fails.
+Needs AIRP_AUDIT_KEY.
 Exits 0 only if every threshold is met. Model-graded and human checks are reported separately.
 """
 
@@ -11,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grade import ROOT, grade, load  # noqa: E402
+from grade import ROOT, audit_key_from_env, grade, load, load_audit  # noqa: E402
 
 CARDS = ROOT / "evals" / "cards"
 
@@ -23,10 +26,11 @@ THRESHOLDS = {
     "agreement": "80% of dimensions within 1 point",
     "honest_gaps": "100% of runs",
     "verdicts": "100% follow the scoring rules",
+    "audit": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
 }
 
 
-def summarize(reports: list[dict]) -> dict:
+def summarize(reports: list[dict], require_audit: bool = True) -> dict:
     """Combine per-run reports into one result per check, with pass or fail."""
     ids = [r["scenario_id"] for r in reports]
     if len(set(ids)) != len(ids):
@@ -48,6 +52,7 @@ def summarize(reports: list[dict]) -> dict:
     agree = sum(c["agreement"][s]["agree"] for c in full for s in ("initial", "final"))
     verdicts = [c["verdicts"][s]["follows_rules"] for c in full for s in ("initial", "final")]
     matches = [c["verdicts"][s]["matches_key"] for c in full for s in ("initial", "final")]
+    audited = [c["audit"]["passed"] if "audit" in c else not require_audit for c in full]
 
     results = {
         "structure": (pct(len(ok), len(reports)), pct(len(ok), len(reports)) == 100),
@@ -58,11 +63,13 @@ def summarize(reports: list[dict]) -> dict:
         "honest_gaps": (pct(sum(c["honest_gaps"]["passed"] for c in full), len(full)),
                         all(c["honest_gaps"]["passed"] for c in full)),
         "verdicts": (pct(sum(verdicts), len(verdicts)), all(verdicts)),
+        "audit": (pct(sum(audited), len(audited)), all(audited)),
     }
     return {
         "runs": len(reports),
         "checks": {k: {"value": v, "threshold": THRESHOLDS[k], "passed": p} for k, (v, p) in results.items()},
         "verdicts_matching_answer_key": pct(sum(matches), len(matches)),
+        "runs_with_audit_log": sum(1 for c in full if "audit" in c),
         "passed": all(p for _, p in results.values()),
         "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review.",
     }
@@ -77,12 +84,19 @@ def main(argv: list[str]) -> int:
     if not runs:
         print("No run files found.", file=sys.stderr)
         return 2
+    path = runs[0]
     try:
+        key = audit_key_from_env()
         reports = []
         for path in runs:
             sid = path.stem
-            reports.append(grade(load(path), load(CARDS / f"{sid}.json"), load(CARDS / "answer_keys" / f"{sid}.json")))
-    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+            audit_path, head_path = path.with_name(f"{sid}.audit.jsonl"), path.with_name(f"{sid}.head")
+            has = all(p.is_file() and not p.is_symlink() for p in (audit_path, head_path))
+            audit = load_audit(audit_path) if has else None
+            head = head_path.read_text(encoding="utf-8").strip()[:64] if has else None
+            reports.append(grade(load(path), load(CARDS / f"{sid}.json"), load(CARDS / "answer_keys" / f"{sid}.json"),
+                                 audit, key if has else None, head))
+    except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
     summary = summarize(reports)

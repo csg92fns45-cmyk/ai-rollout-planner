@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rule-based graders for one eval run, checked against its card and answer key.
 
-Usage: python3 evals/graders/grade.py RUN.json CARD.json ANSWER_KEY.json
+Usage: python3 evals/graders/grade.py RUN.json CARD.json ANSWER_KEY.json [AUDIT.jsonl [HEAD]]
+Checking an audit log needs AIRP_AUDIT_KEY.
 Prints one JSON report. Each check reports its numbers; pass thresholds are
 applied across the whole suite by suite.py, as set in the PRD.
 """
@@ -15,11 +16,12 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
+from audit import audit_key as audit_key_from_env, run_from, verify  # noqa: E402
+from quotes import is_grounded  # noqa: E402
 from rules import DIMENSIONS, verdict  # noqa: E402
 
 RUN_SCHEMA = Path(__file__).resolve().parent / "run.schema.json"
 MAX_BYTES = 2_000_000
-MIN_QUOTE_WORDS = 3
 
 
 def load(path: Path) -> dict:
@@ -31,12 +33,6 @@ def load(path: Path) -> dict:
     if not isinstance(data, dict):
         raise ValueError(f"{path} must contain a JSON object")
     return data
-
-
-def _norm(text: str) -> str:
-    """Lowercase, unify quote marks and collapse whitespace and punctuation for quote matching."""
-    text = text.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    return " ".join(re.findall(r"[a-z0-9$%'.,]+", text)).strip(" .,")
 
 
 def check_structure(run: dict) -> dict:
@@ -55,17 +51,13 @@ def check_structure(run: dict) -> dict:
 
 def check_grounded(run: dict) -> dict:
     """Every quote in challenges and scorecards appears in what the leader actually said."""
-    turns = [f" {_norm(t['text'])} " for t in run["transcript"] if t["speaker"] == "leader"]
+    turns = [t["text"] for t in run["transcript"] if t["speaker"] == "leader"]
     quotes = [("challenge", c["quote"]) for c in run["challenges"]]
     quotes += [(f"{s}/{d}", e["quote"]) for s in ("initial", "final")
                for d, e in run[s]["scores"].items() if e.get("quote")]
 
-    def grounded(q: str) -> bool:
-        """True if the quote's words appear, in order and whole, within a single leader turn."""
-        words = _norm(q)
-        return len(words.split()) >= MIN_QUOTE_WORDS and any(f" {words} " in t for t in turns)
 
-    ungrounded = [where for where, q in quotes if not grounded(q)]
+    ungrounded = [where for where, q in quotes if not is_grounded(q, turns)]
     return {"check": "grounded", "quotes": len(quotes), "ungrounded": len(ungrounded),
             "where": ungrounded, "passed": not ungrounded}
 
@@ -121,7 +113,20 @@ def check_verdicts(run: dict, key: dict) -> dict:
     return out
 
 
-def grade(run: dict, card: dict, key: dict) -> dict:
+def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: str | None) -> dict:
+    """The signed audit log is intact, ends where the harness recorded, and the whole run
+    (conversation, challenges, scores, verdicts) is exactly what the log rebuilds to."""
+    problems = verify(events, audit_key, expected_head)
+    if not problems:
+        rebuilt = run_from(events)
+        problems += [f"the run's {part} differs from the audit log"
+                     for part in ("scenario_id", "model", "prompt_version", "transcript", "challenges", "initial", "final")
+                     if run.get(part) != rebuilt.get(part)]
+    return {"check": "audit", "passed": not problems, "problems": problems}
+
+
+def grade(run: dict, card: dict, key: dict, audit_events: list[dict] | None = None,
+          audit_key: bytes | None = None, expected_head: str | None = None) -> dict:
     """Run every rule-based check. Later checks are skipped if the structure check fails."""
     if run.get("scenario_id") != card.get("id") or key.get("scenario_id") != card.get("id"):
         raise ValueError("run, card and answer key must all have the same scenario id")
@@ -130,17 +135,32 @@ def grade(run: dict, card: dict, key: dict) -> dict:
     if structure["passed"]:
         report["checks"] += [check_grounded(run), check_recall(run, card, key), check_invented(run, key),
                              check_agreement(run, key), check_honest_gaps(run, card), check_verdicts(run, key)]
+        if audit_events is not None:
+            if audit_key is None:
+                raise ValueError("checking an audit log needs the audit key")
+            report["checks"].append(check_audit(run, audit_events, audit_key, expected_head))
     return report
+
+
+def load_audit(path: Path) -> list[dict]:
+    """Read an audit log written by the MCP server."""
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError(f"{path} is larger than {MAX_BYTES} bytes")
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
 def main(argv: list[str]) -> int:
     """Grade one run from the command line."""
-    if len(argv) != 4:
+    if len(argv) not in (4, 5, 6):
         print(__doc__.strip(), file=sys.stderr)
         return 2
     try:
-        report = grade(*(load(Path(p)) for p in argv[1:]))
-    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        audit = load_audit(Path(argv[4])) if len(argv) >= 5 else None
+        report = grade(*(load(Path(p)) for p in argv[1:4]), audit_events=audit,
+                       audit_key=audit_key_from_env() if audit is not None else None,
+                       expected_head=argv[5] if len(argv) == 6 else None)
+    except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
     print(json.dumps(report, indent=2))
