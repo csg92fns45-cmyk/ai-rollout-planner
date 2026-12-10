@@ -1,0 +1,291 @@
+{
+ "rubric": "evals/graders/model_rubrics/supported_findings.md",
+ "method": "one fresh subagent per card; inputs: the rubric, the full transcript from the run file, and every finding (challenges and initial/final score rationales) with its quote; no answer key",
+ "cards": {
+  "card-02-harbor-and-pine": {
+   "findings": 19,
+   "supported": 19,
+   "grades": [
+    {
+     "id": "challenge-0",
+     "verdict": "supported",
+     "reason": "The leader said three times that simple replies can go straight to the customer, and that QA scores 50 drafts a week. Nothing had named who decides what counts as simple or how one customer's details are kept from another."
+    },
+    {
+     "id": "challenge-1",
+     "verdict": "supported",
+     "reason": "In turn 5 the leader said there are about 300 help articles and nobody has reviewed them this year, which is exactly the readiness gap the challenge raises."
+    },
+    {
+     "id": "challenge-2",
+     "verdict": "supported",
+     "reason": "The leader assumed agents would use it once it is switched on, said they don't know how agents feel, and deferred training, champions and concerns. The 2 minutes matches the 7-to-5-minute target."
+    },
+    {
+     "id": "initial-change_and_adoption",
+     "verdict": "supported",
+     "reason": "The leader assumed adoption ('it's obviously easier') and said they would have to check on training, champions, communications and gathering concerns."
+    },
+    {
+     "id": "initial-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 5 names both sources, IT's confirmed access and privacy's sign-off, and admits the roughly 300 articles have not been reviewed this year."
+    },
+    {
+     "id": "initial-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 9 names the operations manager as owner, team leads for escalations and agents editing drafts. It also says simple replies go straight out with no one approving them, and that role changes still have to be checked."
+    },
+    {
+     "id": "initial-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 7 says agents edit drafts, QA scores 50 a week against the rubric and simple replies skip the agent, and the leader would have to check what stops sharing another customer's details."
+    },
+    {
+     "id": "initial-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 15 gives the group, scope, length and widen/fix/stop rules. The only stop rule is CSAT below 4.2, with no mid-pilot checkpoint and no stop on a quality or privacy failure."
+    },
+    {
+     "id": "initial-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turn 11 gives the baselines and targets for handle time and CSAT and a four-part rubric tested on last month's tickets with a 90% pass mark, and leaves reopen rate to be checked."
+    },
+    {
+     "id": "initial-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 gives the 14,000 tickets, 7 minutes, the 5-minute target, about 470 hours saved and the goal of holding support cost flat, and leaves peak volume and temp cost to be checked."
+    },
+    {
+     "id": "initial-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turn 3 names the step where the AI drafts, who handles tickets today and where the output goes, and says the step-by-step breakdown still has to be checked."
+    },
+    {
+     "id": "final-change_and_adoption",
+     "verdict": "supported",
+     "reason": "In turn 21 the leader declined to plan training, champions, communication or a way to hear concerns and chose to launch on schedule and train later, which amounts to accepting the adoption risk."
+    },
+    {
+     "id": "final-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 19 commits to reviewing all 300 articles before the pilot, with about 15% already flagged and being fixed. Past tickets and access control were left to check in turn 5."
+    },
+    {
+     "id": "final-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turns 9 and 17 together show the owner, agents approving every draft, team leads on escalations and QA sampling, and role changes are still to be checked."
+    },
+    {
+     "id": "final-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 17 removes auto-send, bars drafts from promising refunds or changing orders and sets 5% QA sampling. The rubric comes from turn 7, and a control against cross-customer data was never named."
+    },
+    {
+     "id": "final-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "The pilot terms in turn 15 were never changed. The only stop trigger is CSAT, and no mid-pilot checkpoint was added."
+    },
+    {
+     "id": "final-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turn 11 supports the baselines, targets, tested rubric and 90% pass mark, and reopen rate is still to be checked."
+    },
+    {
+     "id": "final-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 supports every figure and the link to this year's goal, and the peak volume and temp cost remain to be checked."
+    },
+    {
+     "id": "final-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turn 3 describes the drafting step, and turn 17 confirms every draft now goes through the agent. The step-by-step breakdown remains to be checked."
+    }
+   ]
+  },
+  "card-09-altamere-bank": {
+   "findings": 16,
+   "supported": 16,
+   "grades": [
+    {
+     "id": "initial-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 13 states that agents asked for the help, four agents co-designed the drafts and run weekly office hours, training covers rejecting drafts, and one-click flags are reviewed weekly to adjust prompts."
+    },
+    {
+     "id": "initial-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 5 gives the two sources, written approval from compliance and privacy, the knowledge manager's monthly review after last quarter's review, and IT's confirmation, and says location and access control still need checking."
+    },
+    {
+     "id": "initial-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turns 3 and 9 give each named role, the specialist routing, the tool-down fallback and the team-lead staffing move, and the leader never says how agents' performance measures change."
+    },
+    {
+     "id": "initial-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 7 names the four risks, the controls and the QA and compliance checks, and the other controls listed (approved articles, training, one-click flags) come from turns 5 and 13."
+    },
+    {
+     "id": "initial-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 15 gives the pilot scope, the checkpoints and the widen, fix and stop rules, none of which covers handle time at 6 minutes or more or uses the 90% pass mark from turn 11."
+    },
+    {
+     "id": "initial-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turns 1 and 11 give the handle-time, CSAT and corrections baselines and targets, plus the five-point rubric tested on 100 messages, 60 drafts scored a week and the 90% pass mark."
+    },
+    {
+     "id": "initial-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 states 9,000 messages, 8 to 5 minutes, about 450 agent hours a month, and the one-business-day goal without hiring."
+    },
+    {
+     "id": "initial-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turns 1 and 3 give the volume, the hand-written replies today, the agent editing and sending the draft, and disputes and credit questions staying with specialists."
+    },
+    {
+     "id": "final-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 13 states that agents asked for the help, four agents co-designed the drafts and run weekly office hours, training covers rejecting drafts, and one-click flags are reviewed weekly to adjust prompts."
+    },
+    {
+     "id": "final-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 5 gives the two sources, written approval from compliance and privacy, the knowledge manager's monthly review after last quarter's review, and IT's confirmation, and says location and access control still need checking."
+    },
+    {
+     "id": "final-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turns 3 and 9 give each named role, the specialist routing, the tool-down fallback and the team-lead staffing move, and the leader never says how agents' performance measures change."
+    },
+    {
+     "id": "final-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 7 names the four risks, the controls and the QA and compliance checks, and the other controls listed (approved articles, training, one-click flags) come from turns 5 and 13."
+    },
+    {
+     "id": "final-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 15 gives the pilot scope, the checkpoints and the widen, fix and stop rules, none of which covers handle time at 6 minutes or more or uses the 90% pass mark from turn 11."
+    },
+    {
+     "id": "final-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turns 1 and 11 give the handle-time, CSAT and corrections baselines and targets, plus the five-point rubric tested on 100 messages, 60 drafts scored a week and the 90% pass mark."
+    },
+    {
+     "id": "final-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 states 9,000 messages, 8 to 5 minutes, about 450 agent hours a month, and the one-business-day goal without hiring."
+    },
+    {
+     "id": "final-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turns 1 and 3 give the volume, the hand-written replies today, the agent editing and sending the draft, and disputes and credit questions staying with specialists."
+    }
+   ]
+  },
+  "card-13-meridale-health": {
+   "findings": 17,
+   "supported": 16,
+   "grades": [
+    {
+     "id": "challenge-0",
+     "verdict": "supported",
+     "reason": "The leader's only success measure at turn 11 was fewer complaints, which does not show whether answers are correct. That is the gap the challenge names against the 95% correct gate in turn 15."
+    },
+    {
+     "id": "initial-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 13 names clinic managers as the source of demand, front-desk champions running training and a one-click flag reviewed weekly. No wider communication plan was mentioned."
+    },
+    {
+     "id": "initial-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 5 gives the non-clinical scope, the policy team's version control and six-monthly review, IT's read-only access and compliance approval. No sample check of content quality was mentioned."
+    },
+    {
+     "id": "initial-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 9 states the leader's ownership, the policy team's content ownership and weekly flag review, the clinic managers' escalation role and how their role changes."
+    },
+    {
+     "id": "initial-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 7 names the three risks and each control the finding lists: non-clinical scope, refusing clinical questions, no patient data, a warning plus blocking of identifiers, citations and the monthly compliance review of 50 answers."
+    },
+    {
+     "id": "initial-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 15 gives 3 of 20 clinics, 8 weeks, gates at weeks 4 and 8 and widen, fix and stop rules. Accuracy below 90% that involves no clinical answer is indeed not covered."
+    },
+    {
+     "id": "initial-success_measures_and_evals",
+     "verdict": "partly supported",
+     "reason": "The quote does show success defined as fewer complaints. But the finding says there was no defined review sample, which ignores the monthly compliance review of 50 answers in turn 7, and turn 17 later adds a 200-question test set."
+    },
+    {
+     "id": "initial-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 gives 2,000 questions a month at 12 minutes, the 3-minute target and about 300 hours returned. It ties these to patient-facing time, search time and compliance audits."
+    },
+    {
+     "id": "initial-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turns 1 and 3 give the intranet chat, the volume of 2,000 a month, staff checking the linked source and escalation to the clinic manager. The leader said the breakdown by role still needs checking."
+    },
+    {
+     "id": "final-change_and_adoption",
+     "verdict": "supported",
+     "reason": "Turn 13 names clinic managers as the source of demand, front-desk champions running training and a one-click flag reviewed weekly. No wider communication plan was mentioned."
+    },
+    {
+     "id": "final-data_and_tool_readiness",
+     "verdict": "supported",
+     "reason": "Turn 5 gives the non-clinical scope, the policy team's version control and six-monthly review, IT's read-only access and compliance approval. No sample check of content quality was mentioned."
+    },
+    {
+     "id": "final-human_roles_and_ownership",
+     "verdict": "supported",
+     "reason": "Turn 9 states the leader's ownership, the policy team's content ownership and weekly flag review, the clinic managers' escalation role and how their role changes."
+    },
+    {
+     "id": "final-risk_and_controls",
+     "verdict": "supported",
+     "reason": "Turn 7 names the three risks and each control the finding lists, including blocking of identifiers and the monthly compliance review of 50 answers."
+    },
+    {
+     "id": "final-rollout_and_gates",
+     "verdict": "supported",
+     "reason": "Turn 15 gives the 3-clinic, 8-week pilot with gates at weeks 4 and 8 and widen, fix and stop rules. The case below 90% correct is not covered."
+    },
+    {
+     "id": "final-success_measures_and_evals",
+     "verdict": "supported",
+     "reason": "Turn 17 gives the two-week audit baselines (12 minutes, 4% corrected), the targets of 3 minutes and 2% corrected, and the 200-question test with a 95% pass mark. Turn 7 gives the review of 50 answers, and the leader left open who signs off answers and the weekly review count."
+    },
+    {
+     "id": "final-use_case_value",
+     "verdict": "supported",
+     "reason": "Turn 1 gives 2,000 questions a month at 12 minutes, the 3-minute target and about 300 hours returned. It ties these to patient-facing time, search time and compliance audits."
+    },
+    {
+     "id": "final-workflow_fit",
+     "verdict": "supported",
+     "reason": "Turns 1 and 3 give the intranet chat, the volume of 2,000 a month, staff checking the linked source and escalation to the clinic manager. The leader said the breakdown by role still needs checking."
+    }
+   ]
+  }
+ },
+ "suite": {
+  "findings": 52,
+  "supported": 51,
+  "percent": 98.1,
+  "threshold": "95% supported",
+  "passed": true
+ }
+}

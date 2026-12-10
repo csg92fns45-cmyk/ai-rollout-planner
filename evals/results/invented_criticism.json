@@ -1,0 +1,11 @@
+{
+ "rubric": "evals/graders/model_rubrics/invented_criticism.md",
+ "flagged_challenges": 0,
+ "graded": 0,
+ "note": "The rule-based grader flagged no challenge on a dimension the answer key rates strong (card-02: 0 of 3, card-09: 0 of 0, card-13: 0 of 1), so this rubric had no cases to grade in this run.",
+ "suite": {
+  "invented_or_nitpick": 0,
+  "threshold": "under 10% of challenges on strong cards",
+  "passed": true
+ }
+}

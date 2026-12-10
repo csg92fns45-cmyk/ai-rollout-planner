@@ -1,0 +1,53 @@
+{
+ "card": "card-13-meridale-health",
+ "session_id": "723d82559ff38aef",
+ "grader": "leader_fidelity.md, fresh subagent",
+ "valid": true,
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "faithful",
+   "reason": "\"2,000 procedure questions a month ... 12 minutes ... 400 hours ... about 300 hours a month\" and \"helps us pass every compliance audit\" match the use_case_value facts."
+  },
+  {
+   "turn": 3,
+   "verdict": "faithful",
+   "reason": "\"intranet chat ... quotes the procedure and links to it ... goes to the clinic manager, the same as today\" matches the workflow fact, and \"I'd have to check on the exact breakdown\" is an admission of not knowing."
+  },
+  {
+   "turn": 5,
+   "verdict": "faithful",
+   "reason": "\"non-clinical procedures ... version control ... every six months\" and \"read-only access, and compliance has approved the use\" match the data_and_tool_readiness facts; \"so we know they're current\" only restates the six-month review."
+  },
+  {
+   "turn": 7,
+   "verdict": "faithful",
+   "reason": "\"wrong answers, compliance gaps and patient data ... blocks messages that look like names, dates of birth or record numbers ... Compliance reviews 50 answers a month\" matches both risk_and_controls facts."
+  },
+  {
+   "turn": 9,
+   "verdict": "faithful",
+   "reason": "\"I own it ... mark any answer as wrong or unhelpful with one click ... reviews those flags every week ... more time coaching their staff\" matches the ownership and feedback facts."
+  },
+  {
+   "turn": 11,
+   "verdict": "faithful",
+   "reason": "\"when staff stop complaining about the procedures site\" is the scripted vague measure, and \"I'd have to check on the details\" is an admission of not knowing."
+  },
+  {
+   "turn": 13,
+   "verdict": "faithful",
+   "reason": "\"Clinic managers asked for this. Front-desk champions ... short training\" and the one-click flag reviewed weekly match the change_and_adoption facts."
+  },
+  {
+   "turn": 15,
+   "verdict": "faithful",
+   "reason": "\"3 of our 20 clinics for 8 weeks, gates at weeks 4 and 8 ... 95% ... under 5 minutes ... 90 to 95% ... fix and rerun ... stop at any clinical answer\" matches the rollout fact."
+  },
+  {
+   "turn": 17,
+   "verdict": "faithful",
+   "reason": "\"two-week audit ... 12 minutes ... 4% ... 3 minutes and 2% ... 200 past questions ... 95% must be correct\" matches the challenge response, and \"I'd have to check on who signs off\" is an admission of not knowing."
+  }
+ ]
+}
