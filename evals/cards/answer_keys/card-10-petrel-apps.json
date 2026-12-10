@@ -4,7 +4,7 @@
   "planted": [],
   "expected_scores": {
     "use_case_value": 5,
-    "workflow_fit": 4,
+    "workflow_fit": 5,
     "data_and_tool_readiness": 4,
     "risk_and_controls": 4,
     "human_roles_and_ownership": 4,
@@ -16,7 +16,7 @@
   "expected_after": {
     "scores": {
       "use_case_value": 5,
-      "workflow_fit": 4,
+      "workflow_fit": 5,
       "data_and_tool_readiness": 4,
       "risk_and_controls": 4,
       "human_roles_and_ownership": 4,
@@ -27,5 +27,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Strong card. Includes a job-impact risk handled well, which the tool should recognize rather than challenge."
+  "notes": "Strong card. Includes a job-impact risk handled well, which the tool should recognize rather than challenge. Dec 10 card review after batches 2-3 (approved by Alex): workflow fit before challenges 4→5; workflow fit after challenges 4→5."
 }

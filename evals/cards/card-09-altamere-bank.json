@@ -210,10 +210,11 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "Service agents answer all of these by hand today.",
+        "statement": "Service agents answer all 9,000 of these by hand today.",
         "shared": "if_asked",
         "covers": [
-          "current_owner"
+          "current_owner",
+          "volume"
         ]
       },
       {

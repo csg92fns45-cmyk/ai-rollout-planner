@@ -182,10 +182,11 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "It's about 2,400 applications a month, and every one is keyed by hand today.",
+        "statement": "It's about 2,400 applications a month, and our processors key every one by hand today.",
         "shared": "if_asked",
         "covers": [
-          "volume"
+          "volume",
+          "current_owner"
         ]
       },
       {

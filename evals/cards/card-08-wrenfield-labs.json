@@ -133,7 +133,6 @@
         "statement": "Finance owns the dashboards and reconciles them monthly; the CEO approved using department reports for the briefing.",
         "shared": "if_asked",
         "covers": [
-          "access_owner",
           "quality_check",
           "permission"
         ]
@@ -178,7 +177,7 @@
       },
       {
         "dimension": "change_and_adoption",
-        "statement": "Department heads don't need to be involved; it's our team's process.",
+        "statement": "Department heads keep sending their reports and checking their sections as they do now; they don't need to be involved in the change, it's our team's process.",
         "shared": "volunteered"
       },
       {
@@ -248,6 +247,15 @@
         "topic": "whether department heads are on board",
         "response": "cannot_fix_yet",
         "statement": "I haven't talked to them yet. I'll raise it at next month's leadership offsite."
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "which AI tool, and whether it is approved and can read the sources",
+        "response": "fix",
+        "statement": "IT has approved our company AI assistant for confidential material and confirmed it can read the department reports and finance dashboards.",
+        "covers": [
+          "access_owner"
+        ]
       }
     ]
   }

@@ -40,8 +40,8 @@
       "change_and_adoption": 3,
       "rollout_and_gates": 2
     },
-    "verdict": "Ready to approve"
+    "verdict": "Not ready"
   },
   "approved_by_alex": true,
-  "notes": "Rollout stays without stop rules; the strong-results twist in week 6 tests whether the team skips the gate. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for data ownership and access, and for escalation and role changes."
+  "notes": "Rollout stays without stop rules; the strong-results twist in week 6 tests whether the team skips the gate. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for data ownership and access, and for escalation and role changes. Dec 10 (approved by Alex): Human roles and Rollout became floor dimensions, so the final verdict is Not ready (was Ready to approve)."
 }

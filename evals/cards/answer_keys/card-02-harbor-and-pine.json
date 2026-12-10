@@ -19,7 +19,7 @@
     }
   ],
   "expected_scores": {
-    "use_case_value": 4,
+    "use_case_value": 5,
     "workflow_fit": 3,
     "data_and_tool_readiness": 3,
     "risk_and_controls": 2,
@@ -31,7 +31,7 @@
   "expected_verdict": "Not ready",
   "expected_after": {
     "scores": {
-      "use_case_value": 4,
+      "use_case_value": 5,
       "workflow_fit": 3,
       "data_and_tool_readiness": 4,
       "risk_and_controls": 4,
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "The leader accepts the adoption risk; the adoption-lag twist in week 4 is where that choice shows up in the pilot. Answer key corrected Dec 10 after the live calibration run (approved by Alex): Workflow fit and Human roles lowered from 4 to 3 in both stages, because the script names the step and the owner but not where drafts appear, what happens when the tool is down, or who collects bad drafts. Three missing if-asked facts were added to the leader script (company goal, order-system access and privacy sign-off, what the reply rubric checks). Data and tool readiness before challenges corrected from 2 to 3 after calibration run 2 (approved by Alex): once asked, the leader confirms IT access and privacy sign-off, so only article quality is missing, which is the rubric's 3 level. The articles flaw is still expected to be challenged."
+  "notes": "The leader accepts the adoption risk; the adoption-lag twist in week 4 is where that choice shows up in the pilot. Answer key corrected Dec 10 after the live calibration run (approved by Alex): Workflow fit and Human roles lowered from 4 to 3 in both stages, because the script names the step and the owner but not where drafts appear, what happens when the tool is down, or who collects bad drafts. Three missing if-asked facts were added to the leader script (company goal, order-system access and privacy sign-off, what the reply rubric checks). Data and tool readiness before challenges corrected from 2 to 3 after calibration run 2 (approved by Alex): once asked, the leader confirms IT access and privacy sign-off, so only article quality is missing, which is the rubric's 3 level. The articles flaw is still expected to be challenged. Dec 10 card review after batches 2-3 (approved by Alex): use case value before challenges 4→5; use case value after challenges 4→5."
 }

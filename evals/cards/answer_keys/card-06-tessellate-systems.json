@@ -23,7 +23,7 @@
     "workflow_fit": 4,
     "data_and_tool_readiness": 2,
     "risk_and_controls": 3,
-    "human_roles_and_ownership": 2,
+    "human_roles_and_ownership": 3,
     "success_measures_and_evals": 4,
     "change_and_adoption": 2,
     "rollout_and_gates": 4
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Starts at Needs work rather than Not ready: no floor flaw is planted. Data access stays unconfirmed."
+  "notes": "Starts at Needs work rather than Not ready: no floor flaw is planted. Data access stays unconfirmed. Dec 10 card review after batches 2-3 (approved by Alex): human roles and ownership before challenges 2→3; first verdict Not ready→Needs work. Value fact trimmed (no call volume) so value and workflow stay at 4; Human roles is the rubric's 3 example, so the first verdict is Needs work (3.3)."
 }

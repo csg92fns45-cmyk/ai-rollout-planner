@@ -197,10 +197,11 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "Six routing coordinators read and tag every email by hand today.",
+        "statement": "Six routing coordinators read and tag all 40,000 emails a month by hand today.",
         "shared": "if_asked",
         "covers": [
-          "current_owner"
+          "current_owner",
+          "volume"
         ]
       },
       {

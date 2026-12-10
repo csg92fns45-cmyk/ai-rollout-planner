@@ -20,7 +20,7 @@
   ],
   "expected_scores": {
     "use_case_value": 4,
-    "workflow_fit": 2,
+    "workflow_fit": 3,
     "data_and_tool_readiness": 4,
     "risk_and_controls": 2,
     "human_roles_and_ownership": 4,
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Every flaw is fixable here: this card shows the full path from Not ready to a clean plan. The week-4 near miss tests the safety control. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for sized value, data permission and checks, and escalation; the widen rule now has a stop rule."
+  "notes": "Every flaw is fixable here: this card shows the full path from Not ready to a clean plan. The week-4 near miss tests the safety control. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for sized value, data permission and checks, and escalation; the widen rule now has a stop rule. Dec 10 card review after batches 2-3 (approved by Alex): workflow fit before challenges 2→3. The volunteered facts already name the step, owner and frequency; the missing handoff stays the planted flaw."
 }

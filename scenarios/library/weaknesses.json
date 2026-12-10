@@ -17,7 +17,7 @@
     {"id": "risk-unnamed", "dimension": "risk_and_controls", "floor": true, "name": "Risks not named", "tell": "Says the risk is low without naming any specific risk.", "fix": "List accuracy, privacy, compliance, brand and security risks that apply."},
     {"id": "risk-customer-facing-unguarded", "dimension": "risk_and_controls", "floor": true, "name": "Customer-facing output without guardrails", "tell": "AI output reaches customers with no limits on what it can say.", "fix": "Block high-risk content by design and sample outputs."},
 
-    {"id": "owner-none", "dimension": "human_roles_and_ownership", "name": "No owner", "tell": "'The team' or 'IT' owns it; no named role.", "fix": "Name one accountable owner."},
+    {"id": "owner-none", "dimension": "human_roles_and_ownership", "floor": true, "name": "No owner", "tell": "'The team' or 'IT' owns it; no named role.", "fix": "Name one accountable owner."},
     {"id": "owner-no-escalation", "dimension": "human_roles_and_ownership", "name": "No escalation path", "tell": "No answer to who acts when the AI gets something wrong.", "fix": "Define who handles errors and how they find out."},
     {"id": "owner-roles-unchanged", "dimension": "human_roles_and_ownership", "name": "Roles assumed unchanged", "tell": "Expects people to review AI output on top of their current work.", "fix": "Say what work drops off and how review time is counted."},
 
@@ -29,8 +29,8 @@
     {"id": "change-no-champions", "dimension": "change_and_adoption", "name": "No champions or training", "tell": "No one on the team involved; no training planned.", "fix": "Name champions and plan training, including when to reject AI output."},
     {"id": "change-team-not-asked", "dimension": "change_and_adoption", "name": "Team not consulted", "tell": "The team hasn't heard of the plan; it's top-down only.", "fix": "Involve the team in design and give them a feedback channel."},
 
-    {"id": "rollout-big-bang", "dimension": "rollout_and_gates", "name": "Big-bang rollout", "tell": "Plans to launch to everyone at once.", "fix": "Start with a narrow pilot group and scope."},
-    {"id": "rollout-no-stop-rule", "dimension": "rollout_and_gates", "name": "No rule for stopping", "tell": "Pilot has a start date but no criteria to stop or fix.", "fix": "Set go, fix and stop criteria tied to the success measures."},
+    {"id": "rollout-big-bang", "dimension": "rollout_and_gates", "floor": true, "name": "Big-bang rollout", "tell": "Plans to launch to everyone at once.", "fix": "Start with a narrow pilot group and scope."},
+    {"id": "rollout-no-stop-rule", "dimension": "rollout_and_gates", "floor": true, "name": "No rule for stopping", "tell": "Pilot has a start date but no criteria to stop or fix.", "fix": "Set go, fix and stop criteria tied to the success measures."},
     {"id": "rollout-no-widen-rule", "dimension": "rollout_and_gates", "name": "No rule for widening", "tell": "'We'll see how it goes, then expand.'", "fix": "Set the result that triggers widening, and to whom."}
   ]
 }

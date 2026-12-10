@@ -204,6 +204,15 @@
           "gate_criteria",
           "outcomes"
         ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "the pass mark for brief quality",
+        "response": "fix",
+        "statement": "A brief passes if it scores 4 or more out of 5 on accuracy, and 90% of briefs must pass.",
+        "covers": [
+          "quality_test"
+        ]
       }
     ]
   }

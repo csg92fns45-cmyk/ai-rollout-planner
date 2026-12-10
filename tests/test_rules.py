@@ -73,3 +73,16 @@ def test_dimension_lists_match_across_code_and_schemas():
     key = json.loads((root / "evals/cards/answer_key.schema.json").read_text())
     assert list(DIMENSIONS) == scenario["$defs"]["dimension"]["enum"]
     assert list(DIMENSIONS) == key["$defs"]["scores"]["required"]
+
+
+@pytest.mark.parametrize("dim", ["human_roles_and_ownership", "rollout_and_gates"])
+def test_owner_and_gated_pilot_are_floors(dim):
+    result = verdict(scores(5, **{dim: 2}))
+    assert result["verdict"] == NOT_READY
+    assert result["floor_failures"] == [dim]
+    assert verdict(scores(5, **{dim: None}))["verdict"] == NOT_READY
+
+
+def test_owner_and_rollout_still_count_single():
+    s = scores(3, human_roles_and_ownership=5, rollout_and_gates=5)
+    assert weighted_score(s) == round((4 * 3 + 2 * 5 + 2 * 3 * 2) / 10, 1)

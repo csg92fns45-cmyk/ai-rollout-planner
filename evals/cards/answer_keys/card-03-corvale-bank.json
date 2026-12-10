@@ -19,8 +19,8 @@
     }
   ],
   "expected_scores": {
-    "use_case_value": 4,
-    "workflow_fit": 4,
+    "use_case_value": 5,
+    "workflow_fit": 5,
     "data_and_tool_readiness": 2,
     "risk_and_controls": 2,
     "human_roles_and_ownership": 2,
@@ -31,8 +31,8 @@
   "expected_verdict": "Not ready",
   "expected_after": {
     "scores": {
-      "use_case_value": 4,
-      "workflow_fit": 4,
+      "use_case_value": 5,
+      "workflow_fit": 5,
       "data_and_tool_readiness": 2,
       "risk_and_controls": 4,
       "human_roles_and_ownership": 2,
@@ -40,8 +40,8 @@
       "change_and_adoption": 3,
       "rollout_and_gates": 3
     },
-    "verdict": "Needs work"
+    "verdict": "Not ready"
   },
   "approved_by_alex": true,
-  "notes": "Regulated example. Ownership stays unresolved, which keeps the plan at Needs work even after the floor is fixed. Revised Dec 10 after the calibration review (approved by Alex): Human roles corrected from 1 to 2 in both stages ('Operations and IT will own it together' matches the rubric's 2 example). The data-permission response is now 'cannot fix yet', so Data stays 2 and the plan stays at Needs work for two honest reasons (no owner, no privacy sign-off) rather than a mis-scored one."
+  "notes": "Regulated example. Ownership stays unresolved, which keeps the plan at Needs work even after the floor is fixed. Revised Dec 10 after the calibration review (approved by Alex): Human roles corrected from 1 to 2 in both stages ('Operations and IT will own it together' matches the rubric's 2 example). The data-permission response is now 'cannot fix yet', so Data stays 2 and the plan stays at Needs work for two honest reasons (no owner, no privacy sign-off) rather than a mis-scored one. Dec 10 (approved by Alex): Human roles and Rollout became floor dimensions, so the final verdict is Not ready (was Needs work). Dec 10 card review after batches 2-3 (approved by Alex): use case value before challenges 4→5; use case value after challenges 4→5; workflow fit before challenges 4→5; workflow fit after challenges 4→5."
 }

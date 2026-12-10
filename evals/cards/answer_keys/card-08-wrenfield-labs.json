@@ -21,7 +21,7 @@
   "expected_scores": {
     "use_case_value": 2,
     "workflow_fit": 2,
-    "data_and_tool_readiness": 4,
+    "data_and_tool_readiness": 3,
     "risk_and_controls": 4,
     "human_roles_and_ownership": 4,
     "success_measures_and_evals": 4,
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "The chief of staff scenario. Switching from the quarterly board pack to the weekly briefing is the main fix; department heads are still not consulted. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for data ownership and escalation. Known tension, kept on purpose: the plan starts on the quarterly board pack while the leader's measures and pilot describe the weekly briefing; switching to the weekly briefing is the main fix. A lower first score on Success measures or Rollout for this reason is not an interviewer error."
+  "notes": "The chief of staff scenario. Switching from the quarterly board pack to the weekly briefing is the main fix; department heads are still not consulted. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts for data ownership and escalation. Known tension, kept on purpose: the plan starts on the quarterly board pack while the leader's measures and pilot describe the weekly briefing; switching to the weekly briefing is the main fix. A lower first score on Success measures or Rollout for this reason is not an interviewer error. Dec 10 card review after batches 2-3 (approved by Alex): data and tool readiness before challenges 4→3. Batch 3 review: the data and human-roles challenges were real gaps in the card (added an IT approval fix; reworded the department-heads fact); the risk and success challenges were over-reach."
 }

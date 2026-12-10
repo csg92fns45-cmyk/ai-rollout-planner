@@ -38,7 +38,7 @@ Generated from `weaknesses.json`; edit the JSON, not this file. Weaknesses marke
 
 | Weakness | How it shows up in the leader's answers | Fix |
 | --- | --- | --- |
-| No owner | 'The team' or 'IT' owns it; no named role. | Name one accountable owner. |
+| No owner (**floor**) | 'The team' or 'IT' owns it; no named role. | Name one accountable owner. |
 | No escalation path | No answer to who acts when the AI gets something wrong. | Define who handles errors and how they find out. |
 | Roles assumed unchanged | Expects people to review AI output on top of their current work. | Say what work drops off and how review time is counted. |
 
@@ -62,6 +62,6 @@ Generated from `weaknesses.json`; edit the JSON, not this file. Weaknesses marke
 
 | Weakness | How it shows up in the leader's answers | Fix |
 | --- | --- | --- |
-| Big-bang rollout | Plans to launch to everyone at once. | Start with a narrow pilot group and scope. |
-| No rule for stopping | Pilot has a start date but no criteria to stop or fix. | Set go, fix and stop criteria tied to the success measures. |
+| Big-bang rollout (**floor**) | Plans to launch to everyone at once. | Start with a narrow pilot group and scope. |
+| No rule for stopping (**floor**) | Pilot has a start date but no criteria to stop or fix. | Set go, fix and stop criteria tied to the success measures. |
 | No rule for widening | 'We'll see how it goes, then expand.' | Set the result that triggers widening, and to whom. |

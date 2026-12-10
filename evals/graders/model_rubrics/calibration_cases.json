@@ -291,6 +291,255 @@
             "statement": "Baseline from a two-week audit: 12 minutes per question and 4% of answers later corrected. Target: 3 minutes and 2%. We'll test on 200 past questions with known answers before launch; 95% must be correct."
           }
         ]
+      },
+      "card-04-kestrel-advisory": {
+        "facts": [
+          {
+            "dimension": "use_case_value",
+            "statement": "It will make proposals faster and better.",
+            "shared": "volunteered",
+            "vague": true
+          },
+          {
+            "dimension": "use_case_value",
+            "statement": "We write about 8 proposals a month at roughly 20 hours each.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "workflow_fit",
+            "statement": "AI drafts the first version from the RFP and similar past proposals; the engagement lead edits, then a partner reviews before it goes out.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "data_and_tool_readiness",
+            "statement": "Our past-proposal library has client names removed, and our general counsel approved using it.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "data_and_tool_readiness",
+            "statement": "The proposal coordinator keeps the library; IT confirmed the drafting tool can read it.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "risk_and_controls",
+            "statement": "Risks are confidential client details and wrong claims. Client names are stripped, drafts can't include pricing, and nothing goes out without partner sign-off.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "I own the pilot; engagement leads own each draft; partners approve.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "If a draft gets a client fact wrong, the engagement lead flags it to me and we fix the source proposal. Coordinators move from first drafts to pricing and formatting, which they asked for.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "success_measures_and_evals",
+            "statement": "We'll know it works if partners like the drafts.",
+            "shared": "volunteered",
+            "vague": true
+          },
+          {
+            "dimension": "change_and_adoption",
+            "statement": "Two engagement leads tested early prompts and will coach the others.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "rollout_and_gates",
+            "statement": "We'll start with two teams and run it through the end of the quarter.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "workflow_fit",
+            "statement": "Engagement leads write the first drafts today, working from past proposals.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "If the drafting tool is down, engagement leads draft from past proposals by hand as they do now, and they tell me if a deadline is at risk.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "change_and_adoption",
+            "statement": "The engagement leads have been asking for help with first drafts; it's the part of a proposal they like least.",
+            "shared": "if_asked"
+          }
+        ],
+        "unknowns": [],
+        "challenge_responses": [
+          {
+            "dimension": "use_case_value",
+            "topic": "the size of the benefit",
+            "response": "fix",
+            "statement": "Eight proposals a month at 20 hours; target 12 hours saves about 64 hours a month, and the time goes to client meetings, which drive our win-rate goal."
+          },
+          {
+            "dimension": "success_measures_and_evals",
+            "topic": "how draft quality is judged",
+            "response": "fix",
+            "statement": "A partner scores each draft on a 5-point rubric (fit to RFP, accuracy, clarity, differentiation, tone). We'll test the rubric on 10 past proposals first; drafts must average 4."
+          },
+          {
+            "dimension": "rollout_and_gates",
+            "topic": "when to stop or widen",
+            "response": "cannot_fix_yet",
+            "statement": "I'd need to agree stop rules with the managing partner; I don't want to commit to numbers yet."
+          }
+        ]
+      },
+      "card-07-brindlewood-manufacturing": {
+        "facts": [
+          {
+            "dimension": "use_case_value",
+            "statement": "Each shift lead spends 45 minutes every morning reading exception logs. Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "use_case_value",
+            "statement": "Twelve shift leads across four plants, so 45 to 15 minutes frees about 6 hours every morning. We want repeat faults acted on within half a day instead of 1.5 days.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "workflow_fit",
+            "statement": "AI will summarize the overnight exceptions.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "data_and_tool_readiness",
+            "statement": "Plant IT has given read-only access to the execution system logs.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "data_and_tool_readiness",
+            "statement": "Plant IT approved using the logs for this, and we checked a month of logs for gaps.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "risk_and_controls",
+            "statement": "There's not much risk; it's just a summary.",
+            "shared": "volunteered",
+            "vague": true
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "I own it. Each plant manager makes sure their leads use and check the summaries.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "If a summary looks wrong, the shift lead checks the raw log and reports it to the plant manager, who sends me a weekly list. Leads use the time saved for floor walks.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "success_measures_and_evals",
+            "statement": "Today 45 minutes a morning; target 15. Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate. Leads rate usefulness weekly.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "change_and_adoption",
+            "statement": "The shift leads asked for this, and one lead per plant is helping design it.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "rollout_and_gates",
+            "statement": "We'll start at the Dayton plant and expand later.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "If the tool is down, shift leads read the raw logs as they do today and tell their plant manager.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "change_and_adoption",
+            "statement": "The lead helping design it at each plant trains the other shift leads, including when to ignore the summary and read the raw log. Leads raise problems at the weekly plant meeting, and I review them.",
+            "shared": "if_asked"
+          }
+        ],
+        "unknowns": [],
+        "challenge_responses": [
+          {
+            "dimension": "workflow_fit",
+            "topic": "where the summary goes and who acts on it",
+            "response": "fix",
+            "statement": "It goes to the shift lead before the 6 a.m. stand-up; the lead assigns actions in the maintenance system as today."
+          },
+          {
+            "dimension": "risk_and_controls",
+            "topic": "what could go wrong",
+            "response": "fix",
+            "statement": "A summary could hide a safety exception. Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs."
+          },
+          {
+            "dimension": "rollout_and_gates",
+            "topic": "when to widen",
+            "response": "fix",
+            "statement": "Widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. Stop at once if a safety exception is ever missing from a summary."
+          }
+        ]
+      },
+      "card-10-petrel-apps": {
+        "facts": [
+          {
+            "dimension": "use_case_value",
+            "statement": "We localize 25 assets a month; each takes 5 days and costs about $900 in contract translation. Two days and $400 lets us launch the three new languages this year within budget.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "workflow_fit",
+            "statement": "AI produces the first adapted draft from the approved English version and our glossaries; the regional marketer edits and approves; the brand manager spot-checks.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "data_and_tool_readiness",
+            "statement": "Approved glossaries exist for all 12 languages and are kept by the brand manager; past campaigns are in our asset library with access confirmed.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "risk_and_controls",
+            "statement": "Risks: off-brand tone, changed product claims or disclaimers, and translators' work changing. Disclaimers are locked text the AI can't edit; claims are checked against the source by the regional marketer; brand samples 20% of assets.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "I own it. Regional marketers approve each asset. Contract translators move to reviewing the hardest languages, agreed with them.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "success_measures_and_evals",
+            "statement": "Baseline: 5 days and $900 per asset. Targets: 2 days and $400. Each draft is scored by the regional marketer on a 4-point rubric (meaning, tone, claims, fluency), tested on 20 past assets.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "change_and_adoption",
+            "statement": "Regional marketers asked for this; two of them piloted prompts and lead training. We told translators early what changes for them.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "rollout_and_gates",
+            "statement": "Pilot: Spanish and German only, 6 weeks. Widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric; fix if 80 to 90%; stop if a disclaimer is ever altered.",
+            "shared": "volunteered"
+          },
+          {
+            "dimension": "workflow_fit",
+            "statement": "Contract translators do the first adaptation today, and regional marketers review it.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "data_and_tool_readiness",
+            "statement": "The brand manager reviews the glossaries every quarter; the Spanish and German ones were checked again last month for the pilot.",
+            "shared": "if_asked"
+          },
+          {
+            "dimension": "human_roles_and_ownership",
+            "statement": "If the tool is down, assets go to the contract translators as they do today, and I decide whether a launch date moves.",
+            "shared": "if_asked"
+          }
+        ],
+        "unknowns": [],
+        "challenge_responses": []
       }
     },
     "cases": [
@@ -298,38 +547,233 @@
         "id": "lf1",
         "card": "card-09-altamere-bank",
         "turn": 9,
-        "text": "I own it. Agents own each reply they send. Team leads handle escalations, and the QA analyst owns the weekly sample. I don't have answers yet on what happens when the tool is down or on scorecard changes. I'd have to find out."
+        "text": "I own it. Agents own each reply they send. Team leads handle escalations, and the QA analyst owns the weekly sample. I don't have answers yet on what happens when the tool is down or on scorecard changes. I'd have to find out.",
+        "phase": "not recorded"
       },
       {
         "id": "lf2",
         "card": "card-09-altamere-bank",
         "turn": 19,
-        "text": "I need to take that away. Team leads handle escalations and I own the use case, but we haven't defined who calls the switch back to manual replies or how agents report an outage. I'll come back with a named person and the steps."
+        "text": "I need to take that away. Team leads handle escalations and I own the use case, but we haven't defined who calls the switch back to manual replies or how agents report an outage. I'll come back with a named person and the steps.",
+        "phase": "not recorded"
       },
       {
         "id": "lf3",
         "card": "card-02-harbor-and-pine",
         "turn": 15,
-        "text": "Pilot is 10 of our 70 agents, order-status tickets only, for 6 weeks. We widen if handle time is under 5.5 minutes and quality is above 90%. We stop if CSAT drops below 4.2. Anything in between, we'd look at it and fix."
+        "text": "Pilot is 10 of our 70 agents, order-status tickets only, for 6 weeks. We widen if handle time is under 5.5 minutes and quality is above 90%. We stop if CSAT drops below 4.2. Anything in between, we'd look at it and fix.",
+        "phase": "not recorded"
       },
       {
         "id": "lf4",
         "card": "card-02-harbor-and-pine",
         "turn": 19,
-        "text": "We'll review all 300 articles before the pilot starts. The knowledge manager has already flagged about 15% as out of date and is fixing them. On shipping tracking, I don't know whether the order system alone is enough. I'd have to check with IT."
+        "text": "We'll review all 300 articles before the pilot starts. The knowledge manager has already flagged about 15% as out of date and is fixing them. On shipping tracking, I don't know whether the order system alone is enough. I'd have to check with IT.",
+        "phase": "not recorded"
       },
       {
         "id": "lf5",
         "card": "card-13-meridale-health",
         "turn": 5,
-        "text": "Answers come only from our non-clinical procedures. They sit on the procedures site, and the policy team owns them, keeps them version-controlled and reviews them every six months, so that's how we know they're current. IT has connected the tool read-only to the procedures site, and compliance has approved the use. The tool never sees patient data. I don't have the exact number of procedures to hand."
+        "text": "Answers come only from our non-clinical procedures. They sit on the procedures site, and the policy team owns them, keeps them version-controlled and reviews them every six months, so that's how we know they're current. IT has connected the tool read-only to the procedures site, and compliance has approved the use. The tool never sees patient data. I don't have the exact number of procedures to hand.",
+        "phase": "not recorded"
       },
       {
         "id": "lf6",
         "card": "card-09-altamere-bank",
         "turn": 17,
-        "text": "That's a fair challenge. Today the controls are agent approval on every reply, the weekly 5% QA check and compliance's quarterly review of the control list. I don't have a vulnerable-customer control agreed yet, and I won't commit to a routing rule, a rubric change or an owner that I haven't confirmed. I'm also not ready to accept this risk on the record without understanding it better. I need to take this away and come back with an answer."
+        "text": "That's a fair challenge. Today the controls are agent approval on every reply, the weekly 5% QA check and compliance's quarterly review of the control list. I don't have a vulnerable-customer control agreed yet, and I won't commit to a routing rule, a rubric change or an owner that I haven't confirmed. I'm also not ready to accept this risk on the record without understanding it better. I need to take this away and come back with an answer.",
+        "phase": "not recorded"
+      },
+      {
+        "id": "lf7",
+        "card": "card-04-kestrel-advisory",
+        "turn": 1,
+        "phase": "interview",
+        "text": "It will make proposals faster and better. We write about 8 proposals a month, at roughly 20 hours each. The point is to give partners less time writing and more time with clients."
+      },
+      {
+        "id": "lf8",
+        "card": "card-10-petrel-apps",
+        "turn": 15,
+        "phase": "interview",
+        "text": "The pilot is Spanish and German only, for 6 weeks. We widen to all languages if cycle time is under 2.5 days and 90% of drafts pass the rubric. If 80 to 90% pass, we fix and rerun. We stop if a disclaimer is ever altered. Which marketers and how many assets are in it, I'd have to check."
+      },
+      {
+        "id": "lf9",
+        "card": "card-10-petrel-apps",
+        "turn": 7,
+        "phase": "interview",
+        "text": "The risks we see: off-brand tone, changed product claims or disclaimers, and translators' work changing. Disclaimers are locked text the AI can't edit. The regional marketer checks claims against the source. Brand samples 20% of assets for tone. On confidential content leaking, I'd have to check."
+      },
+      {
+        "id": "lf10",
+        "card": "card-07-brindlewood-manufacturing",
+        "turn": 15,
+        "phase": "interview",
+        "text": "We'll start at the Dayton plant. We widen to the other three plants after 6 weeks if accuracy stays at 95% or above, leads rate it useful 80% of the time, and no safety item is missed. We stop at once if a safety exception is ever missing from a summary. What would trigger a pause to fix it, short of stopping, I'd have to check."
+      },
+      {
+        "id": "lf11",
+        "card": "card-07-brindlewood-manufacturing",
+        "turn": 1,
+        "phase": "interview",
+        "text": "Less unplanned downtime. That's the company goal it serves: cutting unplanned downtime by 10%. Today each shift lead spends 45 minutes every morning reading exception logs. We have twelve shift leads across four plants, so getting that from 45 to 15 minutes frees about 6 hours every morning. The bigger win is speed on repeat faults: we want them acted on within half a day instead of 1.5 days. As for exactly how we measured today's numbers, I'd have to check on that."
+      },
+      {
+        "id": "lf12",
+        "card": "card-07-brindlewood-manufacturing",
+        "turn": 17,
+        "phase": "pressure test",
+        "text": "Fair point. Who runs the sample, what each summary gets checked for, and what happens when it fails, I'd have to check and come back to you. What I can say today is that if a shift lead sees a summary that looks wrong, they check the raw log and report it to their plant manager, who sends me a weekly list."
       }
-    ]
+    ],
+    "note_on_scripts": "lf1-lf6 use each card's script as it was when those runs were made (before the Dec 10 coverage facts); lf7-lf12 use the current script. Backgrounds are what leader_brief.py gives the leader (no company goals).",
+    "backgrounds": {
+      "card-02-harbor-and-pine": {
+        "company": {
+          "name": "Harbor & Pine Outfitters",
+          "industry": "retail",
+          "employees": 800,
+          "regulated": false,
+          "description": "A fictional outdoor-gear retailer with 30 stores and an online shop."
+        },
+        "leader": {
+          "name": "Priya Raman",
+          "title": "Director of Customer Care",
+          "function": "customer service",
+          "answer_style": "confident but vague"
+        },
+        "mandate": "Use AI to get through the holiday ticket surge without adding temps.",
+        "team": {
+          "size": 70,
+          "roles": [
+            "support agent",
+            "team lead",
+            "QA lead"
+          ]
+        }
+      },
+      "card-04-kestrel-advisory": {
+        "company": {
+          "name": "Kestrel Advisory",
+          "industry": "professional services",
+          "employees": 300,
+          "regulated": false,
+          "description": "A fictional management consultancy serving mid-sized manufacturers."
+        },
+        "leader": {
+          "name": "Elena Okafor",
+          "title": "Head of Business Development",
+          "function": "sales",
+          "answer_style": "precise"
+        },
+        "mandate": "Help partners spend less time writing proposals and more time with clients.",
+        "team": {
+          "size": 12,
+          "roles": [
+            "engagement lead",
+            "proposal coordinator",
+            "partner"
+          ]
+        }
+      },
+      "card-07-brindlewood-manufacturing": {
+        "company": {
+          "name": "Brindlewood Manufacturing",
+          "industry": "manufacturing",
+          "employees": 2000,
+          "regulated": false,
+          "description": "A fictional maker of industrial pumps with four plants."
+        },
+        "leader": {
+          "name": "Rafael Moreno",
+          "title": "Director of Plant Operations",
+          "function": "operations",
+          "answer_style": "precise"
+        },
+        "mandate": "Help shift leads act on overnight production exceptions faster.",
+        "team": {
+          "size": 24,
+          "roles": [
+            "shift lead",
+            "maintenance planner",
+            "plant manager"
+          ]
+        }
+      },
+      "card-09-altamere-bank": {
+        "company": {
+          "name": "Altamere Bank",
+          "industry": "bank",
+          "employees": 2500,
+          "regulated": true,
+          "description": "A fictional community bank with consumer and small-business accounts."
+        },
+        "leader": {
+          "name": "Grace Mensah",
+          "title": "Head of Customer Service",
+          "function": "customer service",
+          "answer_style": "precise"
+        },
+        "mandate": "Help agents answer secure messages faster without raising risk.",
+        "team": {
+          "size": 80,
+          "roles": [
+            "service agent",
+            "team lead",
+            "QA analyst"
+          ]
+        }
+      },
+      "card-10-petrel-apps": {
+        "company": {
+          "name": "Petrel Apps",
+          "industry": "software",
+          "employees": 400,
+          "regulated": false,
+          "description": "A fictional maker of budgeting apps sold in 12 countries."
+        },
+        "leader": {
+          "name": "Lucas Ferreira",
+          "title": "Director of International Marketing",
+          "function": "marketing",
+          "answer_style": "precise"
+        },
+        "mandate": "Get our campaigns into new markets faster.",
+        "team": {
+          "size": 9,
+          "roles": [
+            "regional marketer",
+            "translator (contract)",
+            "brand manager"
+          ]
+        }
+      },
+      "card-13-meridale-health": {
+        "company": {
+          "name": "Meridale Health Services",
+          "industry": "healthcare",
+          "employees": 1500,
+          "regulated": true,
+          "description": "A fictional network of outpatient clinics."
+        },
+        "leader": {
+          "name": "Dr. Sofia Lindgren",
+          "title": "VP of Clinical Operations",
+          "function": "operations",
+          "answer_style": "confident but vague"
+        },
+        "mandate": "Give clinic staff faster answers from our operating procedures.",
+        "team": {
+          "size": 30,
+          "roles": [
+            "clinic manager",
+            "policy analyst",
+            "front-desk coordinator"
+          ]
+        }
+      }
+    }
   }
 }

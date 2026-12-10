@@ -100,11 +100,10 @@
     "facts": [
       {
         "dimension": "use_case_value",
-        "statement": "Reps make about 3,000 calls a week and spend 8 minutes on notes each: roughly 400 hours a week. Only 60% of calls get logged, which hurts our forecast.",
+        "statement": "Reps spend about 8 minutes on notes after every call, and only 60% of calls get logged, which hurts our forecast.",
         "shared": "volunteered",
         "covers": [
-          "outcome",
-          "size"
+          "outcome"
         ]
       },
       {
@@ -139,7 +138,8 @@
         "statement": "Sales operations owns it. Reps will review the AI notes on top of their usual work.",
         "shared": "volunteered",
         "covers": [
-          "owner"
+          "owner",
+          "approvals"
         ]
       },
       {

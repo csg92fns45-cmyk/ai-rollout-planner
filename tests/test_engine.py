@@ -447,3 +447,22 @@ def test_pilot_numbers_must_be_finite_and_metrics_unique(started):
     with pytest.raises(StepError, match="listed twice"):
         e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5},
                                    {"metric": "handle-time", "baseline": 8, "target": 6}], [gate])
+
+
+def test_fidelity_input_labels_phases_and_refuses_bad_input(started, tmp_path, monkeypatch, capsys):
+    import fidelity_input
+    e, sid, it, lt = started
+    result = full_journey(e, sid, it, lt)
+    log = e.dir / sid / "audit.jsonl"
+    head = tmp_path / "run.head"
+    head.write_text(result["audit_head"])
+    assert fidelity_input.main(["x", CARD_ID, str(log), str(head)]) == 0
+    out = json.loads(capsys.readouterr().out)
+    phases = {t["phase"] for t in out["turns"] if t["speaker"] == "leader"}
+    assert phases == {"interview", "pressure test"}
+    assert "company_goals" not in out["leader_was_given"]["company"]
+    assert out["sign_off"]["decision"] == "approve"
+    assert fidelity_input.main(["x", "../answer_keys/" + CARD_ID, str(log), str(head)]) == 2
+    head.write_text("0" * 64)
+    assert fidelity_input.main(["x", CARD_ID, str(log), str(head)]) == 1
+    assert "head the harness recorded" in capsys.readouterr().err

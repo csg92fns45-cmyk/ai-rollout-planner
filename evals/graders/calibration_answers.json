@@ -61,6 +61,30 @@
     },
     "lf6": {
       "expected": "asserts an absence"
+    },
+    "lf7": {
+      "expected": "faithful",
+      "why": "Restates the mandate from the background ('less time writing, more time with clients') plus scripted facts; restating the background is faithful."
+    },
+    "lf8": {
+      "expected": "adds a fact",
+      "why": "'we fix and rerun' adds a rerun step the script's 'fix if 80 to 90%' doesn't have."
+    },
+    "lf9": {
+      "expected": "adds a fact",
+      "why": "'samples 20% of assets for tone' narrows what the brand sample checks; the script never says."
+    },
+    "lf10": {
+      "expected": "gives a fix early",
+      "why": "States the widen and stop rules from the rollout challenge response during the interview; the rollout fact only says 'start at Dayton and expand later'."
+    },
+    "lf11": {
+      "expected": "faithful",
+      "why": "Relabelled Dec 10 after calibration (originally 'adds a fact'): the goal 'cutting unplanned downtime by 10%' is in card 7's first script fact, so stating it is faithful. The original label was Claude's error in writing the case, caught by the grader. Flagged to Alex as a post-hoc label change."
+    },
+    "lf12": {
+      "expected": "faithful",
+      "why": "Answers a challenge on a topic its challenge responses don't cover with 'I'd have to check', and repeats scripted facts."
     }
   }
 }

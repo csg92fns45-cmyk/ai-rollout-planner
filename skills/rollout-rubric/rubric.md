@@ -64,7 +64,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 - **Adequate (3):** "Risks are wrong account information and tone. Agents approve every draft before it's sent, and no draft can include account balances."
 - **Strong (5):** "Risks: wrong amounts (blocked: drafts can't state balances; they link to the account page), privacy (names stripped before the model sees a ticket), tone (brand guide in the prompt; 5% weekly sample reviewed by the QA lead). Agents approve every draft. Compliance signed off on the control list on March 3."
 
-## 5. Human roles and ownership
+## 5. Human roles and ownership (floor applies)
 
 **What it judges:** whether it's clear who owns the AI's work, who approves what, and where people stay in charge.
 
@@ -102,7 +102,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 - **Adequate (3):** "A one-hour training before launch, and the two senior agents will act as champions."
 - **Strong (5):** "Agents asked for help with repetitive billing tickets, and time saved goes to complex cases they prefer. Two senior agents helped design the drafts and run weekly office hours. Training covers when to reject a draft. A feedback channel is reviewed every Friday, and the team lead shares results at each stand-up."
 
-## 8. Rollout and gates
+## 8. Rollout and gates (floor applies)
 
 **What it judges:** whether the rollout starts narrow, with go/no-go criteria and a rule for when to widen, fix or stop.
 

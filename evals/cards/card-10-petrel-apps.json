@@ -184,10 +184,11 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "Contract translators do the first adaptation today, and regional marketers review it.",
+        "statement": "Contract translators do the first adaptation of all 25 assets a month today, and regional marketers review it.",
         "shared": "if_asked",
         "covers": [
-          "current_owner"
+          "current_owner",
+          "volume"
         ]
       },
       {

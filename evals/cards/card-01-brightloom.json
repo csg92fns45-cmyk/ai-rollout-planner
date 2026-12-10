@@ -106,10 +106,9 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "The writers produce about 30 product pages and campaign emails a month, roughly 4 hours each.",
+        "statement": "Our two writers handle most of our copy today; which pieces AI takes on first, we'll work out as we go.",
         "shared": "if_asked",
         "covers": [
-          "volume",
           "current_owner"
         ]
       },
@@ -212,7 +211,8 @@
         "shared": "if_asked",
         "covers": [
           "training",
-          "feedback"
+          "feedback",
+          "communication"
         ]
       }
     ],

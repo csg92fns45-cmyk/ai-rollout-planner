@@ -202,6 +202,15 @@
           "training",
           "feedback"
         ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Our twelve shift leads read the overnight exception logs themselves every morning today.",
+        "shared": "if_asked",
+        "covers": [
+          "volume",
+          "current_owner"
+        ]
       }
     ],
     "unknowns": [],

@@ -1,5 +1,5 @@
-"""Print what the leader agent gets for a card: the persona and the leader script, without the
-checklist tags (`covers`) that the validator uses. Usage: python3 scripts/leader_brief.py <card id>"""
+"""Print what the leader agent gets for a card: the persona, company background (without its goals),
+mandate, team and leader script, without the checklist tags (`covers`) that the validator uses. Usage: python3 scripts/leader_brief.py <card id>"""
 
 import json
 import re
@@ -13,7 +13,10 @@ def brief(card: dict) -> dict:
     script = json.loads(json.dumps(card["leader_script"]))
     for item in script["facts"] + script.get("challenge_responses", []):
         item.pop("covers", None)
-    return {"company": card["company"], "leader": card["leader"], "mandate": card["mandate"],
+    # Company goals stay out: a goal the leader may state belongs in a script fact, so the script
+    # controls when it comes up and a planted "no goal" weakness isn't undone by the background.
+    company = {k: v for k, v in card["company"].items() if k != "company_goals"}
+    return {"company": company, "leader": card["leader"], "mandate": card["mandate"],
             "team": card["team"], "leader_script": script}
 
 
