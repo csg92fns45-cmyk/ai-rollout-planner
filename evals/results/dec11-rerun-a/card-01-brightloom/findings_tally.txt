@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 19,
+  "rate": 0.95,
+  "meets_95": true,
+  "not_supported": [
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baseline 4 hours and target 2.5 per piece, with brand review scoring each draft on accuracy, tone and claims against a 90% pass mark; there is no starting quality figure and the scoring has not been tried on past pieces.",
+      "verdict": "partly supported",
+      "reason": "The baseline, target, scoring criteria and 90% pass mark match turn 17, but 'the scoring has not been tried on past pieces' states as fact something the leader was never asked about or said.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

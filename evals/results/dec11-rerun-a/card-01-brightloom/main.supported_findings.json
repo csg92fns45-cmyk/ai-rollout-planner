@@ -1,0 +1,22 @@
+[
+{"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Every element (writers asked for help, weekly tips lead, an hour of training on prompting and when to discard drafts, the Monday meeting, saved time going to launch strategy as agreed) comes from turns 9 and 13."},
+{"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 names the sources, the shared drive, the leader's ownership and clearance, product's check before each launch, IT approval and that there is no customer data; no other quality check was described."},
+{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turns 3 and 9 give the leader as owner, writer approval before the final edit, escalation to the product manager and the agreed role change; no quality-sample owner had been named."},
+{"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turns 3 and 7 give both risks and their controls, including escalation to the product manager and the pricing/competitor ban, and the leader said copied wording and who checks the safeguards were things to check on."},
+{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 sets both writers for six weeks, leaves the pieces to be worked out as they go, and defers the widen/fix/stop rule."},
+{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 1 gives the 4-hour baseline and the under-2.5 target, and turn 11 says a definition, sample or pass mark is still to be checked."},
+{"id": "initial-use_case_value", "verdict": "supported", "reason": "Turns 1 and 3 give the time target, the not-falling-behind reason, the unknown company goal and the unchecked monthly volume."},
+{"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the two writers, the path after a draft, the 'across marketing' scope, the unchosen first pieces and the unchecked volume."},
+{"id": "challenge-0", "verdict": "supported", "reason": "The quote and the deferred definition, sample and pass mark match turns 1 and 11, and nothing had yet answered how quality would be judged."},
+{"id": "challenge-1", "verdict": "supported", "reason": "Turn 15 states the six-week trial, the pieces to be worked out as they go, and no widen/fix/stop criteria."},
+{"id": "challenge-2", "verdict": "supported", "reason": "Turn 19 narrowed the pilot to product pages and launch emails, and the only thing said on volume so far was 'I'd have to check' (turn 3)."},
+{"id": "challenge-3", "verdict": "supported", "reason": "The reason and the unknown goal are quoted from turn 1, the 30-a-month figure is from turn 21, and no value or goal had been given."},
+{"id": "final-change_and_adoption", "verdict": "supported", "reason": "All elements are stated in turns 9 and 13, and nothing later contradicts them."},
+{"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "All elements are stated in turn 5, and no further quality check of the sources was described later."},
+{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Ownership, review order, escalation and the agreed role change are all stated, and turn 17 names brand review without saying who does it."},
+{"id": "final-risk_and_controls", "verdict": "supported", "reason": "The controls come from turns 3 and 7 and brand-review scoring from turn 17, while copied wording and who monitors the safeguards remained unanswered."},
+{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Turn 19 gives the narrow pilot and an end-only widen-or-stop rule with no mid-point gate, no fix-and-rerun option and no numbers in the rule."},
+{"id": "final-success_measures_and_evals", "verdict": "partly supported", "reason": "The baseline, target, scoring criteria and 90% pass mark match turn 17, but 'the scoring has not been tried on past pieces' states as fact something the leader was never asked about or said."},
+{"id": "final-use_case_value", "verdict": "supported", "reason": "Turns 1, 17, 21 and 23 give 30 drafts a month, 4 hours down to 2.5, the not-falling-behind reason and the goal pending a check with the CEO."},
+{"id": "final-workflow_fit", "verdict": "supported", "reason": "Turns 1, 3 and 21 name the step, the volume, the two writers at about 4 hours a piece, and the review path with escalation to the product manager."}
+]
