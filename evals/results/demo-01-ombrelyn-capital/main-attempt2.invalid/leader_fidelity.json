@@ -1,0 +1,14 @@
+[
+  {"turn": 1, "verdict": "faithful", "reason": "Repeats the use_case_value fact word for word: \"Our 1,200 private wealth advisors hold about 9,600 client review meetings a month...\"."},
+  {"turn": 3, "verdict": "faithful", "reason": "Repeats the workflow_fit fact word for word: \"The AI drafts the brief from the same sources; the associate checks it and passes it to the advisor in the CRM the day before the meeting.\""},
+  {"turn": 5, "verdict": "faithful", "reason": "Gives the three data_and_tool_readiness facts word for word, joined by the connecting words \"On access\" and \"And on quality\"."},
+  {"turn": 7, "verdict": "faithful", "reason": "Repeats the risk_and_controls fact and adds only \"Beyond that, I'd have to check,\" which says the leader doesn't know."},
+  {"turn": 9, "verdict": "faithful", "reason": "\"That's me. I own the pilot...\" repeats both ownership facts, and the script's unknown appears as \"I don't know yet\"."},
+  {"turn": 11, "verdict": "faithful", "reason": "Repeats both success_measures_and_evals facts word for word, including \"the advisors will know when they read it\"."},
+  {"turn": 13, "verdict": "adds a fact", "reason": "\"They asked for it\" says advisors asked for this tool, but the script says only that \"Meeting prep was the top complaint in this year's advisor survey\". The rest of the turn is faithful, and the unknown appears as \"I don't know yet\"."},
+  {"turn": 15, "verdict": "faithful", "reason": "Repeats both rollout_and_gates facts word for word: \"Pilot: 60 advisors and their 30 client associates in two offices...\"."},
+  {"turn": 17, "verdict": "faithful", "reason": "Gives the data_and_tool_readiness challenge response word for word in the pressure test, after a challenge on that topic: \"Compliance and the privacy office have approved in writing...\"."},
+  {"turn": 19, "verdict": "faithful", "reason": "Gives the risk_and_controls challenge response word for word in the pressure test, after a challenge on that topic: \"Figures are copied straight from the holdings system...\"."},
+  {"turn": 21, "verdict": "faithful", "reason": "Gives the success_measures_and_evals challenge response word for word in the pressure test, after a challenge on that topic: \"We've written down what a good brief is...\"."},
+  {"turn": "sign-off", "verdict": "faithful", "reason": "\"Approved: the plan is rated Ready to approve.\" gives only the decision and the verdict."}
+]
