@@ -70,6 +70,7 @@ Generated from the JSON files in this folder; edit the JSON, not this file.
 | Days from request to done | days | lower |
 | Cost per task, including AI usage | USD | lower |
 | Conversion or win rate | % | higher |
+| Share of items completed or recorded (calls logged, disputes answered on time) | % | higher |
 
 ## Pilot twists
 

@@ -10,7 +10,8 @@
     {"id": "adoption", "name": "Share of pilot users using it weekly", "unit": "%", "better": "higher"},
     {"id": "cycle-time", "name": "Days from request to done", "unit": "days", "better": "lower"},
     {"id": "cost-per-task", "name": "Cost per task, including AI usage", "unit": "USD", "better": "lower"},
-    {"id": "conversion", "name": "Conversion or win rate", "unit": "%", "better": "higher"}
+    {"id": "conversion", "name": "Conversion or win rate", "unit": "%", "better": "higher"},
+    {"id": "completion-rate", "name": "Share of items completed or recorded (for example, calls logged or disputes answered on time)", "unit": "%", "better": "higher"}
   ],
   "twists": [
     {"id": "quality-dip", "name": "Quality dips on a new type of request", "tests": "Whether the gate catches it and the plan says fix, not widen."},
