@@ -70,7 +70,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the data and tools the use case needs exist, can be accessed, are allowed to be used, and are good enough.
 
-**Look for:** the named sources, who controls access, permission to use the data for this purpose, and a quality check.
+**Look for:** the named sources, who controls access, permission to use the data for this purpose, whether the AI tool itself is approved for this data (by IT, security or legal), and a quality check.
 
 **Typical weakness:** assumes data is clean, available or allowed to be used.
 
@@ -137,7 +137,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 **Typical weakness:** big-bang rollout; no criteria for stopping or scaling.
 
 - **Weak (2):** "We'll roll it out to the whole team next month."
-- **Adequate (3):** "Pilot with 8 agents on billing tickets for 6 weeks, then decide whether to expand."
+- **Adequate (3):** "Pilot with 8 agents on billing tickets for 6 weeks. If handle time drops and quality holds, we widen to all billing; if not, we stop." A rule for widening or stopping is needed for a 3, even a rough one; "then decide" or "then see" is a 2.
 - **Strong (5):** "Pilot: 8 of 60 agents, billing tickets only, 6 weeks. Gate at week 3 and week 6: widen to all billing if handle time is under 7 minutes and draft quality is above 90%; fix and rerun if quality is 80 to 90%; stop if CSAT drops below 4.2 or any draft states an account figure."
 
 # Challenges
@@ -223,7 +223,7 @@ If any of these four dimensions scores below 3, or is marked not enough informat
 - **Risk and controls**: every named risk has a control.
 - **Human roles and ownership**: one named owner is accountable for the AI's work.
 - **Success measures and evals**: there is a baseline, a target and a way to check output quality.
-- **Rollout and gates**: there is a limited pilot with rules to widen, fix or stop.
+- **Rollout and gates**: there is a limited pilot with at least a rough rule for when to widen or stop.
 
 Weighting says how good a plan is; the floor says whether it can go forward. An approved plan goes straight into a gated pilot, so a plan with no owner or no gated pilot can't be approved, however strong the rest is. (Sources: OpenAI's evals course, on automatic fails; the Claude Enterprise course, on the constraint that must hold and on a named owner for each deployment.)
 
