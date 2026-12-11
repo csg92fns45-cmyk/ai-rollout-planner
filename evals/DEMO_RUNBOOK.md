@@ -34,7 +34,7 @@ If the main run is invalid (RUNBOOK step 7) or the interviewer does not raise th
 3. For each option that was not on the main path (two of them; all three for demo 4's first branch point), do the following. Call the option `<option>` and the branch point `<bp>`.
    1. Fork: `python3 scripts/fork_session.py <main session id> <challenge id> evals/runs-demo/<id>/<id>.head --choices <label>`. Note the new session id and its two tokens (shown once).
    2. Start a fresh leader with `python3 scripts/leader_brief.py <id> --branch <bp>=<option>`, and its new leader token. The brief is the main brief with that one challenge answer changed.
-   3. Start a fresh interviewer with the new interviewer token and the brief from the fork output. It is a new agent: it has not seen the conversation, so it picks up from the recorded log. The orchestrator tells it only what RUNBOOK step 3 allows, plus: "the leader has just been asked the open challenge; wait for the answer."
+   3. Start a fresh interviewer with the new interviewer token and the brief from the fork output. It is a new agent and none of its tools shows the session's history, so also give it the output of `python3 scripts/resume_brief.py <fork session id>`, word for word. It stops at the fork's cut, so it is the same whenever it is run. Don't edit it, and don't add to it. That is everything the interviewer had seen up to the cut, built from the signed log: the turns, its scores with the server's results, the challenges and how each closed, and which one is open. Tell it nothing else beyond what RUNBOOK step 3 allows. Save it beside the run as `<id>.fork-<label>.resume.json`, so anyone can rerun the script and check it matches.
    4. Relay from that challenge on, with `python3 scripts/last_turn.py <fork session id>`, exactly as in RUNBOOK step 4. The leader answers the open challenge first.
    5. Continue to the final score, sign-off, the pilot gates, the lessons and export, the same as a main run. If the plan ends below "Ready to approve" the leader declines, and the run exports without a pilot.
    6. Save the run as `evals/runs-demo/<id>/<id>.fork-<bp>~<option>.json` (with `.audit.jsonl` and `.head`).
@@ -49,7 +49,7 @@ For each fork:
 
 1. `python3 scripts/fork_session.py <that run's session id> <its branch point 2 challenge id> <that run's head file> --choices <label>`, where the label is the run's full name label from step 4 below (both choices for a fork of a fork).
 2. Give a fresh leader `python3 scripts/leader_brief.py <id> --branch <bp1>=<option1> --branch <bp2>=<option2>`. The brief carries every choice that run's line has taken, in order: the branch point 1 option of the run you forked from (none for the main run) and the new branch point 2 option. From the main run, that is only `--branch <bp2>=<option2>`.
-3. Fresh interviewer, relay, finish, export, check the leader and grade, exactly as in steps 3 to 8 of Branch point 1. The checking command takes the same `--branch` flags as the leader got.
+3. Fresh interviewer (with its resume brief), relay, finish, export, check the leader and grade, exactly as in steps 3 to 8 of Branch point 1. The checking command takes the same `--branch` flags as the leader got.
 4. Name the run with the same choices in the same order: for a fork of the first fork above, `<id>.fork-<bp1>~<option1>+<bp2>~<option2>.json`. The order is the order the interviewer raised them in the run, so if the interviewer raised the branch points the other way round, see "What to do if".
 
 ## What to do if
@@ -91,6 +91,10 @@ Also list anything recorded under "What to do if". Alex reviews before anything 
 
 Every fork records its branch choices in its signed log: pass `--choices <label>` to `fork_session.py`, where the label is every choice the fork carries, in the order taken, as in its run file name (`<bp-id>~<option>`, joined with `+`). A fork of the main run at branch point 1 carries one choice; a fork of a fork carries both. The graders refuse a run whose file name doesn't match the choices signed into its log.
 
-## Closing a pushed-back challenge
+## Closing a challenge in a fork
 
-When the leader pushes back (the `push_back` option), the interviewer closes the challenge as **disputed**: the leader disagrees and the plan doesn't change, so the score doesn't rise. That is how the record and the page describe it.
+How the interviewer closes the branch challenge is its own call, from the rubric: don't tell it which status to use. For example, a leader who offers to accept missing data permission can't approve that on their own (rubric, Data and tool readiness), so the interviewer may close it as "cannot fix yet" rather than "risk accepted". The score and verdict are what the grader checks.
+
+## A pushed-back challenge in the record
+
+This is for the orchestrator and graders, never for the interviewer. When the leader pushes back (the `push_back` option), the record should show the challenge closed as **disputed**: the leader disagrees and the plan doesn't change, so the score doesn't rise. The interviewer's own instructions say when to use it; never tell it, and record it if it closes the challenge some other way.
