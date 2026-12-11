@@ -211,6 +211,14 @@
           "volume",
           "current_owner"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The log summary tool is about $1,500 a month across the four plants, and one engineer spends about 4 hours a week checking its fault groupings.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [],

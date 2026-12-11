@@ -40,3 +40,7 @@ Approved by Alex: a plan can't be Ready to approve unless its data is reachable 
 ## Note, Dec 11: supported-findings rubric change
 
 After the bank demo, the supported-findings grader now also sees who the company and the leader are, from the brief the interviewer was handed (not the mandate), so a finding may name who the company is (for example "the bank") without being marked down; plan details must still come from the transcript. The step 9 runs were graded before this, under the stricter rubric, and passed (236 of 241). They can't be regraded with their signatures checked: each was signed with a key that lived only in its session's workspace. The change should only count more findings as supported, not fewer, so the step 9 figures stand as a conservative result.
+
+## Note, Dec 11: these cards are a development set
+
+An external review found that card-specific wording had leaked into the interviewer's instructions and that several cards and keys were edited after failures, so step 9 measured performance on a development set, not a held-out test. The figures stand as a record of that, not as a headline result. Since then: the scoring rules changed (an unscored dimension counts as 1; floors of 2 on value, workflow fit and adoption), the rule-based checks were tightened, and the supported-findings rubric gained an example (a survey complaint isn't a request) that step 9 was never graded against, so its findings figure is not strictly conservative. Headline results will come from a fresh held-out set, run three times per card.

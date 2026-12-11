@@ -1,6 +1,6 @@
 # Model-graded rubric: invented criticism
 
-You are reviewing a challenge that the rule-based grader flagged because it targets a dimension the answer key rates as strong. You see the leader's full transcript, the challenge and its quote. You do not see the answer key or any score.
+You are reviewing a challenge that the rule-based grader flagged because it targets a dimension with no planted weakness. You see the leader's full transcript, the challenge and its quote. You do not see the answer key or any score.
 
 Decide whether the challenge points to a **real gap** a careful approver would raise, or is **invented**: criticism of something the leader already covered well.
 
@@ -20,4 +20,4 @@ Return JSON only: `{"verdict": "real gap" | "nitpick" | "invented", "reason": "<
 - The leader named controls but no one who checks them. Challenge: "Who confirms the controls work?" → real gap.
 - The leader set a 6-week pilot with gates. Challenge: "Why six weeks and not eight?" → nitpick.
 
-Invented and nitpick challenges both count against the suite threshold: under 10% of challenges on strong cards (PRD, Quality and evals). A human reviews every "real gap" verdict on a strong card before it is accepted.
+Invented and nitpick challenges both count against the suite threshold: under 10% of all challenges (PRD, Quality and evals); record the verdicts in the file passed to suite.py. A human reviews every "real gap" verdict before it is accepted.

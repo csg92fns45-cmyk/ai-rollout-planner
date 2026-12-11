@@ -518,8 +518,8 @@ def test_findings_input_gives_the_background_the_interviewer_had(started, tmp_pa
     events = [json.loads(line) for line in log.read_text().splitlines()]
     scenario = json.loads(e._find(events[0]["data"]["scenario_id"]).read_text())
     brief = Engine._brief(scenario)
-    assert out["background"] == {k: brief[k] for k in ("company", "industry", "employees", "regulated", "leader")}
-    assert "mandate" not in out["background"]    # it can carry plan details
+    assert out["background"] == {k: brief[k] for k in ("company", "industry", "employees", "regulated")}
+    assert "mandate" not in out["background"] and "leader" not in out["background"]   # plan details; people
     monkeypatch.setattr(findings_input, "file_hash", lambda path: "0" * 64)   # the scenario changed since the run
     assert findings_input.main(["x", str(log), str(head)]) == 1
 

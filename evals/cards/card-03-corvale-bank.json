@@ -204,6 +204,14 @@
         "covers": [
           "gate_criteria"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The extraction tool is about $6,000 a month, and checkers still verify every field, about 120 hours a month, against roughly 600 hours saved.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [

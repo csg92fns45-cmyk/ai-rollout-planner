@@ -135,6 +135,10 @@ def check_coverage(scenario: dict, key: dict) -> list[str]:
             required = [c["id"] for c in coverage[dim] if c.get("required_for_3") and c["id"] not in have]
             if required:
                 errors.append(f"{dim} {stage}: a {score} needs {required} covered (the rubric caps it at 2 without)")
+            if score >= 4:
+                for c in coverage[dim]:
+                    if c.get("required_for_4") and c["id"] not in have:
+                        errors.append(f"{dim} {stage}: a {score} needs {c['id']} covered (the rubric caps it at 3 without)")
             if len(have) < need:
                 missing = [c["id"] for c in coverage[dim] if c["id"] not in have]
                 errors.append(f"{dim} {stage}: a {score} needs {need} of {n} checklist items covered; "

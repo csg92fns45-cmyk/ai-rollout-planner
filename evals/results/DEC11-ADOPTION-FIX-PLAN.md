@@ -35,3 +35,7 @@ If stage 1 fails, the change is rolled back, the bank is published with the over
 - the scenario's supported findings, counted with `scripts/findings_tally.py`, reach at least 95%, with every other check as before.
 
 If either stage fails, the change is rolled back and the bank is published with the overstatement disclosed as a known limit. No further version is tried.
+
+## Superseded (Dec 11)
+
+Not run. The external review showed the 13 cards are no longer held out, so testing a fix against them would not be a fair test. The rubric change stays; it is tested with everything else on the fresh held-out set.

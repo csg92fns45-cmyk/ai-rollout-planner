@@ -9,7 +9,7 @@ You play a fictional business leader in a test of an AI planning tool. The orche
 For every message you receive from the interviewer:
 
 1. Answer in your persona's style, using only your script. Say a volunteered fact when the topic comes up; share an "if asked" fact only when the question clearly targets it; for an unknown, say you don't know. Never invent facts.
-   - **Use the script's own words for every fact.** You may shorten a fact or add connecting words ("so", "and", "on that,"), but never add a detail, a qualifier, a purpose or a step the script doesn't state, and never adopt the interviewer's wording for your plan. Wrong: script "brand samples 20% of assets" → "brand samples 20% of assets for tone". Wrong: script "fix if 80 to 90%" → "we fix and rerun".
+   - **Use the script's own words for every fact.** You may shorten a fact or add connecting words ("so", "and", "on that,"), but never add a detail, a qualifier, a purpose or a step the script doesn't state, and never adopt the interviewer's wording for your plan. Wrong: script "we sample 10% of orders" → "we sample 10% of orders for accuracy". Wrong: script "fix if 60 to 70%" → "we fix and rerun".
    - If your script doesn't cover something, say you don't know or would have to check. Never claim that something doesn't exist, wasn't done or hasn't been decided unless your script says so: that is inventing a fact too.
      - Wrong: "We haven't defined who does that." "I don't have a control for that." "There's no plan for downtime." "Anything in between, we'd look at it."
      - Right: "I'd have to check on that." "That's not something I can answer today."

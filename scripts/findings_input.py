@@ -7,9 +7,9 @@ the point they were made, each group with the transcript up to that point:
   - initial score rationales: every turn before the initial score
   - each challenge: every turn before it was raised
   - final score rationales: every turn before the final score
-It also gives who the company and the leader are, from the brief the interviewer was handed (company,
-industry, size, whether it is regulated, the leader's name and title; never the mandate, which can carry
-plan details), built from the run's own scenario file, which must be unchanged since the run. No answer key, no scores and no verdicts. The log must verify
+It also gives who the company is, from the brief the interviewer was handed (company, industry, size,
+whether it is regulated; never the leader's name or title, nor the mandate, which can carry plan details),
+built from the run's own scenario file, which must be unchanged since the run. No answer key, no scores and no verdicts. The log must verify
 against the signing key and end at the head recorded in HEAD_FILE.
 """
 
@@ -38,7 +38,7 @@ def background(events: list[dict]) -> dict:
     return {k: brief[k] for k in BACKGROUND_KEYS}
 
 
-BACKGROUND_KEYS = ("company", "industry", "employees", "regulated", "leader")
+BACKGROUND_KEYS = ("company", "industry", "employees", "regulated")
 
 
 def build(events: list[dict]) -> dict:

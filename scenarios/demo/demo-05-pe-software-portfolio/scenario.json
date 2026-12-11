@@ -319,6 +319,14 @@
         "statement": "Gideon's program switches it on for every portfolio company's customer success team on the same day at the start of next quarter. For us that's all 70 CSMs at once. We'll see how it goes from there.",
         "shared": "volunteered",
         "vague": true
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The tool is about $8,000 a month for the CS team, and manager review adds about 150 hours a quarter, so roughly 1,050 hours net.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [

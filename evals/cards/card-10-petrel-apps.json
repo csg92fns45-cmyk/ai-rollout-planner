@@ -215,6 +215,14 @@
           "permission",
           "tool_approved"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The translation tool is about $1,200 a month, against roughly $12,500 a month saved on contract translation.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [],

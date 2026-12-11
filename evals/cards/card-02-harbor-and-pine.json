@@ -218,6 +218,14 @@
         "covers": [
           "outcomes"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The drafting add-on is about $3,500 a month, and team leads spot-check drafts for about 40 hours a month, so the net saving is roughly 430 agent hours.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [

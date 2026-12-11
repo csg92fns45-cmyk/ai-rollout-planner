@@ -325,6 +325,14 @@
         "statement": "We go live for all 340 analysts in all four regions on the same day in March. The COO wants one launch, and we'll tune it as we go.",
         "shared": "volunteered",
         "vague": true
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [

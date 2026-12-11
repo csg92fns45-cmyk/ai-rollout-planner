@@ -20,13 +20,13 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the use case produces a specific business outcome, sized, and tied to a goal executives already care about.
 
-**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, and the company goal it serves.
+**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost.
 
 **Typical weakness:** AI for its own sake; value claimed but not sized.
 
 - **Weak (2):** "AI will make the support team more efficient and modern."
 - **Adequate (3):** "Drafting first replies should cut handle time on billing tickets, which are about a third of our volume."
-- **Strong (5):** "Billing tickets are 34% of 12,000 monthly tickets at 9 minutes each. Drafting first replies targets 6 minutes, about 600 agent hours a month, which serves this year's goal of holding support cost flat while volume grows 20%."
+- **Strong (5):** "Billing tickets are 34% of 12,000 monthly tickets at 9 minutes each. Drafting first replies targets 6 minutes, about 600 agent hours a month, which serves this year's goal of holding support cost flat while volume grows 20%. Licences run $4,000 monthly; reviewing drafts takes another 80 hours, leaving roughly 520 hours saved."
 
 ## 2. Workflow fit
 
@@ -115,5 +115,5 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 **Typical weakness:** big-bang rollout; no criteria for stopping or scaling.
 
 - **Weak (2):** "We'll roll it out to the whole team next month."
-- **Adequate (3):** "Pilot with 8 agents on billing tickets for 6 weeks. If handle time drops and quality holds, we widen to all billing; if not, we stop." A rule for widening or stopping is needed for a 3, even a rough one; "then decide" or "then see" is a 2.
+- **Adequate (3):** "Pilot with 8 agents on billing tickets for 6 weeks. If handle time drops and quality holds, we widen to all billing; if not, we stop." A rule for widening or stopping is needed for a 3, even a rough one; a pilot that only ends in a review, with no rule for what happens next, is a 2.
 - **Strong (5):** "Pilot: 8 of 60 agents, billing tickets only, 6 weeks. Gate at week 3 and week 6: widen to all billing if handle time is under 7 minutes and draft quality is above 90%; fix and rerun if quality is 80 to 90%; stop if CSAT drops below 4.2 or any draft states an account figure."

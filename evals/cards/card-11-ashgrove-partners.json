@@ -228,6 +228,14 @@
           "access_owner",
           "quality_check"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The summary tool is about $2,000 a month, and checking each summary takes about a minute, roughly 30 hours a month.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [],

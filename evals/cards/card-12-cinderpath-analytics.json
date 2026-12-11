@@ -207,6 +207,14 @@
         "covers": [
           "permission"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The research tool is about $2,500 a month, and managers review a sample of briefs for about 10 hours a month.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [],

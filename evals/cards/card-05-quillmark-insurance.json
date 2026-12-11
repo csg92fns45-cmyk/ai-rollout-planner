@@ -235,6 +235,14 @@
         "covers": [
           "tool_approved"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "Routing is an add-on to our email platform at about $2,000 a month, and coordinators would check the emails it flags, about 150 hours a month.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [],

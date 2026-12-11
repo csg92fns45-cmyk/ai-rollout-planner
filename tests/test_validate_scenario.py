@@ -89,7 +89,7 @@ def test_coverage_score_needs_enough_items():
 
 
 def test_coverage_fixes_count_only_after_challenges():
-    s, k = _tagged(["outcome"], fix_covers=["size", "goal"])
+    s, k = _tagged(["outcome"], fix_covers=["size", "goal", "cost"])
     k["expected_after"]["scores"]["use_case_value"] = 5
     assert check_coverage(s, k) == []
     k["expected_scores"]["use_case_value"] = 5
@@ -212,3 +212,16 @@ def test_percentage_sim_metrics_need_a_max_of_100():
     assert any("needs \"max\": 100" in e for e in vs.check_sim(pilot))
     pilot["sim"]["metrics"][0]["max"] = 100
     assert vs.check_sim(pilot) == []
+
+
+def test_a_value_of_4_or_5_needs_a_rough_cost():
+    """Dec 11 (approved by Alex, after the external review): a business case with no cost isn't credible,
+    so value scores 4 or 5 only with a rough cost or effort; the rubric caps it at 3 without."""
+    import json as _json
+    import validate_scenario as vs
+    ROOT = Path(__file__).resolve().parent.parent
+    card = _json.loads((ROOT / "evals" / "cards" / "card-09-altamere-bank.json").read_text())
+    key = _json.loads((ROOT / "evals" / "cards" / "answer_keys" / "card-09-altamere-bank.json").read_text())
+    assert not vs.check_coverage(card, key)
+    card["leader_script"]["facts"] = [f for f in card["leader_script"]["facts"] if "cost" not in f.get("covers", [])]
+    assert any("needs cost" in e for e in vs.check_coverage(card, key))

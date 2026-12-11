@@ -585,8 +585,7 @@
           "company": "Harlowe Mutual",
           "industry": "Insurance",
           "employees": 2400,
-          "regulated": true,
-          "leader": "Priya Osei, Head of Claims Operations"
+          "regulated": true
         },
         "quote": "Claims notes and policy records. Who signed off on using them, I'd have to check.",
         "finding": "The insurer names its data sources but hasn't confirmed permission to use them; the leader would have to check.",
@@ -621,8 +620,7 @@
           "company": "Harlowe Mutual",
           "industry": "Insurance",
           "employees": 2400,
-          "regulated": true,
-          "leader": "Priya Osei, Head of Claims Operations"
+          "regulated": true
         },
         "quote": "Claims notes and policy records. Who signed off on using them, I'd have to check.",
         "finding": "As a regulated insurer, it needs the regulator's sign-off before the pilot, and none is planned.",

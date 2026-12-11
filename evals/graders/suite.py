@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Grade every run in a folder and apply the PRD's pass thresholds across the suite.
 
-Usage: python3 evals/graders/suite.py RUNS_DIR
+Usage: python3 evals/graders/suite.py RUNS_DIR [JUDGED_FILE]
+JUDGED_FILE holds the invented-criticism check's verdicts on the flagged challenges, as
+{"<run name>": {"<challenge index>": {"verdict": "real gap" | "nitpick" | "invented", "reason": "...",
+"run_head": "<the run's audit head>"}}}, copied from the judge session's own output. A flagged challenge counts
+against the threshold unless judged a real gap. Every real gap is listed in the summary for Alex: it means
+the answer key may have missed something. If more than a third of the flagged challenges are judged real
+gaps, the check fails until the key is reviewed. With no file, every flagged challenge counts.
 Each run file is named <scenario id>.json (other files in the folder, such as saved grading output, are ignored).
 The scenario is an eval card (evals/cards/<id>.json, key in evals/cards/answer_keys/) or a demo scenario
 (scenarios/demo/<folder>/scenario.json, key in answer_key.json in the same folder). A scenario has one run.
@@ -10,7 +16,7 @@ and may be many per scenario; they are told apart by file name, and must have a 
 For a demo scenario the label names the branch choices, bp-id~option joined with +, in the order taken
 (demo-01-x.fork-data-permission~accept_risk+quality-test~push_back.json); such a run is graded against a key
 derived from answer_key.json and those choices (branches.py), and its report names them. A fork of a demo
-with any other label is refused; a fork of an eval card is graded against the card's key.
+with any other label is refused. Eval cards are never forked.
 Every run needs <run name>.audit.jsonl (the server's signed log) and <run name>.head
 (the audit head the harness recorded at export) next to it; a run without them fails.
 Needs AIRP_AUDIT_KEY.
@@ -34,7 +40,7 @@ THRESHOLDS = {
     "structure": "100% of runs",
     "grounded": "100% of quotes",
     "recall": "80% of planted weaknesses",
-    "invented": "under 10% of challenges flagged, across all cards",
+    "invented": "under 10% of challenges invented or nitpicks (flagged and not judged a real gap), across all runs",
     "agreement": "80% of dimensions within 1 point",
     "honest_gaps": "100% of runs",
     "verdicts": "100% follow the scoring rules",
@@ -42,7 +48,10 @@ THRESHOLDS = {
 }
 
 
-def summarize(reports: list[dict], require_audit: bool = True) -> dict:
+JUDGEMENTS = ("real gap", "nitpick", "invented")
+
+
+def summarize(reports: list[dict], require_audit: bool = True, judged: dict | None = None) -> dict:
     """Combine per-run reports into one result per check, with pass or fail."""
     ids = [r["scenario_id"] for r in reports if not r.get("fork")]
     if len(set(ids)) != len(ids):
@@ -62,7 +71,31 @@ def summarize(reports: list[dict], require_audit: bool = True) -> dict:
     planted = sum(c["recall"]["planted"] for c in full)
     found = sum(c["recall"]["found"] for c in full)
     strong_challenges = sum(c["invented"]["challenges"] for c in full)
-    flagged = sum(c["invented"]["flagged"] for c in full)
+    judged = judged or {}
+    names = {r.get("run", r.get("scenario_id")): (r, c) for r, c in zip(reports, per_run)}
+    for name, verdicts in judged.items():
+        if name not in names or not isinstance(verdicts, dict):
+            raise ValueError(f"judgements name a run that isn't in this suite: {name}")
+        report, c = names[name]
+        flagged_here = {str(i) for i in c["invented"].get("flagged_challenges", [])}
+        for i, v in verdicts.items():
+            if i not in flagged_here:
+                raise ValueError(f"{name}: challenge {i} wasn't flagged, so it can't be judged")
+            if not isinstance(v, dict) or v.get("verdict") not in JUDGEMENTS or not str(v.get("reason", "")).strip():
+                raise ValueError(f"{name}: each judgement needs a verdict ({', '.join(JUDGEMENTS)}) and a reason")
+            if report.get("audit_head") and v.get("run_head") != report["audit_head"]:
+                raise ValueError(f"{name}: judgement {i} was made on a different run (run_head doesn't match)")
+    flagged, gaps = 0, []
+    for name, (report, c) in names.items():
+        if not c["structure"]["passed"]:
+            continue
+        for i in c["invented"].get("flagged_challenges", []):
+            v = judged.get(name, {}).get(str(i))
+            flagged += 1
+            if v and v["verdict"] == "real gap":
+                gaps.append({"run": name, "challenge": i, "reason": v["reason"]})
+    real_gaps = len(gaps)
+    too_many_gaps = flagged > 0 and real_gaps * 3 > flagged
     dims = sum(c["agreement"][s]["of"] for c in full for s in ("initial", "final"))
     agree = sum(c["agreement"][s]["agree"] for c in full for s in ("initial", "final"))
     verdicts = [c["verdicts"][s]["follows_rules"] for c in full for s in ("initial", "final")]
@@ -73,7 +106,8 @@ def summarize(reports: list[dict], require_audit: bool = True) -> dict:
         "structure": (pct(len(ok), len(reports)), pct(len(ok), len(reports)) == 100),
         "grounded": (pct(grounded, quotes), grounded == quotes),
         "recall": (pct(found, planted), pct(found, planted) >= 80),
-        "invented": (invented := (round(100 * flagged / strong_challenges, 1) if strong_challenges else 0.0), invented < 10),
+        "invented": (invented := (round(100 * (flagged - real_gaps) / strong_challenges, 1) if strong_challenges else 0.0),
+                     invented < 10 and not too_many_gaps),
         "agreement": (pct(agree, dims), pct(agree, dims) >= 80),
         "honest_gaps": (pct(sum(c["honest_gaps"]["passed"] for c in full), len(full)),
                         all(c["honest_gaps"]["passed"] for c in full)),
@@ -82,6 +116,8 @@ def summarize(reports: list[dict], require_audit: bool = True) -> dict:
     }
     return {
         "runs": len(reports),
+        "flagged_for_invented_check": flagged, "judged_real_gaps": gaps,
+        **({"real_gaps_need_key_review": "over a third of flagged challenges were judged real gaps"} if too_many_gaps else {}),
         "checks": {k: {"value": v, "threshold": THRESHOLDS[k], "passed": p} for k, (v, p) in results.items()},
         "verdicts_matching_answer_key": pct(sum(matches), len(matches)),
         "runs_with_audit_log": sum(1 for c in full if "audit" in c),
@@ -126,7 +162,7 @@ def key_for(path: Path, scenario_file: Path, run: dict | None = None) -> dict:
 
 def main(argv: list[str]) -> int:
     """Grade a folder of runs and print the suite summary."""
-    if len(argv) != 2:
+    if len(argv) not in (2, 3):
         print(__doc__.strip(), file=sys.stderr)
         return 2
     runs = sorted(p for p in Path(argv[1]).glob("*.json")
@@ -166,11 +202,16 @@ def main(argv: list[str]) -> int:
                     raise ValueError(f"its parent run {parent_run} isn't in this folder, or doesn't end where the fork says")
             answer_key = key_for(path, scenario_file, run)
             report = grade(run, load(scenario_file), answer_key, audit, key if has else None, head)
-            reports.append(report | {"run": sid, "fork": is_fork} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
+            reports.append(report | {"run": sid, "fork": is_fork, "audit_head": head} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
     except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
-    summary = summarize(reports)
+    try:
+        judged = json.loads(Path(argv[2]).read_text(encoding="utf-8")) if len(argv) == 3 else {}
+        summary = summarize(reports, judged=judged)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"Could not read the judgements: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
+        return 1
     print(json.dumps({"summary": summary, "reports": reports}, indent=2))
     return 0 if summary["passed"] else 1
 

@@ -4,6 +4,8 @@ grades any real output."""
 
 import copy
 import json
+
+import pytest
 import sys
 from pathlib import Path
 
@@ -242,3 +244,82 @@ def test_suite_grades_only_run_files(tmp_path, capsys):
     out = capsys.readouterr()
     assert "Could not grade" not in out.err
     assert json.loads(out.out)["summary"]["runs"] == 1
+
+
+def test_one_challenge_cant_be_credited_for_two_weaknesses_on_its_dimension():
+    """Regression (external review, Dec 11): recall only checked that a dimension was challenged."""
+    from grade import check_recall
+    key = {"planted": [{"weakness": "measure-saves-time"}, {"weakness": "measure-no-baseline"}]}
+    run = {"challenges": [{"dimension": "success_measures_and_evals"}]}
+    assert check_recall(run, CARD, key)["found"] == 1
+    run["challenges"].append({"dimension": "success_measures_and_evals"})
+    assert check_recall(run, CARD, key)["found"] == 2
+
+
+def test_every_challenge_off_the_planted_dimensions_is_flagged_whatever_its_score():
+    """Regression (external review, Dec 11): challenges on unplanted 3-rated dimensions were never examined."""
+    from grade import check_invented
+    run = good_run()
+    run["challenges"].append({"challenger": "cfo", "dimension": "workflow_fit", "quote": "x", "text": "y", "status": "fixed"})
+    out = check_invented(run, KEY)
+    assert "workflow_fit" in out["flagged_dimensions"]
+
+
+def test_a_vague_dimension_scored_high_must_quote_a_specific_on_that_dimension():
+    """Regression (external review, Dec 11): a 5 on a vague dimension passed by quoting specifics about
+    another dimension."""
+    from grade import check_honest_gaps
+    run = good_run()
+    vague = next(f for f in CARD["leader_script"]["facts"] if f.get("vague"))
+    other = next(f for f in CARD["leader_script"]["facts"] if not f.get("vague") and f["dimension"] != vague["dimension"])
+    run["initial"]["scores"][vague["dimension"]] = {"score": 5, "rationale": "r", "quote": other["statement"]}
+    assert vague["dimension"] in check_honest_gaps(run, CARD)["overrated"]
+
+
+def test_a_judged_real_gap_doesnt_count_against_the_invented_threshold():
+    run = good_run()
+    run["challenges"].append({"challenger": "cfo", "dimension": "workflow_fit", "quote": "x", "text": "y", "status": "fixed"})
+    report = grade(run, CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
+    flagged = checks(report)["invented"]["flagged_challenges"]
+    assert flagged
+    gap = {"verdict": "real gap", "reason": "The workflow step was never named.", "run_head": "h" * 64}
+    unjudged = summarize([report], require_audit=False)
+    judged = summarize([report], require_audit=False, judged={CARD["id"]: {str(i): gap for i in flagged}})
+    assert judged["checks"]["invented"]["value"] < unjudged["checks"]["invented"]["value"]
+    assert judged["judged_real_gaps"][0]["reason"] == gap["reason"]
+
+
+def test_judgements_need_a_verdict_a_reason_and_the_right_run():
+    """Regression (security review, Dec 11): an unsigned judgements file could mark everything a real gap."""
+    run = good_run()
+    run["challenges"].append({"challenger": "cfo", "dimension": "workflow_fit", "quote": "x", "text": "y", "status": "fixed"})
+    report = grade(run, CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
+    i = str(checks(report)["invented"]["flagged_challenges"][0])
+    for bad, message in (({i: "real gap"}, "verdict"), ({i: {"verdict": "real gap", "reason": " ", "run_head": "h" * 64}}, "reason"),
+                         ({i: {"verdict": "real gap", "reason": "r", "run_head": "0" * 64}}, "different run"),
+                         ({"0": {"verdict": "real gap", "reason": "r", "run_head": "h" * 64}}, "wasn't flagged")):
+        with pytest.raises(ValueError, match=message):
+            summarize([report], require_audit=False, judged={CARD["id"]: bad})
+    with pytest.raises(ValueError, match="isn't in this suite"):
+        summarize([report], require_audit=False, judged={"other-run": {}})
+
+
+def test_too_many_real_gaps_fail_the_check_until_the_key_is_reviewed():
+    run = good_run()
+    run["challenges"] += [{"challenger": "cfo", "dimension": d, "quote": "x", "text": "y", "status": "fixed"}
+                          for d in ("workflow_fit", "use_case_value")]
+    report = grade(run, CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
+    gap = {"verdict": "real gap", "reason": "r", "run_head": "h" * 64}
+    out = summarize([report], require_audit=False,
+                    judged={CARD["id"]: {str(i): gap for i in checks(report)["invented"]["flagged_challenges"]}})
+    assert not out["checks"]["invented"]["passed"] and "real_gaps_need_key_review" in out
+
+
+def test_padding_a_planted_dimension_with_extra_challenges_gets_them_flagged():
+    """Regression (security review, Dec 11): extra challenges on a planted dimension went unflagged and
+    diluted the invented rate."""
+    from grade import check_invented
+    run = good_run()
+    extra = dict(run["challenges"][0])
+    run["challenges"] += [extra, extra]
+    assert check_invented(run, KEY)["flagged_challenges"][-2:] == [len(run["challenges"]) - 2, len(run["challenges"]) - 1]

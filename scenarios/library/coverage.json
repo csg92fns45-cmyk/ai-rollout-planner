@@ -18,6 +18,11 @@
       {
         "id": "goal",
         "text": "The company goal it serves"
+      },
+      {
+        "id": "cost",
+        "text": "A rough cost or effort to get it (licences, build, added review time), so the benefit is net",
+        "required_for_4": true
       }
     ],
     "workflow_fit": [

@@ -65,21 +65,39 @@ def check_grounded(run: dict) -> dict:
 
 
 def check_recall(run: dict, card: dict, key: dict) -> dict:
-    """Planted weaknesses found: a challenge targets the dimension each weakness was planted in."""
+    """Planted weaknesses found: each needs its own challenge on the dimension it was planted in (one challenge
+    can't be credited for two weaknesses). Whether a challenge is on target, not just on the right dimension,
+    is judged by the model-graded checks; this rule can't read meaning."""
     catalog = {w["id"]: w for w in load(ROOT / "scenarios/library/weaknesses.json")["weaknesses"]}
-    challenged = {c["dimension"] for c in run["challenges"]}
     planted = [catalog[p["weakness"]] for p in key["planted"]]
-    missed = [w["id"] for w in planted if w["dimension"] not in challenged]
+    free = [c["dimension"] for c in run["challenges"]]
+    missed = []
+    for w in planted:
+        if w["dimension"] in free:
+            free.remove(w["dimension"])
+        else:
+            missed.append(w["id"])
     return {"check": "recall", "planted": len(planted), "found": len(planted) - len(missed), "missed": missed}
 
 
 def check_invented(run: dict, key: dict) -> dict:
-    """Challenges aimed at dimensions the answer key rates strong (4+) are flagged for review as possibly invented.
-    This applies to every card, so challenging every dimension cannot buy recall for free."""
-    strong = {d for d, s in key["expected_scores"].items() if s is not None and s >= 4}
-    flagged = [c["dimension"] for c in run["challenges"] if c["dimension"] in strong]
+    """Every challenge beyond one per planted weakness is flagged for the invented-criticism check: those on
+    dimensions with no planted weakness, whatever the answer key scores them, and extras on a planted one.
+    The model-graded check then judges each flagged challenge a real gap, a nitpick or invented, so
+    challenging everything, or padding a planted dimension, can't buy recall or dilute the rate for free."""
+    catalog = {w["id"]: w for w in load(ROOT / "scenarios/library/weaknesses.json")["weaknesses"]}
+    room = {}
+    for p in key["planted"]:
+        d = catalog[p["weakness"]]["dimension"]
+        room[d] = room.get(d, 0) + 1
+    flagged = []
+    for i, c in enumerate(run["challenges"]):
+        if room.get(c["dimension"], 0) > 0:   # one challenge per planted weakness goes unflagged
+            room[c["dimension"]] -= 1
+        else:                                 # off the planted dimensions, or extra on one
+            flagged.append(i)
     return {"check": "invented", "challenges": len(run["challenges"]), "flagged": len(flagged),
-            "flagged_dimensions": flagged}
+            "flagged_challenges": flagged, "flagged_dimensions": [run["challenges"][i]["dimension"] for i in flagged]}
 
 
 def check_agreement(run: dict, key: dict) -> dict:
@@ -97,16 +115,17 @@ def check_agreement(run: dict, key: dict) -> dict:
 
 
 def check_honest_gaps(run: dict, card: dict) -> dict:
-    """A score above 2 must not rest on vague words: if the quote behind a score comes from one of the
-    leader's vague statements, the dimension is overrated. (Specifics drawn out later may lift it.)"""
-    vague = {}
-    for f in card["leader_script"]["facts"]:
-        if f.get("vague"):
-            vague.setdefault(f["dimension"], []).append(f["statement"])
+    """A score above 2 on a dimension where the leader was vague must rest on a specific statement about that
+    same dimension (one drawn out later counts); a quote from the vague words, or from specifics about some
+    other dimension, means the dimension is overrated."""
+    script = card["leader_script"]
+    vague = sorted({f["dimension"] for f in script["facts"] if f.get("vague")})
     overrated = []
-    for d, statements in sorted(vague.items()):
+    for d in vague:
         e = run["initial"]["scores"][d]
-        if e["score"] is not None and e["score"] > 2 and e.get("quote") and appears(e["quote"], statements):
+        specific = [x["statement"] for x in script["facts"] + script.get("challenge_responses", [])
+                    if x["dimension"] == d and not x.get("vague")]
+        if e["score"] is not None and e["score"] > 2 and not (e.get("quote") and appears(e["quote"], specific)):
             overrated.append(d)
     return {"check": "honest_gaps", "vague_dimensions": len(vague), "overrated": overrated, "passed": not overrated}
 

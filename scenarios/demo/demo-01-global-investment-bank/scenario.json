@@ -335,6 +335,14 @@
           "gate_criteria",
           "outcomes"
         ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "Licences are about $45,000 a month, and supervision sampling and associate checks add about 1,200 hours a month, so the net is roughly 4,400 hours.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
       }
     ],
     "unknowns": [
