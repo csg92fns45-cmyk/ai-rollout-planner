@@ -1,0 +1,102 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 states the processors' demand for relief, the two senior processors, the half-day training and that how concerns will be heard is still to be checked."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 names lending operations' control and IT's read access and says privacy approval is unknown, and no tool approval or document-quality check was described."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 gives joint ownership by operations and IT with neither named as owner, turn 3 has processors confirming fields, and escalation was left 'I'd have to check'."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 7 names no specific risks and offers only a blanket processor check, and turn 11 adds the 200-application accuracy test, as the finding says."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives the one-region, mortgages-only, 8-week pilot, the rough 'going well' rule and leaves fix or stop to be checked."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the time and error baselines and targets and the 200-application test at 98%, and nothing was said about checking accuracy during the live pilot."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives 2,400 applications a month, 25 to 10 minutes, and the 5-to-3-day goal."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 give the step, the volume, hand-keying by processors and the hand-off to underwriting after the processor confirms."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The quote shows a blanket human check with no named risks or controls, which is what the challenge probes."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "The quote and turn 9 show joint ownership with no single accountable person, and escalation was unconfirmed."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "Turn 5 contains both quoted statements, and privacy approval was unknown at that point."
+ },
+ {
+  "id": "challenge-3",
+  "verdict": "supported",
+  "reason": "Turn 15 gives only a vague expand rule and leaves fix or stop unchecked, so asking for thresholds is grounded."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 supports every detail, and nothing later contradicts it."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turns 5 and 21 show the access details and that the privacy officer was asked but has not answered."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 19 says leadership has not decided between operations and IT and who processors take issues to is unconfirmed, and turn 17 says processors compare every field."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 17 lists the controls in answer to the wrong-field challenge, and no control for privacy was named because privacy approval is still pending."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turns 15 and 23 give the narrow pilot and the rough expand rule, and leave the stop and fix thresholds and the keying-time target to be checked."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the baselines, targets and pre-launch test, and the only measure of live accuracy described is the 50-file compliance audit in turn 17."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives the volume, the time change and the 5-to-3-day goal."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 support every detail of the step, the volume, who does it and the hand-off."
+ }
+]

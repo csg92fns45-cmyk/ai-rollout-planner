@@ -1,0 +1,97 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "The leader assumed adoption because the tool is 'obviously easier', said he didn't know how agents feel, and said he would have to check on training, champions and a feedback channel."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 names help articles and the order system, IT access and privacy sign-off, and leaves past tickets unchecked; no review of article quality had been described by then."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 names the operations manager and team leads, and says simple replies go straight to the customer with no approver named."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 7 names only agent edits and QA scoring, defers controls for each risk ('I'd have to check'), and lets simple replies skip the agent."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives 10 of 70 agents, order-status tickets only, 6 weeks, and widen, fix and stop rules on handle time, quality and CSAT."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 matches every detail: baseline, targets, the four-part rubric tested on last month's tickets, the 90% pass mark and the unchecked reopen rate."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives the sizing and the company goal, and says the leader would have to check holiday volume and temp costs."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turns 1 and 3 give the step, the volume and the agent's edit-and-send role, and nothing defines which replies count as simple."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "Both quotes appear in turns 3, 7 and 9, and a weekly sample of 50 drafts cannot stop replies that already went straight to customers."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "By turn 17 the leader claimed the sources were sufficient but had described no check of whether the help articles are current."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "The quotes match turn 13, and turns 15 and 17 had already set up 10 pilot agents and agent approval of every draft."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turns 13 and 21 show adoption was assumed, agent sentiment is unknown, and training is put off until usage is low, which the leader chose despite the challenge."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turns 5 and 19 support each detail: sources, IT access, privacy sign-off, the 300-article review with about 15% flagged, and past tickets unchecked."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 9, 11 and 17 give the owner, team leads, agent approval of every draft and the QA sample, and nothing describes changes to agents' roles or scorecards."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 5, 11 and 17 support the agent approval, the limits on refunds and order changes, the QA sampling and rubric, and the privacy sign-off; no full list of risks with a control for each was given."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives the narrow pilot and clear widen, fix and stop rules."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 matches every detail, including the unchecked reopen rate."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives the sizing and the goal, and leaves holiday volume and temp cost unchecked."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 gives the step and turn 17 confirms agents approve every draft before it is sent."
+ }
+]
