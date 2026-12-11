@@ -1,0 +1,80 @@
+{
+  "runs": 9,
+  "distinct_findings": 87,
+  "supported": 77,
+  "rate": 0.8851,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Co-design, champions, 90-minute training, one-click flags reviewed Fridays and the unconfirmed announcement are all as said, but the leader only said meeting prep was the top complaint in the advisor survey, which isn't the team asking for the tool.",
+      "runs": 9
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The rest is as said, but the leader only said meeting prep was the top complaint in the advisor survey, which isn't the team asking for the tool.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The rest is as said, but the leader only said meeting prep was the top complaint in the advisor survey, which is not the team asking for the tool.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to throw a brief out, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The co-design, champions, training, flags and unconfirmed announcement are accurate, but the leader said meeting prep was the top complaint in the survey, not that the team asked for this tool.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The leader said meeting prep was the top complaint in the advisor survey, which isn't a request for the tool, so 'the team asked for it' overstates it; the rest of the finding is accurate.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The leader said meeting prep was the top complaint in the advisor survey, which is not the team asking for this tool; the rest of the finding is accurate.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "Requested in the advisor survey, co-designed by eight advisors and four associates who act as champions, 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Meeting prep being the top complaint in the advisor survey is not a request for the tool; the rest of the adoption details match turn 13.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The rest is stated, but the leader only said meeting prep was the top complaint in the advisor survey, which is not the team asking for this tool.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey; eight advisors and four associates co-designed the brief and act as champions; a 90-minute training covers when to discard a brief; one-click flags are reviewed every Friday. How the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Meeting prep being the top complaint in the advisor survey isn't a request for the tool, so \"the team asked for it\" overstates it; the rest matches turn 13.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The leader said meeting prep was the top complaint in the advisor survey, which is not the team asking for this tool; the other adoption details are all stated.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
