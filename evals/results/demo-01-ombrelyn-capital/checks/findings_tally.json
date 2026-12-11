@@ -1,0 +1,47 @@
+{
+  "runs": 9,
+  "distinct_findings": 87,
+  "supported": 84,
+  "rate": 0.9655,
+  "meets_95": true,
+  "not_supported": [
+    {
+      "id": "initial-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Everything else matches turn 13, but the leader only said meeting prep was the top complaint in the advisor survey, so saying the team 'asked for it' overstates what the survey showed.",
+      "runs": 9
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Same as the initial finding: the leader said meeting prep was the top survey complaint, not that the team asked for this tool, so 'asked for it' overstates.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Same as the initial rationale: the survey showed meeting prep was the top complaint, not that the team asked for AI briefs, so 'asked for it' overstates.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": [
+    {
+      "id": "initial-change_and_adoption",
+      "finding": "The team asked for it in the advisor survey, eight advisors and four associates co-designed the brief and act as champions, there is a 90-minute training including when to discard a brief, and one-click flags reviewed every Friday; how the pilot is announced beyond the two offices is unconfirmed.",
+      "verdicts": {
+        "demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~accept_risk": "supported",
+        "demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~push_back": "partly supported",
+        "demo-01-ombrelyn-capital.fork-data-permission~accept_risk": "supported",
+        "demo-01-ombrelyn-capital.fork-data-permission~push_back+quality-test~accept_risk": "supported",
+        "demo-01-ombrelyn-capital.fork-data-permission~push_back+quality-test~push_back": "supported",
+        "demo-01-ombrelyn-capital.fork-data-permission~push_back": "supported",
+        "demo-01-ombrelyn-capital.fork-quality-test~accept_risk": "supported",
+        "demo-01-ombrelyn-capital.fork-quality-test~push_back": "supported",
+        "demo-01-ombrelyn-capital": "partly supported"
+      }
+    }
+  ]
+}
