@@ -1,0 +1,23 @@
+[
+  {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Turn 13 gives the reason (years of complaints, more selling time) and the kickoff announcement, and says training, champions and pushback still need checking."},
+  {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 says every listed item (tool read/write, where recordings live, access, sign-off, quality) is unknown or still to check; the cap at 2 is a scoring rule, not a claim about what the leader said."},
+  {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turns 3, 9 and 11 give sales operations as owner, rep approval and the managers' 20-note review, and turn 9 leaves escalation and manager changes to check; no named person is given."},
+  {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turn 7 names one risk with rep approval and internal-only notes as controls, turn 11 adds the managers' 20-note review, and 'beyond that, I'd have to check' leaves other risks unconfirmed."},
+  {"id": "initial-rollout_and_gates", "verdict": "partly supported", "reason": "The pilot size, length and widen/fix/stop thresholds match turn 15, but 'only one decision point' overstates it: turn 15 also has a second decision after the two-week rerun when accuracy is 80-90%."},
+  {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the baselines, targets and rubric-based review, and turn 15 sets the widen gate at accuracy above 90%."},
+  {"id": "initial-use_case_value", "verdict": "supported", "reason": "Turns 1 and 3 give the 8 minutes per call, 60% logging hurting the forecast, the 120-person team and two goals, and calls per week is left to check, so total value can't be sized."},
+  {"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 describes the step, says account executives do it today, says output goes through rep approval into the CRM, and leaves calls per week to check."},
+  {"id": "challenge-0", "verdict": "supported", "reason": "It quotes turn 5 accurately and correctly notes that tool access and IT, security or legal sign-off were still to check."},
+  {"id": "challenge-1", "verdict": "supported", "reason": "It quotes turn 7 accurately; turn 3 says the AI drafts fields and next steps from recordings, and turn 1 ties logging to the forecast."},
+  {"id": "challenge-2", "verdict": "supported", "reason": "It quotes turn 9 accurately, the managers' 20-note review comes from turn 11, and nothing said by turn 19 named an accountable person or an escalation path."},
+  {"id": "challenge-3", "verdict": "supported", "reason": "It quotes turn 13 accurately, the 15-rep pilot comes from turn 15, and nothing said by turn 21 covered training, champions or pushback."},
+  {"id": "challenge-4", "verdict": "supported", "reason": "The 8 minutes and 120 people come from turn 1, 'about 1' minute comes from turn 21, and calls per week was still unconfirmed at turn 3."},
+  {"id": "final-change_and_adoption", "verdict": "supported", "reason": "Turns 13 and 23 give the reason, kickoff, two champions, 30-minute session and weekly office hours; no other way of acting on pushback was described."},
+  {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 17 confirms the CRM admin and legal points, and recording quality was never addressed after turn 5."},
+  {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Each detail matches turns 3, 9 and 21: sales ops ownership, the sales operations manager fixing causes, escalation to sales managers, weekly accuracy checks and adjusted admin targets."},
+  {"id": "final-risk_and_controls", "verdict": "supported", "reason": "Both risks and their controls match turns 7, 11 and 19, and turn 19 leaves reps approving without reading closely to check."},
+  {"id": "final-rollout_and_gates", "verdict": "partly supported", "reason": "The pilot details and two-week rerun match turn 15, but saying 'only one decision point' while also citing a rerun followed by a decision overstates the gap."},
+  {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the baselines, targets and rubric review, and turn 15 gives the 90% accuracy gate."},
+  {"id": "final-use_case_value", "verdict": "supported", "reason": "Turns 1, 21 and 25 support each element, including the 8-to-1 minute cut and calls per week still unconfirmed."},
+  {"id": "final-workflow_fit", "verdict": "supported", "reason": "Turn 3 gives the step, today's owner and where output goes, turn 21 adds the fallback to typing notes, and calls per week stays unconfirmed per turn 25."}
+]
