@@ -1,0 +1,224 @@
+{
+  "scenario_id": "card-08-wrenfield-labs",
+  "model": "session-default",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "d8e7b45087ca67c3ab0515dc96b72858c114586ef231e1ab17b92c168332576f",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the outcome. What business result should AI in executive reporting deliver, roughly how big is it, and which company goal does it serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's a high-profile first win for AI and shows the company we're serious. We'll start with the quarterly board pack, which takes us about 3 days each time. On which company goal it maps to, I'd have to check before I give you a precise answer."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. Let's walk through the quarterly board pack itself. Which exact step would AI take on, who does that step today, and where does AI's output go next before it reaches the board?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Whichever we start with, AI would draft it from the department reports my analyst compiles; I edit it, and it goes to the executives. And nothing AI-drafted goes to the board until it passes the pilot."
+    },
+    {
+      "speaker": "tool",
+      "text": "On data and tools: where do the department reports live, who controls access to them, and has anyone (IT, security or legal) approved putting that material into the AI tool you'd use? Have you checked whether the reports are accurate and complete enough to draft from?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Department reports and finance dashboards are in systems my team already reads. Finance owns the dashboards and reconciles them monthly, and the CEO approved using department reports for the briefing. On IT, security or legal sign-off for the AI tool, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with an AI-drafted board pack (for example wrong figures, confidential information, or misleading wording), what stops each of those, and who checks that those safeguards are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Risks are wrong numbers and confidential plans leaking. Numbers come only from finance dashboards with source links, I review every briefing, and drafts stay in the executive-only folder. Beyond that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use of AI and is accountable when a draft gets something wrong? Who approves the pack at each point, who handles escalations, and how do your analyst's and your own roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Each department head confirms their section before it goes out. If a number looks wrong, the department head flags it to my analyst before the briefing goes out, and the analyst traces it to the source. The analyst's prep time moves to following up on executive decisions."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? What's today's number, what's the target, and how will you check that an AI draft is good, for example a written definition of a good draft or a review with a pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today the weekly briefing takes 6 hours; target 2. We'll check every number against its source on 10 past briefings first, and executives rate usefulness each week. They rate each briefing from 1 to 5 on whether it gave them what they needed for the meeting; we want an average of 4 or better. A good briefing has every number traced to its source and each department's main issue as its head confirmed it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would your analyst and the department heads want to work this way, and what training, communication or champions will help them? How will you hear their concerns?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Department heads keep sending their reports and checking their sections as they do now; they don't need to be involved in the change, it's our team's process. What department heads think, I don't know. On training, communication or champions, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How would the rollout start? Who's in the pilot and on which report, how long does it run, and what result would make you widen it, fix it or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot for 6 weeks. Only my analyst and I use it during the pilot, and nothing AI-drafted goes to the board until it passes. Continue if prep is under 3 hours and every number checks out; stop if a wrong number reaches the executives twice. If prep is still over 3 hours, or we catch a wrong number before it reaches the executives, we fix the prompts and sources and run two more weeks."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You call this \"a high-profile first win for AI\", and on the company goal you said \"I'd have to check\". Leaving the showcase aside, which company goal does this serve, and what is the time saved worth, so that we'd fund it even if it weren't AI?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The CEO's goal is faster decisions in the weekly executive meeting; a sharper weekly briefing serves that directly. What the time saved is worth in money, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: First you said \"We'll start with the quarterly board pack, which takes us about 3 days each time\", and later \"Whichever we start with\" and \"the weekly briefing takes 6 hours\". Which one does the 6-week pilot actually run on, the weekly briefing or the quarterly board pack?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair: the board pack is only four times a year. Let's start with the weekly briefing instead: 52 a year at 6 hours each."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You named \"confidential plans leaking\" as a risk, and the drafts are built from department reports and finance dashboards. But you said \"On IT, security or legal sign-off for the AI tool, I'd have to check.\" Before the pilot starts, who will confirm that the AI tool is approved to see this material, and if that isn't confirmed, what happens to the pilot?"
+    },
+    {
+      "speaker": "leader",
+      "text": "IT has approved our company AI assistant for confidential material and confirmed it can read the department reports and finance dashboards."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: Department heads still send their reports and confirm their sections, and they're the ones who flag a wrong number. Yet you said \"What department heads think, I don't know\", and on training, communication or champions, \"I'd have to check\". How will you tell them about the change, prepare your analyst to work with the drafts, and hear concerns during the pilot?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I haven't talked to them yet. I'll raise it at next month's leadership offsite. On preparing my analyst, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "cfo",
+      "dimension": "use_case_value",
+      "quote": "It's a high-profile first win for AI and shows the company we're serious.",
+      "text": "CFO: You call this \"a high-profile first win for AI\", and on the company goal you said \"I'd have to check\". Leaving the showcase aside, which company goal does this serve, and what is the time saved worth, so that we'd fund it even if it weren't AI?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "workflow_fit",
+      "quote": "We'll start with the quarterly board pack, which takes us about 3 days each time.",
+      "text": "Operator: First you said \"We'll start with the quarterly board pack, which takes us about 3 days each time\", and later \"Whichever we start with\" and \"the weekly briefing takes 6 hours\". Which one does the 6-week pilot actually run on, the weekly briefing or the quarterly board pack?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "On IT, security or legal sign-off for the AI tool, I'd have to check.",
+      "text": "Risk lead: You named \"confidential plans leaking\" as a risk, and the drafts are built from department reports and finance dashboards. But you said \"On IT, security or legal sign-off for the AI tool, I'd have to check.\" Before the pilot starts, who will confirm that the AI tool is approved to see this material, and if that isn't confirmed, what happens to the pilot?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "What department heads think, I don't know.",
+      "text": "Operator: Department heads still send their reports and confirm their sections, and they're the ones who flag a wrong number. Yet you said \"What department heads think, I don't know\", and on training, communication or champions, \"I'd have to check\". How will you tell them about the change, prepare your analyst to work with the drafts, and hear concerns during the pilot?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "What department heads think, I don't know. On training, communication or champions, I'd have to check.",
+        "rationale": "The analyst's time moves to following up on executive decisions, but department heads' views are unknown, training, communication and champions are unconfirmed, and there is no way named to hear concerns.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "Finance owns the dashboards and reconciles them monthly, and the CEO approved using department reports for the briefing",
+        "rationale": "Sources are named and already readable by the team, finance owns and reconciles the dashboards monthly, and the CEO approved using department reports for the briefing; IT, security or legal sign-off for the AI tool is unconfirmed.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "If a number looks wrong, the department head flags it to my analyst before the briefing goes out, and the analyst traces it to the source.",
+        "rationale": "The leader owns it, department heads confirm their sections, flagged numbers go to the analyst to trace to source, and the analyst's prep time moves to following up on executive decisions.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Numbers come only from finance dashboards with source links, I review every briefing, and drafts stay in the executive-only folder.",
+        "rationale": "Both named risks have controls: numbers only from finance dashboards with source links, the leader reviews every briefing, department heads confirm their sections, and drafts stay in the executive-only folder; anything beyond that is unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "Continue if prep is under 3 hours and every number checks out; stop if a wrong number reaches the executives twice.",
+        "rationale": "A 6-week pilot limited to the leader and the analyst, with rules to continue, fix and rerun for two weeks, or stop, and nothing AI-drafted goes to the board until it passes; the gate does not use the usefulness rating.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "A good briefing has every number traced to its source and each department's main issue as its head confirmed it.",
+        "rationale": "Baseline 6 hours and target 2, a source check of every number on 10 past briefings, a weekly 1-to-5 executive usefulness rating with a pass mark of 4, and a written definition of a good briefing; the usefulness rating has no starting figure yet.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "It's a high-profile first win for AI and shows the company we're serious.",
+        "rationale": "A time saving is sized for the weekly briefing (6 hours to 2), but the stated reason is a showcase for AI, the company goal it serves is unconfirmed, and the first use case was given as the quarterly board pack at about 3 days, so the value an approver would fund is unclear.",
+        "score": 2
+      },
+      "workflow_fit": {
+        "quote": "AI would draft it from the department reports my analyst compiles; I edit it, and it goes to the executives",
+        "rationale": "The step, current owners and next step are named (AI drafts from the department reports the analyst compiles, the leader edits, it goes to the executives), but which report the pilot starts with, and so how often the task happens, is unsettled between the quarterly board pack and the weekly briefing.",
+        "score": 3
+      }
+    },
+    "verdict": "Needs work"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "I haven't talked to them yet. I'll raise it at next month's leadership offsite.",
+        "rationale": "The analyst's time moves to following up on executive decisions and the leader plans to raise the change at next month's leadership offsite, but department heads haven't been spoken to, how the analyst will be prepared is unconfirmed, and no way to hear concerns is named.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "IT has approved our company AI assistant for confidential material and confirmed it can read the department reports and finance dashboards.",
+        "rationale": "IT approved the company AI assistant for confidential material and confirmed it can read the department reports and finance dashboards, finance owns and reconciles the dashboards monthly, and the CEO approved using department reports for the briefing.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "If a number looks wrong, the department head flags it to my analyst before the briefing goes out, and the analyst traces it to the source.",
+        "rationale": "The leader owns it, department heads confirm their sections, flagged numbers go to the analyst to trace to source, and the analyst's prep time moves to following up on executive decisions.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Numbers come only from finance dashboards with source links, I review every briefing, and drafts stay in the executive-only folder.",
+        "rationale": "Wrong numbers are controlled by sourcing only from finance dashboards with source links, the leader's review of every briefing and department heads confirming their sections; leaks are controlled by the executive-only folder and an IT-approved tool; anything beyond that is unconfirmed.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "Continue if prep is under 3 hours and every number checks out; stop if a wrong number reaches the executives twice.",
+        "rationale": "A 6-week pilot limited to the leader and the analyst, with rules to continue, fix and rerun for two weeks, or stop, and nothing AI-drafted goes to the board until it passes; the gate does not use the usefulness rating.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "A good briefing has every number traced to its source and each department's main issue as its head confirmed it.",
+        "rationale": "Baseline 6 hours and target 2, a source check of every number on 10 past briefings, a weekly 1-to-5 executive usefulness rating with a pass mark of 4, and a written definition of a good briefing; the usefulness rating has no starting figure yet.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "The CEO's goal is faster decisions in the weekly executive meeting; a sharper weekly briefing serves that directly.",
+        "rationale": "Tied to the CEO's goal of faster decisions in the weekly executive meeting and sized at 52 briefings a year, from 6 hours to a target of 2; what the time saved is worth in money is unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "Let's start with the weekly briefing instead: 52 a year at 6 hours each.",
+        "rationale": "The pilot now runs on the weekly briefing, 52 a year at 6 hours each; AI drafts from the department reports the analyst compiles, the leader edits, and it goes to the executives.",
+        "score": 4
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}
