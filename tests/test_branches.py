@@ -618,3 +618,48 @@ def test_forking_a_committed_run_refuses_odd_files(demo_runs, tmp_path):
     newline.write_text((src / f"{DEMO1}.audit.jsonl").read_text())
     with pytest.raises(StepError, match="audit.jsonl"):
         e.fork_from_run(newline, head, 0)
+
+
+def test_findings_tally_counts_each_finding_once_and_the_worst_verdict(demo_runs, tmp_path):
+    """Regression: in the bank demo, forks repeat the main run's first-round findings, so one finding was
+    counted in all 9 runs, and graders split on it. Count it once, at its worst verdict."""
+    import findings_input
+    import findings_tally
+    runs, checks = demo_runs["runs"], tmp_path / "checks"
+    checks.mkdir()
+    per_run, total = {}, 0
+    for run in sorted(p for p in runs.glob("*.json")):
+        stem = run.name.removesuffix(".json")
+        events = [json.loads(x) for x in run.with_name(f"{stem}.audit.jsonl").read_text().splitlines() if x.strip()]
+        ids = [f["id"] for g in findings_input.build(events)["groups"] for f in g["findings"]]
+        per_run[stem], total = ids, total + len(ids)
+    shared = per_run[DEMO1][0]                         # a first-round finding every fork copies
+    assert all(shared in ids for ids in per_run.values())
+    for stem, ids in per_run.items():
+        verdict = lambda fid: "partly supported" if (fid == shared and stem == demo_runs["name_a"]) else "supported"
+        (checks / f"{findings_tally.short_name(stem)}.supported_findings.json").write_text(
+            json.dumps([{"id": fid, "verdict": verdict(fid), "reason": "r"} for fid in ids]))
+    out = findings_tally.tally(runs, checks)
+    assert out["runs"] == 3 and out["distinct_findings"] < total
+    assert [f["id"] for f in out["not_supported"]] == [shared] and out["not_supported"][0]["runs"] == 3
+    assert out["supported"] == out["distinct_findings"] - 1
+    assert out["graders_disagreed"][0]["verdicts"][demo_runs["name_a"]] == "partly supported"
+    with pytest.raises(ValueError, match="expected 9 runs"):
+        findings_tally.tally(runs, checks, expect=9)
+    assert findings_tally.tally(runs, checks, expect=3)["runs"] == 3
+    good = (checks / "main.supported_findings.json").read_text()
+    (checks / "main.supported_findings.json").write_text("[]")   # a result that misses findings is refused
+    with pytest.raises(ValueError, match="exactly the findings"):
+        findings_tally.tally(runs, checks)
+    (checks / "main.supported_findings.json").unlink()            # so is a missing one
+    with pytest.raises(OSError):
+        findings_tally.tally(runs, checks)
+    (checks / "main.supported_findings.json").write_text(good)
+    copy = tmp_path / "tampered"
+    copy.mkdir()
+    for f in runs.iterdir():
+        (copy / f.name).write_text(f.read_text())
+    log = copy / f"{DEMO1}.audit.jsonl"
+    log.write_text(log.read_text().replace('"speaker": "leader"', '"speaker": "tool"', 1))
+    with pytest.raises(ValueError, match="failed its check"):
+        findings_tally.tally(copy, checks)

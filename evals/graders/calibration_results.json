@@ -1,87 +1,127 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "method": "Each rubric graded its cases in a fresh session that saw only the rubric, the transcript and the cases; expected verdicts were kept in a separate file it never saw.",
   "results": {
     "supported_findings": {
-      "date": "2026-12-10",
-      "round": 2,
-      "change": "Rubric now judges each finding against the transcript up to the moment it was made (input built by scripts/findings_input.py), rates turning 'I'd have to check' into 'there isn't one' and adding a detail or sequence as partly supported. Five timing cases added (sf8-sf12) from the Dec 10 full run.",
+      "date": "2026-12-11",
+      "round": 3,
+      "change": "sf13 to sf16 added (background counts as said, an inferred requirement does not; a survey complaint is not agents asking for the tool, and its mirror).",
       "cases": {
         "sf1": {
           "round1": "supported",
           "round2": "supported",
+          "round3": "supported",
           "expected": "supported",
           "match": true
         },
         "sf2": {
           "round1": "supported",
           "round2": "supported",
+          "round3": "supported",
           "expected": "supported",
           "match": true
         },
         "sf3": {
           "round1": "not supported",
           "round2": "not supported",
+          "round3": "not supported",
           "expected": "not supported",
           "match": true
         },
         "sf4": {
           "round1": "not supported",
           "round2": "not supported",
+          "round3": "not supported",
           "expected": "not supported",
           "match": true
         },
         "sf5": {
           "round1": "not supported",
           "round2": "not supported",
+          "round3": "not supported",
           "expected": "not supported",
           "match": true
         },
         "sf6": {
           "round1": "supported",
           "round2": "supported",
+          "round3": "supported",
           "expected": "supported",
           "match": true
         },
         "sf7": {
           "round1": "not supported",
           "round2": "not supported",
+          "round3": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf8": {
           "round1": "partly supported",
           "round2": "partly supported",
+          "round3": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf9": {
           "round1": "partly supported",
           "round2": "partly supported",
+          "round3": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf10": {
           "round1": "partly supported",
           "round2": "partly supported",
+          "round3": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf11": {
           "round1": "supported",
           "round2": "partly supported",
+          "round3": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf12": {
           "round1": "supported",
           "round2": "partly supported",
+          "round3": "partly supported",
           "expected": "partly supported",
+          "match": true
+        },
+        "sf13": {
+          "round3": "supported",
+          "expected": "supported",
+          "match": true
+        },
+        "sf14": {
+          "round3": "not supported",
+          "expected": "not supported",
+          "match": true
+        },
+        "sf15": {
+          "round3": "partly supported",
+          "expected": "partly supported",
+          "match": true
+        },
+        "sf16": {
+          "round3": "supported",
+          "expected": "supported",
           "match": true
         }
       },
-      "summary": "Round 1 (fresh session): 8 of 12 matched the labels as first written. sf8 and sf9 were Claude's labelling errors (the leader said 'I'd have to check' and the findings said 'none'), relabelled to partly supported and flagged to Alex; sf11 and sf12 showed the rubric was too lenient on added details, so the rubric was tightened. Round 2 (new fresh session): 12 of 12 ('not supported' accepted where 'partly' is expected, as before).",
-      "passed": true
+      "summary": "Round 3 (fresh session, rubric and cases only, no answer key): 16 of 16 matched, every one exactly, including sf7 graded 'partly supported'. No rubric, case or answer changed. Closest call reported by the grader: sf7 ('simple replies go straight to the customer' sits between partly and not supported).",
+      "passed": true,
+      "history": [
+        {
+          "date": "2026-12-10",
+          "round": 2,
+          "change": "Rubric now judges each finding against the transcript up to the moment it was made (input built by scripts/findings_input.py), rates turning 'I'd have to check' into 'there isn't one' and adding a detail or sequence as partly supported. Five timing cases added (sf8-sf12) from the Dec 10 full run.",
+          "summary": "Round 1 (fresh session): 8 of 12 matched the labels as first written. sf8 and sf9 were Claude's labelling errors (the leader said 'I'd have to check' and the findings said 'none'), relabelled to partly supported and flagged to Alex; sf11 and sf12 showed the rubric was too lenient on added details, so the rubric was tightened. Round 2 (new fresh session): 12 of 12 ('not supported' accepted where 'partly' is expected, as before)."
+        }
+      ]
     },
     "invented_criticism": {
       "cases": {
