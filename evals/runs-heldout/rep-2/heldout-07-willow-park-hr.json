@@ -1,0 +1,262 @@
+{
+  "scenario_id": "heldout-07-willow-park-hr",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. You've been asked to go from 60 customer stories a year to 100 without adding writers. What is that worth to the business, for example deals sales says it's losing or stalling without stories in certain industries, and which company goal does it serve? And roughly what would the AI cost to run, including licences and any extra review time?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Happy to. We publish 5 customer stories a month and sales wants 100 a year. Each takes a writer about 13 hours, 7 of them on the first draft. Drafting from the interview transcript should cut that 7 to 2, so a story takes 8 hours, and the same three writers, who have about 75 hours a month for this, can produce 9. That's 108 a year against the company target of 100, with no new hires. On lost or stalled deals, I'd have to check with sales for numbers. On cost: five seats cost $1,400 a month. A fourth writer would cost us about $11,000 a month loaded, so it's roughly an eighth of the alternative. Extra review time I'd have to check on."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's clear on volume and cost. Now walk me through the workflow: from the customer interview to a published story, what are the steps today, who does each one, and where exactly would the AI's first draft go next (for example writer edit, customer approval, legal or brand review)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Sure. After a recorded 45-minute interview with the customer, one of our three customer marketing writers reads the transcript and writes the story's first draft: challenge, what they did, results. Five a month now. The tool would write that draft from the transcript and the customer's metrics form, with each quote linked to its place in the recording. Then the writer edits the draft and checks every quote. Our product marketing director reviews it, then the customer's named approver signs off the final text. Legal confirms the reference terms, and only then is it scheduled on the website."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the data and the tool. The AI would read interview recordings, transcripts and the customer's metrics form. Where do those live, who controls access, and do you have permission to put customer interviews into this AI tool for this purpose (for example, does the interview consent or the customer's reference terms cover it)? Has IT, security or legal approved the tool for this data, and how do you check the transcripts and metrics are accurate enough?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Good news on all of it. Sources are the interview recording and transcript, and the metrics form the customer fills in. Nothing from their account, and no employee data. Recordings sit in the meeting-recording system, which revenue operations owns; they have given the tool access to the case-study folder only. On permission, each customer signs our reference agreement first, which covers recording the interview, using it to write marketing content with software tools, and who approves the result. Legal drafted that clause for this purpose. Security and legal cleared the vendor in March, with no training on our content. On accuracy, we checked 20 past transcripts against the audio: about 4% of words were wrong, mostly names and numbers, so every name and number is checked by ear."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, risk. What could go wrong with an AI-drafted customer story (for example a made-up or misattributed quote, an inflated result, something confidential about the customer, or off-brand claims about your product), what control stops each one, and who checks that those controls actually work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "What could hurt us: a quote the customer never said, a result they can't stand behind, something confidential from the interview ending up in print, and a claim about our product we aren't allowed to make. Quotes must be word-for-word spans tied to a timestamp. Numbers are taken solely from the signed metrics form. Product claims have to match the approved claims sheet. And the tool publishes nothing. The website won't schedule a story unless the customer's written approval is attached to the record. On checking the controls, each quarter marketing operations picks 10 published stories and checks them against the recordings, the forms and the approvals, and reports to me and to legal."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now ownership. Who is the one person accountable for the AI-drafted stories and the pilot results? When a draft is wrong or a customer pushes back, who does the writer escalate to? And how does the writers' job change: what do they stop doing, and does how they're measured change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. The product marketing director approves every draft before a customer sees it, and the customer approves before anyone else does. If a customer or a seller reports an error after publication, the customer marketing lead takes the story down within one business day and tells the account owner and legal. With the tool unavailable, writers draft unaided. On the writers' jobs, their shared objective moves from 5 stories a month to 9, agreed in planning. The hours that came out of drafting go to interviewing and to chasing customer approvals, which is where stories stall. Beyond that, I'd have to check on a specific escalation route for a writer before publication."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now success measures. You've given today's numbers (5 stories a month, 7 hours drafting, 13 hours a story) and targets (2 hours drafting, 9 a month). How will you judge whether the AI's drafts are good: is there a written definition of a good draft, a review sample with a pass mark, or a set of past interviews with known good stories to test it on before launch? And are there any quality numbers today, such as how often customers reject or heavily change a story, that should hold steady?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Yes, we've thought about this. Before a draft is sent to the customer, the product marketing director marks it on five points: quotes exact, numbers on the form, nothing confidential, approved claims only, sounds like the customer. Nine in ten drafts must pass all five without rework. We tried it on 8 past interviews first, with two sales directors comparing the drafts blind against the published versions. The full baseline is 13 hours a story, 7 on the first draft; 5 published a month; a median of 46 days from interview to publication. Targets are 2 hours for the first draft, 9 a month, 30 days. We go through the numbers at the monthly marketing operations meeting. On how often customers reject or heavily change a story today, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the team. What have the three writers themselves said about drafting stories today (a request, a complaint or something from a survey)? What's in it for them, and how will you train them, who will champion it, and how will you hear it if they push back?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The writers brought this to me: at our autumn retrospective they named transcript-combing and first drafts as the grind. Two of the three ran the trial and wrote the drafting instructions. We've had two sessions, the second on when to bin a draft and write from the recording. The writers and I go through problem drafts every other week. Beyond the team, sales and customer success heard the plan at the monthly go-to-market meeting, and customers are told in the interview invitation that software helps with the first draft, a person writes the story, and they approve it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last one: the rollout. Who and what is in the pilot, how long does it run, and what are the rules at each checkpoint: what result tells you to widen it, what tells you to pause and fix, and what makes you stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: two of the three writers, stories in two industries, twelve weeks, about 14 stories. We extend to all stories if first drafts take 2.5 hours or less, nine in ten pass the five points, and no customer finds a quote or number they didn't give. We stop if a draft reaches a customer with a quote that isn't in the recording. If first drafts take longer than 2.5 hours but nothing goes wrong, I don't know yet; I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You've given a rule to extend and a rule to stop, but you said \"If first drafts take longer than 2.5 hours but nothing goes wrong, I don't know yet.\" Over twelve weeks, when do you check the numbers before the end, and what do you do if drafts run over 2.5 hours, or fewer than nine in ten pass the five points, without anything reaching a customer: keep going, fix and rerun, or stop spending?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair question. We go through the numbers at the monthly marketing operations meeting. On what we do if drafts run over 2.5 hours, or fewer than nine in ten pass the five points, with nothing reaching a customer, I'd have to check and come back to you."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "If first drafts take longer than 2.5 hours but nothing goes wrong, I don't know yet",
+      "text": "CFO: You've given a rule to extend and a rule to stop, but you said \"If first drafts take longer than 2.5 hours but nothing goes wrong, I don't know yet.\" Over twelve weeks, when do you check the numbers before the end, and what do you do if drafts run over 2.5 hours, or fewer than nine in ten pass the five points, without anything reaching a customer: keep going, fix and rerun, or stop spending?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "at our autumn retrospective they named transcript-combing and first drafts as the grind",
+        "rationale": "The writers raised the problem at a retrospective, two of them ran the trial and wrote the instructions, two training sessions were held, problem drafts are reviewed every other week, and sales, customer success and customers are told.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Legal drafted that clause for this purpose.",
+        "rationale": "Named sources with access limited by revenue operations to the case-study folder, permission through a reference agreement clause legal drafted for this purpose, vendor cleared by security and legal, and a 20-transcript accuracy check with names and numbers checked by ear.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "the customer marketing lead takes the story down within one business day",
+        "rationale": "The leader owns it, the director approves every draft, the customer approves before anyone else, the customer marketing lead handles post-publication takedowns, and writers' objectives move from 5 to 9; a writer's escalation route before publication is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Quotes must be word-for-word spans tied to a timestamp.",
+        "rationale": "Four named risks each have a control (timestamped word-for-word quotes, numbers solely from the signed form, approved claims sheet, a director check for nothing confidential, no publishing without written customer approval), and marketing operations checks 10 published stories a quarter and reports to the leader and legal.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "quote": "We extend to all stories if first drafts take 2.5 hours or less",
+        "rationale": "A narrow 12-week pilot (two writers, two industries, about 14 stories) with numeric widen and stop rules, but what happens if drafts take longer than 2.5 hours is unconfirmed and no mid-pilot checkpoint is named.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "Nine in ten drafts must pass all five without rework.",
+        "rationale": "Baselines and targets for drafting hours, monthly output and days to publish, plus a five-point check with a 90% pass mark tested blind on 8 past interviews; today's customer rejection rate is unconfirmed.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "five seats cost $1,400 a month",
+        "rationale": "Sized from 5 to 9 stories a month (108 a year against the company target of 100) with seat cost compared to a fourth writer; extra review time and the deal impact are unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The tool would write that draft from the transcript and the customer's metrics form",
+        "rationale": "Names the step (first draft from transcript and metrics form), its volume, the three writers who do it today, and the full path after: writer edit and quote check, director review, customer sign-off, legal, scheduling.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "at our autumn retrospective they named transcript-combing and first drafts as the grind",
+        "rationale": "The writers raised the problem at a retrospective, two of them ran the trial and wrote the instructions, two training sessions were held, problem drafts are reviewed every other week, and sales, customer success and customers are told.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Legal drafted that clause for this purpose.",
+        "rationale": "Named sources with access limited by revenue operations to the case-study folder, permission through a reference agreement clause legal drafted for this purpose, vendor cleared by security and legal, and a 20-transcript accuracy check with names and numbers checked by ear.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "the customer marketing lead takes the story down within one business day",
+        "rationale": "The leader owns it, the director approves every draft, the customer approves before anyone else, the customer marketing lead handles post-publication takedowns, and writers' objectives move from 5 to 9; a writer's escalation route before publication is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Quotes must be word-for-word spans tied to a timestamp.",
+        "rationale": "Four named risks each have a control (timestamped word-for-word quotes, numbers solely from the signed form, approved claims sheet, a director check for nothing confidential, no publishing without written customer approval), and marketing operations checks 10 published stories a quarter and reports to the leader and legal.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "quote": "We extend to all stories if first drafts take 2.5 hours or less",
+        "rationale": "A narrow 12-week pilot (two writers, two industries, about 14 stories) with numeric widen and stop rules and numbers reviewed at the monthly marketing operations meeting, but the rule for drafts over 2.5 hours or a pass rate below nine in ten is unconfirmed.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "Nine in ten drafts must pass all five without rework.",
+        "rationale": "Baselines and targets for drafting hours, monthly output and days to publish, plus a five-point check with a 90% pass mark tested blind on 8 past interviews; today's customer rejection rate is unconfirmed.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "five seats cost $1,400 a month",
+        "rationale": "Sized from 5 to 9 stories a month (108 a year against the company target of 100) with seat cost compared to a fourth writer; extra review time and the deal impact are unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The tool would write that draft from the transcript and the customer's metrics form",
+        "rationale": "Names the step (first draft from transcript and metrics form), its volume, the three writers who do it today, and the full path after: writer edit and quote check, director review, customer sign-off, legal, scheduling.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve the plan, which is rated Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Not yet set: the leader has to decide what happens if drafts take longer than 2.5 hours or fewer than nine in ten pass, with nothing reaching a customer.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if a draft reaches a customer with a quote that isn't in the recording."
+          }
+        ],
+        "stop_if": "A draft reaches a customer with a quote that isn't in the recording.",
+        "week": 4,
+        "widen_if": "First drafts take 2.5 hours or less and nine in ten drafts pass all five points, with no customer finding a quote or number they didn't give."
+      },
+      {
+        "fix_if": "Not yet set: the leader has to decide what happens if drafts take longer than 2.5 hours or fewer than nine in ten pass, with nothing reaching a customer.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if a draft reaches a customer with a quote that isn't in the recording."
+          }
+        ],
+        "stop_if": "A draft reaches a customer with a quote that isn't in the recording.",
+        "week": 8,
+        "widen_if": "First drafts take 2.5 hours or less and nine in ten drafts pass all five points, with no customer finding a quote or number they didn't give."
+      },
+      {
+        "fix_if": "Not yet set: the leader has to decide what happens if drafts take longer than 2.5 hours or fewer than nine in ten pass, with nothing reaching a customer.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if a draft reaches a customer with a quote that isn't in the recording."
+          }
+        ],
+        "stop_if": "A draft reaches a customer with a quote that isn't in the recording.",
+        "week": 12,
+        "widen_if": "First drafts take 2.5 hours or less and nine in ten drafts pass all five points, with no customer finding a quote or number they didn't give."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 7,
+        "metric": "handle-time",
+        "target": 2
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "output-quality",
+        "target": 90
+      },
+      {
+        "baseline": 5,
+        "metric": "throughput",
+        "target": 9
+      },
+      {
+        "baseline": 46,
+        "metric": "cycle-time",
+        "target": 30
+      }
+    ],
+    "weeks": 12
+  }
+}
