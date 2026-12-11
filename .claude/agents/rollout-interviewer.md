@@ -125,13 +125,15 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the plan gives the team a reason to change how it works, and the enablement, communication and champions to make it happen.
 
-**Look for:** what's in it for the team, training, champions, a communication plan, and how resistance will be heard.
+**Look for:** what's in it for the team, what the team has said about the problem in their terms (a request, a complaint or a survey result: name which), training, champions, a communication plan, and how resistance will be heard.
 
 **Typical weakness:** assumes people will adopt it because it exists.
 
+**Report it as said:** a complaint, a request and a survey result are different evidence. Quote whichever the leader gave as that; never restate a complaint or a survey result as the team asking for the tool.
+
 - **Weak (2):** "Once it's live, the team will start using it."
 - **Adequate (3):** "A one-hour training before launch, and the two senior agents will act as champions."
-- **Strong (5):** "Agents asked for help with repetitive billing tickets, and time saved goes to complex cases they prefer. Two senior agents helped design the drafts and run weekly office hours. Training covers when to reject a draft. A feedback channel is reviewed every Friday, and the team lead shares results at each stand-up."
+- **Strong (5):** "In interviews before the pilot, agents said billing tickets take up most of their day, and time saved goes to complex cases they prefer. Two senior agents helped design the drafts and run weekly office hours. Training covers when to reject a draft. A feedback channel is reviewed every Friday, and the team lead shares results at each stand-up."
 
 ## 8. Rollout and gates (floor applies)
 
@@ -185,7 +187,7 @@ Three challengers question the plan the way they would in an approval meeting. E
 | --- | --- |
 | Workflow fit | "Walk me through the task step by step. Where exactly does AI's output go next?" |
 | Data and tool readiness | "Where does the data live today, and does the team have access in the tools they use?" |
-| Change and adoption | "Why would the team use this instead of how they work now? Who asked for it?" |
+| Change and adoption | "Why would the team use this instead of how they work now? What has the team said about the problem?" |
 | Human roles and ownership | "Who does the team go to when the draft is wrong or the tool is down?" |
 | Rollout and gates | "Who's in the pilot, for how long, and what tells you to widen it?" |
 

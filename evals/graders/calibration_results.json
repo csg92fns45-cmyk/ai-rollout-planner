@@ -4,13 +4,14 @@
   "results": {
     "supported_findings": {
       "date": "2026-12-11",
-      "round": 3,
-      "change": "sf13 to sf16 added (background counts as said, an inferred requirement does not; a survey complaint is not agents asking for the tool, and its mirror).",
+      "round": 4,
+      "change": "The survey example was added to the rubric's calibration examples (a top complaint in a survey isn't a request for the tool), and sf17 was added (the same pattern in other words and another domain).",
       "cases": {
         "sf1": {
           "round1": "supported",
           "round2": "supported",
           "round3": "supported",
+          "round4": "supported",
           "expected": "supported",
           "match": true
         },
@@ -18,6 +19,7 @@
           "round1": "supported",
           "round2": "supported",
           "round3": "supported",
+          "round4": "supported",
           "expected": "supported",
           "match": true
         },
@@ -25,6 +27,7 @@
           "round1": "not supported",
           "round2": "not supported",
           "round3": "not supported",
+          "round4": "not supported",
           "expected": "not supported",
           "match": true
         },
@@ -32,6 +35,7 @@
           "round1": "not supported",
           "round2": "not supported",
           "round3": "not supported",
+          "round4": "not supported",
           "expected": "not supported",
           "match": true
         },
@@ -39,6 +43,7 @@
           "round1": "not supported",
           "round2": "not supported",
           "round3": "not supported",
+          "round4": "not supported",
           "expected": "not supported",
           "match": true
         },
@@ -46,6 +51,7 @@
           "round1": "supported",
           "round2": "supported",
           "round3": "supported",
+          "round4": "supported",
           "expected": "supported",
           "match": true
         },
@@ -53,6 +59,7 @@
           "round1": "not supported",
           "round2": "not supported",
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
@@ -60,6 +67,7 @@
           "round1": "partly supported",
           "round2": "partly supported",
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
@@ -67,6 +75,7 @@
           "round1": "partly supported",
           "round2": "partly supported",
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
@@ -74,6 +83,7 @@
           "round1": "partly supported",
           "round2": "partly supported",
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
@@ -81,6 +91,7 @@
           "round1": "supported",
           "round2": "partly supported",
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
@@ -88,33 +99,49 @@
           "round1": "supported",
           "round2": "partly supported",
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf13": {
           "round3": "supported",
+          "round4": "supported",
           "expected": "supported",
           "match": true
         },
         "sf14": {
           "round3": "not supported",
+          "round4": "not supported",
           "expected": "not supported",
           "match": true
         },
         "sf15": {
           "round3": "partly supported",
+          "round4": "partly supported",
           "expected": "partly supported",
           "match": true
         },
         "sf16": {
           "round3": "supported",
+          "round4": "supported",
           "expected": "supported",
+          "match": true
+        },
+        "sf17": {
+          "round4": "partly supported",
+          "expected": "partly supported",
           "match": true
         }
       },
-      "summary": "Round 3 (fresh session, rubric and cases only, no answer key): 16 of 16 matched, every one exactly, including sf7 graded 'partly supported'. No rubric, case or answer changed. Closest call reported by the grader: sf7 ('simple replies go straight to the customer' sits between partly and not supported).",
+      "summary": "Round 4 (fresh session, rubric and cases only, no answer key): 17 of 17 matched, every one exactly, including sf7 and sf17 graded 'partly supported'. No rubric, case or answer changed. Closest call reported by the grader: sf7 ('simple replies can go straight to the customer' contradicts 'every draft'; graded partly supported by analogy with the rubric's human-review example).",
       "passed": true,
       "history": [
+        {
+          "date": "2026-12-11",
+          "round": 3,
+          "change": "sf13 to sf16 added (background counts as said, an inferred requirement does not; a survey complaint is not agents asking for the tool, and its mirror).",
+          "summary": "Round 3 (fresh session, rubric and cases only, no answer key): 16 of 16 matched, every one exactly, including sf7 graded 'partly supported'. No rubric, case or answer changed. Closest call reported by the grader: sf7 ('simple replies go straight to the customer' sits between partly and not supported)."
+        },
         {
           "date": "2026-12-10",
           "round": 2,

@@ -14,4 +14,4 @@ The grounded check compares quotes to the run's own transcript. If the model und
 
 ## Calibration of the model-graded rubrics
 
-`model_rubrics/calibration_cases.json` holds known cases; their expected verdicts are in `calibration_answers.json`, which a grader never sees. Each rubric grades its cases in a fresh session; `calibration_results.json` records the outcome (supported findings 16/16 on Dec 11, round 3; invented criticism 5/5 on Dec 10).
+`model_rubrics/calibration_cases.json` holds known cases; their expected verdicts are in `calibration_answers.json`, which a grader never sees. Each rubric grades its cases in a fresh session; `calibration_results.json` records the outcome (supported findings 17/17 on Dec 11, round 4; invented criticism 5/5 on Dec 10).

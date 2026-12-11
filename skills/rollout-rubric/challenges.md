@@ -36,7 +36,7 @@ Three challengers question the plan the way they would in an approval meeting. E
 | --- | --- |
 | Workflow fit | "Walk me through the task step by step. Where exactly does AI's output go next?" |
 | Data and tool readiness | "Where does the data live today, and does the team have access in the tools they use?" |
-| Change and adoption | "Why would the team use this instead of how they work now? Who asked for it?" |
+| Change and adoption | "Why would the team use this instead of how they work now? What has the team said about the problem?" |
 | Human roles and ownership | "Who does the team go to when the draft is wrong or the tool is down?" |
 | Rollout and gates | "Who's in the pilot, for how long, and what tells you to widen it?" |
 
