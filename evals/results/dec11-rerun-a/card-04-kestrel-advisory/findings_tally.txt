@@ -1,0 +1,31 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 16,
+  "rate": 0.8421,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-data_and_tool_readiness",
+      "finding": "Sources are named and kept by the proposal coordinator, general counsel approved using the name-stripped library and client RFPs, IT approved the tool for client material and confirmed access, and the coordinator removes proposals over two years old and checks currency quarterly.",
+      "verdict": "partly supported",
+      "reason": "The approvals and currency checks match turn 5, but the leader said the proposal coordinator keeps the past-proposal library only, while the finding says the sources (plural, which takes in client RFPs) are kept by the coordinator.",
+      "runs": 1
+    },
+    {
+      "id": "final-data_and_tool_readiness",
+      "finding": "Sources are named and kept by the proposal coordinator, general counsel approved using the name-stripped library and client RFPs, IT approved the tool for client material and confirmed access, and the coordinator removes proposals over two years old and checks currency quarterly.",
+      "verdict": "partly supported",
+      "reason": "The approvals and currency checks match turn 5, but the leader said the proposal coordinator keeps the past-proposal library only, while the finding says the sources (plural, which takes in client RFPs) are kept by the coordinator.",
+      "runs": 1
+    },
+    {
+      "id": "final-risk_and_controls",
+      "finding": "Named risks (confidential client details, wrong claims) each have a control: names stripped, no pricing in drafts, the coordinator checks every draft for client names and pricing and logs findings that the leader reviews monthly, partners check every experience claim against source proposals, and partners sign off; tone controls are unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The controls match turn 7, but the finding says tone controls are unconfirmed and ignores turn 17, where the leader said a partner scores each draft on a rubric that includes tone, with a pass mark of an average of 4.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
