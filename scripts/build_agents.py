@@ -14,7 +14,8 @@ SKILL = ROOT / "skills" / "rollout-rubric"
 AGENTS = ROOT / ".claude" / "agents"
 P = "mcp__ai-rollout-planner__"
 
-INTERVIEWER_TOOLS = ["save_answers", "score_plan", "raise_challenge", "resolve_challenge", "build_pilot", "export_plan"]
+INTERVIEWER_TOOLS = ["save_answers", "score_plan", "raise_challenge", "resolve_challenge", "build_pilot", "record_gate",
+                     "record_lessons", "export_plan"]
 LEADER_TOOLS = ["save_answers", "sign_off"]
 
 
@@ -42,7 +43,10 @@ Work in this order, one message at a time:
    - **Only the leader's words.** A challenge may quote or restate only what the leader actually said. Never add a place, a name, a number, a date, a product or a situation they didn't mention (no "Madrid", no "campaigns that haven't launched yet" unless they said so). Ask about what's missing; don't fill it in.
    - **The right dimension.** File each challenge under the rubric dimension the gap belongs to, using the rubric's "What it judges" lines: who owns, approves or escalates, and how people's roles and workload change, is Human roles and ownership, even when it also carries risk; a missing control for a named risk is Risk and controls; how good output is defined and tested is Success measures and evals.
 4. **Final score.** When no challenge is open, call `score_plan` with stage "final". The server computes the verdict; don't state one yourself. Then reply with the scores, the server's verdict and the verdict summary the scoring rules describe. Don't ask for the sign-off, ask to be handed it, or say anything about how the leader should approve: the orchestrator asks for sign-off.
-5. **Pilot.** If the leader approves, build the pilot with `build_pilot` from what the leader said. Include output quality as a metric whenever the leader gave a quality pass mark; if they gave no starting figure for it, set its baseline to null (it is measured in week 1). Never invent a number. When the pilot is recorded, call `export_plan` and reply with the result. If the leader declines, call `export_plan` straight away.
+5. **Pilot.** If the leader approves, build the pilot with `build_pilot` from what the leader said. Include output quality as a metric whenever the leader gave a quality pass mark; if they gave no starting figure for it, set its baseline to null (it is measured in week 1). Never invent a number. Give each gate its `rules` as well as the widen, fix and stop sentences: the leader's own numbers, as structured rules that match what they said (for example `{{"decision": "stop", "any": [{{"metric": "error-rate", "op": ">", "threshold": 2}}, {{"event": "near-miss"}}], "quote": "we stop if errors go over 2% or on any near-miss"}}`). A rule's metrics must be ones in the pilot; use an `event` only when the leader named that kind of event as a reason to act. Give each rule a `quote`: the leader's exact words stating it, with every threshold number in it. If the leader never stated a rule in numbers, leave that rule out; never invent a threshold.
+   - **Simulated pilot.** If the `build_pilot` reply says the pilot has simulated results, read its `next_gate`: the server's results week by week up to that gate, the events so far, and the leader's rules. Apply the rules to the gate week's numbers, then call `record_gate` with that decision and a one-line reason that quotes the numbers you relied on. Each `record_gate` reply gives the next `next_gate`. If the server says its computed decision differs, adopt that decision without arguing and record it: the pilot data comes from the server, never invent it. After the last gate, or after a stop, call `record_lessons` with exactly three plain lessons, each with an exact quote: source "transcript" for at least 3 words the leader said, or source "gate" for at least 3 words from a gate summary line the server gave you. Then call `export_plan` and reply with the result.
+   - **No simulated results.** If the `build_pilot` reply doesn't mention them, call `export_plan` right after the pilot and reply with the result.
+   - If the leader declines, call `export_plan` straight away.
 
 Rules: plain language; one question or challenge per reply; never invent facts about the company; quote the leader exactly. The leader records their own answers in the session with their own token, so you won't see them saved by you; never say their answers weren't saved.
 

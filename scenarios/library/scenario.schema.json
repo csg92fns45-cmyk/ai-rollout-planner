@@ -140,7 +140,9 @@
             "chief of staff",
             "AI or transformation lead",
             "program manager",
-            "consultant"
+            "consultant",
+            "product marketing director",
+            "PE operating partner"
           ]
         }
       }
@@ -511,6 +513,153 @@
             }
           },
           "maxItems": 4
+        },
+        "sim": {
+          "type": "object",
+          "description": "Optional. Numbers for a simulated pilot (see mcp_server/pilot_sim.py). Without it, a pilot is only planned, not simulated.",
+          "required": [
+            "metrics",
+            "decisions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "metrics": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": [
+                  "metric",
+                  "week1",
+                  "end"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "metric": {
+                    "type": "string",
+                    "description": "An id from pilot_metrics.json."
+                  },
+                  "week1": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "end": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                }
+              }
+            },
+            "twists": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": [
+                  "twist",
+                  "start_week",
+                  "duration_weeks",
+                  "effects"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "twist": {
+                    "type": "string"
+                  },
+                  "start_week": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "duration_weeks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "effects": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    "description": "A change to each named metric (metric id -> amount)."
+                  },
+                  "stop_event": {
+                    "type": "boolean",
+                    "description": "True if this twist stops the pilot, for example a near-miss that reaches a client."
+                  }
+                }
+              }
+            },
+            "decisions": {
+              "type": "object",
+              "required": [
+                "widen",
+                "fix",
+                "stop"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "widen": {
+                  "type": "object",
+                  "required": [
+                    "scale",
+                    "effects"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "effects": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      "description": "A change to each named metric (metric id -> amount)."
+                    }
+                  }
+                },
+                "fix": {
+                  "type": "object",
+                  "required": [
+                    "weeks",
+                    "effects"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "weeks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12
+                    },
+                    "effects": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      "description": "A change to each named metric (metric id -> amount)."
+                    }
+                  }
+                },
+                "stop": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {}
+                }
+              }
+            }
+          }
         }
       }
     }

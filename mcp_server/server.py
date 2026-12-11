@@ -74,8 +74,27 @@ def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], ga
     """Record the pilot for an approved plan: 4-12 weeks; metrics as {metric, baseline, target}
     using ids from the pilot metric library (numbers; baseline may be null when the leader has no
     starting figure, such as a quality pass rate, and is then measured in week 1); gates as
-    {week, widen_if, fix_if, stop_if}. An approved plan can only be exported after this."""
+    {week, widen_if, fix_if, stop_if, rules}. rules are the same conditions in a form the server can check:
+    a list of {decision: 'widen'|'fix'|'stop', all or any: [{metric, op: '<'|'<='|'>'|'>=', threshold} or
+    {event: a pilot twist id such as 'near-miss'}]}, using the pilot's own metrics. Rules are needed when
+    the reply says the pilot has simulated results. An approved plan can only be exported after this."""
     return eng().build_pilot(session_id, token, weeks, metrics, gates)
+
+
+@mcp.tool()
+def record_gate(session_id: str, token: str, decision: str, reason: str) -> dict:
+    """Record the decision at the next gate of a pilot with simulated results: 'widen', 'fix' or 'stop',
+    with a short reason. The server works the decision out from the pilot's numbers and the leader's rules;
+    if yours differs it refuses and tells you the right one, which you must adopt."""
+    return eng().record_gate(session_id, token, decision, reason)
+
+
+@mcp.tool()
+def record_lessons(session_id: str, token: str, lessons: list[dict]) -> dict:
+    """After every gate is decided (or a stop), record exactly 3 lessons, each {text (up to 300 characters),
+    quote, source}. source 'transcript': quote at least 3 words the leader actually said. source 'gate':
+    quote at least 3 words from one of the gate summary lines the server gave you."""
+    return eng().record_lessons(session_id, token, lessons)
 
 
 @mcp.tool()

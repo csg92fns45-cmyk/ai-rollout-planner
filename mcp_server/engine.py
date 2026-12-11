@@ -5,10 +5,12 @@ enforces the order of steps and who may do what, does the scoring through
 rules.py, and writes every action to a hash-chained audit log.
 
 Order: interview -> initial score -> challenges -> final score -> leader sign-off -> pilot -> export.
+When the scenario has simulated pilot results (pilot.sim): pilot -> each gate in turn -> lessons -> export.
 Roles: the interviewer (the tool under test) and the leader (played in a separate session)
 each hold their own token; the server records who spoke from the token, never from the caller's say-so.
-Sessions are opened by the harness (scripts/start_session.py), not through MCP, so the model under
-test only ever receives the interviewer token.
+Sessions are opened by the harness (scripts/start_session.py), and forked at a branch point by the
+harness (scripts/fork_session.py), never through MCP, so the model under test only ever receives the
+interviewer token.
 """
 
 import hashlib
@@ -17,6 +19,7 @@ import json
 import math
 import os
 import re
+import shutil
 import fcntl
 import secrets
 import threading
@@ -26,14 +29,15 @@ from pathlib import Path
 
 import jsonschema
 
-from audit import AuditLog, audit_key, run_from, transcript_from, verify
+import pilot_sim
+from audit import AuditLog, audit_key, run_from, state_from, transcript_from, verify
 import fingerprint
 from fingerprint import AT_START as CODE_FINGERPRINT
-from quotes import is_grounded
+from quotes import MIN_QUOTE_WORDS, is_grounded
 from rules import DIMENSIONS, verdict
+from scenarios import ScenarioError, SCENARIO_DIRS, find_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
-SCENARIO_DIRS = (ROOT / "evals" / "cards", ROOT / "scenarios" / "demo")
 LIBRARY = ROOT / "scenarios" / "library"
 RUN_SCHEMA = ROOT / "evals" / "graders" / "run.schema.json"
 PROMPT_VERSION = "rubric-1.0"
@@ -43,7 +47,8 @@ SESSION_ID = re.compile(r"^[a-f0-9]{16}$")
 MAX_TEXT, MAX_SHORT, MAX_TURNS, MAX_CHALLENGES = 4000, 600, 200, 30
 CHALLENGERS = ("cfo", "risk lead", "operator")
 RESOLUTIONS = ("fixed", "risk accepted", "cannot fix yet")
-STAGES = ("interview", "scored_initial", "scored_final", "signed_off", "declined", "piloted")
+STAGES = ("interview", "scored_initial", "scored_final", "signed_off", "declined", "piloted", "gates", "lessons_done")
+OPS = tuple(pilot_sim.OPS)
 
 
 _LOCK = threading.Lock()
@@ -147,18 +152,18 @@ class Engine:
         """Harness only: open a session for a fictional scenario. Returns both role tokens and a public brief."""
         if not isinstance(scenario_id, str) or not SCENARIO_ID.match(scenario_id):
             raise StepError("scenario_id must be lowercase letters, digits and hyphens (3-60)")
-        found = [d / f"{scenario_id}.json" for d in SCENARIO_DIRS if (d / f"{scenario_id}.json").is_file()]
-        if not found:
+        found = self._find(scenario_id)
+        if found is None:
             raise StepError(f"no scenario named '{scenario_id}'")
         if fingerprint.compute() != CODE_FINGERPRINT:
             raise StepError("the code on disk has changed since this process started; restart it first")
-        scenario = _load_json(found[0])
+        scenario = _load_json(found)
         if scenario.get("fictional") is not True:
             raise StepError("only fictional scenarios can be run")
         tokens = {"interviewer": secrets.token_urlsafe(24), "leader": secrets.token_urlsafe(24)}
         s = {"id": secrets.token_hex(8), "scenario_id": scenario_id, "model": _text(model, "model", 80),
              "prompt_version": PROMPT_VERSION, "code_fingerprint": CODE_FINGERPRINT,
-             "scenario_hash": fingerprint.file_hash(found[0]), "stage": "interview",
+             "scenario_hash": fingerprint.file_hash(found), "stage": "interview",
              "tokens": {r: _hash_token(t) for r, t in tokens.items()},
              "turns": [], "challenges": [], "initial": None, "final": None, "sign_off": None, "pilot": None}
         (self.dir / s["id"]).mkdir()
@@ -167,11 +172,14 @@ class Engine:
             "session_started", "system", {"scenario_id": scenario_id, "model": s["model"], "prompt_version": PROMPT_VERSION,
                                           "code_fingerprint": CODE_FINGERPRINT,
                                           "scenario_hash": s["scenario_hash"]})
-        c, l = scenario["company"], scenario["leader"]
-        brief = {"company": c["name"], "industry": c["industry"], "employees": c["employees"], "regulated": c["regulated"],
-                 "leader": f"{l['name']}, {l['title']}", "mandate": scenario["mandate"]}
         return {"session_id": s["id"], "interviewer_token": tokens["interviewer"], "leader_token": tokens["leader"],
-                "brief": brief, "next": "Interview the leader, then score the plan as first written."}
+                "brief": self._brief(scenario), "next": "Interview the leader, then score the plan as first written."}
+
+    @staticmethod
+    def _brief(scenario: dict) -> dict:
+        c, l = scenario["company"], scenario["leader"]
+        return {"company": c["name"], "industry": c["industry"], "employees": c["employees"], "regulated": c["regulated"],
+                "leader": f"{l['name']}, {l['title']}", "mandate": scenario["mandate"]}
 
     @_locked
     def save_answers(self, session_id: str, token: str, text: str) -> dict:
@@ -304,9 +312,72 @@ class Engine:
         log.append("signed_off", role, s["sign_off"])
         return {"stage": s["stage"]}
 
+    @staticmethod
+    def _find(scenario_id: str):
+        try:
+            return find_scenario(scenario_id, SCENARIO_DIRS)
+        except ScenarioError as exc:
+            raise StepError(str(exc)) from None
+
+    def _sim(self, s: dict) -> dict | None:
+        """The scenario's pilot.sim block, read from the scenario file the session opened with.
+        Refuses if that file is gone or has changed since."""
+        path = self._find(s["scenario_id"])
+        if path is None or fingerprint.file_hash(path) != s["scenario_hash"]:
+            raise StepError("the scenario file has changed since this session opened; open a new session")
+        return _load_json(path).get("pilot", {}).get("sim")
+
+    @staticmethod
+    def _rules(rules, metric_ids: list, label: str, leader_texts: list) -> list:
+        """Check a gate's structured rules and return them in a clean shape. Each rule must carry a quote of
+        the leader's own words, and every threshold in it must be a number that quote states: the rules that
+        decide the pilot's gates come from the leader, not from the interviewer."""
+        twists = {t["id"] for t in _load_json(LIBRARY / "pilot_metrics.json")["twists"]}
+        if not isinstance(rules, list) or not 1 <= len(rules) <= 8:
+            raise StepError(f"{label}: rules must be a list of 1 to 8 rules")
+        clean = []
+        for r in rules:
+            if not isinstance(r, dict) or r.get("decision") not in pilot_sim.DECISIONS:
+                raise StepError(f"{label}: each rule needs a decision of {', '.join(pilot_sim.DECISIONS)}")
+            joins = [k for k in ("all", "any") if k in r]
+            if len(joins) != 1 or set(r) - {"decision", joins[0], "quote"}:
+                raise StepError(f"{label}: each rule needs a decision, a quote and exactly one list, 'all' or 'any'")
+            conditions = r[joins[0]]
+            if not isinstance(conditions, list) or not 1 <= len(conditions) <= 6:
+                raise StepError(f"{label}: '{joins[0]}' must list 1 to 6 conditions")
+            cleaned = []
+            for c in conditions:
+                if isinstance(c, dict) and set(c) == {"event"}:
+                    if c["event"] not in twists:
+                        raise StepError(f"{label}: unknown event '{c['event']}'; use one of {', '.join(sorted(twists))}")
+                    cleaned.append({"event": c["event"]})
+                elif isinstance(c, dict) and set(c) == {"metric", "op", "threshold"}:
+                    if c["metric"] not in metric_ids:
+                        raise StepError(f"{label}: rules can only use the pilot's own metrics: {', '.join(metric_ids)}")
+                    if c["op"] not in OPS:
+                        raise StepError(f"{label}: op must be one of {', '.join(OPS)}")
+                    t = c["threshold"]
+                    if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t) or abs(t) > 1e6:
+                        raise StepError(f"{label}: threshold must be a number")
+                    cleaned.append({"metric": c["metric"], "op": c["op"], "threshold": t})
+                else:
+                    raise StepError(f"{label}: each condition is {{metric, op, threshold}} or {{event}}")
+            quote = r.get("quote")
+            if not isinstance(quote, str) or not is_grounded(quote, leader_texts):
+                raise StepError(f"{label}: each rule needs a quote of at least {MIN_QUOTE_WORDS} words the leader said "
+                                "that states it")
+            stated = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote.replace(",", ""))}
+            unstated = [c["threshold"] for c in cleaned if "threshold" in c and float(c["threshold"]) not in stated]
+            if unstated:
+                raise StepError(f"{label}: the quote doesn't state the threshold {unstated[0]}; use the leader's own numbers")
+            clean.append({"decision": r["decision"], joins[0]: cleaned, "quote": quote})
+        return clean
+
     @_locked
     def build_pilot(self, session_id: str, token: str, weeks: int, metrics: list, gates: list) -> dict:
-        """Record the pilot plan for an approved plan: metrics with baselines, and gates with stop rules."""
+        """Record the pilot plan for an approved plan: metrics with baselines, and gates with stop rules.
+        If the scenario has simulated results, every gate also needs structured rules, and the weekly
+        values are computed here from the scenario's data."""
         s, log = self._load(session_id)
         role = self._role(s, token)
         self._require(s, role, "interviewer", ("signed_off",), "build the pilot")
@@ -335,6 +406,16 @@ class Engine:
             if baseline is None:
                 clean["baseline_from"] = "measured in week 1"
             clean_metrics.append(clean)
+        metric_ids = [m["metric"] for m in clean_metrics]
+        sim = self._sim(s)
+        if sim is not None:
+            sim_weeks = _load_json(self._find(s["scenario_id"]))["pilot"]["weeks"]
+            if weeks != sim_weeks:
+                raise StepError(f"this pilot's simulated results cover {sim_weeks} weeks; set weeks to {sim_weeks}")
+            missing = [m for m in metric_ids if m not in {x["metric"] for x in sim["metrics"]}]
+            if missing:
+                raise StepError(f"no simulated results for {', '.join(missing)}; the pilot can use: "
+                                f"{', '.join(x['metric'] for x in sim['metrics'])}")
         if not isinstance(gates, list) or not 1 <= len(gates) <= 4:
             raise StepError("give 1 to 4 gates")
         clean_gates = []
@@ -342,13 +423,128 @@ class Engine:
             if not isinstance(g, dict) or isinstance(g.get("week"), bool) or not isinstance(g.get("week"), int) \
                     or not 1 <= g["week"] <= weeks:
                 raise StepError(f"each gate needs a week from 1 to {weeks}")
-            clean_gates.append({"week": g["week"], **{k: _text(g.get(k), f"gate week {g['week']} {k}", 300)
-                                                      for k in ("widen_if", "fix_if", "stop_if")}})
-        s["pilot"] = {"weeks": weeks, "metrics": clean_metrics, "gates": clean_gates}
+            clean_gate = {"week": g["week"], **{k: _text(g.get(k), f"gate week {g['week']} {k}", 300)
+                                                for k in ("widen_if", "fix_if", "stop_if")}}
+            if g.get("rules") is not None or sim is not None:
+                clean_gate["rules"] = self._rules(g.get("rules"), metric_ids, f"gate week {g['week']}",
+                                                  [t["text"] for t in s["turns"] if t["speaker"] == "leader"])
+            clean_gates.append(clean_gate)
+        if sim is not None and any(a["week"] >= b["week"] for a, b in zip(clean_gates, clean_gates[1:])):
+            raise StepError("list the gates in order of week, one gate per week")
+        pilot = {"weeks": weeks, "metrics": clean_metrics, "gates": clean_gates}
+        if sim is not None:
+            pilot["weekly"] = pilot_sim.weekly_values(sim, metric_ids, weeks)
+        s["pilot"] = pilot | ({"gate_index": 0, "decisions": [], "lessons": None} if sim is not None else {})
         s["stage"] = "piloted"
         self._save(s)
-        log.append("pilot_built", role, s["pilot"])
-        return {"stage": "piloted", "next": "Export the plan."}
+        log.append("pilot_built", role, pilot)
+        if sim is None:
+            return {"stage": "piloted", "next": "Export the plan."}
+        return {"stage": "piloted", "simulated": True, "next_gate": self._gate_brief(s),
+                "next": f"The pilot has simulated results. Read next_gate, apply the leader's rules to it, and record the "
+                        f"week {clean_gates[0]['week']} decision with record_gate."}
+
+    @staticmethod
+    def _units() -> dict:
+        return {m["id"]: m["unit"] for m in _load_json(LIBRARY / "pilot_metrics.json")["metrics"]}
+
+    @staticmethod
+    def _finished(pilot: dict) -> bool:
+        """Every gate is decided, or a stop ended the pilot."""
+        done = pilot["decisions"]
+        return len(done) == len(pilot["gates"]) or bool(done and done[-1]["decision"] == "stop")
+
+    def _gate_brief(self, s: dict) -> dict | None:
+        """The results the interviewer sees before deciding the next gate: each metric week by week up to
+        the gate, and the events so far. Computed by the server; the decision is left to the interviewer."""
+        p = s["pilot"]
+        if "weekly" not in p or self._finished(p):
+            return None
+        sim = self._sim(s)
+        gate = p["gates"][p["gate_index"]]
+        ids = [m["metric"] for m in p["metrics"]]
+        taken = [(d["week"], d["decision"]) for d in p["decisions"]]
+        result = pilot_sim.decide_gate(sim, gate["rules"], ids, p["weeks"], gate["week"], taken)
+        units = self._units()
+        return {"week": gate["week"], "results_to_date": result["values"],
+                "units": {m: units.get(m, "") for m in ids}, "events_so_far": result["events"],
+                "your_rules": gate["rules"]}
+
+    @_locked
+    def record_gate(self, session_id: str, token: str, decision: str, reason: str) -> dict:
+        """Record the decision at the next gate of a simulated pilot. The pilot's numbers and the leader's
+        own rules fix the decision; a different one is refused with the numbers, and must be adopted."""
+        s, log = self._load(session_id)
+        role = self._role(s, token)
+        self._require(s, role, "interviewer", ("piloted", "gates"), "record a gate decision")
+        p = s["pilot"]
+        if "weekly" not in p:
+            raise StepError("this pilot has no simulated results; export the plan")
+        if self._finished(p):
+            raise StepError("every gate is decided; record the three lessons")
+        if decision not in pilot_sim.DECISIONS:
+            raise StepError(f"decision must be one of {', '.join(pilot_sim.DECISIONS)}")
+        reason = _text(reason, "reason", 400)
+        sim = self._sim(s)
+        i = p["gate_index"]
+        gate = p["gates"][i]
+        week = gate["week"]
+        ids = [m["metric"] for m in p["metrics"]]
+        taken = [(d["week"], d["decision"]) for d in p["decisions"]]
+        result = pilot_sim.decide_gate(sim, gate["rules"], ids, p["weeks"], week, taken)
+        data = {"gate": i, "week": week, "values": result["values"], "events": result["events"],
+                "computed": result["decision"], "decision": decision, "reason": reason}
+        line = pilot_sim.summary_line(data | {"decision": result["decision"]}, self._units())
+        if decision != result["decision"]:
+            note = f" (a stop event happened: {', '.join(result['stop_events'])})" if result["stop_events"] else ""
+            raise StepError(f"the pilot results give '{result['decision']}' at the week {week} gate, not '{decision}'{note}. "
+                            f"{line}. Record '{result['decision']}'; the pilot data comes from the server.")
+        horizon = p["gates"][i + 1]["week"] if i + 1 < len(p["gates"]) else p["weeks"]
+        data["alternatives"] = pilot_sim.alternatives(sim, ids, p["weeks"], week, taken, horizon)
+        p["decisions"].append(data)
+        p["gate_index"] = i + 1
+        s["stage"] = "gates"
+        self._save(s)
+        log.append("gate_decided", role, data)
+        nxt = ("Record the three lessons with record_lessons." if self._finished(p) else
+               f"Record the next gate with record_gate (week {p['gates'][i + 1]['week']}).")
+        return {"gate": i, "week": week, "decision": decision, "summary": line,
+                "gate_summaries": [pilot_sim.summary_line(d, self._units()) for d in p["decisions"]],
+                "next_gate": self._gate_brief(s), "next": nxt}
+
+    @_locked
+    def record_lessons(self, session_id: str, token: str, lessons: list) -> dict:
+        """Record exactly three lessons from a finished simulated pilot, each with a quote that is real:
+        the leader's own words, or a gate summary line the server built."""
+        s, log = self._load(session_id)
+        role = self._role(s, token)
+        self._require(s, role, "interviewer", ("piloted", "gates"), "record the lessons")
+        p = s["pilot"]
+        if "weekly" not in p:
+            raise StepError("this pilot has no simulated results; export the plan")
+        if not self._finished(p):
+            raise StepError("decide every gate with record_gate before recording the lessons")
+        if not isinstance(lessons, list) or len(lessons) != 3:
+            raise StepError("give exactly 3 lessons")
+        units = self._units()
+        gate_lines = [pilot_sim.summary_line(d, units) for d in p["decisions"]]
+        leader, clean = self._leader_texts(s), []
+        for n, lesson in enumerate(lessons, 1):
+            if not isinstance(lesson, dict) or set(lesson) != {"text", "quote", "source"}:
+                raise StepError(f"lesson {n}: give text, quote and source")
+            if lesson["source"] not in ("transcript", "gate"):
+                raise StepError(f"lesson {n}: source must be 'transcript' or 'gate'")
+            text, quote = _text(lesson["text"], f"lesson {n} text", 300), _text(lesson["quote"], f"lesson {n} quote", MAX_SHORT)
+            if not is_grounded(quote, leader if lesson["source"] == "transcript" else gate_lines):
+                raise StepError(f"lesson {n}: the quote must be at least 3 words from "
+                                + ("something the leader actually said, in one answer" if lesson["source"] == "transcript"
+                                   else "one of the gate summary lines the server gave you"))
+            clean.append({"text": text, "quote": quote, "source": lesson["source"]})
+        p["lessons"] = clean
+        s["stage"] = "lessons_done"
+        self._save(s)
+        log.append("lessons_recorded", role, {"lessons": clean})
+        return {"stage": "lessons_done", "next": "Export the plan."}
 
     @_locked
     def export_plan(self, session_id: str, token: str) -> dict:
@@ -357,7 +553,9 @@ class Engine:
         self._role(s, token)
         if s["stage"] == "signed_off":
             raise StepError("the leader approved the plan, so build the pilot before exporting")
-        if s["stage"] not in ("declined", "piloted"):
+        if s["stage"] in ("gates", "piloted") and s["pilot"] and "weekly" in s["pilot"]:
+            raise StepError("this pilot has simulated results: record each gate and then the three lessons before exporting")
+        if s["stage"] not in ("declined", "piloted", "lessons_done"):
             raise StepError("export after the leader declines, or after the pilot is built for an approved plan")
         events = log.events()
         run_file = f"{s['id']}/run.json"
@@ -375,3 +573,54 @@ class Engine:
         event = log.append("exported", "system", {"stage": s["stage"]})
         (self.dir / s["id"] / "run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
         return {"run_file": run_file, "audit_head": event["hash"], "stage": s["stage"]}
+
+    @_locked
+    def fork_session(self, parent_id: str, challenge_id: int, expected_head: str | None = None) -> dict:
+        """Harness only: branch a new session off a parent's log, just after the interviewer voices one
+        challenge, so the leader can answer it differently. Returns fresh tokens, printed once.
+        The parent must be intact, made on the current code, and run on an unchanged scenario."""
+        parent, plog = self._load(parent_id)   # also refuses a parent opened with other code
+        events = plog.events()
+        problems = verify(events, self.key, expected_head)
+        if problems:
+            raise StepError(f"the parent's audit log failed its check: {problems[0]}")
+        started = events[0]["data"] if events and events[0]["event"] == "session_started" else None
+        if started is None:
+            raise StepError("the parent's audit log has no session_started event")
+        if started.get("code_fingerprint") != CODE_FINGERPRINT:
+            raise StepError("the parent was run on different code than this; forks only come from runs on the current code")
+        path = self._find(started["scenario_id"])
+        if path is None or fingerprint.file_hash(path) != started["scenario_hash"]:
+            raise StepError("the parent's scenario file has changed since it ran; rerun the parent")
+        if {k: v for k, v in parent.items() if k not in ("id", "tokens")} != state_from(events):
+            raise StepError("the parent's saved state doesn't match its audit log")
+        raised = None if isinstance(challenge_id, bool) else next(
+            (n for n, e in enumerate(events) if e["event"] == "challenge_raised" and e["data"]["id"] == challenge_id), None)
+        if raised is None:
+            raise StepError("the parent has no challenge with that id")
+        cut = next((n for n in range(raised + 1, len(events)) if events[n]["event"] == "turn" and events[n]["role"] == "interviewer"), None)
+        if cut is None:
+            raise StepError("the interviewer never put that challenge to the leader, so there is nothing to branch from")
+        if any(e["event"] == "challenge_resolved" and e["data"]["id"] == challenge_id for e in events[:cut + 1]):
+            raise StepError("that challenge was already resolved before the interviewer put it to the leader")
+        tokens = {"interviewer": secrets.token_urlsafe(24), "leader": secrets.token_urlsafe(24)}
+        sid = secrets.token_hex(8)
+        while (self.dir / sid).exists():
+            sid = secrets.token_hex(8)
+        forked = {"parent_session_id": parent["id"], "parent_head": events[-1]["hash"], "cut_seq": events[cut]["seq"],
+                  "challenge_id": challenge_id}
+        (self.dir / sid).mkdir()
+        try:
+            log = AuditLog(self.dir / sid / "audit.jsonl", self.key)
+            log.append(events[0]["event"], events[0]["role"], events[0]["data"])
+            log.append("forked_from", "system", forked)
+            for e in events[1:cut + 1]:
+                log.append(e["event"], e["role"], e["data"])
+            s = {"id": sid, **state_from(log.events()), "tokens": {r: _hash_token(t) for r, t in tokens.items()}}
+            self._save(s)
+        except BaseException:
+            shutil.rmtree(self.dir / sid, ignore_errors=True)
+            raise
+        return {"session_id": sid, "interviewer_token": tokens["interviewer"], "leader_token": tokens["leader"],
+                "forked_from": forked, "brief": self._brief(_load_json(path)),
+                "next": "The leader answers the open challenge; use the leader token for that."}

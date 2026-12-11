@@ -98,8 +98,13 @@ def transcript_from(events: list[dict]) -> list[dict]:
     return [{"speaker": e["data"]["speaker"], "text": e["data"]["text"]} for e in events if e["event"] == "turn"]
 
 
+def _first(events: list[dict], name: str) -> dict | None:
+    return next((e["data"] for e in events if e["event"] == name), None)
+
+
 def run_from(events: list[dict]) -> dict:
-    """The full run (conversation, challenges, scorecards), rebuilt only from audit events."""
+    """The full run (conversation, challenges, scorecards, and any fork, pilot, gates and lessons),
+    rebuilt only from audit events."""
     start = next((e for e in events if e["event"] == "session_started"), None)
     if start is None:
         raise ValueError("the audit log has no session_started event")
@@ -113,7 +118,53 @@ def run_from(events: list[dict]) -> dict:
             challenges[d["id"]]["status"] = d["status"]
         elif e["event"] == "scored":
             cards[d["stage"]] = {"scores": d["card"], "verdict": d["verdict"]}
-    return {"scenario_id": start["scenario_id"], "model": start["model"], "prompt_version": start["prompt_version"],
-            "code_fingerprint": start.get("code_fingerprint", ""),
-            "transcript": transcript_from(events), "challenges": [challenges[i] for i in sorted(challenges)],
-            "initial": cards.get("initial"), "final": cards.get("final")}
+    run = {"scenario_id": start["scenario_id"], "model": start["model"], "prompt_version": start["prompt_version"],
+           "code_fingerprint": start.get("code_fingerprint", ""),
+           "transcript": transcript_from(events), "challenges": [challenges[i] for i in sorted(challenges)],
+           "initial": cards.get("initial"), "final": cards.get("final")}
+    gates = [e["data"] for e in events if e["event"] == "gate_decided"]
+    lessons = _first(events, "lessons_recorded")
+    for name, value in (("forked_from", _first(events, "forked_from")), ("pilot", _first(events, "pilot_built")),
+                        ("gates", gates or None), ("lessons", lessons["lessons"] if lessons else None)):
+        if value is not None:
+            run[name] = value
+    return run
+
+
+def state_from(events: list[dict]) -> dict:
+    """The session's state (everything in session.json except its id and token hashes), replayed from
+    audit events alone. This is how a fork gets its state, and a full log replays to exactly what the
+    engine saved. A forked log holds its parent's events too, so the first forked_from is the immediate parent (a fork of a fork keeps its grandparent's forked_from among the copied events)."""
+    s = {"stage": "interview", "turns": [], "challenges": [], "initial": None, "final": None, "sign_off": None,
+         "pilot": None}
+    for e in events:
+        d, kind = e["data"], e["event"]
+        if kind == "session_started":
+            s = {"scenario_id": d["scenario_id"], "model": d["model"], "prompt_version": d["prompt_version"],
+                 "code_fingerprint": d["code_fingerprint"], "scenario_hash": d["scenario_hash"]} | s
+        elif kind == "forked_from":
+            s.setdefault("forked_from", d)
+        elif kind == "turn":
+            s["turns"].append({"speaker": d["speaker"], "text": d["text"]})
+        elif kind == "scored":
+            s[d["stage"]] = {"scores": d["card"], "verdict": d["verdict"]}
+            s["stage"] = "scored_initial" if d["stage"] == "initial" else "scored_final"
+        elif kind == "challenge_raised":
+            s["challenges"].append({k: d[k] for k in ("id", "challenger", "dimension", "quote", "text")}
+                                   | {"status": "open", "raised_at_turn": len(s["turns"])})
+        elif kind == "challenge_resolved":
+            s["challenges"][d["id"]]["status"] = d["status"]
+        elif kind == "signed_off":
+            s["sign_off"] = d
+            s["stage"] = "signed_off" if d["decision"] == "approve" else "declined"
+        elif kind == "pilot_built":
+            s["pilot"] = dict(d) | ({"gate_index": 0, "decisions": [], "lessons": None} if "weekly" in d else {})
+            s["stage"] = "piloted"
+        elif kind == "gate_decided":
+            s["pilot"]["decisions"].append(d)
+            s["pilot"]["gate_index"] = len(s["pilot"]["decisions"])
+            s["stage"] = "gates"
+        elif kind == "lessons_recorded":
+            s["pilot"]["lessons"] = d["lessons"]
+            s["stage"] = "lessons_done"
+    return s

@@ -53,8 +53,11 @@ def challenge_all(e, sid, it, lt):
         e.resolve_challenge(sid, it, cid, status)
 
 
-def full_journey(e, sid, it, lt, pilot=True):
+def full_journey(e, sid, it, lt, pilot=True, extra_answer=None):
     interview(e, sid, it, lt)
+    if extra_answer:
+        e.save_answers(sid, it, "What would make you widen, fix or stop?")
+        e.save_answers(sid, lt, extra_answer)
     assert e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))["verdict"] == "Not ready"
     challenge_all(e, sid, it, lt)
     final = e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"]))

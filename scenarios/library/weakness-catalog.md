@@ -64,4 +64,4 @@ Generated from `weaknesses.json`; edit the JSON, not this file. Weaknesses marke
 | --- | --- | --- |
 | Big-bang rollout (**floor**) | Plans to launch to everyone at once. | Start with a narrow pilot group and scope. |
 | No rule for stopping (**floor**) | Pilot has a start date but no criteria to stop or fix. | Set go, fix and stop criteria tied to the success measures. |
-| No rule for widening | 'We'll see how it goes, then expand.' | Set the result that triggers widening, and to whom. |
+| No rule for widening (**floor**) | 'We'll see how it goes, then expand.' | Set the result that triggers widening, and to whom. |

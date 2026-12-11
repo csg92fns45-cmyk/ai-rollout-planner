@@ -106,6 +106,331 @@
       "type": "string",
       "pattern": "^([a-f0-9]{64})?$",
       "description": "Fingerprint of the engine, rubric skill and agents the run was made with."
+    },
+    "forked_from": {
+      "type": "object",
+      "description": "Set when the run branched off another session's log.",
+      "required": [
+        "parent_session_id",
+        "parent_head",
+        "cut_seq",
+        "challenge_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "parent_session_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{16}$"
+        },
+        "parent_head": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "cut_seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "challenge_id": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "pilot": {
+      "type": "object",
+      "description": "The pilot plan the server recorded, with simulated weekly values when the scenario has them.",
+      "required": [
+        "weeks",
+        "metrics",
+        "gates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "weeks": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 12
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "baseline",
+              "target"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "baseline": {
+                "oneOf": [
+                  {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "baseline_from": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          }
+        },
+        "gates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "week",
+              "widen_if",
+              "fix_if",
+              "stop_if"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "week": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "widen_if": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "fix_if": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "stop_if": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "rules": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "decision"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "decision": {
+                      "enum": [
+                        "widen",
+                        "fix",
+                        "stop"
+                      ]
+                    },
+                    "all": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 6,
+                      "items": {
+                        "$ref": "#/$defs/condition"
+                      }
+                    },
+                    "any": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 6,
+                      "items": {
+                        "$ref": "#/$defs/condition"
+                      }
+                    },
+                    "quote": {
+                      "type": "string",
+                      "maxLength": 400,
+                      "description": "The leader's own words stating this rule."
+                    }
+                  },
+                  "oneOf": [
+                    {
+                      "required": [
+                        "all"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "any"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "weekly": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Each simulated gate decision, with the numbers behind it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "gate",
+          "week",
+          "values",
+          "events",
+          "computed",
+          "decision",
+          "reason",
+          "alternatives"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "gate": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "computed": {
+            "enum": [
+              "widen",
+              "fix",
+              "stop"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "widen",
+              "fix",
+              "stop"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "alternatives": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "decision",
+                "through_week",
+                "values",
+                "scale",
+                "pilot_ends"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "widen",
+                    "fix",
+                    "stop"
+                  ]
+                },
+                "through_week": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "values": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "pilot_ends": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "quote",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "source": {
+            "enum": [
+              "transcript",
+              "gate"
+            ]
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -207,6 +532,49 @@
           ]
         }
       }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "metric",
+            "op",
+            "threshold"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "metric": {
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "<",
+                "<=",
+                ">",
+                ">="
+              ]
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "event"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "type": "string"
+            }
+          }
+        }
+      ]
     }
   }
 }

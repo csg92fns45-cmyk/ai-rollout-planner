@@ -20,6 +20,7 @@ from audit import audit_key as audit_key_from_env, run_from, verify  # noqa: E40
 from fingerprint import compute as current_fingerprint, file_hash  # noqa: E402
 from quotes import is_grounded  # noqa: E402
 from rules import DIMENSIONS, verdict  # noqa: E402
+from scenarios import find_scenario  # noqa: E402
 
 RUN_SCHEMA = Path(__file__).resolve().parent / "run.schema.json"
 MAX_BYTES = 2_000_000
@@ -121,21 +122,32 @@ def check_verdicts(run: dict, key: dict) -> dict:
     return out
 
 
+_FINGERPRINT: list = []
+
+
+def _fingerprint_now() -> str:
+    """The current code fingerprint, computed once per grading process (the code can't change mid-suite)."""
+    if not _FINGERPRINT or _FINGERPRINT[0][0] is not current_fingerprint:
+        _FINGERPRINT[:] = [(current_fingerprint, current_fingerprint())]
+    return _FINGERPRINT[0][1]
+
+
 def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: str | None) -> dict:
     """The signed audit log is intact, ends where the harness recorded, and the whole run
-    (conversation, challenges, scores, verdicts) is exactly what the log rebuilds to."""
+    (conversation, challenges, scores, verdicts, and any fork, pilot, gates and lessons) is exactly what
+    the log rebuilds to."""
     problems = verify(events, audit_key, expected_head)
     started = next((e for e in events if e.get("event") == "session_started"), {})
-    if started.get("data", {}).get("code_fingerprint") != current_fingerprint():
+    if started.get("data", {}).get("code_fingerprint") != _fingerprint_now():
         problems.append("the run was made with different code, rubric or agents than the repo now has; rerun it")
-    card_path = ROOT / "evals" / "cards" / f"{run.get('scenario_id')}.json"
-    if not card_path.is_file() or started.get("data", {}).get("scenario_hash") != file_hash(card_path):
+    card_path = find_scenario(str(run.get("scenario_id")))   # an eval card or a published demo scenario
+    if card_path is None or started.get("data", {}).get("scenario_hash") != file_hash(card_path):
         problems.append("the run was made with a different version of its scenario card; rerun it")
     if not problems:
         rebuilt = run_from(events)
         problems += [f"the run's {part} differs from the audit log"
                      for part in ("scenario_id", "model", "prompt_version", "code_fingerprint", "transcript", "challenges",
-                                  "initial", "final")
+                                  "initial", "final", "forked_from", "pilot", "gates", "lessons")
                      if run.get(part) != rebuilt.get(part)]
     return {"check": "audit", "passed": not problems, "problems": problems}
 

@@ -59,6 +59,39 @@ def check_scenario(scenario: dict) -> list[str]:
             errors.append(f"unknown pilot twist '{t['twist']}'")
         if t["week"] > scenario["pilot"]["weeks"]:
             errors.append(f"twist '{t['twist']}' is in week {t['week']}, after the pilot ends")
+    if "sim" in scenario["pilot"]:
+        errors += check_sim(scenario["pilot"])
+    return errors
+
+
+def check_sim(pilot: dict) -> list[str]:
+    """Problems in an optional pilot.sim block: it must cover exactly the pilot's metrics, and its
+    twists and effects must point at things the pilot really has."""
+    sim, weeks = pilot["sim"], pilot["weeks"]
+    errors = []
+    sim_ids = [m["metric"] for m in sim["metrics"]]
+    pilot_ids = [m["metric"] for m in pilot["metrics"]]
+    if len(set(sim_ids)) != len(sim_ids):
+        errors.append("sim: a metric is listed twice")
+    if set(sim_ids) != set(pilot_ids):
+        errors.append(f"sim: metrics {sorted(sim_ids)} must match the pilot's metrics {sorted(pilot_ids)}")
+    planned = {t["twist"]: t["week"] for t in pilot.get("twists", [])}
+    seen = set()
+    for t in sim.get("twists", []):
+        name = t["twist"]
+        if name in seen:
+            errors.append(f"sim: twist '{name}' is listed twice")
+        seen.add(name)
+        if name not in planned:
+            errors.append(f"sim: twist '{name}' is not one of the pilot's twists")
+        elif planned[name] != t["start_week"]:
+            errors.append(f"sim: twist '{name}' starts in week {t['start_week']} but the pilot has it in week {planned[name]}")
+        if t["start_week"] > weeks:
+            errors.append(f"sim: twist '{name}' starts after the pilot ends")
+    effects = [(f"twist '{t['twist']}'", t["effects"]) for t in sim.get("twists", [])]
+    effects += [(f"{d}", sim["decisions"][d].get("effects", {})) for d in ("widen", "fix")]
+    for label, e in effects:
+        errors += [f"sim: {label} changes '{m}', which is not a sim metric" for m in e if m not in sim_ids]
     return errors
 
 

@@ -2,21 +2,28 @@
 """Grade every run in a folder and apply the PRD's pass thresholds across the suite.
 
 Usage: python3 evals/graders/suite.py RUNS_DIR
-Each run file is named <scenario id>.json (other files in the folder, such as saved grading output, are ignored); its card and answer key are found in evals/cards/.
-Every run needs <scenario id>.audit.jsonl (the server's signed log) and <scenario id>.head
+Each run file is named <scenario id>.json (other files in the folder, such as saved grading output, are ignored).
+The scenario is an eval card (evals/cards/<id>.json, key in evals/cards/answer_keys/) or a demo scenario
+(scenarios/demo/<folder>/scenario.json, key in answer_key.json in the same folder). A scenario has one run.
+Runs forked from another session's log (see scripts/fork_session.py) are named <scenario id>.fork-<label>.json
+and may be many per scenario; they are told apart by file name, and must have a forked_from record (and only they may).
+Every run needs <run name>.audit.jsonl (the server's signed log) and <run name>.head
 (the audit head the harness recorded at export) next to it; a run without them fails.
 Needs AIRP_AUDIT_KEY.
 Exits 0 only if every threshold is met. Model-graded and human checks are reported separately.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grade import ROOT, audit_key_from_env, grade, load, load_audit  # noqa: E402
+from scenarios import answer_key_for, find_scenario  # noqa: E402
 
 CARDS = ROOT / "evals" / "cards"
+FORK_NAME = re.compile(r"^(?P<id>[a-z0-9-]{3,60})\.fork-[a-z0-9-]{1,40}$")
 
 THRESHOLDS = {
     "structure": "100% of runs",
@@ -32,9 +39,12 @@ THRESHOLDS = {
 
 def summarize(reports: list[dict], require_audit: bool = True) -> dict:
     """Combine per-run reports into one result per check, with pass or fail."""
-    ids = [r["scenario_id"] for r in reports]
+    ids = [r["scenario_id"] for r in reports if not r.get("fork")]
     if len(set(ids)) != len(ids):
-        raise ValueError("each scenario may appear only once in a suite")
+        raise ValueError("each scenario may appear only once in a suite (forked runs aside)")
+    forks = [r.get("run") for r in reports if r.get("fork")]
+    if None in forks or len(set(forks)) != len(forks):
+        raise ValueError("each forked run needs its own file name")
     per_run = [{c["check"]: c for c in r["checks"]} for r in reports]
     ok = [c for c in per_run if c["structure"]["passed"]]
     full = ok
@@ -75,13 +85,25 @@ def summarize(reports: list[dict], require_audit: bool = True) -> dict:
     }
 
 
+def _scenario_of(path: Path, _found: dict = {}) -> Path | None:  # noqa: B006 (deliberate per-process memo)
+    """The scenario file a run file belongs to, from its name (<id>.json or <id>.fork-<label>.json), or None.
+    Looked up once per scenario id per process: a suite run has many forks of the same scenario."""
+    fork = FORK_NAME.match(path.stem)
+    scenario_id = fork["id"] if fork else path.stem
+    if not re.fullmatch(r"[a-z0-9-]{3,60}", scenario_id):
+        return None
+    if scenario_id not in _found:
+        _found[scenario_id] = find_scenario(scenario_id)
+    return _found[scenario_id]
+
+
 def main(argv: list[str]) -> int:
     """Grade a folder of runs and print the suite summary."""
     if len(argv) != 2:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     runs = sorted(p for p in Path(argv[1]).glob("*.json")
-                  if p.is_file() and not p.is_symlink() and (CARDS / p.name).is_file())  # run files only, named after a card
+                  if p.is_file() and not p.is_symlink() and _scenario_of(p) is not None)  # run files only
     if not runs:
         print("No run files found.", file=sys.stderr)
         return 2
@@ -95,8 +117,13 @@ def main(argv: list[str]) -> int:
             has = all(p.is_file() and not p.is_symlink() for p in (audit_path, head_path))
             audit = load_audit(audit_path) if has else None
             head = head_path.read_text(encoding="utf-8").strip()[:64] if has else None
-            reports.append(grade(load(path), load(CARDS / f"{sid}.json"), load(CARDS / "answer_keys" / f"{sid}.json"),
-                                 audit, key if has else None, head))
+            scenario_file = _scenario_of(path)
+            run = load(path)
+            is_fork = FORK_NAME.match(sid) is not None
+            if is_fork != ("forked_from" in run):
+                raise ValueError("a forked run must be named <scenario id>.fork-<label>.json, and only forked runs may be")
+            report = grade(run, load(scenario_file), load(answer_key_for(scenario_file)), audit, key if has else None, head)
+            reports.append(report | {"run": sid, "fork": is_fork})
     except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1

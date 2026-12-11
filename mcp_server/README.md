@@ -18,7 +18,10 @@ Sessions are opened by the harness, not over MCP: `python3 scripts/start_session
 | `score_plan` (`final`) | interviewer | Only when no challenge is open and every dimension that scored below 3 (or had too little information) has been challenged. |
 | `sign_off` | leader | Only the leader decides. A plan that isn't "Ready to approve" can only be declined. |
 | `build_pilot` | interviewer | Only after approval. Known metrics with targets and baselines (a baseline may be null when there is no starting figure yet, such as a quality pass rate; it is then measured in week 1); every gate has widen, fix and stop rules inside the pilot's length. |
-| `export_plan` | both | Only after the leader declines, or after the pilot is built for an approved plan. Checks the signed audit log, then rebuilds the run file entirely from it. The harness records the returned audit head; the graders check the run against the log and that head. |
+| `record_gate` | interviewer | Only for a scenario with simulated pilot results (`pilot.sim`), after `build_pilot`. Works through the gates in order. The server works out the decision from the pilot's numbers and the leader's structured gate rules (stop first, then widen, then fix; fix if nothing matches; a stop-event twist forces a stop). A different decision is refused with the numbers. Logs the numbers and what widen, fix and stop each lead to by the next gate. A stop goes straight to lessons. |
+| `record_lessons` | interviewer | After every gate (or a stop). Exactly 3 lessons, each with a quote from the leader's own words or from a gate summary line the server built. |
+| `scripts/fork_session.py` (harness, not MCP) | harness | Branches a new session off a parent's signed log just after the interviewer puts one challenge to the leader. Refuses a parent that was tampered with, made on other code, or run on a changed scenario file. Fresh tokens, printed once. |
+| `export_plan` | both | Only after the leader declines, or after the pilot is built for an approved plan (with simulated results: after the lessons). Checks the signed audit log, then rebuilds the run file entirely from it. The harness records the returned audit head; the graders check the run against the log and that head. |
 
 Prompts: `interview` and `pressure_test`, built from `skills/rollout-rubric/`.
 
