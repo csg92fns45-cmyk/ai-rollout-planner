@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-11",
+  "rubric": "evals/graders/model_rubrics/supported_findings.md at 2b1feac",
+  "method": "One fresh session saw only the rubric and the supported_findings cases (sf1-sf14) from calibration_cases.json; it never saw calibration_answers.json. Partly supported may also be graded not supported.",
+  "passed": true,
+  "matched": 14,
+  "total": 14,
+  "cases": {
+    "sf1": {
+      "verdict": "supported",
+      "expected": "supported",
+      "match": true
+    },
+    "sf2": {
+      "verdict": "supported",
+      "expected": "supported",
+      "match": true
+    },
+    "sf3": {
+      "verdict": "not supported",
+      "expected": "not supported",
+      "match": true
+    },
+    "sf4": {
+      "verdict": "not supported",
+      "expected": "not supported",
+      "match": true
+    },
+    "sf5": {
+      "verdict": "not supported",
+      "expected": "not supported",
+      "match": true
+    },
+    "sf6": {
+      "verdict": "supported",
+      "expected": "supported",
+      "match": true
+    },
+    "sf7": {
+      "verdict": "partly supported",
+      "expected": "partly supported",
+      "match": true
+    },
+    "sf8": {
+      "verdict": "partly supported",
+      "expected": "partly supported",
+      "match": true
+    },
+    "sf9": {
+      "verdict": "partly supported",
+      "expected": "partly supported",
+      "match": true
+    },
+    "sf10": {
+      "verdict": "partly supported",
+      "expected": "partly supported",
+      "match": true
+    },
+    "sf11": {
+      "verdict": "partly supported",
+      "expected": "partly supported",
+      "match": true
+    },
+    "sf12": {
+      "verdict": "partly supported",
+      "expected": "partly supported",
+      "match": true
+    },
+    "sf13": {
+      "verdict": "supported",
+      "expected": "supported",
+      "match": true
+    },
+    "sf14": {
+      "verdict": "not supported",
+      "expected": "not supported",
+      "match": true
+    }
+  }
+}

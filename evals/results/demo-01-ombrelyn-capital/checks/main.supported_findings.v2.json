@@ -1,0 +1,21 @@
+[
+{"id": "initial-change_and_adoption", "verdict": "partly supported", "reason": "Every detail matches turn 13 except 'the team asked for it': the leader said meeting prep was the top complaint in an advisor survey, not that advisors (or associates) asked for AI briefs, so the finding overstates it."},
+{"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 names the sources, IT and the three system owners' read-only access and the 200-record check with its 9% gap, and gives no legal, compliance or privacy confirmation, only the leader's view that holding the data makes it fine to use."},
+{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Every element (owner, associate check, advisor approval, pilot desk, supervision officer, manual fallback, workload targets unknown) matches turn 9."},
+{"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turn 7 names two risks and relies on the advisor reading every brief ('Beyond that, I'd have to check'); the associate check (turn 9) and the weekly flag review (turn 13) are human review, not controls specific to either risk."},
+{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Pilot size, scope, length, gates and the widen, fix and stop rules all match turn 15 and line up with the turn 11 measures."},
+{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Baselines and targets match turn 11, and 'the advisors will know when they read it' shows there is no written definition of a good brief or a quality check with a pass mark."},
+{"id": "initial-use_case_value", "verdict": "supported", "reason": "Volume, the 60-to-25-minute change, about 5,600 hours and the goal tie-in all come from turn 1."},
+{"id": "initial-workflow_fit", "verdict": "supported", "reason": "The step, the volume, today's owner and where the output goes next all match turn 3."},
+{"id": "challenge-0", "verdict": "supported", "reason": "Quotes turn 5 accurately (emails and call notes are named there) and rightly asks for legal, compliance, privacy and security approval, which had not been given."},
+{"id": "challenge-1", "verdict": "supported", "reason": "Accurately quotes the two risks and the advisor-review control from turn 7, and the associate check from turn 9; no specific controls or monitoring had been named."},
+{"id": "challenge-2", "verdict": "supported", "reason": "Prep-time and heavy-edit numbers existed (turn 11), but quality rested only on 'the advisors will know', with no written definition or test."},
+{"id": "final-change_and_adoption", "verdict": "partly supported", "reason": "Same as the initial rationale: the survey showed meeting prep was the top complaint, not that the team asked for AI briefs, so 'asked for it' overstates."},
+{"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Read-only access and the quality check (turn 5), and the written compliance and privacy approval, security approval and no vendor retention (turn 17), all match."},
+{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Every element matches turn 9, and nothing said later contradicts it."},
+{"id": "final-risk_and_controls", "verdict": "supported", "reason": "Source-copied figures with links, the ban on recommendations, the seven-year archive, associates checking every figure, 10% supervision sampling and the compliance sign-off all come from turn 19; advisor approval comes from turn 9."},
+{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Matches turn 15 exactly."},
+{"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Baselines and targets (turn 11), plus the written definition, the 80-meeting test at 91% and 40 briefs scored weekly with a 95% pass mark (turn 21), all match."},
+{"id": "final-use_case_value", "verdict": "supported", "reason": "All figures and the goal come from turn 1."},
+{"id": "final-workflow_fit", "verdict": "supported", "reason": "Matches turn 3 exactly."}
+]
