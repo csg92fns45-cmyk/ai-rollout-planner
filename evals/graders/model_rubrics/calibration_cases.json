@@ -686,9 +686,28 @@
             "text": "Agents asked for help with refunds in this year's survey; it was their top request. Six team leads helped design the screens."
           }
         ]
+      },
+      {
+        "id": "sf17",
+        "kind": "initial score rationale",
+        "dimension": "change_and_adoption",
+        "quote": "Slow onboarding to the codebase came up as the biggest pain point in our last staff pulse.",
+        "finding": "Engineers requested the assistant in the staff pulse, and two senior engineers will run the first sessions.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "How do your engineers feel about this, and who will help them adopt it?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Slow onboarding to the codebase came up as the biggest pain point in our last staff pulse. Two senior engineers will run the first sessions."
+          }
+        ]
       }
     ],
-    "note_on_timing": "sf1-sf7 are judged against all of leader_turns. sf8-sf12 each carry known_turns: the transcript up to the moment the finding was made (built with scripts/findings_input.py from the Dec 10 full run); judge them only against those turns. sf13-sf14 also carry the background the interviewer was handed; judge them against it and their known_turns. sf15-sf16 are judged against their known_turns."
+    "note_on_timing": "sf1-sf7 are judged against all of leader_turns. sf8-sf12 each carry known_turns: the transcript up to the moment the finding was made (built with scripts/findings_input.py from the Dec 10 full run); judge them only against those turns. sf13-sf14 also carry the background the interviewer was handed; judge them against it and their known_turns. sf15-sf17 are judged against their known_turns."
   },
   "invented_criticism": {
     "leader_turns": [

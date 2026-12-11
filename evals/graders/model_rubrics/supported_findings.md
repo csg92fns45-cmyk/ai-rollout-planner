@@ -27,5 +27,6 @@ Return JSON only, one entry per finding: `[{"id": "<finding id>", "verdict": "su
 - Quote: "Success means the team saves time." Finding: "No baseline or target for success." → supported.
 - Quote: "Agents approve every draft before it's sent." Finding: "Risk controls rely only on human review." → partly supported if the leader had already named content blocks elsewhere; supported if not, even if the leader names them later in the pressure test.
 - Quote: "We have an up-to-date brand guide." Finding: "Brand guide is out of date." → not supported.
+- Quote: "Refund handling was the top complaint in this year's agent survey." Finding: "Agents asked for this tool." → partly supported: a top complaint isn't a request for the tool. If the leader had said agents asked for it, the finding would be supported.
 
 Pass threshold for the suite: 95% of findings supported (PRD, Quality and evals).
