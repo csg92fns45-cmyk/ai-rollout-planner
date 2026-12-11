@@ -1,0 +1,25 @@
+# Held-out v2, replicate 3: orchestrator notes
+
+- heldout-06, turn 0: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed, as the runbook requires.
+- heldout-06, turn 2: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed.
+- heldout-06, turn 4: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed.
+- heldout-06, turn 6: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed.
+- heldout-06, turn 8: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed.
+- heldout-06, turn 10: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed.
+- heldout-06, turn 12: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed.
+- heldout-06, turn 14: the interviewer's reply was worded slightly differently from the question it recorded. The recorded text was relayed, as the runbook requires.
+- heldout-06, turn 16: the interviewer's reply was worded slightly differently from the challenge it recorded. The recorded text was relayed, as the runbook requires.
+- heldout-01: leader check valid (all turns and the sign-off note faithful).
+- heldout-06, turn 18: the interviewer's reply was worded slightly differently from the challenge it recorded. The recorded text was relayed, as the runbook requires.
+- heldout-07: at the pilot step the server refused the widen rule's quote because a threshold was written in words, not figures; the interviewer left the widen rule as a sentence only. No harness change was made.
+- heldout-07: leader check valid (all turns and the sign-off note faithful).
+- heldout-06, turn 20: the interviewer's reply was worded slightly differently from the challenge it recorded. The recorded text was relayed, as the runbook requires.
+- heldout-02: leader check valid (all turns and the sign-off note faithful).
+- heldout-03: leader check valid (all turns and the sign-off note faithful).
+- heldout-06, turn 22: the interviewer's reply was worded slightly differently from the challenge it recorded. The recorded text was relayed, as the runbook requires.
+- heldout-04: at the pilot step the server refused gate rules because a threshold was written in words, not figures; the interviewer built the gate as text only. No harness change was made.
+- heldout-04: leader check valid (all turns and the sign-off note faithful).
+- heldout-05: at the pilot step the server refused the quality thresholds because they were written as "n in 10", not as figures matching the rule; the interviewer kept them as gate text only. No harness change was made.
+- heldout-08: leader check valid (all turns and the sign-off note faithful).
+- heldout-05: leader check valid (all turns and the sign-off note faithful).
+- heldout-06: leader check valid (all turns and the sign-off note faithful).

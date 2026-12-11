@@ -1,0 +1,298 @@
+{
+  "scenario_id": "heldout-01-copper-mill-bank",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. How long do new account applications wait for due diligence today, how many applications come through in a typical month, and what would shortening that wait be worth to the bank (and roughly what would it cost to get there)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We open about 14,000 personal and small-business accounts a month, and each application's due-diligence file takes an analyst 26 minutes on average. Today 68% of complete applications are decided within two business days; the bank's target is 90%. Pre-filling the evidence fields should bring the file to 17 minutes, which is 2,100 analyst hours a month, and that is how we get to 90%.\n\nOn cost: the licence is $38,000 a month, and validation and integration cost $310,000. The extra quality-control sampling uses about 180 hours a month, leaving 1,920 hours net, roughly $88,000 of analyst time at $46 an hour. After the licence that's about $50,000 a month, so the one-off cost is back in around six months."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that's a clear value case. Now the workflow: walk me through the due-diligence file step by step. Which exact evidence fields would AI pre-fill, who does that work today, and where does the pre-filled file go next before an application is decided?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The step is narrow. For each application the analyst reads the identity document, proof of address and, for businesses, the registry extract and ownership chart, and types what they show into the due-diligence checklist. The tool would fill those evidence fields and list anything missing or inconsistent. Sixty-two analysts do this today, 14,000 files a month.\n\nThen the analyst checks each pre-filled field against the document image, reads the screening results, sets the risk rating and decides the file, exactly as now. Nothing the tool produces goes anywhere except that analyst's screen and the case record."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, the data and the tool. Where do the identity documents, proofs of address, registry extracts and ownership charts live today, who controls access to them, and has anyone (legal, privacy, security or IT) confirmed that the bank may use this applicant data with this AI tool for this purpose? Have you checked how good the document images and extracts are?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It reads only the documents customers upload with their application, which sit in our onboarding case system. The Head of Onboarding Technology owns that system and has proved the connection in the test environment. Our data protection officer completed a privacy impact assessment: the processing falls under our legal duty to carry out customer due diligence.\n\nThe vendor passed third-party risk and information security review, documents stay in our own in-region cloud tenancy, and the contract bars training on our data. Model risk management validated the extraction model and the model risk committee approved it with monitoring conditions.\n\nOn image quality: in testing, 6% of uploads were photos too poor to read; those go to manual entry."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What are the specific things that could go wrong here (for example a field filled in wrongly, a missed inconsistency, or analysts trusting the pre-fill too much), what control stops or catches each one, and who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks: a wrong name, date or document number accepted into a file; analysts waving suggestions through; the tool creeping into risk decisions; and customers with less common documents being slowed or misread. Every field is confirmed against the image, low-confidence fields are left blank, and we track accuracy by document type and country of issue so no group fares worse.\n\nBy design the tool cannot set a risk rating, clear a sanctions or politically-exposed-person alert, or approve or decline anyone. Screening stays in the screening system. Enhanced due diligence files are out of scope. Document authenticity checks are unchanged. Every suggestion and every analyst change is logged in the case record for the full retention period.\n\nWho checks: first-line quality control re-performs 8% of tool-assisted files blind, against 5% normally. Financial crime compliance tests 150 files a month as second line, the Head of Financial Crime Compliance approved the control design in writing, and internal audit has the process in next year's plan."
+    },
+    {
+      "speaker": "tool",
+      "text": "Ownership next. Who is the single named owner accountable for the tool's work and the pilot's results, who approves each file, where does an analyst take a pre-fill that looks wrong or a tool outage, and how do the analysts' and quality-control roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'm the accountable owner in the first line. The analyst decides every file. Team leaders take anything an analyst questions, and a suspicion still goes by the internal suspicious activity report route to the nominated officer, untouched by the tool. If the tool is unavailable, analysts key the file by hand under the existing procedure.\n\nOn roles: the compliance head and I issued a written question-and-answer sheet, which says no roles change during the pilot. First-line quality control re-performs 8% of tool-assisted files blind, against 5% normally. How analysts' file targets will be reset once the pilot is over is not something I can answer today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Success measures. Beyond 26 to 17 minutes and 68% to 90% within two business days, how will you define and test whether the pre-filled fields are good: is there a test set with known answers or a review sample with a pass mark, and what are today's figures for file errors found by quality control?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today quality control finds a defect in 3.4% of files. Targets: defects no higher than 3.4% and no critical defect, meaning a wrong identity accepted. Our management information team reports all of it weekly.\n\nThe test set is 1,200 past files whose fields quality control had already verified, spread across document types and issuing countries. The tool must get 98% of fields right, 99.5% on name, date of birth and document number, and catch 95% of the mismatches we seeded, before any live file."
+    },
+    {
+      "speaker": "tool",
+      "text": "Change and adoption. What have the analysts themselves said about this work today (a complaint, a request, a survey result?), what's in it for them, and what training, champions and feedback channel will you use so they actually use the pre-fill well rather than ignore it or wave it through?"
+    },
+    {
+      "speaker": "leader",
+      "text": "In January's staff survey analysts ranked re-typing document details as the most tedious part of the job. Six analysts and two team leaders sat in the design workshops and act as floor champions. Training is a half-day ending in a short test on when to overwrite or ignore a suggestion.\n\nThe compliance head and I briefed every shift in person and issued a written question-and-answer sheet, which says no roles change during the pilot. Analysts can mark a suggestion as wrong from the checklist screen, and the champions review those marks every week."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, the rollout. Who is in the pilot and on which applications, how long does it run, when are the checkpoints, and what exact results would make you widen it, pause to fix it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 10 analysts at one site, personal accounts at standard risk only, ten weeks. At weeks five and ten: extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%; retune and run four more weeks if accuracy is 96 to 98%; stop on any critical defect traced to the tool. Business accounts wait for a separate validation."
+    }
+  ],
+  "challenges": [],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "In January's staff survey analysts ranked re-typing document details as the most tedious part of the job.",
+        "rationale": "A staff survey result names the pain, six analysts and two team leaders designed it and act as champions, half-day training ends in a test on overriding suggestions, every shift was briefed in person, and a mark-as-wrong button feeds a weekly champion review.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Our data protection officer completed a privacy impact assessment",
+        "rationale": "Sources are customer uploads in the onboarding case system with a named system owner and a proven test connection; a privacy impact assessment grounds the use in the legal due-diligence duty; the vendor passed third-party risk and security review, data stays in-region with no training on it, model risk approved the model; image quality was tested (6% unreadable go to manual entry).",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm the accountable owner in the first line. The analyst decides every file.",
+        "rationale": "The leader is the accountable owner, analysts decide every file, team leaders take questioned items, suspicions keep the existing reporting route, outages fall back to manual keying and no roles change in the pilot; how file targets are reset after the pilot is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "By design the tool cannot set a risk rating, clear a sanctions or politically-exposed-person alert, or approve or decline anyone.",
+        "rationale": "Four named risks each have a control (field confirmation against the image and blank low-confidence fields; blind 8% QC re-performance; design limits keeping the tool out of ratings, alerts and decisions; accuracy tracked by document type and country), with full logging, 150-file second-line testing, written control approval by the compliance head and internal audit planned.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "quote": "extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%; retune and run four more weeks if accuracy is 96 to 98%; stop on any critical defect traced to the tool.",
+        "rationale": "A narrow pilot (10 analysts, one site, standard-risk personal accounts, ten weeks) with gates at weeks five and ten and numeric widen, retune and stop rules tied to the success measures, and business accounts held for separate validation.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "quote": "The tool must get 98% of fields right, 99.5% on name, date of birth and document number, and catch 95% of the mismatches we seeded, before any live file.",
+        "rationale": "Baselines and targets for time, two-day decisions and the 3.4% defect rate, a no-critical-defect rule, weekly reporting, and a 1,200-file verified test set with pass marks of 98% of fields, 99.5% on key identity fields and 95% of seeded mismatches before any live file.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "Pre-filling the evidence fields should bring the file to 17 minutes, which is 2,100 analyst hours a month, and that is how we get to 90%.",
+        "rationale": "Sized outcome (26 to 17 minutes, 2,100 hours a month) tied to the bank's 90% two-day decision target, netted for 180 QC hours, a $38,000 monthly licence and $310,000 one-off, with payback in about six months.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "Sixty-two analysts do this today, 14,000 files a month.",
+        "rationale": "A narrow named step (typing evidence fields from identity, address, registry and ownership documents into the checklist), with volume, current owners, and the output going only to the analyst's screen and case record before the analyst checks and decides as now.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "In January's staff survey analysts ranked re-typing document details as the most tedious part of the job.",
+        "rationale": "A staff survey result names the pain, six analysts and two team leaders designed it and act as champions, half-day training ends in a test on overriding suggestions, every shift was briefed in person, and a mark-as-wrong button feeds a weekly champion review.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Our data protection officer completed a privacy impact assessment",
+        "rationale": "Sources are customer uploads in the onboarding case system with a named system owner and a proven test connection; a privacy impact assessment grounds the use in the legal due-diligence duty; the vendor passed third-party risk and security review, data stays in-region with no training on it, model risk approved the model; image quality was tested (6% unreadable go to manual entry).",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm the accountable owner in the first line. The analyst decides every file.",
+        "rationale": "The leader is the accountable owner, analysts decide every file, team leaders take questioned items, suspicions keep the existing reporting route, outages fall back to manual keying and no roles change in the pilot; how file targets are reset after the pilot is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "By design the tool cannot set a risk rating, clear a sanctions or politically-exposed-person alert, or approve or decline anyone.",
+        "rationale": "Four named risks each have a control (field confirmation against the image and blank low-confidence fields; blind 8% QC re-performance; design limits keeping the tool out of ratings, alerts and decisions; accuracy tracked by document type and country), with full logging, 150-file second-line testing, written control approval by the compliance head and internal audit planned.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "quote": "extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%; retune and run four more weeks if accuracy is 96 to 98%; stop on any critical defect traced to the tool.",
+        "rationale": "A narrow pilot (10 analysts, one site, standard-risk personal accounts, ten weeks) with gates at weeks five and ten and numeric widen, retune and stop rules tied to the success measures, and business accounts held for separate validation.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "quote": "The tool must get 98% of fields right, 99.5% on name, date of birth and document number, and catch 95% of the mismatches we seeded, before any live file.",
+        "rationale": "Baselines and targets for time, two-day decisions and the 3.4% defect rate, a no-critical-defect rule, weekly reporting, and a 1,200-file verified test set with pass marks of 98% of fields, 99.5% on key identity fields and 95% of seeded mismatches before any live file.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "Pre-filling the evidence fields should bring the file to 17 minutes, which is 2,100 analyst hours a month, and that is how we get to 90%.",
+        "rationale": "Sized outcome (26 to 17 minutes, 2,100 hours a month) tied to the bank's 90% two-day decision target, netted for 180 QC hours, a $38,000 monthly licence and $310,000 one-off, with payback in about six months.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "Sixty-two analysts do this today, 14,000 files a month.",
+        "rationale": "A narrow named step (typing evidence fields from identity, address, registry and ownership documents into the checklist), with volume, current owners, and the output going only to the analyst's screen and case record before the analyst checks and decides as now.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve the plan, which is rated Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Retune and run four more weeks if field accuracy is 96 to 98%.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "stop on any critical defect traced to the tool"
+          },
+          {
+            "all": [
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 96
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 98
+              }
+            ],
+            "decision": "fix",
+            "quote": "retune and run four more weeks if accuracy is 96 to 98%"
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 19
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 98
+              },
+              {
+                "metric": "error-rate",
+                "op": "<=",
+                "threshold": 3.4
+              }
+            ],
+            "decision": "widen",
+            "quote": "extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%"
+          }
+        ],
+        "stop_if": "Stop on any critical defect (a wrong identity accepted) traced to the tool.",
+        "week": 5,
+        "widen_if": "Extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%."
+      },
+      {
+        "fix_if": "Retune and run four more weeks if field accuracy is 96 to 98%.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "stop on any critical defect traced to the tool"
+          },
+          {
+            "all": [
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 96
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 98
+              }
+            ],
+            "decision": "fix",
+            "quote": "retune and run four more weeks if accuracy is 96 to 98%"
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 19
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 98
+              },
+              {
+                "metric": "error-rate",
+                "op": "<=",
+                "threshold": 3.4
+              }
+            ],
+            "decision": "widen",
+            "quote": "extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%"
+          }
+        ],
+        "stop_if": "Stop on any critical defect (a wrong identity accepted) traced to the tool.",
+        "week": 10,
+        "widen_if": "Extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 26,
+        "metric": "handle-time",
+        "target": 17
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "output-quality",
+        "target": 98
+      },
+      {
+        "baseline": 3.4,
+        "metric": "error-rate",
+        "target": 3.4
+      }
+    ],
+    "weeks": 10
+  }
+}

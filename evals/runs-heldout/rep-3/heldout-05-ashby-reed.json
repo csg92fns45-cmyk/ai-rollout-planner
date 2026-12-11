@@ -1,0 +1,265 @@
+{
+  "scenario_id": "heldout-05-ashby-reed",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result do you want from AI in proposal work, and roughly how big is it? For example, hours of partner and consultant time won back each month, more bids answered, or a better win rate. Which company goal does it serve, and what rough cost or effort would it take to get there (licences, set-up, review time)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We answered 31 requests for proposals last month. A first full draft takes about 46 hours: 18 from a proposal manager, 28 from consultants pulled off client work. From a drafted response I'd expect 22, so around 720 hours a month across 30 bids. It would also let us answer the 7 or so invitations a month we decline for lack of hands; the partners want 430 proposals next year against 360.\n\nOn cost: the licence is $14,000 a month. Cleaning the library took about 300 hours, already spent. Against that, 450 of the 720 hours are consultants' time that can go back to client work."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through one bid. Which exact step would AI take on (for example, the first full draft of the response), who does that step today, and where does the AI's draft go next before it reaches the client?"
+    },
+    {
+      "speaker": "leader",
+      "text": "When a request for proposals arrives, a proposal manager and two or three consultants write the first full response: our understanding, approach, team, credentials. That happens about 30 times a month. The tool would produce that first response from the request and our approved content library.\n\nThen the proposal manager edits it. The engagement partner writes the win themes and the commercial section personally, signs off the whole document, and it is submitted to the client through their procurement portal."
+    },
+    {
+      "speaker": "tool",
+      "text": "Tell me about the content library the tool would draw on. What's in it, who owns and keeps it current, and how good is it today? Has anyone (IT, security, legal, or client teams) confirmed that this content and the clients' request documents can be used with this AI tool, and is the tool itself approved for that data?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It works from the client's request document and our content library: 640 approved items covering firm description, methods, credentials and CVs. Old proposals are excluded: they carry other clients' details.\n\nOur knowledge manager controls the library; the tool reads only items she has marked approved. We audited the library in the autumn, retired the 22% of items that had aged past three years, and re-confirmed each credential's permission to cite.\n\nOn clearance: our general counsel reviewed it. Requests received under confidentiality terms may be processed in our own tenancy, except public-sector and defence bids that forbid it, which stay manual. The chief information security officer and general counsel cleared the tool: our tenancy, no training on our material."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with an AI-drafted proposal reaching a client? For example, a wrong or overstated credential, a CV or team member who isn't actually available, another client's details slipping in, or a missed requirement in the request. For each risk you see, what stops it, and who checks that the control is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks are a credential we aren't allowed to cite, a results claim we can't support, something from one client's work turning up in another's proposal, and a wrong fee. For all four my control is the one we have always had: the engagement partner reads the proposal before it goes.\n\nWho would check, month to month, that the controls are working: I don't know yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns the AI drafting as a whole, accountable for its quality and the pilot results? When a proposal manager finds a draft is wrong or the tool is down, who do they go to? And how do the proposal managers' and consultants' jobs change once the tool writes the first response?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'm accountable for the tool and for the draft that reaches the partner. The engagement partner approves every proposal. If an error is found after submission, the partner tells the client and our risk partner that day. If the tool fails we write from the library ourselves.\n\nThe proposal managers will check every drafted response line by line, in addition to the bids they already carry. I haven't taken anything off them. There is nothing I can take off them right now. How the consultants' work changes beyond that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you tell whether it's working? What are today's numbers (hours per draft, win rate, or others you track), what targets would you set, and how would you judge whether an AI draft is good enough, for example a checklist, a reviewed sample with a pass mark, or a test on past requests?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Baseline: 46 hours to a first full draft, 31 submitted last month, 7 declined, and we win 24% of what we submit. Targets: 22 hours, none declined for capacity, win rate no lower. Hours come from time codes and I report them monthly. Clients take about seven weeks to decide, so I'd judge win rate after two quarters.\n\nOn quality: we re-drafted 12 past requests with the tool, and three partners scored those drafts and the original first drafts, unlabelled, on our five-point proposal scorecard. The tool's drafts scored 4 or better on 10 of the 12. Live, 8 in 10 first drafts must score at least 4 before the partner's edit."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the proposal managers and consultants want to work this way? What have they said about the problem themselves (a request, a complaint, a survey result: which one), and what training, champions and communication do you plan, including how you'll hear pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "In last year's consultant survey, proposal writing was the most-cited cause of weekend work, and two of my nine proposal managers left naming workload.\n\nNobody on the proposals team or among the consultants has been involved; I specified this alone, mostly late at night. No training has been arranged. How partners and consultants will be told about the change, I don't know yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "How would you roll this out? Who would be in a first pilot and on which bids, for how long, and what result would make you widen it, fix it or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: the operations practice only, two proposal managers, about 8 requests a month, ten weeks. At weeks five and ten: add two more practices if drafts take 26 hours or less, 8 in 10 score at least 4, and nothing went out with an uncleared credential or a wrong fee; rework the library and prompts and rerun five weeks if 6 or 7 in 10 pass; stop if a proposal reaches a client with either error."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Risk and controls): You've named four risks and said \"the engagement partner reads the proposal before it goes\", but \"who would check, month to month, that the controls are working: I don't know yet.\" A partner reading under bid pressure can miss a credential we aren't allowed to cite or a results claim we can't support. Who will check that the controls are actually catching these, how (for example, a sample of submitted proposals each month), and what do you do if they find a miss?"
+    },
+    {
+      "speaker": "leader",
+      "text": "You're right that it's one control doing four jobs. By design, then: the tool can use only library items flagged as cleared to cite, so an uncleared credential cannot appear. It never writes the commercial section; fees are typed by the partner. And every client name in a draft is checked against the conflicts list before the draft opens. The partner still reads everything.\n\nAs for who checks, month to month, that the controls are working, I don't know yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Human roles and ownership): You said the proposal managers \"will check every drafted response line by line, in addition to the bids they already carry. I haven't taken anything off them.\" You also told me two of your nine proposal managers left naming workload. Who decides how much of that checking each proposal manager can take on in the pilot, what comes off their plate to make room for it, and how do the consultants' roles change now that they're no longer writing the first response?"
+    },
+    {
+      "speaker": "leader",
+      "text": "That doesn't hold together, I agree. Assembling a first draft is 18 of a manager's hours today and should be about 9. I'll count checking inside that 9, cap each manager at four live bids, down from five, for the first quarter, and put both in the capacity plan.\n\nOn how the consultants' roles change, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Change and adoption): You said \"nobody on the proposals team or among the consultants has been involved\", \"no training has been arranged\", and how partners and consultants will be told \"I don't know yet.\" The two proposal managers in the pilot will be judged on drafts they had no hand in shaping. Who from the team will you bring in before the pilot starts, what training will they get (including when to reject a draft), how will partners and consultants hear about the change, and how will you hear their pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's a fair gap and I can't close it yet. Bid season runs to the end of March and I can't release a manager or a consultant for design sessions or training before then. I'll name two managers in April. Until then, I have no one to offer.\n\nHow partners and consultants will be told, and how I'll hear pushback, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "Who would check, month to month, that the controls are working: I don't know yet.",
+      "text": "You've named four risks and said \"the engagement partner reads the proposal before it goes\", but \"who would check, month to month, that the controls are working: I don't know yet.\" A partner reading under bid pressure can miss a credential we aren't allowed to cite or a results claim we can't support. Who will check that the controls are actually catching these, how (for example, a sample of submitted proposals each month), and what do you do if they find a miss?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "in addition to the bids they already carry. I haven't taken anything off them.",
+      "text": "You said the proposal managers \"will check every drafted response line by line, in addition to the bids they already carry. I haven't taken anything off them.\" You also told me two of your nine proposal managers left naming workload. Who decides how much of that checking each proposal manager can take on in the pilot, what comes off their plate to make room for it, and how do the consultants' roles change now that they're no longer writing the first response?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "Nobody on the proposals team or among the consultants has been involved",
+      "text": "You said \"nobody on the proposals team or among the consultants has been involved\", \"no training has been arranged\", and how partners and consultants will be told \"I don't know yet.\" The two proposal managers in the pilot will be judged on drafts they had no hand in shaping. Who from the team will you bring in before the pilot starts, what training will they get (including when to reject a draft), how will partners and consultants hear about the change, and how will you hear their pushback?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "No training has been arranged.",
+        "rationale": "There is evidence of the problem from a survey result and two departures naming workload, but nobody from the team has been involved, no training is arranged, and how partners and consultants will be told is unconfirmed.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "The chief information security officer and general counsel cleared the tool: our tenancy, no training on our material.",
+        "rationale": "Sources are named and controlled (640 approved items, old proposals excluded, the knowledge manager controls approval), quality was audited with 22% retired and credential permissions re-confirmed, general counsel cleared the use with public-sector and defence bids kept manual, and the tool was cleared for their tenancy with no training on their material.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the tool and for the draft that reaches the partner.",
+        "rationale": "The leader owns the tool and the draft, the engagement partner approves every proposal, errors after submission go to the client and the risk partner that day, and there is a manual fallback; but the proposal managers take on line-by-line checking on top of their current bids with nothing removed, and how consultants' work changes is unconfirmed.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "For all four my control is the one we have always had: the engagement partner reads the proposal before it goes.",
+        "rationale": "Four specific risks are named and controlled by the partner's read before submission, alongside the library controls (approved items only, credential permission re-confirmed, old proposals excluded), the partner writing the commercial section and the proposal managers' line-by-line check; who checks month to month that the controls work is unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "add two more practices if drafts take 26 hours or less, 8 in 10 score at least 4, and nothing went out with an uncleared credential or a wrong fee",
+        "rationale": "A narrow ten-week pilot (operations practice, two proposal managers, about 8 requests a month) with gates at weeks five and ten and numeric widen, rework and stop rules; what happens if fewer than 6 in 10 pass without an error is not stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Live, 8 in 10 first drafts must score at least 4 before the partner's edit.",
+        "rationale": "Baselines (46 hours, 31 submitted, 7 declined, 24% win rate) and targets (22 hours, none declined for capacity, win rate no lower) measured from time codes, plus a blind test of 12 past requests scored by three partners on the five-point scorecard and a live pass mark.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "so around 720 hours a month across 30 bids",
+        "rationale": "Sized from 46 to 22 hours per draft, about 720 hours a month (450 of them consultant time back to client work), tied to the partners' 430-proposal goal and set against a $14,000 monthly licence and 300 hours of library work already spent; the added line-by-line review time is not sized.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The tool would produce that first response from the request and our approved content library.",
+        "rationale": "Names the exact step (first full response: understanding, approach, team, credentials), its frequency of about 30 a month, who does it today, and the path after: proposal manager edit, partner win themes, commercial section and sign-off, then the client's procurement portal.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "In last year's consultant survey, proposal writing was the most-cited cause of weekend work",
+        "rationale": "There is evidence of the problem from a survey result and two departures naming workload, but nobody from the team has been involved, no training is arranged, two managers will only be named in April, and how partners and consultants will be told and how pushback is heard are unconfirmed.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "The chief information security officer and general counsel cleared the tool: our tenancy, no training on our material.",
+        "rationale": "Sources are named and controlled (640 approved items, old proposals excluded, the knowledge manager controls approval), quality was audited with 22% retired and credential permissions re-confirmed, general counsel cleared the use with public-sector and defence bids kept manual, and the tool was cleared for their tenancy with no training on their material.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'll count checking inside that 9, cap each manager at four live bids, down from five, for the first quarter, and put both in the capacity plan.",
+        "rationale": "The leader owns the tool and the draft, the partner approves every proposal, errors after submission go to the client and the risk partner that day, there is a manual fallback, and the managers' checking is counted inside 9 hours with a cap of four live bids; how consultants' roles change is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "the tool can use only library items flagged as cleared to cite, so an uncleared credential cannot appear",
+        "rationale": "Four named risks now have design controls (only items cleared to cite, fees typed by the partner, client names checked against the conflicts list) plus the partner reading everything, but the unsupported results claim rests on the partner's read and who checks month to month that the controls work is still unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "add two more practices if drafts take 26 hours or less, 8 in 10 score at least 4, and nothing went out with an uncleared credential or a wrong fee",
+        "rationale": "A narrow ten-week pilot (operations practice, two proposal managers, about 8 requests a month) with gates at weeks five and ten and numeric widen, rework and stop rules; what happens if fewer than 6 in 10 pass without an error is not stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Live, 8 in 10 first drafts must score at least 4 before the partner's edit.",
+        "rationale": "Baselines (46 hours, 31 submitted, 7 declined, 24% win rate) and targets (22 hours, none declined for capacity, win rate no lower) measured from time codes, plus a blind test of 12 past requests scored by three partners on the five-point scorecard and a live pass mark.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "so around 720 hours a month across 30 bids",
+        "rationale": "Sized from 46 to 22 hours per draft, about 720 hours a month (450 of them consultant time back to client work), tied to the partners' 430-proposal goal and set against a $14,000 monthly licence and 300 hours of library work already spent; review time is now counted inside the managers' 9 hours.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The tool would produce that first response from the request and our approved content library.",
+        "rationale": "Names the exact step (first full response: understanding, approach, team, credentials), its frequency of about 30 a month, who does it today, and the path after: proposal manager edit, partner win themes, commercial section and sign-off, then the client's procurement portal.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve the plan, which is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "6 or 7 in 10 drafts pass: rework the library and prompts and rerun five weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "stop if a proposal reaches a client with either error"
+          }
+        ],
+        "stop_if": "A proposal reaches a client with an uncleared credential or a wrong fee.",
+        "week": 5,
+        "widen_if": "Drafts take 26 hours or less, 8 in 10 drafts score at least 4, and nothing went out with an uncleared credential or a wrong fee: add two more practices."
+      },
+      {
+        "fix_if": "6 or 7 in 10 drafts pass: rework the library and prompts and rerun five weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "stop if a proposal reaches a client with either error"
+          }
+        ],
+        "stop_if": "A proposal reaches a client with an uncleared credential or a wrong fee.",
+        "week": 10,
+        "widen_if": "Drafts take 26 hours or less, 8 in 10 drafts score at least 4, and nothing went out with an uncleared credential or a wrong fee: add two more practices."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 46,
+        "metric": "cycle-time",
+        "target": 22
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "output-quality",
+        "target": 80
+      }
+    ],
+    "weeks": 10
+  }
+}

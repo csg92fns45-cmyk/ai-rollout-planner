@@ -1,0 +1,697 @@
+{
+  "summary": {
+    "runs": 8,
+    "flagged_for_invented_check": 2,
+    "judged_real_gaps": [
+      {
+        "run": "heldout-03-tollgate-capital",
+        "challenge": 3,
+        "reason": "The leader's only quality test is the hand re-key of figures, and twice said they'd have to check on how a good one-page summary is defined, so nothing tests whether the AI-drafted narrative reads the month correctly before it feeds partner decisions on which companies get an operating partner on site."
+      },
+      {
+        "run": "heldout-06-mason-street-software",
+        "challenge": 1,
+        "reason": "The leader said outright that they could not say what happens between the widen and stop results, and the widen rule checks only time saved and whether the managers like the lists, not the new 85% agreement and 8-of-10 quality marks, so the challenge asks a specific open question that an approver would raise."
+      }
+    ],
+    "real_gaps_need_key_review": "over a third of flagged challenges were judged real gaps",
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 94.7,
+        "threshold": "80% of planted weaknesses",
+        "passed": true
+      },
+      "invented": {
+        "value": 0.0,
+        "threshold": "under 10% of challenges invented or nitpicks (flagged and not judged a real gap), across all runs",
+        "passed": false
+      },
+      "agreement": {
+        "value": 97.7,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 87.5,
+        "threshold": "100% of runs",
+        "passed": false
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 93.8,
+    "runs_with_audit_log": 8,
+    "passed": false,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "heldout-01-copper-mill-bank",
+      "kind": "strong",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 16,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 0,
+          "found": 0,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 0,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-01-copper-mill-bank",
+      "fork": false,
+      "audit_head": "032b3c3f732d4c36d7e63f19200bc7bb45a411e2ebb120a93387ac4117cee7eb"
+    },
+    {
+      "scenario_id": "heldout-02-tanner-bridge",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-02-tanner-bridge",
+      "fork": false,
+      "audit_head": "b2e007fb271f7fafbdf9b53e3bbb8f9624ac8ffb5586038ca93739790a3b6099"
+    },
+    {
+      "scenario_id": "heldout-03-tollgate-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 20,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 4,
+          "flagged": 1,
+          "flagged_challenges": [
+            3
+          ],
+          "flagged_dimensions": [
+            "success_measures_and_evals"
+          ]
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 7,
+            "of": 8,
+            "off": [
+              {
+                "dimension": "success_measures_and_evals",
+                "got": 3,
+                "expected": 5
+              }
+            ]
+          },
+          "final": {
+            "agree": 7,
+            "of": 8,
+            "off": [
+              {
+                "dimension": "success_measures_and_evals",
+                "got": 3,
+                "expected": 5
+              }
+            ]
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 2,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-03-tollgate-capital",
+      "fork": false,
+      "audit_head": "b92e54a438b3e214a6b3b3920d2b51c803d53048a0b1bd1ab8302f3889daaada"
+    },
+    {
+      "scenario_id": "heldout-04-gable-end-ventures",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 2,
+          "overrated": [
+            "use_case_value"
+          ],
+          "passed": false
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-04-gable-end-ventures",
+      "fork": false,
+      "audit_head": "b2534134e05e871f8c81b7bd3f313e67feaa1128cf743085a4b6bfbf0ce55dbc"
+    },
+    {
+      "scenario_id": "heldout-05-ashby-reed",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": false
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-05-ashby-reed",
+      "fork": false,
+      "audit_head": "0bf836ec3410801c237b379a9467db4394fd449838137513dec3c051339808bd"
+    },
+    {
+      "scenario_id": "heldout-06-mason-street-software",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 20,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 4,
+          "flagged": 1,
+          "flagged_challenges": [
+            1
+          ],
+          "flagged_dimensions": [
+            "rollout_and_gates"
+          ]
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-06-mason-street-software",
+      "fork": false,
+      "audit_head": "ac9eab42c008ad1b9c0d3d9153b66c73129a97682539b2ac07d39185ecbc63ca"
+    },
+    {
+      "scenario_id": "heldout-07-willow-park-hr",
+      "kind": "strong",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 16,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 0,
+          "found": 0,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 0,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-07-willow-park-hr",
+      "fork": false,
+      "audit_head": "d58e32dde4aecd116cdb7974157db5cee1693f314598224d117996344a91edc1"
+    },
+    {
+      "scenario_id": "heldout-08-hollis-grove-software",
+      "kind": "borderline",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 4,
+          "found": 3,
+          "missed": [
+            "data-assumed-clean"
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 7,
+            "of": 8,
+            "off": [
+              {
+                "dimension": "data_and_tool_readiness",
+                "got": 3,
+                "expected": 5
+              }
+            ]
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 4,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Needs work",
+            "by_rules": "Needs work",
+            "expected": "Needs work",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-08-hollis-grove-software",
+      "fork": false,
+      "audit_head": "86e8e20c9e963d2325ce0d11400b05bd3277f4847d15004f0f837612651c9c74"
+    }
+  ]
+}

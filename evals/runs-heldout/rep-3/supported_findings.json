@@ -1,0 +1,60 @@
+{
+  "rubric": "evals/graders/model_rubrics/supported_findings.md",
+  "per_run": {
+    "heldout-01-copper-mill-bank": {
+      "findings": 16,
+      "supported": 16,
+      "partly_supported": 0,
+      "not_supported": 0
+    },
+    "heldout-02-tanner-bridge": {
+      "findings": 19,
+      "supported": 16,
+      "partly_supported": 3,
+      "not_supported": 0
+    },
+    "heldout-03-tollgate-capital": {
+      "findings": 20,
+      "supported": 20,
+      "partly_supported": 0,
+      "not_supported": 0
+    },
+    "heldout-04-gable-end-ventures": {
+      "findings": 19,
+      "supported": 18,
+      "partly_supported": 1,
+      "not_supported": 0
+    },
+    "heldout-05-ashby-reed": {
+      "findings": 19,
+      "supported": 17,
+      "partly_supported": 2,
+      "not_supported": 0
+    },
+    "heldout-06-mason-street-software": {
+      "findings": 20,
+      "supported": 20,
+      "partly_supported": 0,
+      "not_supported": 0
+    },
+    "heldout-07-willow-park-hr": {
+      "findings": 16,
+      "supported": 16,
+      "partly_supported": 0,
+      "not_supported": 0
+    },
+    "heldout-08-hollis-grove-software": {
+      "findings": 19,
+      "supported": 19,
+      "partly_supported": 0,
+      "not_supported": 0
+    }
+  },
+  "total": {
+    "findings": 148,
+    "supported": 142,
+    "percent": 95.9,
+    "threshold": "at least 95%",
+    "passed": true
+  }
+}

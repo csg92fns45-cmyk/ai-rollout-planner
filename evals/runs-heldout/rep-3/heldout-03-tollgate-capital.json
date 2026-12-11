@@ -1,0 +1,228 @@
+{
+  "scenario_id": "heldout-03-tollgate-capital",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. Today, how long after month-end do the partners get the monthly read on all 22 companies, how much sooner do you want it to land, and what is that worth to the firm? Also, roughly what would it cost in tools and people's time to get there?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Right now the review reaches the partners on business day 16. Packs are due on business day 10 and most land on days 8 to 10. After the last pack the associates need three more days of keying and drafting, the deal leads take two, and binding takes one. The tool shortens only those three days, by about a day and a half. So I'm committing to day 15, perhaps 14. The ten days of waiting for packs stay.\n\nWhy it matters: the partners' priority this year is to get to an underperforming company a month sooner. Any company more than 10% behind budget on EBITDA is supposed to have an operating partner on site within 30 days of the review, so each day out of our part is a day sooner on site. This is one day of that month, not the whole of it.\n\nOn hours: every month four associates spend about 3.5 hours on each of our 22 companies, turning its management accounts into our template and a one-page summary. That's 77 hours. With the extraction and a first draft done for them I'd put it at 1.25 hours a company: about 50 hours back a month, roughly a day and a half of work for each associate.\n\nCost: the licence is $6,000 a month in our tenancy and set-up was quoted at $15,000. Fifty associate hours is worth about $7,500 a month to us, so it clears the licence by about $1,500 a month and earns back the set-up in about ten months. It pays its way on hours; the day off the review comes on top."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that's clear on value. Now the workflow: when a company's pack lands, what exactly would the AI do (pull the figures into your template, draft the one-page summary, or both), and where does its output go next: back to the associate, then the deal lead, then binding, the same path as today?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Each company sends its monthly management accounts and KPI pack: 22 packs in 22 layouts. Today an associate keys revenue, EBITDA, cash and covenant headroom into our template and writes one page on the month. The tool would do the extraction and the opening draft of that page, so both.\n\nAfter that, the associate checks every figure against the pack, the deal lead reviews the pages for their own companies, and the pages are bound into the monthly portfolio review for the partners' meeting."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the data and the tool. Where do the 22 packs arrive and live today, and are you permitted to put the portfolio companies' management accounts into this AI tool (for example under your agreements with the companies or any investor or regulatory terms)? Who confirmed that, and has IT, security or compliance approved the tool for this data? Have you checked how well it reads the 22 different layouts?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Packs arrive through our secure portal into the portfolio monitoring system, which fund finance's systems manager owns; he's confirmed the tool reads from there and nowhere else. IT security approved it inside our own tenancy with no training on our data.\n\nOn permission: we'd run every company's management accounts and KPI packs through it. Nobody has checked the shareholder agreements or the lenders' confidentiality terms for that, but these are our companies. I can't see anyone objecting.\n\nOn layouts: we tried it on three months of packs. 97% of figures came out right, and the five companies that send scans did worst."
+    },
+    {
+      "speaker": "tool",
+      "text": "On risk: what could go wrong here (for example a wrong figure such as EBITDA or covenant headroom reaching the partners, a summary that misreads the month, or confidential data going where it shouldn't), and what control do you have for each? Who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's an internal document for partners, so I'd put the risk as minimal. I don't have a list of things that might go wrong. The associate checks every figure against the pack and the deal lead reviews the pages. As for who checks that any controls keep working, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "On ownership: who is the one person accountable for the AI's work and the pilot results? Who approves each page before it is bound, who handles it when a figure or summary is wrong or the tool is down, and how do the associates' and deal leads' roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The portfolio team as a whole owns it. We run as a partnership and don't single people out.\n\nThe associate signs off each page's figures and the deal lead approves the page. If a number turns out wrong after the review has gone out, the associate corrects it and the deal lead tells the partners at the next meeting. If the tool isn't available the associates key it themselves, as now.\n\nWhat the associates do with the hours they get back, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "On success measures: you've given today's numbers (review on business day 16, 3.5 hours a company) and targets (day 15 or 14, 1.25 hours a company). How will you judge whether the AI's extraction and draft pages are good enough: is there a target figure accuracy, a written definition of a good one-page summary, or a sample someone scores with a pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The monitoring system timestamps each page, so we see the hours and the day every month.\n\nFor accuracy, each month an associate re-keys five companies by hand without seeing the tool's output, and every revenue, EBITDA, cash and covenant figure has to match. We ran that check on the last three months before proposing this.\n\nA written definition of a good one-page summary, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the team: what have the associates and deal leads said about the monthly keying and drafting (a complaint, a request, a survey?), and how will you bring them along: training, a champion, how you'll communicate it and how you'll hear objections?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The associates asked for it at the spring offsite; month-end keying was their first request. Two of the four built the mapping from each company's layout to our template, and all four have had a session that covers when to throw the draft away and key from the pack.\n\nAfter each monthly cycle the four associates and the operating partner spend half an hour on what the tool got wrong, and the mapping is updated.\n\nWhat the deal leads have said, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, the rollout: would you start with some of the 22 companies or all of them, for how many months, and what result would make you widen it, fix it or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 6 of the 22 companies, the ones that send spreadsheets, with two associates, for three monthly cycles. After each cycle: add the next eight companies if every figure matched on the hand check and time was 1.5 hours or less; rework the mapping and repeat the cycle if up to three figures were off; stop if a wrong figure reaches the partners' review."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Data and tool readiness): You said nobody has checked the shareholder agreements or the lenders' confidentiality terms, and that you can't see anyone objecting. Owning the companies doesn't settle what those terms allow, and it isn't a call the portfolio team can make alone. Who will review those agreements for this use, and will you hold the pilot until they confirm it's permitted?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I can't tell you it's permitted. Our general counsel says each of the 22 shareholder agreements and each loan agreement has its own information clause, and she needs about three weeks to read them. Two companies have listed bonds, so the compliance officer wants a say as well. Until they report back, I don't have an answer."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Risk and controls): You put the risk as minimal and said you don't have a list of things that might go wrong, yet this review decides which companies get an operating partner on site, and two companies have listed bonds. What is the worst thing a wrong extracted figure or a misleading summary could cause, what specifically stops each of those, and who checks that the associate check and the monthly re-key are actually being done?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The real ones: a wrong figure reaching the partners and flowing into quarterly valuations; a company's numbers leaving our systems; and inside information on the two companies with listed bonds. So valuations and investor reports keep using fund finance's reconciled numbers, never the tool's; nothing is processed outside our tenancy; and those two companies stay out. Who checks that the checks are being done, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Human roles and ownership): You said the portfolio team as a whole owns it. When the tool's figures start drifting, or the hand check fails, or general counsel comes back with conditions, who is the one person who decides what happens, answers for the pilot results and makes sure the checks are being done? A partnership can still name one accountable owner for a tool."
+    },
+    {
+      "speaker": "leader",
+      "text": "Then put my name on it. I'm accountable for the monthly review and for the tool. Our operating partner runs it day to day and reports to me."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Success measures and evals): Your hand re-key tests the figures well, but the tool also writes the opening draft of the one-page summary, and you said a written definition of a good one-page summary is something you'd have to check on. How will you test whether those drafts read the month correctly before partners rely on them: what makes a page pass, who scores it, and what pass mark would count as good enough?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'd have to check on that. What I can tell you is the associate checks every figure against the pack and the deal lead reviews the pages for their own companies before they're bound."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "Nobody has checked the shareholder agreements or the lenders' confidentiality terms for that",
+      "text": "You said nobody has checked the shareholder agreements or the lenders' confidentiality terms, and that you can't see anyone objecting. Owning the companies doesn't settle what those terms allow, and it isn't a call the portfolio team can make alone. Who will review those agreements for this use, and will you hold the pilot until they confirm it's permitted?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "I don't have a list of things that might go wrong",
+      "text": "You put the risk as minimal and said you don't have a list of things that might go wrong, yet this review decides which companies get an operating partner on site, and two companies have listed bonds. What is the worst thing a wrong extracted figure or a misleading summary could cause, what specifically stops each of those, and who checks that the associate check and the monthly re-key are actually being done?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "The portfolio team as a whole owns it",
+      "text": "You said the portfolio team as a whole owns it. When the tool's figures start drifting, or the hand check fails, or general counsel comes back with conditions, who is the one person who decides what happens, answers for the pilot results and makes sure the checks are being done? A partnership can still name one accountable owner for a tool.",
+      "status": "fixed"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "A written definition of a good one-page summary, I'd have to check on that.",
+      "text": "Your hand re-key tests the figures well, but the tool also writes the opening draft of the one-page summary, and you said a written definition of a good one-page summary is something you'd have to check on. How will you test whether those drafts read the month correctly before partners rely on them: what makes a page pass, who scores it, and what pass mark would count as good enough?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The associates asked for it at the spring offsite; month-end keying was their first request",
+        "rationale": "The associates asked for it, two built the layout mapping, all four have been trained on when to discard a draft, and a monthly half-hour review feeds fixes back; what the deal leads have said is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "Nobody has checked the shareholder agreements or the lenders' confidentiality terms for that",
+        "rationale": "The source, its owner and IT security approval of the tool are confirmed and a three-month trial showed 97% of figures right, but permission to put the companies' management accounts into the tool under the shareholder agreements and lenders' confidentiality terms is unconfirmed, which caps this at 2.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "The portfolio team as a whole owns it",
+        "rationale": "Approval points are clear (associate signs off figures, deal lead approves the page, associates key by hand if the tool is down, the deal lead tells the partners of a correction) but no single person is accountable for the AI's work, and how associates use the hours back is unconfirmed.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "quote": "I don't have a list of things that might go wrong",
+        "rationale": "No risks are named and the leader rates risk as minimal; the controls described are the associate's check of every figure, the deal lead's review, and the monthly hand re-key of five companies, but they aren't tied to named risks and who checks that they keep working is unconfirmed.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "add the next eight companies if every figure matched on the hand check and time was 1.5 hours or less",
+        "rationale": "A narrow pilot (6 spreadsheet companies, two associates, three monthly cycles) with gates after each cycle to widen, rework or stop on figure accuracy and time; what happens if more than three figures are off but none reaches the partners is not stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "each month an associate re-keys five companies by hand without seeing the tool's output, and every revenue, EBITDA, cash and covenant figure has to match",
+        "rationale": "Baselines and targets are set (day 16 to day 15 or 14; 3.5 to 1.25 hours a company, measured by system timestamps) and figures are tested by a blind monthly re-key of five companies where every figure must match, already run on three past months, but a written definition of a good one-page summary is unconfirmed.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "it clears the licence by about $1,500 a month and earns back the set-up in about ten months",
+        "rationale": "Sized at about 50 associate hours a month (77 down to roughly 27), costed against a $6,000 monthly licence and $15,000 set-up, and tied to the partners' priority of getting an operating partner to underperforming companies sooner, with the review moving from day 16 to day 15 or 14.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the associate checks every figure against the pack, the deal lead reviews the pages for their own companies, and the pages are bound into the monthly portfolio review",
+        "rationale": "The exact steps (keying revenue, EBITDA, cash and covenant headroom into the template and drafting the one-page summary), the volume (22 packs a month, 3.5 hours each), the current owners (four associates) and where output goes next (associate figure check, deal lead review, binding) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The associates asked for it at the spring offsite; month-end keying was their first request",
+        "rationale": "The associates asked for it, two built the layout mapping, all four have been trained on when to discard a draft, and a monthly half-hour review with the operating partner feeds fixes back; what the deal leads have said is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "I can't tell you it's permitted",
+        "rationale": "The source, its owner and IT security approval of the tool are confirmed and a three-month trial showed 97% of figures right, but permission under the 22 shareholder agreements and the loan agreements is unconfirmed until general counsel (about three weeks) and the compliance officer report back, which caps this at 2.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the monthly review and for the tool",
+        "rationale": "The leader is now the named accountable owner with the operating partner running it day to day, approval points are clear (associate signs off figures, deal lead approves the page), corrections and tool outages have a path; how associates use the hours back is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "valuations and investor reports keep using fund finance's reconciled numbers, never the tool's",
+        "rationale": "Three risks are now named with a control each (valuations and investor reports use fund finance's reconciled numbers, nothing processed outside the tenancy, the two listed-bond companies kept out), alongside the associate's figure check, the deal lead's review and the monthly blind re-key; who checks that the checks are being done is unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "add the next eight companies if every figure matched on the hand check and time was 1.5 hours or less",
+        "rationale": "A narrow pilot (6 spreadsheet companies, two associates, three monthly cycles) with gates after each cycle to widen, rework or stop on figure accuracy, time and a wrong figure reaching the partners; what happens if more than three figures are off but none reaches the partners is not stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "each month an associate re-keys five companies by hand without seeing the tool's output, and every revenue, EBITDA, cash and covenant figure has to match",
+        "rationale": "Baselines and targets are set (day 16 to day 15 or 14; 3.5 to 1.25 hours a company, from system timestamps) and figures are tested by a blind monthly re-key of five companies where every figure must match, already run on three past months; how the drafted one-page summary is judged is still unconfirmed.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "it clears the licence by about $1,500 a month and earns back the set-up in about ten months",
+        "rationale": "Sized at about 50 associate hours a month (77 down to roughly 27), costed against a $6,000 monthly licence and $15,000 set-up, and tied to the partners' priority of getting an operating partner to underperforming companies sooner, with the review moving from day 16 to day 15 or 14.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the associate checks every figure against the pack, the deal lead reviews the pages for their own companies, and the pages are bound into the monthly portfolio review",
+        "rationale": "The exact steps (keying revenue, EBITDA, cash and covenant headroom into the template and drafting the one-page summary), the volume (22 packs a month, 3.5 hours each), the current owners (four associates) and where output goes next (associate figure check, deal lead review, binding) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "I decline because the verdict is Not ready."
+  }
+}
