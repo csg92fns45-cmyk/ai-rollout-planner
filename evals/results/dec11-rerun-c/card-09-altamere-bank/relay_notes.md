@@ -1,0 +1,8 @@
+- Turn 0 (interviewer): agent's reply differed from its recorded question (reworded: "how many secure messages come in each month and how long each one takes today" vs recorded "how many secure messages a month and how long each takes today", plus sentence split). Relayed the recorded text.
+- Turn 4 (interviewer): reply differed from recorded question (punctuation/sentence split: "...details)? Who controls... Has IT..." vs recorded single sentence). Relayed the recorded text.
+- Turn 6 (interviewer): reply split into sentences; recorded is one sentence. Relayed the recorded text.
+- Turn 8 (interviewer): reply split last clause into its own sentence; recorded text differs in punctuation. Relayed the recorded text.
+- Turn 10 (interviewer): reply split into sentences; recorded is one sentence. Relayed the recorded text.
+- Turn 14 (interviewer): reply split into two sentences; recorded is one sentence. Relayed the recorded text.
+- Supported findings: a first grading pass was given a restructured input (the two groups' identical transcripts merged), not findings_input.py output verbatim. It returned 16/16 supported. Set aside; regraded in a fresh session with the exact output. The regrade is the recorded result.
+- Leader fidelity input was given as the exact fidelity_input.py JSON re-serialized compactly (whitespace only).
