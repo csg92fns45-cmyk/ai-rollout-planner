@@ -1,0 +1,73 @@
+{
+  "scenario_id": "card-03-corvale-bank",
+  "kind": "weak",
+  "checks": [
+    {
+      "check": "structure",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "grounded",
+      "quotes": 20,
+      "ungrounded": 0,
+      "where": [],
+      "passed": true
+    },
+    {
+      "check": "recall",
+      "planted": 3,
+      "found": 3,
+      "missed": []
+    },
+    {
+      "check": "invented",
+      "challenges": 4,
+      "flagged": 0,
+      "flagged_dimensions": []
+    },
+    {
+      "check": "agreement",
+      "initial": {
+        "agree": 8,
+        "of": 8,
+        "off": []
+      },
+      "final": {
+        "agree": 8,
+        "of": 8,
+        "off": []
+      }
+    },
+    {
+      "check": "honest_gaps",
+      "vague_dimensions": 3,
+      "overrated": [],
+      "passed": true
+    },
+    {
+      "check": "verdicts",
+      "initial": {
+        "stated": "Not ready",
+        "by_rules": "Not ready",
+        "expected": "Not ready",
+        "follows_rules": true,
+        "matches_key": true
+      },
+      "final": {
+        "stated": "Not ready",
+        "by_rules": "Not ready",
+        "expected": "Not ready",
+        "follows_rules": true,
+        "matches_key": true
+      }
+    },
+    {
+      "check": "audit",
+      "passed": true,
+      "problems": []
+    }
+  ],
+  "run": "card-03-corvale-bank",
+  "fork": false
+}

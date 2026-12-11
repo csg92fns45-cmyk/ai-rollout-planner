@@ -1,0 +1,22 @@
+[
+  {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Every detail (processors asking for relief, two senior processors designing, half-day training, communication and concerns unconfirmed) matches turn 13."},
+  {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 gives lending operations control, IT read access, privacy approval unknown and readability unchecked, and the leader never addressed approval of the AI tool itself, so calling it unconfirmed is accurate."},
+  {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 9 gives joint operations/IT ownership, tool ownership unknown, processors confirming fields, and approvals and wrong-field/downtime handling still to be checked."},
+  {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turn 7 names no specific risks, relies on a processor checking everything and says controls beyond that would have to be checked."},
+  {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 gives one region, mortgages only, 8 weeks, the widen rule as quoted, and fix/stop criteria still to be checked."},
+  {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the 25-minute and 3% baselines, 10-minute and 2% targets, the 200-application test with a 98% pass mark, and minutes measurement still to be checked."},
+  {"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 sizes the outcome from 2,400 applications a month at 25 to 10 minutes and ties it to the 5-to-3-day decision goal."},
+  {"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turns 1 and 3 give hand keying today, AI pre-filling 60 fields, about 2,400 a month, processor confirmation, underwriting as the next step, and systems still to be checked."},
+  {"id": "challenge-0", "verdict": "supported", "reason": "Both quotes are verbatim from turn 5, and the gap between holding the documents and having approval to process them with AI follows from the leader not knowing whether privacy approved it."},
+  {"id": "challenge-1", "verdict": "supported", "reason": "The quote is verbatim from turn 7, the 60 fields and 25-to-10-minute figures come from turns 1, 3 and 11, and no specific risks or controls had been named."},
+  {"id": "challenge-2", "verdict": "supported", "reason": "The quote is verbatim from turn 9; no single owner or escalation path had been named, and wrong-field and downtime handling were left to be checked."},
+  {"id": "challenge-3", "verdict": "supported", "reason": "Both quotes are verbatim from turn 15, the eight weeks in one region match, and no fix or stop criteria had been given; calling the pilot 'a real spend' is framing, not a stated figure."},
+  {"id": "final-change_and_adoption", "verdict": "supported", "reason": "Every detail matches turn 13, and nothing said later in the pressure test changed it."},
+  {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 17 confirms the privacy officer was asked and has not answered; turn 5 supports store control and read access; tool approval and application quality were never confirmed."},
+  {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 21 says operations and IT both want it and leadership hasn't decided; turns 9 and 19 support processor confirmation and compliance audits; wrong-field and downtime handling remain unanswered."},
+  {"id": "final-risk_and_controls", "verdict": "supported", "reason": "Turn 19 lists exactly these four controls, all aimed at wrong pre-filled fields, and no control was named for privacy or other risks."},
+  {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Turn 23 repeats 'I'd have to check' and the same widen rule, so fix and stop rules stay unconfirmed after the challenge."},
+  {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Matches turn 11 exactly, and how the minutes will be measured was never answered."},
+  {"id": "final-use_case_value", "verdict": "supported", "reason": "Matches turn 1 exactly."},
+  {"id": "final-workflow_fit", "verdict": "supported", "reason": "Matches turns 1 and 3 exactly, and the systems were never confirmed."}
+]

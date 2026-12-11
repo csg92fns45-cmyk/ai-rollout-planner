@@ -1,0 +1,224 @@
+{
+  "scenario_id": "card-03-corvale-bank",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2a1282fa36a7f0b914a94948f5fc56d083b06c5f3e546bb77303aa6c6752d4a9",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the outcome. What specific business result do you want from using AI in loan processing, roughly how big is it (for example days or hours saved, cost, or volume), how did you size it, and which company goal does it serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Simple. We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's clear. Now walk me through the task. Who keys the fields from each application today, what do they key them from and into, which part would AI take on, and where does its output go next?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's about 2,400 applications a month, and our processors key every one by hand today. With AI, it pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today. Exactly which systems they key from and into, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, the data and the tool. Where do the applications the AI would read from live, who controls access to them, has anyone (legal, compliance, IT or security) confirmed the bank may use applicant data with this AI tool for this purpose, and have you checked how clean or readable the applications are?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We already hold the documents, so using them is fine. Lending operations controls the document store; IT confirmed read access. Whether privacy has approved this use, I don't know. And how clean or readable the applications are, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What could go wrong when AI pre-fills these fields (for example a wrong figure reaching underwriting, a privacy problem, or a compliance issue), and what specific control would catch or prevent each one, beyond the processor confirming the fields?"
+    },
+    {
+      "speaker": "leader",
+      "text": "A processor will check everything, so the risk is covered. Specific controls beyond that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of the AI's pre-filled fields? Who approves what, who handles it when a field is wrong or the tool is down, and how does the processors' job change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Operations and IT will own it together. Whether operations or IT owns the tool, I don't know. For the processors, AI pre-fills the fields and they confirm them. Who approves what, and who handles a wrong field or downtime, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? You gave 25 minutes today and a 10-minute target. How will you measure that, and how will you check that the pre-filled fields are correct? For example, a sample of files checked against the source documents with a pass mark, or a test set of past applications with known answers."
+    },
+    {
+      "speaker": "leader",
+      "text": "Today it's 25 minutes and a 3% field error rate. Target is 10 minutes and 2% or lower. We'll test field accuracy on 200 past applications first; 98% must match. How we'll measure the minutes, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the team. Why would processors want to work this way? Has anyone on the team asked for it or been involved? And what training, champions, communication and way of hearing concerns do you have planned?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Processors have been asking for relief from keying; it's the most repetitive part of their job. Two senior processors are helping design it, and everyone gets a half-day of training. Communication and how we hear concerns, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, the rollout. Who would be in the pilot, on what kinds of applications, and for how long? What results would tell you to widen it, fix it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot in one region, mortgages only, 8 weeks. If it goes well we'll expand. Going well means keying time per file is down and field errors are no worse than today. What would make us fix or stop it, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Data and tool readiness): You said \"We already hold the documents, so using them is fine,\" and also \"Whether privacy has approved this use, I don't know.\" Holding the documents isn't the same as being allowed to run them through an AI tool. Who will confirm that we may use applicant documents for this purpose, and that the AI tool itself is approved for this data? Has that happened, and if not, by when?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I've asked the privacy officer whether we can use the documents this way. No answer yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Risk and controls): You said \"A processor will check everything, so the risk is covered.\" What are the specific things that could go wrong when AI pre-fills these 60 fields, and what control stops each one? And if processors are confirming fields to hit 10 minutes instead of 25, what exactly do they check against, and who checks that their confirmation is actually catching errors?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Human roles and ownership): You said \"Operations and IT will own it together.\" When a pre-filled field turns out wrong at underwriting, or the tool is down on a busy day, who is the one person accountable, and who do processors go to? Can you name a single owner for the use case and who handles escalations?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Honestly, operations and IT both want it. Leadership hasn't decided."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO (Rollout and gates): You said \"If it goes well we'll expand\" and \"What would make us fix or stop it, I'd have to check.\" Eight weeks in one region is a real spend. What result would make you stop spending, and what would make you pause to fix it? For example, how far would field errors have to rise, or keying time fail to drop, before you stop or fix?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'd have to check on that. What I can say is going well means keying time per file is down and field errors are no worse than today."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "We already hold the documents, so using them is fine.",
+      "text": "You said \"We already hold the documents, so using them is fine,\" and also \"Whether privacy has approved this use, I don't know.\" Holding the documents isn't the same as being allowed to run them through an AI tool. Who will confirm that we may use applicant documents for this purpose, and that the AI tool itself is approved for this data? Has that happened, and if not, by when?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "A processor will check everything, so the risk is covered.",
+      "text": "You said \"A processor will check everything, so the risk is covered.\" What are the specific things that could go wrong when AI pre-fills these 60 fields, and what control stops each one? And if processors are confirming fields to hit 10 minutes instead of 25, what exactly do they check against, and who checks that their confirmation is actually catching errors?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Operations and IT will own it together.",
+      "text": "You said \"Operations and IT will own it together.\" When a pre-filled field turns out wrong at underwriting, or the tool is down on a busy day, who is the one person accountable, and who do processors go to? Can you name a single owner for the use case and who handles escalations?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "What would make us fix or stop it, I'd have to check.",
+      "text": "You said \"If it goes well we'll expand\" and \"What would make us fix or stop it, I'd have to check.\" Eight weeks in one region is a real spend. What result would make you stop spending, and what would make you pause to fix it? For example, how far would field errors have to rise, or keying time fail to drop, before you stop or fix?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Two senior processors are helping design it, and everyone gets a half-day of training.",
+        "rationale": "Processors have been asking for relief from keying, two senior processors are helping design it and everyone gets a half-day of training; communication and how concerns are heard are unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "Whether privacy has approved this use, I don't know.",
+        "rationale": "Lending operations controls the document store and IT confirmed read access, but whether privacy has approved this use is unconfirmed (which caps the score at 2), as are approval of the AI tool and the quality of the applications.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "Operations and IT will own it together.",
+        "rationale": "Ownership is shared between operations and IT with no single accountable owner, and who owns the tool is unconfirmed; processors confirm the fields, but who approves what and who handles a wrong field or downtime is unconfirmed.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "quote": "A processor will check everything, so the risk is covered.",
+        "rationale": "No specific risks are named; the plan rests on processors checking everything, and any specific controls beyond that are unconfirmed.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "Going well means keying time per file is down and field errors are no worse than today.",
+        "rationale": "The pilot is limited to one region, mortgages only, for 8 weeks, with a rough rule to widen if keying time is down and field errors are no worse than today; what would make them fix or stop is unconfirmed.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "We'll test field accuracy on 200 past applications first; 98% must match.",
+        "rationale": "There are baselines (25 minutes, 3% field errors), targets (10 minutes, 2% or lower) and an accuracy test on 200 past applications with a 98% match pass mark; how the minutes will be measured is unconfirmed.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal.",
+        "rationale": "The outcome is sized from volume and time per application (2,400 a month, 25 minutes to 10) and tied to the goal of cutting loan decisions from 5 days to 3.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "With AI, it pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today.",
+        "rationale": "The leader names the step (AI pre-fills 60 fields that processors key by hand today), its volume (about 2,400 a month), the processor's confirm step and the next stop (underwriting as today); the exact systems are unconfirmed.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Two senior processors are helping design it, and everyone gets a half-day of training.",
+        "rationale": "Processors have been asking for relief from keying, two senior processors are helping design it and everyone gets a half-day of training; communication and how concerns are heard are unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "I've asked the privacy officer whether we can use the documents this way. No answer yet.",
+        "rationale": "Lending operations controls the document store and IT confirmed read access, but the privacy officer has not yet answered whether the documents can be used this way (which caps the score at 2); approval of the AI tool and the quality of the applications are unconfirmed.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "Honestly, operations and IT both want it. Leadership hasn't decided.",
+        "rationale": "There is no single accountable owner because operations and IT both want it and leadership hasn't decided; processors confirm the fields and compliance audits files, but who handles a wrong field or downtime is unconfirmed.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "quote": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month.",
+        "rationale": "Field errors are controlled by processors comparing every pre-filled field to the source, low-confidence flags, no automatic decisions and a compliance audit of 50 files a month, though other risks such as privacy are not named or given a control.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "Going well means keying time per file is down and field errors are no worse than today.",
+        "rationale": "The pilot is limited to one region, mortgages only, for 8 weeks, with a rough rule to widen if keying time is down and field errors are no worse than today; fix and stop rules are still unconfirmed after the challenge.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "We'll test field accuracy on 200 past applications first; 98% must match.",
+        "rationale": "There are baselines (25 minutes, 3% field errors), targets (10 minutes, 2% or lower) and an accuracy test on 200 past applications with a 98% match pass mark; how the minutes will be measured is unconfirmed.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "We key fields from 2,400 applications a month at 25 minutes each. Getting to 10 minutes takes a day off loan decisions, toward our 5-to-3-day goal.",
+        "rationale": "The outcome is sized from volume and time per application (2,400 a month, 25 minutes to 10) and tied to the goal of cutting loan decisions from 5 days to 3.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "With AI, it pre-fills the 60 fields; the processor confirms them and the file goes to underwriting as today.",
+        "rationale": "The leader names the step (AI pre-fills 60 fields that processors key by hand today), its volume (about 2,400 a month), the processor's confirm step and the next stop (underwriting as today); the exact systems are unconfirmed.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  }
+}
