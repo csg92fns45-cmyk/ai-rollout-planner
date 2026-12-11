@@ -1,0 +1,227 @@
+{
+  "scenario_id": "heldout-04-gable-end-ventures",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. If AI takes the first read of inbound pitch decks, what business result would the partners see? For example, how many decks come in each month, how long founders wait today, and what faster answers are worth to the firm. If you have a rough idea of the cost (tools, setup, the time it adds for review), include that too."
+    },
+    {
+      "speaker": "leader",
+      "text": "It should save the associates a lot of time and make us quicker with founders. I haven't put a number on either yet. Founders send decks through the form on our website, about 380 a month, and one of five associates does the first read, roughly 20 minutes. How long founders wait today, I'd have to check. On cost, the team plan is $600 a month for the six of us. Setup and the time review adds, that's not something I can answer today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that helps: about 380 decks a month through the website form, and an associate spends roughly 20 minutes on each first read. Now walk me through that first read step by step. What does the associate produce at the end of it (a note, a score, a yes or no), and where does it go next? What would the AI's first read hand over, and to whom?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today, one of five associates does the first read and writes a few lines in the deal tracker. The tool would draft a one-page memo from the deck: what the company does, the team, the market, the traction as stated, how it fits our stage and sectors, and open questions, each line with its slide number. The associate reads the deck with the memo beside it and makes the call: pass, or take a first meeting. The memo produces no score and no ranking. The take-a-meeting list is put to Monday's pipeline meeting, where a partner signs it off. Replies to founders are written by the associate."
+    },
+    {
+      "speaker": "tool",
+      "text": "Clear, thank you. Next, the data and the tool. Founders send their decks through the website form. Where do those decks end up today, and who controls access to them? Are you allowed to put founders' decks into an AI tool for this purpose (for example, does the form or your privacy notice say anything, or has anyone signed off)? And has the team plan you mentioned been approved for confidential material like this, and by whom?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The tool reads the deck, the founder's answers on the website form and our own history with that company in the deal tracker. The deal tracker belongs to our operations manager, who has connected the tool to the inbound queue only. On permission, the form's terms were changed in March to say submissions may be processed with software tools by us and our service providers, and outside counsel confirmed that covers this. Decks that arrive by personal introduction aren't in scope. On the vendor, counsel and our IT provider reviewed the vendor's terms: decks are deleted after 30 days and never used for training. And I ran 50 past decks through it; 6 were image-only files it misread, so those are flagged for a manual read."
+    },
+    {
+      "speaker": "tool",
+      "text": "That's a well-covered answer. Now the risks. What could go wrong with the memo, for example a wrong fact, a good company passed over because the memo missed something, a founder's confidential material going where it shouldn't, or anything else you're worried about? For each risk you name, what stops it, and who checks that the control is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks I've listed: a founder's confidential deck being exposed; founders being treated differently because of who they are; a memo stating traction the deck doesn't show; and a good company being set aside on a weak memo. The memo template bars any mention or inference of age, gender, nationality or where someone studied. It produces no score and no ranking. No deck is passed on the memo alone: an associate opens every one. Each month a partner re-reads 20 passed decks without the memo to see whether we'd have missed anything. Our chief operating officer goes over those results and the vendor settings every quarter."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you. Now ownership. Who is the one person accountable for the memo tool and its results during the pilot? When an associate thinks a memo is wrong, or the tool is down, who do they go to? And does anything change in the associates' roles or how their work is judged now that they read with a memo beside them?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The chief operating officer has made me accountable for this and it's written into my objectives. The associate decides on each deck, and a partner signs off the meeting list. If a founder or a partner disputes a memo, the associate corrects the record and I log it. If the tool is offline, associates read decks unaided, as they do today. As for the associates' roles, what they're expected to do with the time they get back, I don't know yet. How their work is judged, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. Now how you'll know it works. What numbers would you track: today's figure and the target for each (for example first-read time, days until a founder hears back)? And how will you judge whether a memo is good: is there a written definition of a good memo, a set of past decks with known answers, or a review sample with a pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Success, as the partners put it to me, is the associates getting time back and founders feeling better looked after. Today's figures and targets for each, I'd have to check. On judging a memo, I ran 50 past decks through it, and each month a partner re-reads 20 passed decks without the memo to see whether we'd have missed anything. A written definition of a good memo or a pass mark, that's not something I can answer today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Understood. Now the team. Why would the five associates want to read with the memo rather than the way they do today? Have they said anything about first reads themselves, as a complaint, a request or in a survey? And what's planned for training, champions, telling the team about it, and hearing their objections?"
+    },
+    {
+      "speaker": "leader",
+      "text": "In my first-week conversations, three of the five associates said the inbound queue is the work they'd most like help with. Two of them are testing the memo template with me. I've planned a one-hour session for all five on reading a memo critically and when to disregard it. And we'd hold a 15-minute review every Friday where associates bring memos that were wrong or unhelpful, and I change the template from that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area: the rollout. How would you start small: which associates, which decks, and for how long? And what result would tell you to widen it to everyone, to fix it and rerun, or to stop? Please give rough numbers if you have them."
+    },
+    {
+      "speaker": "leader",
+      "text": "We'd start with inbound for the enterprise software team for eight weeks, take stock, and then bring in the other two teams. The result that would tell us to widen, fix or stop, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead, on success measures and evals: You've said success is \"the associates getting time back and founders feeling better looked after\", and that today's figures and targets are something you'd have to check. You've also said there is no written definition of a good memo or pass mark yet. At the end of eight weeks, how would you show it worked? What is today's first-read time and founder wait, what targets are you aiming for, and what makes a memo pass or fail? For example, what share of memo lines must match the slide they cite, and how many missed companies in the partner's monthly re-read of 20 passed decks would be too many?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Named measures, then. The deal tracker shows 55% of inbound founders got a reply within five working days last quarter; the target is 90%. First reads take about 20 minutes by the associates' own estimate; the target is 8. And a partner will mark 30 memos a month on four points: facts match the deck, nothing added, the fit view is reasoned, open questions listed. 27 must pass."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator, on rollout and gates: You'd start with inbound for the enterprise software team for eight weeks, \"take stock, and then bring in the other two teams\", but you'd have to check what result tells you to widen, fix or stop. You now have measures: replies within five working days (55% today, target 90%), first reads (20 minutes, target 8) and the partner's 30 marked memos a month, where 27 must pass. Using those, what result would let you bring in the other two teams? What would make you fix the template and rerun? And what would make you stop? Would you check at a point partway through the eight weeks as well as at the end?"
+    },
+    {
+      "speaker": "leader",
+      "text": "A rule, then. We extend to the consumer and health teams only if, after eight weeks, first reads average ten minutes or less, at least 27 of 30 sampled memos pass, and no deck a partner later asked to see had been set aside. If any of those is missed, it stays with one team while we rework the template. On stopping, or a check partway through, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "A written definition of a good memo or a pass mark, that's not something I can answer today.",
+      "text": "You've said success is \"the associates getting time back and founders feeling better looked after\", and that today's figures and targets are something you'd have to check. You've also said there is no written definition of a good memo or pass mark yet. At the end of eight weeks, how would you show it worked? What is today's first-read time and founder wait, what targets are you aiming for, and what makes a memo pass or fail? For example, what share of memo lines must match the slide they cite, and how many missed companies in the partner's monthly re-read of 20 passed decks would be too many?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "rollout_and_gates",
+      "quote": "for eight weeks, take stock, and then bring in the other two teams",
+      "text": "You'd start with inbound for the enterprise software team for eight weeks, \"take stock, and then bring in the other two teams\", but you'd have to check what result tells you to widen, fix or stop. You now have measures: replies within five working days (55% today, target 90%), first reads (20 minutes, target 8) and the partner's 30 marked memos a month, where 27 must pass. Using those, what result would let you bring in the other two teams? What would make you fix the template and rerun? And what would make you stop? Would you check at a point partway through the eight weeks as well as at the end?",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "three of the five associates said the inbound queue is the work they'd most like help with",
+        "rationale": "The team's own words from first-week conversations, two associates testing the template, a one-hour session on reading a memo critically, and a weekly Friday review that feeds template changes.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "the form's terms were changed in March to say submissions may be processed with software tools by us and our service providers, and outside counsel confirmed that covers this",
+        "rationale": "Sources are named. The operations manager connected the inbound queue only. Outside counsel confirmed permission. Counsel and the IT provider reviewed the vendor's terms. A 50-deck test found 6 misread image-only files, which are now flagged for a manual read.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "The chief operating officer has made me accountable for this and it's written into my objectives.",
+        "rationale": "The leader is the accountable owner, with clear decision, sign-off, dispute and offline paths. How associates' roles change is not yet known, and how their work is judged is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Each month a partner re-reads 20 passed decks without the memo to see whether we'd have missed anything. Our chief operating officer goes over those results and the vendor settings every quarter.",
+        "rationale": "Four risks are named, each with controls. The template bars personal attributes. There is no score or ranking. Lines carry slide numbers. An associate opens every deck. The vendor deletes decks and doesn't train on them. There is a monthly partner re-read of 20 passed decks, and a quarterly COO review.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We'd start with inbound for the enterprise software team for eight weeks, take stock, and then bring in the other two teams.",
+        "rationale": "The pilot is narrow and time-boxed, but it ends in taking stock, and the result that would trigger widening, fixing or stopping is unconfirmed.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "Today's figures and targets for each, I'd have to check.",
+        "rationale": "Success is described as time back and founders feeling better looked after. Baselines and targets are unconfirmed. The 50-deck test and the partner re-read exist, but with no pass mark or written definition of a good memo, the cap applies.",
+        "score": 2
+      },
+      "use_case_value": {
+        "quote": "about 380 a month, and one of five associates does the first read, roughly 20 minutes",
+        "rationale": "Volume, time per read and a $600 monthly licence are given, but the time saved and the effect on founders aren't sized yet, and setup cost, added review time and today's founder wait are unconfirmed.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "The associate reads the deck with the memo beside it and makes the call: pass, or take a first meeting.",
+        "rationale": "The step, its volume, today's owner and the path the output takes (associate decides, a partner signs off the meeting list on Monday, the associate writes the reply) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "three of the five associates said the inbound queue is the work they'd most like help with",
+        "rationale": "The team's own words from first-week conversations, two associates testing the template, a one-hour session on reading a memo critically, and a weekly Friday review that feeds template changes.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "the form's terms were changed in March to say submissions may be processed with software tools by us and our service providers, and outside counsel confirmed that covers this",
+        "rationale": "Sources are named. The operations manager connected the inbound queue only. Outside counsel confirmed permission. Counsel and the IT provider reviewed the vendor's terms. A 50-deck test found 6 misread image-only files, which are now flagged for a manual read.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "The chief operating officer has made me accountable for this and it's written into my objectives.",
+        "rationale": "The leader is the accountable owner, with clear decision, sign-off, dispute and offline paths. How associates' roles change is not yet known, and how their work is judged is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Each month a partner re-reads 20 passed decks without the memo to see whether we'd have missed anything. Our chief operating officer goes over those results and the vendor settings every quarter.",
+        "rationale": "Four risks are named, each with controls. The template bars personal attributes. There is no score or ranking. Lines carry slide numbers. An associate opens every deck. The vendor deletes decks and doesn't train on them. There is a monthly partner re-read of 20 passed decks, and a quarterly COO review.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We extend to the consumer and health teams only if, after eight weeks, first reads average ten minutes or less, at least 27 of 30 sampled memos pass, and no deck a partner later asked to see had been set aside.",
+        "rationale": "There is a one-team, eight-week pilot with a numeric rule to widen and a rule to keep it with one team and rework the template if any widen test is missed. A stop rule and any check partway through are unconfirmed.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "a partner will mark 30 memos a month on four points: facts match the deck, nothing added, the fit view is reasoned, open questions listed. 27 must pass",
+        "rationale": "There are baselines and targets for reply speed (55% to 90% within five working days) and first-read time (20 to 8 minutes), and a monthly partner sample of 30 memos marked on four points with a pass mark of 27. The first-read baseline is the associates' own estimate.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "about 380 a month, and one of five associates does the first read, roughly 20 minutes",
+        "rationale": "Volume, time per read and a $600 monthly licence are given, and there is now a target of 90% of founders replied to within five working days. But the time saved isn't sized yet, and setup cost and added review time are unconfirmed.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "The associate reads the deck with the memo beside it and makes the call: pass, or take a first meeting.",
+        "rationale": "The step, its volume, today's owner and the path the output takes (associate decides, a partner signs off the meeting list on Monday, the associate writes the reply) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve the plan, which is rated Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Any of those is missed: it stays with one team while the template is reworked.",
+        "stop_if": "Not yet set; the leader would have to check.",
+        "week": 8,
+        "widen_if": "First reads average ten minutes or less, at least 27 of 30 sampled memos pass, and no deck a partner later asked to see had been set aside: extend to the consumer and health teams."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 20,
+        "metric": "handle-time",
+        "target": 8
+      },
+      {
+        "baseline": 55,
+        "metric": "completion-rate",
+        "target": 90
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "output-quality",
+        "target": 90
+      }
+    ],
+    "weeks": 8
+  }
+}
