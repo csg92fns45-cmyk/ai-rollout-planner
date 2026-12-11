@@ -112,7 +112,6 @@
       "type": "object",
       "description": "Set when the run branched off another session's log.",
       "required": [
-        "parent_session_id",
         "parent_head",
         "cut_seq",
         "challenge_id"
@@ -122,6 +121,11 @@
         "parent_session_id": {
           "type": "string",
           "pattern": "^[a-f0-9]{16}$"
+        },
+        "parent_run": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{3,60}(\\.fork-[a-z0-9_~+-]{1,120})?$",
+          "description": "The committed run this was forked from (its file name without .json), when forked from files rather than a live session."
         },
         "parent_head": {
           "type": "string",
@@ -140,7 +144,19 @@
           "maxLength": 200,
           "description": "The demo branch choices this fork carries, signed at the fork."
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "parent_session_id"
+          ]
+        },
+        {
+          "required": [
+            "parent_run"
+          ]
+        }
+      ]
     },
     "pilot": {
       "type": "object",

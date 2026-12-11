@@ -43,6 +43,8 @@ RUN_SCHEMA = ROOT / "evals" / "graders" / "run.schema.json"
 PROMPT_VERSION = "rubric-1.0"
 
 CHOICES = re.compile(r"^[a-z0-9-]{1,40}~(revise|accept_risk|push_back)(\+[a-z0-9-]{1,40}~(revise|accept_risk|push_back))*$")
+MAX_PARENT_LOG = 5_000_000   # bytes; a real run's log is far smaller
+PARENT_RUN = re.compile(r"^[a-z0-9-]{3,60}(\.fork-[a-z0-9_~+-]{1,120})?$")
 UNIT = re.compile(r"^[%A-Za-z0-9/ .-]{1,30}$")   # a plain unit label; nothing that could read as a gate result
 SCENARIO_ID = re.compile(r"^[a-z0-9-]{3,60}$")
 SESSION_ID = re.compile(r"^[a-f0-9]{16}$")
@@ -592,6 +594,39 @@ class Engine:
         The parent must be intact, made on the current code, and run on an unchanged scenario."""
         parent, plog = self._load(parent_id)   # also refuses a parent opened with other code
         events = plog.events()
+        self._check_parent(events, expected_head)
+        if {k: v for k, v in parent.items() if k not in ("id", "tokens")} != state_from(events):
+            raise StepError("the parent's saved state doesn't match its audit log")
+        return self._fork(events, {"parent_session_id": parent["id"]}, challenge_id, choices)
+
+    @_locked
+    def fork_from_run(self, audit_file: str | Path, expected_head: str, challenge_id: int,
+                      choices: str | None = None) -> dict:
+        """Harness only: the same fork, from a committed run's audit log instead of a live session, so a
+        run can be forked in a later session once its workspace is gone. The log must end at the head
+        recorded for it, and pass every check a live parent does; the parent is named by its run file."""
+        audit_file = Path(audit_file)
+        name = audit_file.name.removesuffix(".audit.jsonl")
+        if name == audit_file.name or not PARENT_RUN.fullmatch(name):
+            raise StepError("give the parent run's .audit.jsonl file")
+        if not isinstance(expected_head, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_head):
+            raise StepError("a committed run is forked only against its recorded head")
+        try:
+            if audit_file.is_symlink() or not audit_file.is_file() or audit_file.stat().st_size > MAX_PARENT_LOG:
+                raise StepError("the parent's audit log must be a regular file of a sensible size")
+            events = [json.loads(line) for line in audit_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+        except (OSError, ValueError) as exc:
+            if isinstance(exc, StepError):
+                raise
+            raise StepError(f"could not read the parent's audit log: {type(exc).__name__}") from None
+        if not all(isinstance(e, dict) and isinstance(e.get("data"), dict) for e in events):
+            raise StepError("the parent's audit log has a line that isn't an event")
+        self._check_parent(events, expected_head)
+        return self._fork(events, {"parent_run": name}, challenge_id, choices)
+
+    def _check_parent(self, events: list[dict], expected_head: str | None) -> None:
+        if fingerprint.compute() != CODE_FINGERPRINT:
+            raise StepError("the code changed after this process started; restart it")
         problems = verify(events, self.key, expected_head)
         if problems:
             raise StepError(f"the parent's audit log failed its check: {problems[0]}")
@@ -603,8 +638,9 @@ class Engine:
         path = self._find(started["scenario_id"])
         if path is None or fingerprint.file_hash(path) != started["scenario_hash"]:
             raise StepError("the parent's scenario file has changed since it ran; rerun the parent")
-        if {k: v for k, v in parent.items() if k not in ("id", "tokens")} != state_from(events):
-            raise StepError("the parent's saved state doesn't match its audit log")
+
+    def _fork(self, events: list[dict], parent: dict, challenge_id: int, choices: str | None) -> dict:
+        path = self._find(events[0]["data"]["scenario_id"])
         raised = None if isinstance(challenge_id, bool) else next(
             (n for n, e in enumerate(events) if e["event"] == "challenge_raised" and e["data"]["id"] == challenge_id), None)
         if raised is None:
@@ -618,7 +654,7 @@ class Engine:
         sid = secrets.token_hex(8)
         while (self.dir / sid).exists():
             sid = secrets.token_hex(8)
-        forked = {"parent_session_id": parent["id"], "parent_head": events[-1]["hash"], "cut_seq": events[cut]["seq"],
+        forked = {**parent, "parent_head": events[-1]["hash"], "cut_seq": events[cut]["seq"],
                   "challenge_id": challenge_id}
         if choices is not None:
             if not isinstance(choices, str) or not CHOICES.match(choices):

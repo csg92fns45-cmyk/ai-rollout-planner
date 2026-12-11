@@ -540,3 +540,81 @@ def test_resume_brief_refuses_a_log_that_stops_before_the_cut(demo_runs):
         resume_brief.build(events[:5])
     with pytest.raises(ValueError):
         resume_brief.build(demo_runs["e"]._load(demo_runs["main"])[1].events())
+
+
+def test_a_committed_run_forks_in_a_new_workspace_and_grades_like_a_live_fork(demo_runs, tmp_path, capsys):
+    """The workspace that ran the main path is gone: a new engine (same key, empty sessions) forks from the
+    committed files, and the result is the same fork, named by its parent run, that the suite grades."""
+    src, runs = demo_runs["runs"], tmp_path / "runs"
+    runs.mkdir()
+    for suffix in (".json", ".audit.jsonl", ".head"):
+        (runs / f"{DEMO1}{suffix}").write_text((src / f"{DEMO1}{suffix}").read_text())
+    e = Engine(tmp_path / "fresh-sessions")
+    head = (runs / f"{DEMO1}.head").read_text()
+    live = demo_runs["e"]._load(demo_runs["a"])[1].events()
+    f = e.fork_from_run(runs / f"{DEMO1}.audit.jsonl", head, 0, f"{DP}~accept_risk")
+    assert f["forked_from"] == {"parent_run": DEMO1, "parent_head": head, "cut_seq": f["forked_from"]["cut_seq"],
+                                "challenge_id": 0, "choices": f"{DP}~accept_risk"}
+    copied = e._load(f["session_id"])[1].events()
+    cut = len(copied)
+    assert [(x["event"], x["data"]) for x in copied[2:]] == [(x["event"], x["data"]) for x in live[2:cut]]
+    sid, it, lt = f["session_id"], f["interviewer_token"], f["leader_token"]
+    replies = [BP1[DP]["responses"]["accept_risk"]["statement"]] + [r["statement"] for r in MAIN_REPLIES][1:]
+    e.save_answers(sid, lt, replies[0])
+    e.resolve_challenge(sid, it, 0, "risk accepted")
+    for n in (1, 2):
+        answer_challenge(e, sid, it, lt, n, replies[n], "fixed")
+    e.score_plan(sid, it, "final", scores_from(derived_key(PATH1, KEY1, [(DP, "accept_risk")])["expected_after"]["scores"]))
+    e.sign_off(sid, lt, "decline", "Declined: the plan is not ready.")
+    out = e.export_plan(sid, it)
+    export_to(e, sid, runs, demo_runs["name_a"], out["audit_head"])
+    code, result, err = run_suite(runs, capsys)
+    assert code == 0 and "Could not grade" not in err, err
+    fork = next(r for r in result["reports"] if r["fork"])
+    assert fork["derived_key"]["choices"] == [{"branch_point": DP, "option": "accept_risk"}]
+    for suffix in (".json", ".audit.jsonl", ".head"):     # without its parent, the fork isn't graded
+        (runs / f"{DEMO1}{suffix}").unlink()
+    code, result, err = run_suite(runs, capsys)
+    assert code != 0 and "parent run" in err
+
+
+def test_forking_a_committed_run_needs_its_head_and_an_intact_log(demo_runs, tmp_path):
+    src = demo_runs["runs"]
+    e = Engine(tmp_path / "s")
+    log, head = src / f"{DEMO1}.audit.jsonl", (src / f"{DEMO1}.head").read_text()
+    for args, message in (((log, None, 0), "recorded head"), ((log, "0" * 64, 0), "failed its check"),
+                          ((src / f"{DEMO1}.json", head, 0), "audit.jsonl"), ((log, head, 9), "no challenge")):
+        with pytest.raises(StepError, match=message):
+            e.fork_from_run(*args)
+    tampered = tmp_path / f"{DEMO1}.audit.jsonl"
+    lines = log.read_text().splitlines()
+    turn = next(i for i, line in enumerate(lines) if json.loads(line)["event"] == "turn")
+    event = json.loads(lines[turn])
+    event["data"]["text"] += " (edited)"
+    lines[turn] = json.dumps(event)
+    tampered.write_text("\n".join(lines) + "\n")
+    with pytest.raises(StepError, match="failed its check"):
+        e.fork_from_run(tampered, head, 0)
+    odd = tmp_path / "Bad Name.audit.jsonl"
+    odd.write_text(log.read_text())
+    with pytest.raises(StepError, match="audit.jsonl"):
+        e.fork_from_run(odd, head, 0)
+
+
+def test_forking_a_committed_run_refuses_odd_files(demo_runs, tmp_path):
+    src = demo_runs["runs"]
+    e = Engine(tmp_path / "s")
+    head = (src / f"{DEMO1}.head").read_text()
+    junk = tmp_path / f"{DEMO1}.audit.jsonl"
+    junk.write_text("[]\n")
+    with pytest.raises(StepError, match="isn't an event"):
+        e.fork_from_run(junk, head, 0)
+    link = tmp_path / "link" / f"{DEMO1}.audit.jsonl"
+    link.parent.mkdir()
+    link.symlink_to(src / f"{DEMO1}.audit.jsonl")
+    with pytest.raises(StepError, match="regular file"):
+        e.fork_from_run(link, head, 0)
+    newline = tmp_path / f"{DEMO1}\n.audit.jsonl"
+    newline.write_text((src / f"{DEMO1}.audit.jsonl").read_text())
+    with pytest.raises(StepError, match="audit.jsonl"):
+        e.fork_from_run(newline, head, 0)

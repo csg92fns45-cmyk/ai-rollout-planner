@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Harness only: branch a new session off an existing run, just after one challenge is put to the leader.
 
-Usage: python3 scripts/fork_session.py PARENT_ID CHALLENGE_ID [HEAD_FILE] [--choices BP~OPTION[+BP~OPTION]]
+Usage: python3 scripts/fork_session.py PARENT CHALLENGE_ID [HEAD_FILE] [--choices BP~OPTION[+BP~OPTION]]
+PARENT is either a committed run's audit log (<run>.audit.jsonl; then HEAD_FILE, its .head, is required)
+or a live session id in this workspace.
 Copies the parent's signed log up to and including the interviewer turn that voices that challenge,
 so the leader can answer it differently. Prints the new session id, fresh tokens (shown once) and
 the brief as JSON. HEAD_FILE, if given, holds the audit head the harness recorded for the parent;
@@ -33,7 +35,14 @@ def main(argv: list[str]) -> int:
         return 2
     try:
         head = Path(args[2]).read_text(encoding="utf-8").strip()[:64] if len(args) == 3 else None
-        print(json.dumps(Engine().fork_session(args[0], int(args[1]), head, choices), indent=2))
+        if args[0].endswith(".audit.jsonl"):
+            if head is None:
+                print("A committed run is forked only against its recorded head: give its .head file.", file=sys.stderr)
+                return 2
+            result = Engine().fork_from_run(args[0], head, int(args[1]), choices)
+        else:
+            result = Engine().fork_session(args[0], int(args[1]), head, choices)
+        print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(f"Could not fork: {exc}", file=sys.stderr)
         return 1

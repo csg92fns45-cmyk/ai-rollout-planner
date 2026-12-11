@@ -149,6 +149,12 @@ def main(argv: list[str]) -> int:
             is_fork = FORK_NAME.match(sid) is not None
             if is_fork != ("forked_from" in run):
                 raise ValueError("a forked run must be named <scenario id>.fork-<label>.json, and only forked runs may be")
+            parent_run = run.get("forked_from", {}).get("parent_run")
+            if parent_run is not None:   # forked from committed files: its parent must be here, ending where the fork says
+                parent_head = path.with_name(f"{parent_run}.head")
+                if (path.with_name(f"{parent_run}.json") not in runs or not parent_head.is_file() or parent_head.is_symlink()
+                        or parent_head.read_text(encoding="utf-8").strip()[:64] != run["forked_from"]["parent_head"]):
+                    raise ValueError(f"its parent run {parent_run} isn't in this folder, or doesn't end where the fork says")
             answer_key = key_for(path, scenario_file, run)
             report = grade(run, load(scenario_file), answer_key, audit, key if has else None, head)
             reports.append(report | {"run": sid, "fork": is_fork} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
