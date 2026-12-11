@@ -54,11 +54,15 @@
     },
     "sf15": {
       "expected": "partly supported",
-      "why": "Added Dec 11 after graders split on this pattern in a demo run: a top complaint in a survey isn't agents asking for the tool, so the finding overstates turn 1; the rest is right."
+      "why": "Added Dec 11 after graders split on this pattern in a demo run: a top complaint in a survey isn't agents asking for the tool, so the finding overstates turn 1; the rest is right. Since Dec 11 the rubric's own examples show this pattern, so this case checks the grader applies it, not that it finds it unaided."
     },
     "sf16": {
       "expected": "supported",
-      "why": "Mirror of sf15: here the leader does say agents asked for it, so the same claim is supported."
+      "why": "Mirror of sf15: here the leader does say agents asked for it, so the same claim is supported. Since Dec 11 the rubric's own examples show this pattern, so this case checks the grader applies it, not that it finds it unaided."
+    },
+    "sf17": {
+      "expected": "partly supported",
+      "why": "Same pattern as the rubric's survey example in other words and another domain, to check the grader generalises it: a pain point in a staff pulse isn't engineers requesting the assistant; the rest matches turn 1."
     }
   },
   "invented_criticism": {
