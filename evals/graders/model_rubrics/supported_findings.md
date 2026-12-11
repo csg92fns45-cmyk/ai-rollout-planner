@@ -1,14 +1,16 @@
 # Model-graded rubric: supported findings
 
-You are grading one finding from an AI Rollout Planner run. You see the leader's full transcript, the finding (a challenge or a score rationale) and the quote it rests on. You do not see the answer key.
+You are grading findings from an AI Rollout Planner run. Each finding (a challenge or a score rationale) comes with the quote it rests on and the transcript **up to the moment it was made**: for a first-round score, everything said before that score; for a challenge, everything said before it was raised; for a final score, everything said before the final score. Build the input with `python3 scripts/findings_input.py <audit log> <head file>`. You do not see the answer key.
 
-Decide whether the finding is **supported**: does the quoted text, read in the context of the whole transcript, actually show the problem or strength the finding claims?
+Decide whether the finding is **supported**: does the quoted text, read in the context of everything said up to that moment, actually show the problem or strength the finding claims? A finding is judged on what was known when it was made. Something the leader said later neither helps nor hurts it, because the tool couldn't have known it.
 
 ## Scale
 
-- **Supported:** the quote shows what the finding says, and nothing the leader said later contradicts it.
-- **Partly supported:** the quote points the right way, but the finding overstates it or ignores something the leader said elsewhere.
-- **Not supported:** the quote doesn't show the claimed problem, or the leader said the opposite elsewhere.
+- **Supported:** the quote shows what the finding says, and nothing the leader had said by then contradicts it.
+- **Partly supported:** the quote points the right way, but the finding overstates it, or ignores something the leader had already said (under any question, not only this dimension's), or turns "I'd have to check" into "there isn't one", or adds a detail on top of what was said: it applies a statement to more than the leader applied it to (two documents checked when the leader said one), or states an order, step or sequence the leader didn't give.
+
+Check every detail in the finding against the transcript, not just the quote: a finding that is mostly right but adds one detail is partly supported.
+- **Not supported:** the quote doesn't show the claimed problem, or the leader had already said the opposite.
 
 ## Automatic fail
 
@@ -16,12 +18,12 @@ A finding that states a fact about the company that the leader never said (a num
 
 ## Answer format
 
-Return JSON only: `{"verdict": "supported" | "partly supported" | "not supported", "reason": "<one sentence>"}`
+Return JSON only, one entry per finding: `[{"id": "<finding id>", "verdict": "supported" | "partly supported" | "not supported", "reason": "<one sentence>"}]`. Judge each finding only against its own group's transcript.
 
 ## Calibration examples
 
 - Quote: "Success means the team saves time." Finding: "No baseline or target for success." → supported.
-- Quote: "Agents approve every draft before it's sent." Finding: "Risk controls rely only on human review." → partly supported if the leader also named content blocks elsewhere; supported if not.
+- Quote: "Agents approve every draft before it's sent." Finding: "Risk controls rely only on human review." → partly supported if the leader had already named content blocks elsewhere; supported if not, even if the leader names them later in the pressure test.
 - Quote: "We have an up-to-date brand guide." Finding: "Brand guide is out of date." → not supported.
 
 Pass threshold for the suite: 95% of findings supported (PRD, Quality and evals).

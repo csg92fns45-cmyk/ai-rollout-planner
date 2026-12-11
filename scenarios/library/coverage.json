@@ -54,6 +54,10 @@
       {
         "id": "quality_check",
         "text": "A check that the data is good enough"
+      },
+      {
+        "id": "tool_approved",
+        "text": "The AI tool itself is approved for this data (by IT, security or legal)"
       }
     ],
     "risk_and_controls": [
@@ -140,7 +144,8 @@
       },
       {
         "id": "gate_criteria",
-        "text": "Gate criteria tied to the success measures"
+        "text": "Gate criteria tied to the success measures",
+        "required_for_3": true
       },
       {
         "id": "outcomes",

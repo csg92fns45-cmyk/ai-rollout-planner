@@ -196,6 +196,14 @@
         "covers": [
           "team_benefit"
         ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "shared": "if_asked",
+        "statement": "Going well means keying time per file is down and field errors are no worse than today.",
+        "covers": [
+          "gate_criteria"
+        ]
       }
     ],
     "unknowns": [

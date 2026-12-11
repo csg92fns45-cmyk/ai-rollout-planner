@@ -219,11 +219,12 @@
       },
       {
         "dimension": "human_roles_and_ownership",
-        "topic": "who does the review and what drops off",
+        "topic": "who does the review, what drops off, and who reps go to when a draft is wrong or the tool is down",
         "response": "fix",
-        "statement": "Reps stop typing notes, so review replaces 8 minutes with about 1. Managers check CRM accuracy weekly, and reps' admin time targets are adjusted.",
+        "statement": "Reps stop typing notes, so review replaces 8 minutes with about 1, and reps' admin time targets are adjusted. Managers check CRM accuracy weekly. If a draft is wrong or the tool is down, reps tell their sales manager and type the notes themselves; the sales operations manager fixes the cause.",
         "covers": [
           "approvals",
+          "escalation",
           "role_changes"
         ]
       },
@@ -235,6 +236,17 @@
         "covers": [
           "champions",
           "training"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "how customer call recordings are handled",
+        "response": "fix",
+        "statement": "The other risk is customer details from the recordings ending up where they shouldn't. The tool keeps no copy of a recording after drafting, notes can't include payment or personal details, managers' weekly check of 20 notes looks for that too, and sales operations reviews the results monthly.",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_checker"
         ]
       }
     ]

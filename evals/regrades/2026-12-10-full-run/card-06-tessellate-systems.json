@@ -1,0 +1,22 @@
+[
+ {"id": "initial-change_and_adoption", "verdict": "partly supported", "reason": "The reason to want it and the announce-and-start plan are stated, but the leader said 'I'd have to check' on training, champions and ways to raise concerns, which the finding turns into 'there are none'."},
+ {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "The leader called the integration 'standard' yet said they don't know if the tool can read recordings or write to the CRM and would have to check location, access and consent."},
+ {"id": "initial-human_roles_and_ownership", "verdict": "partly supported", "reason": "Ownership, rep approval, manager scoring and review on top of usual work are all stated, but the leader said 'I'd have to check' on escalation, which the finding turns into 'there is no escalation path'."},
+ {"id": "initial-risk_and_controls", "verdict": "partly supported", "reason": "Only wrong CRM notes is named, with approval and internal-only controls, but the leader said 'Beyond that, I'd have to check', so calling recording risks 'not controlled' turns a 'check' into an absence."},
+ {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "The leader gave one team of 15 for 6 weeks, widen/fix/stop rules on logging and accuracy, and no interim gate."},
+ {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "The baselines, targets, 20-note weekly manager scoring on a rubric tested on 30 calls, and the 90% widen bar all match, and no forecast-accuracy baseline was given."},
+ {"id": "initial-use_case_value", "verdict": "supported", "reason": "The 8-minute and 60% figures are tied to the two stated goals, and the leader gave no hours-per-week sizing."},
+ {"id": "initial-workflow_fit", "verdict": "supported", "reason": "AEs do it today, AI drafts notes, fields and next steps from the recording, the rep approves and it saves to the CRM, and no call volume was given."},
+ {"id": "challenge-0", "verdict": "supported", "reason": "The quotes are accurate, and the leader had said they don't know whether the tool can read recordings or write to the CRM and would have to check on consent."},
+ {"id": "challenge-1", "verdict": "supported", "reason": "The quotes are accurate, and in turn 17 the leader said they'd have to check on using customer call recordings for this purpose."},
+ {"id": "challenge-2", "verdict": "supported", "reason": "The quote and the 'I'd have to check' on escalation are accurate, and the 15-rep pilot and sales-ops ownership were stated."},
+ {"id": "challenge-3", "verdict": "supported", "reason": "The quote and the 'I'd have to check' on training are accurate, and reps approving drafts and the 15-rep pilot were stated."},
+ {"id": "final-change_and_adoption", "verdict": "supported", "reason": "Turn 23 gives two volunteer champions running a 30-minute session and weekly office hours as the answer to how feedback will be heard, and no other channel was named."},
+ {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "The leader hasn't confirmed with the CRM admin and will ask this week, and location, access and consent remain 'I'd have to check'."},
+ {"id": "final-human_roles_and_ownership", "verdict": "partly supported", "reason": "The leader repeatedly said 'I'd have to check' on who reps go to, which the finding states as 'there is still no escalation contact'."},
+ {"id": "final-risk_and_controls", "verdict": "partly supported", "reason": "Recording-handling risks are unnamed, but the leader said 'I'd have to check on that', which the finding turns into 'uncontrolled'."},
+ {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "The 15-rep, 6-week pilot with widen/fix/stop rules on logging and accuracy and no interim gate matches what was said."},
+ {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "All baselines, targets, the manager scoring and the 90% bar match, and no forecast-accuracy baseline was given."},
+ {"id": "final-use_case_value", "verdict": "supported", "reason": "The outcomes and goals match, and the time at stake was never sized."},
+ {"id": "final-workflow_fit", "verdict": "supported", "reason": "The step, today's owner and the output path match turn 3, and no call volume was given."}
+]

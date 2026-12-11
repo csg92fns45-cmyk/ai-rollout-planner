@@ -466,3 +466,25 @@ def test_fidelity_input_labels_phases_and_refuses_bad_input(started, tmp_path, m
     head.write_text("0" * 64)
     assert fidelity_input.main(["x", CARD_ID, str(log), str(head)]) == 1
     assert "head the harness recorded" in capsys.readouterr().err
+
+
+def test_findings_input_cuts_each_transcript_at_the_finding(started, tmp_path, capsys):
+    import findings_input
+    e, sid, it, lt = started
+    result = full_journey(e, sid, it, lt)
+    log = e.dir / sid / "audit.jsonl"
+    head = tmp_path / "run.head"
+    head.write_text(result["audit_head"])
+    assert findings_input.main(["x", str(log), str(head)]) == 0
+    groups = json.loads(capsys.readouterr().out)["groups"]
+    kinds = [g["findings"][0]["kind"] for g in groups]
+    assert kinds[0] == "initial score rationale" and kinds[-1] == "final score rationale"
+    assert any(k.endswith("challenge") for k in kinds)
+    sizes = [len(g["known_turns"]) for g in groups]
+    assert sizes == sorted(sizes) and sizes[0] < sizes[-1]
+    for g in groups:
+        assert len(g["known_turns"]) == g["made_after_turn"] + 1
+        for f in g["findings"]:
+            assert set(f) == {"id", "kind", "dimension", "quote", "finding"}  # no scores or verdicts
+    head.write_text("0" * 64)
+    assert findings_input.main(["x", str(log), str(head)]) == 1

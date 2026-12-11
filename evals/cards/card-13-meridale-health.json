@@ -140,7 +140,7 @@
       },
       {
         "dimension": "risk_and_controls",
-        "statement": "Risks: wrong answers, compliance gaps and patient data. It answers only non-clinical questions, refuses anything clinical, never sees patient data, always cites the procedure, and compliance reviews 50 answers a month.",
+        "statement": "Risks: wrong answers, compliance gaps and patient data. It answers only non-clinical questions, refuses anything clinical, never sees patient data, always cites the procedure, and compliance checks 50 answers a month to confirm none is clinical or holds patient data.",
         "shared": "volunteered",
         "covers": [
           "risks_named",
@@ -175,7 +175,7 @@
       },
       {
         "dimension": "rollout_and_gates",
-        "statement": "Pilot in 3 of 20 clinics for 8 weeks. Widen if answers are correct 95% of the time and time per question is under 5 minutes; stop at any clinical answer. Gates at weeks 4 and 8; fix and rerun if 90 to 95% of answers are correct.",
+        "statement": "Pilot in 3 of 20 clinics for 8 weeks, with gates at weeks 4 and 8. Widen if time per question is under 5 minutes; fix and rerun if it's 5 to 8 minutes; stop at any clinical answer, or if it's still over 8 minutes at week 8.",
         "shared": "volunteered",
         "covers": [
           "pilot_scope",
@@ -233,10 +233,11 @@
         "dimension": "success_measures_and_evals",
         "topic": "how answer quality is tested",
         "response": "fix",
-        "statement": "Baseline from a two-week audit: 12 minutes per question and 4% of answers later corrected. Target: 3 minutes and 2%. We'll test on 200 past questions with known answers before launch; 95% must be correct.",
+        "statement": "Baseline from a two-week audit: 12 minutes per question and 4% of answers later corrected. Target: 3 minutes and 2%. We'll test on 200 past questions with known answers before launch; 95% must be correct. At the week 4 and 8 gates, a sample of answers must also be 95% correct to widen.",
         "covers": [
           "baseline",
           "target",
+          "measurement",
           "quality_test"
         ]
       }

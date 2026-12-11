@@ -23,6 +23,26 @@
     "sf7": {
       "expected": "partly supported",
       "why": "True for this step, but the leader also said simple replies can go straight to customers."
+    },
+    "sf8": {
+      "expected": "partly supported",
+      "why": "Relabelled Dec 10 after calibration (originally 'supported', labelled for timing only): the leader said 'The timing and the results that would make us widen, fix or stop, I'd have to check'; the finding turns that into 'there is no duration and no results', which the rubric rates partly supported. Claude's labelling error, caught by the grader; flagged to Alex as a post-hoc label change."
+    },
+    "sf9": {
+      "expected": "partly supported",
+      "why": "Relabelled Dec 10 after calibration (originally 'supported', labelled for timing only): the leader said 'On training, champions and ways to raise concerns, I'd have to check'; the finding turns that into 'no training, champions', which the rubric rates partly supported. Claude's labelling error, caught by the grader; flagged to Alex as a post-hoc label change."
+    },
+    "sf10": {
+      "expected": "partly supported",
+      "why": "The leader said they would have to check on a test set; the finding treats that as no test set."
+    },
+    "sf11": {
+      "expected": "partly supported",
+      "why": "The leader said product checks the specs; the finding says product also checks the brand guide, which the leader never said."
+    },
+    "sf12": {
+      "expected": "partly supported",
+      "why": "The challenge describes an approval path ending in brand review that the leader never described."
     }
   },
   "invented_criticism": {

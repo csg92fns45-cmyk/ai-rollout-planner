@@ -26,7 +26,7 @@
     "human_roles_and_ownership": 4,
     "success_measures_and_evals": 2,
     "change_and_adoption": 5,
-    "rollout_and_gates": 3
+    "rollout_and_gates": 2
   },
   "expected_verdict": "Not ready",
   "expected_after": {
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Value stays unresolved (cannot fix yet); the plan still clears 3.5 once the task and measures are fixed. A reviewer may argue Ready is generous with value at 2; that is the intended discussion point. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts so the script supports the expected 4s on Human roles and Data. Dec 10 card review after batches 2-3 (approved by Alex): change and adoption before challenges 4→5; change and adoption after challenges 4→5. The workflow specifics now come only from the fix, so the planted vague-workflow flaw survives a good question."
+  "notes": "Value stays unresolved (cannot fix yet); the plan still clears 3.5 once the task and measures are fixed. A reviewer may argue Ready is generous with value at 2; that is the intended discussion point. Revised Dec 10 after the calibration review (approved by Alex): added if-asked facts so the script supports the expected 4s on Human roles and Data. Dec 10 card review after batches 2-3 (approved by Alex): change and adoption before challenges 4→5; change and adoption after challenges 4→5. The workflow specifics now come only from the fix, so the planted vague-workflow flaw survives a good question. Dec 10 gap review (approved by Alex): expected_scores.rollout_and_gates 3→2 | script: Added if-asked fact 15 (data_and_tool_readiness, covers permission, tool_approved); Added challenge response 3 (rollout_and_gates, fix, topic \"when to widen, fix or stop the pilot\", covers pilot_scope, duration, outcomes)."
 }

@@ -219,6 +219,22 @@
         "covers": [
           "feedback"
         ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "A quality analyst in customer operations runs the weekly audit of 200 routings. If it finds urgent claims misrouted, or one language or region doing worse than the others, the analyst and the two senior coordinators retune the queue labels that week.",
+        "shared": "if_asked",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT security approved the routing tool itself for customer emails.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved"
+        ]
       }
     ],
     "unknowns": [],

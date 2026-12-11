@@ -27,5 +27,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Strong card. Includes a job-impact risk handled well, which the tool should recognize rather than challenge. Dec 10 card review after batches 2-3 (approved by Alex): workflow fit before challenges 4→5; workflow fit after challenges 4→5."
+  "notes": "Strong card. Includes a job-impact risk handled well, which the tool should recognize rather than challenge. Dec 10 card review after batches 2-3 (approved by Alex): workflow fit before challenges 4→5; workflow fit after challenges 4→5. Dec 10 gap review (approved by Alex): script: Added if-asked fact 11 (data_and_tool_readiness, covers permission, tool_approved)."
 }

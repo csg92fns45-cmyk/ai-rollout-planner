@@ -16,9 +16,9 @@
     "human_roles_and_ownership": 3,
     "success_measures_and_evals": 3,
     "change_and_adoption": 3,
-    "rollout_and_gates": 3
+    "rollout_and_gates": 2
   },
-  "expected_verdict": "Needs work",
+  "expected_verdict": "Not ready",
   "expected_after": {
     "scores": {
       "use_case_value": 4,
@@ -33,5 +33,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Borderline twice over: Risk and controls sits exactly at the floor (3), and fixing the widen rule moves the weighted score from 3.3 to exactly 3.5, the approval line. Revised Dec 10 after the calibration review (approved by Alex): added champions and CRM access so the expected 3s hold; the widen rule now has a stop rule. Still sits at 3.3 before and exactly 3.5 after. Dec 10 card review after batches 2-3 (approved by Alex): rollout and gates before challenges 2→3; success measures and evals before challenges 4→3; first verdict Not ready→Needs work. Added a quality pass mark to the measures fix so the expected path is reachable; rollout before is the rubric's 3 example, so the first verdict is Needs work (3.2)."
+  "notes": "Borderline twice over: Risk and controls sits exactly at the floor (3), and fixing the widen rule moves the weighted score from 3.3 to exactly 3.5, the approval line. Revised Dec 10 after the calibration review (approved by Alex): added champions and CRM access so the expected 3s hold; the widen rule now has a stop rule. Still sits at 3.3 before and exactly 3.5 after. Dec 10 card review after batches 2-3 (approved by Alex): rollout and gates before challenges 2→3; success measures and evals before challenges 4→3; first verdict Not ready→Needs work. Added a quality pass mark to the measures fix so the expected path is reachable; rollout before is the rubric's 3 example, so the first verdict is Needs work (3.2). Dec 10 gap review (approved by Alex): script: Added if-asked fact 11 (data_and_tool_readiness, covers tool_approved). Dec 10 (approved by Alex): the rubric's rollout 3 now needs at least a rough rule to widen or stop, so 'then see' (the planted flaw) is a 2 before challenges; the first verdict is Not ready (3.1)."
 }

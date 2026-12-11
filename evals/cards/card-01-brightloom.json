@@ -214,6 +214,15 @@
           "feedback",
           "communication"
         ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT approved the AI writing tool we'd use for company material, and as owner of the brand guide and specs I've cleared putting them into it; neither has customer data.",
+        "shared": "if_asked",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
       }
     ],
     "unknowns": [
@@ -250,6 +259,18 @@
           "target",
           "measurement",
           "quality_test"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "when to widen, fix or stop the pilot",
+        "response": "fix",
+        "statement": "Both writers, product pages and launch emails only, for six weeks. At the end, if drafts are passing brand review and saving time, we widen to the rest of our copy; if they aren't, we stop and go back to writing by hand.",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
         ]
       }
     ]

@@ -191,6 +191,14 @@
         "covers": [
           "current_owner"
         ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT approved the research tool for use with our CRM data.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved"
+        ]
       }
     ],
     "unknowns": [],

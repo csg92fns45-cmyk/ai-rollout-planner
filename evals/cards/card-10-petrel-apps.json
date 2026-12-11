@@ -206,6 +206,15 @@
         "covers": [
           "escalation"
         ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Legal and IT security approved using the AI tool on our campaign material and glossaries before we chose it.",
+        "shared": "if_asked",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
       }
     ],
     "unknowns": [],

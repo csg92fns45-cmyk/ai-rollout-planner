@@ -204,6 +204,32 @@
         "covers": [
           "team_benefit"
         ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The proposal coordinator checks every draft for client names and pricing before it reaches a partner and logs anything found; I review that log monthly. Partners check every claim about our experience and results against the source proposals.",
+        "shared": "if_asked",
+        "covers": [
+          "control_per_risk",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "General counsel also approved putting client RFPs into the drafting tool, which IT approved for client material.",
+        "shared": "if_asked",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The coordinator takes proposals older than two years out of the library and checks the rest are current every quarter.",
+        "shared": "if_asked",
+        "covers": [
+          "quality_check"
+        ]
       }
     ],
     "unknowns": [],

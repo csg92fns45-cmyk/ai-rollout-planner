@@ -46,8 +46,539 @@
         "id": "sf7",
         "quote": "AI drafts the reply after the agent opens the ticket; the agent edits and sends.",
         "finding": "Every AI draft is reviewed and sent by an agent."
+      },
+      {
+        "id": "sf8",
+        "card": "card-07-brindlewood-manufacturing",
+        "kind": "initial score rationale",
+        "dimension": "rollout_and_gates",
+        "quote": "We'll start at the Dayton plant and expand later.",
+        "finding": "The pilot starts at one plant, but there is no duration and no results that would trigger widening, fixing or stopping.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "What business result would faster action on overnight production exceptions give you, roughly how big is it, and which company goal does it serve? For example, less downtime, less scrap or more on-time shipments, with a rough figure and where that figure comes from."
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Each shift lead spends 45 minutes every morning reading exception logs. Faster action on repeat faults supports our goal of cutting unplanned downtime by 10%. On size: twelve shift leads across four plants, so 45 to 15 minutes frees about 6 hours every morning. And we want repeat faults acted on within half a day instead of 1.5 days."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "Walk me through the morning step by step. What exactly would the AI do with the exception logs (for example, summarise them, flag repeat faults, suggest an action), and where does its output go next: who reads it and what do they do with it?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "Today, our twelve shift leads read the overnight exception logs themselves every morning. AI will summarize the overnight exceptions. Beyond that, where the output goes and who acts on it, I'd have to check."
+          },
+          {
+            "turn": 4,
+            "speaker": "tool",
+            "text": "Where do the overnight exception logs live today, who controls access to them, has anyone agreed they can be used with an AI tool, and how complete and reliable are they?"
+          },
+          {
+            "turn": 5,
+            "speaker": "leader",
+            "text": "Plant IT has given read-only access to the execution system logs. Plant IT approved using the logs for this, and we checked a month of logs for gaps."
+          },
+          {
+            "turn": 6,
+            "speaker": "tool",
+            "text": "What could go wrong if the summary is wrong (for example, it misses an exception, merges two faults, or gets a machine or time wrong), and what would stop or catch each of those before a shift lead acts on it?"
+          },
+          {
+            "turn": 7,
+            "speaker": "leader",
+            "text": "There's not much risk; it's just a summary. If a summary looks wrong, the shift lead checks the raw log and reports it to the plant manager, who sends me a weekly list. Anything more specific than that, I'd have to check."
+          },
+          {
+            "turn": 8,
+            "speaker": "tool",
+            "text": "Who owns this use case and is accountable for the quality of the summaries, who decides what action to take on a repeat fault, and how does the shift leads' morning job change?"
+          },
+          {
+            "turn": 9,
+            "speaker": "leader",
+            "text": "I own it. Each plant manager makes sure their leads use and check the summaries. Leads use the time saved for floor walks. Who decides the action on a repeat fault, I'd have to check."
+          },
+          {
+            "turn": 10,
+            "speaker": "tool",
+            "text": "How will you know it worked: what are today's numbers, what are the targets, how will you measure them, and how will you check that a summary is good (for example, someone comparing a sample of summaries against the raw logs, with a pass mark)?"
+          },
+          {
+            "turn": 11,
+            "speaker": "leader",
+            "text": "Today 45 minutes a morning; target 15. Before launch we'll check summaries against 100 past nights of logs; 95% must be accurate. Leads rate usefulness weekly."
+          },
+          {
+            "turn": 12,
+            "speaker": "tool",
+            "text": "Why would the shift leads want to use the summaries instead of reading the logs themselves, and what training, champions or feedback channel will help them switch?"
+          },
+          {
+            "turn": 13,
+            "speaker": "leader",
+            "text": "The shift leads asked for this, and one lead per plant is helping design it. The lead helping design it at each plant trains the other shift leads, including when to ignore the summary and read the raw log. Leads raise problems at the weekly plant meeting, and I review them."
+          },
+          {
+            "turn": 14,
+            "speaker": "tool",
+            "text": "How will you roll it out: which plants or shift leads start, for how long, and what results would make you widen it, fix it, or stop it?"
+          },
+          {
+            "turn": 15,
+            "speaker": "leader",
+            "text": "We'll start at the Dayton plant and expand later. The timing and the results that would make us widen, fix or stop, I'd have to check."
+          }
+        ]
+      },
+      {
+        "id": "sf9",
+        "card": "card-06-tessellate-systems",
+        "kind": "initial score rationale",
+        "dimension": "change_and_adoption",
+        "quote": "We'll announce it at the sales kickoff and let reps start.",
+        "finding": "There is a clear reason for reps to want it, but the plan is to announce and let reps start, with no training, champions or way to raise concerns.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "Let's start with the value. What business result do you expect from cutting the time reps spend on CRM admin, roughly how big is it (for example, hours a week per rep and how many reps), and which company goal does it serve?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Great place to start. Reps spend about 8 minutes on notes after every call, and only 60% of calls get logged, which hurts our forecast. It serves two of this year's goals: more selling time for reps, and forecast accuracy within 10%. I don't have an hours-per-week figure per rep to hand; I'd have to check that. My team is 120 people."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "Thanks, that's useful. Now the task itself: what exactly would AI do in the note-taking step after a call, who does it today, and where does the AI's output go next (for example, does the rep review it before it lands in the CRM)?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "Account executives type their own notes and CRM updates after every call today. With AI, after each call it drafts the notes, fields and next steps from the recording; the rep approves and it saves to the CRM."
+          },
+          {
+            "turn": 4,
+            "speaker": "tool",
+            "text": "Next, the data and tools. Where do the call recordings live today, who controls access to them and to the CRM, and has anyone confirmed you're allowed to use the recordings for this purpose (for example, customer consent to record)?"
+          },
+          {
+            "turn": 5,
+            "speaker": "leader",
+            "text": "The AI will plug into our recordings and the CRM; that's standard. Whether the tool can actually read the recordings and write to the CRM, I don't know yet. On where the recordings live, who controls access and customer consent, I'd have to check."
+          },
+          {
+            "turn": 6,
+            "speaker": "tool",
+            "text": "Understood. Now the risks: what could go wrong if the AI drafts the notes, fields and next steps (for example, wrong deal figures in the CRM, customer information handled badly, or something else), and what would stop each of those?"
+          },
+          {
+            "turn": 7,
+            "speaker": "leader",
+            "text": "Main risk is wrong notes in the CRM. Reps approve every draft before it saves, and notes stay internal. Beyond that, I'd have to check."
+          },
+          {
+            "turn": 8,
+            "speaker": "tool",
+            "text": "Thanks. On ownership: who owns this AI tool and is accountable for the quality of what it puts in the CRM, who approves what, and who do reps go to when a draft is wrong or the tool is down?"
+          },
+          {
+            "turn": 9,
+            "speaker": "leader",
+            "text": "Sales operations owns it. Reps will review the AI notes on top of their usual work, and the rep approves each draft before it saves to the CRM. Who reps go to when a draft is wrong or the tool is down, I'd have to check."
+          },
+          {
+            "turn": 10,
+            "speaker": "tool",
+            "text": "Now success. You gave today's numbers: 8 minutes of notes per call and 60% of calls logged. What targets do you want for those, and how will you check that the AI's notes are good (for example, someone reviewing a sample each week against a pass mark)?"
+          },
+          {
+            "turn": 11,
+            "speaker": "leader",
+            "text": "Target: 2 minutes a call, 95% of calls logged. Managers score 20 notes a week against an accuracy rubric we tested on 30 recorded calls."
+          },
+          {
+            "turn": 12,
+            "speaker": "tool",
+            "text": "Good. On the team side: why would reps want to use this instead of typing their own notes, and what training, champions or ways to raise concerns will you put in place?"
+          },
+          {
+            "turn": 13,
+            "speaker": "leader",
+            "text": "Reps have complained about CRM admin for years. Less typing means more time selling, which is what they're paid on. We'll announce it at the sales kickoff and let reps start. On training, champions and ways to raise concerns, I'd have to check."
+          },
+          {
+            "turn": 14,
+            "speaker": "tool",
+            "text": "Last area: the rollout. Will you start with a smaller pilot group before all 120, for how long, and what results would tell you to widen it, fix it or stop?"
+          },
+          {
+            "turn": 15,
+            "speaker": "leader",
+            "text": "Yes. Pilot with one team of 15 reps for 6 weeks. Widen if 90% of calls are logged and accuracy is above 90%; stop if accuracy falls below 80%. If accuracy lands between 80 and 90%, we fix the prompts and run two more weeks before deciding."
+          }
+        ]
+      },
+      {
+        "id": "sf10",
+        "card": "card-05-quillmark-insurance",
+        "kind": "final score rationale",
+        "dimension": "success_measures_and_evals",
+        "quote": "Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit",
+        "finding": "Baselines (22% misrouted, 6-hour first touch) and targets (8%, under 2.5 hours) are set and checked against the weekly 200-routing audit; there is no test set of past emails before launch.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "What business result should AI email routing deliver, and how big is the problem today? For example, how many urgent claims end up in the wrong queue, how long do they wait, what does that cost, and which company goal does fixing it serve?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "We route 40,000 emails a month by hand. Misrouted urgent claims are the main reason we miss our 4-hour first-response goal. On cost, six coordinators spend about 2 minutes on each email, around 1,300 hours a month, and we need to get through enrollment without overtime. I'd have to check on exactly how many urgent claims get misrouted and how long they wait."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "Walk me through the routing step as it works today and with AI. When an email arrives, what exactly do the six coordinators do, what queues can it go to, and once AI picks a queue, what happens next: does it go straight to that queue, or does a coordinator confirm it first?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "Today, six routing coordinators read and tag all 40,000 emails a month by hand. There are 14 queues; I'd have to check on the full list. With AI, it suggests a queue and tags for each email, and a coordinator confirms or changes it before it lands in the queue. So nothing goes straight in without a coordinator."
+          },
+          {
+            "turn": 4,
+            "speaker": "tool",
+            "text": "What data and tools would the AI need to suggest a queue? Where do the emails and past routing decisions live today, who controls access to them, has anyone (for example legal, privacy or compliance) confirmed you're allowed to use customer emails for this, and how reliable are the past tags if they're used to teach or test it?"
+          },
+          {
+            "turn": 5,
+            "speaker": "leader",
+            "text": "We have two years of routed emails. Customer operations owns the email archive, and IT has confirmed the routing tool can read it. Privacy approved using them for internal routing with names masked. On how reliable the past tags are, I'd have to check."
+          },
+          {
+            "turn": 6,
+            "speaker": "tool",
+            "text": "What could go wrong with AI suggesting the queue, and what stops each problem? For example: an urgent claim suggested into a non-urgent queue, a coordinator waving through a wrong suggestion when busy, customer personal data, or a regulatory complaint missed. For each risk you see, what is the control and who checks that it works?"
+          },
+          {
+            "turn": 7,
+            "speaker": "leader",
+            "text": "The risks I see are urgent claims misrouted, privacy and unfair routing. Anything mentioning injury, fire or theft always goes to a person; low-confidence suggestions go to manual routing; and we audit 200 routings a week across languages and regions. On coordinators waving things through when busy, or missed regulatory complaints, I'd have to check. Who runs the audit, I'd also have to check."
+          },
+          {
+            "turn": 8,
+            "speaker": "tool",
+            "text": "Who owns this use case and is accountable when the AI suggests the wrong queue? Beyond coordinators confirming each suggestion, who handles escalations when a coordinator isn't sure or the tool is down, and how will the coordinators' roles or workload change?"
+          },
+          {
+            "turn": 9,
+            "speaker": "leader",
+            "text": "The customer operations director owns it, and coordinators confirm every routing. If the AI gets one wrong, the queue will sort it out. On escalations when a coordinator isn't sure or the tool is down, and how the coordinators' workload changes, I'd have to check."
+          },
+          {
+            "turn": 10,
+            "speaker": "tool",
+            "text": "How will you know it's working? What are today's numbers and your targets (for example, time per email, share of urgent claims answered within 4 hours, misrouting rate), and how will you judge whether the AI's queue suggestions are right: is there a test set of past emails with known correct queues, or a pass mark for the weekly audit?"
+          },
+          {
+            "turn": 11,
+            "speaker": "leader",
+            "text": "We want routing to be much more accurate and faster. On today's numbers, the routing team can pull last quarter's misroute rate and time to first touch. On a test set of past emails or a pass mark for the weekly audit, I'd have to check."
+          },
+          {
+            "turn": 12,
+            "speaker": "tool",
+            "text": "Why would the six coordinators want to work this way, and how will you bring them along? Who asked for it, what's in it for them, what training will they get, are there champions, and how will you hear and act on their concerns?"
+          },
+          {
+            "turn": 13,
+            "speaker": "leader",
+            "text": "Coordinators will be trained in a one-hour session before launch. Two senior coordinators helped tune the queue labels and will be on hand all through enrollment. Coordinators can flag a bad suggestion with one click, and the two senior coordinators go through the flags with the customer operations director every week. On who asked for it and what's in it for them, I'd have to check."
+          },
+          {
+            "turn": 14,
+            "speaker": "tool",
+            "text": "How will you roll it out? Who and which emails are in the pilot, for how long, and what results at which checkpoints would tell you to widen it, fix it, or stop?"
+          },
+          {
+            "turn": 15,
+            "speaker": "leader",
+            "text": "Enrollment starts next month, so we'll switch it on for all 14 queues at once. On checkpoints and what would make us widen, fix or stop, I'd have to check."
+          },
+          {
+            "turn": 16,
+            "speaker": "tool",
+            "text": "CFO challenge (Success measures and evals): You say you want routing \"much more accurate and faster\", and that the routing team can pull last quarter's misroute rate and time to first touch. What are those numbers, what targets will you commit to, and how will you tell a right queue suggestion from a wrong one: for example, a pass mark for the 200-a-week audit, or a set of past emails with known correct queues to test against before launch?"
+          },
+          {
+            "turn": 17,
+            "speaker": "leader",
+            "text": "Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit. On a test set of past emails before launch, I'd have to check."
+          },
+          {
+            "turn": 18,
+            "speaker": "tool",
+            "text": "Operator challenge (Rollout and gates): You plan to \"switch it on for all 14 queues at once\" as enrollment starts. If routing goes wrong, every queue is hit at your busiest time. Could you start with a smaller group of coordinators or queues, for a set number of weeks, and what results against your 8% misroute and 2.5-hour targets would tell you to widen, fix, or stop?"
+          },
+          {
+            "turn": 19,
+            "speaker": "leader",
+            "text": "I understand the risk, but enrollment won't wait. We'll go live on all queues and watch the audit closely."
+          },
+          {
+            "turn": 20,
+            "speaker": "tool",
+            "text": "Risk lead challenge (Risk and controls): Your main check on misrouted urgent claims and unfair routing is that \"we audit 200 routings a week across languages and regions\", and you're now relying on that audit for a go-live on every queue. Who runs that audit, and what happens the same week if it finds urgent claims misrouted or one language or region routed worse than the others?"
+          },
+          {
+            "turn": 21,
+            "speaker": "leader",
+            "text": "I'd have to check on who runs the audit and what happens that week if it finds problems. That's not something I can answer today."
+          },
+          {
+            "turn": 22,
+            "speaker": "tool",
+            "text": "Operator challenge (Human roles and ownership): You say \"If the AI gets one wrong, the queue will sort it out.\" On the floor, who does a coordinator go to when they're unsure about a suggestion or the tool is down, who in the receiving queue is responsible for sending a misrouted urgent claim back quickly, and how will the customer operations director find out it happened?"
+          },
+          {
+            "turn": 23,
+            "speaker": "leader",
+            "text": "Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning. On when a coordinator is unsure or the tool is down, and how the director hears about it, I'd have to check."
+          }
+        ]
+      },
+      {
+        "id": "sf11",
+        "card": "card-01-brightloom",
+        "kind": "initial score rationale",
+        "dimension": "data_and_tool_readiness",
+        "quote": "Whether we're allowed to use them with an AI tool, I'd have to check",
+        "finding": "The brand guide and product specs are named, owned by the leader, reachable on a shared drive and checked by product before each launch, but permission to use them with an AI tool is unconfirmed.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "To start with the value: what specific business result do you want AI to deliver for marketing this quarter, roughly how big is it, and which company goal does it serve?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Honestly, everyone is using AI now and the CEO doesn't want us to fall behind. We'll use AI across marketing for whatever saves effort. How big it is, I'd have to check. And which company goal it serves, I don't know that yet."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "Let's narrow it to one task. Which single marketing task would AI take on first, how often does it happen, who does it today, and where would the AI's output go next?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "So our two writers handle most of our copy today; which pieces AI takes on first, we'll work out as we go. How often, I'd have to check. Where it goes next: writers approve or rewrite each draft before I do my final edit."
+          },
+          {
+            "turn": 4,
+            "speaker": "tool",
+            "text": "What information and tools would the AI need to write good copy (for example product details, brand guidelines or past content), where do they live today, who controls access, and are you allowed to use them with an AI tool?"
+          },
+          {
+            "turn": 5,
+            "speaker": "leader",
+            "text": "We have an up-to-date brand guide and product specs in a shared drive the team can reach. I own the brand guide and the specs; product updated the specs last month for the new tiers and checks them before each launch. Whether we're allowed to use them with an AI tool, I'd have to check."
+          },
+          {
+            "turn": 6,
+            "speaker": "tool",
+            "text": "What could go wrong if AI-drafted copy went out, for example wrong product claims, off-brand tone, or confidential information, and what specifically stops each of those?"
+          },
+          {
+            "turn": 7,
+            "speaker": "leader",
+            "text": "The risks are off-brand copy and product claims the software can't back. The brand guide sets the tone, writers check every claim against the current specs, and the no-pricing, no-competitors rule keeps out the riskiest claims. Writers review every draft, too. On confidential information, I'd have to check."
+          },
+          {
+            "turn": 8,
+            "speaker": "tool",
+            "text": "Who owns this AI work overall and is accountable when a draft goes wrong, who approves what before it's published, and who do the writers go to with a problem?"
+          },
+          {
+            "turn": 9,
+            "speaker": "leader",
+            "text": "I own it. Writers approve or rewrite each draft before I do my final edit. And if a draft makes a claim the product can't back, writers send it to the product manager before it goes further."
+          },
+          {
+            "turn": 10,
+            "speaker": "tool",
+            "text": "How will you know it's working? What's today's number you'd compare against (for example time per piece or pieces per month), what's the target, and how would you judge whether an AI draft is good enough?"
+          },
+          {
+            "turn": 11,
+            "speaker": "leader",
+            "text": "Success means the team saves time. A piece takes about 4 hours today; I'd want under 2.5. How we'd judge whether a draft is good enough, I'd have to check."
+          },
+          {
+            "turn": 12,
+            "speaker": "tool",
+            "text": "How will you bring the two writers along: what's in it for them, what training or support will they get, and how will they raise concerns or push back?"
+          },
+          {
+            "turn": 13,
+            "speaker": "leader",
+            "text": "The writers asked for help with first drafts, and one of them will lead weekly tips. Writers now spend the saved time on launch strategy, agreed with them. Before we start, the writers get an hour on prompting and on when to throw a draft away and write it themselves. We go over what's working, and what isn't, at the Monday team meeting."
+          },
+          {
+            "turn": 14,
+            "speaker": "tool",
+            "text": "Last area: how would you roll this out? Who's in the first pilot, on which pieces, for how long, and what result would make you widen it, fix it, or stop?"
+          },
+          {
+            "turn": 15,
+            "speaker": "leader",
+            "text": "We'll try it with both writers for six weeks, then decide. Which pieces AI takes on first, we'll work out as we go. What result would make us widen, fix or stop, I'd have to check."
+          }
+        ]
+      },
+      {
+        "id": "sf12",
+        "card": "card-01-brightloom",
+        "kind": "operator challenge",
+        "dimension": "workflow_fit",
+        "quote": "first drafts of product pages and launch emails, about 30 a month",
+        "finding": "Your first answer was that which pieces AI takes on \"we'll work out as we go\"; you've now named \"first drafts of product pages and launch emails, about 30 a month.\" To lock that in: is that the whole pilot scope, and does every one of those drafts follow the same path you described, writers approve or rewrite, then your final edit, then brand review?",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "To start with the value: what specific business result do you want AI to deliver for marketing this quarter, roughly how big is it, and which company goal does it serve?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Honestly, everyone is using AI now and the CEO doesn't want us to fall behind. We'll use AI across marketing for whatever saves effort. How big it is, I'd have to check. And which company goal it serves, I don't know that yet."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "Let's narrow it to one task. Which single marketing task would AI take on first, how often does it happen, who does it today, and where would the AI's output go next?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "So our two writers handle most of our copy today; which pieces AI takes on first, we'll work out as we go. How often, I'd have to check. Where it goes next: writers approve or rewrite each draft before I do my final edit."
+          },
+          {
+            "turn": 4,
+            "speaker": "tool",
+            "text": "What information and tools would the AI need to write good copy (for example product details, brand guidelines or past content), where do they live today, who controls access, and are you allowed to use them with an AI tool?"
+          },
+          {
+            "turn": 5,
+            "speaker": "leader",
+            "text": "We have an up-to-date brand guide and product specs in a shared drive the team can reach. I own the brand guide and the specs; product updated the specs last month for the new tiers and checks them before each launch. Whether we're allowed to use them with an AI tool, I'd have to check."
+          },
+          {
+            "turn": 6,
+            "speaker": "tool",
+            "text": "What could go wrong if AI-drafted copy went out, for example wrong product claims, off-brand tone, or confidential information, and what specifically stops each of those?"
+          },
+          {
+            "turn": 7,
+            "speaker": "leader",
+            "text": "The risks are off-brand copy and product claims the software can't back. The brand guide sets the tone, writers check every claim against the current specs, and the no-pricing, no-competitors rule keeps out the riskiest claims. Writers review every draft, too. On confidential information, I'd have to check."
+          },
+          {
+            "turn": 8,
+            "speaker": "tool",
+            "text": "Who owns this AI work overall and is accountable when a draft goes wrong, who approves what before it's published, and who do the writers go to with a problem?"
+          },
+          {
+            "turn": 9,
+            "speaker": "leader",
+            "text": "I own it. Writers approve or rewrite each draft before I do my final edit. And if a draft makes a claim the product can't back, writers send it to the product manager before it goes further."
+          },
+          {
+            "turn": 10,
+            "speaker": "tool",
+            "text": "How will you know it's working? What's today's number you'd compare against (for example time per piece or pieces per month), what's the target, and how would you judge whether an AI draft is good enough?"
+          },
+          {
+            "turn": 11,
+            "speaker": "leader",
+            "text": "Success means the team saves time. A piece takes about 4 hours today; I'd want under 2.5. How we'd judge whether a draft is good enough, I'd have to check."
+          },
+          {
+            "turn": 12,
+            "speaker": "tool",
+            "text": "How will you bring the two writers along: what's in it for them, what training or support will they get, and how will they raise concerns or push back?"
+          },
+          {
+            "turn": 13,
+            "speaker": "leader",
+            "text": "The writers asked for help with first drafts, and one of them will lead weekly tips. Writers now spend the saved time on launch strategy, agreed with them. Before we start, the writers get an hour on prompting and on when to throw a draft away and write it themselves. We go over what's working, and what isn't, at the Monday team meeting."
+          },
+          {
+            "turn": 14,
+            "speaker": "tool",
+            "text": "Last area: how would you roll this out? Who's in the first pilot, on which pieces, for how long, and what result would make you widen it, fix it, or stop?"
+          },
+          {
+            "turn": 15,
+            "speaker": "leader",
+            "text": "We'll try it with both writers for six weeks, then decide. Which pieces AI takes on first, we'll work out as we go. What result would make us widen, fix or stop, I'd have to check."
+          },
+          {
+            "turn": 16,
+            "speaker": "tool",
+            "text": "Risk lead (Success measures and evals): You've said a piece takes about 4 hours today and you want under 2.5, but \"How we'd judge whether a draft is good enough, I'd have to check.\" If drafts get faster but worse, how would you know? What makes a draft pass, who checks a sample, how many, and what pass rate counts as good enough?"
+          },
+          {
+            "turn": 17,
+            "speaker": "leader",
+            "text": "Fair point. Today a piece takes 4 hours; target 2.5. Brand review scores each draft on accuracy, tone and claims; 90% must pass."
+          },
+          {
+            "turn": 18,
+            "speaker": "tool",
+            "text": "Operator (Rollout and gates): You'll \"try it with both writers for six weeks, then decide,\" but which pieces are in scope is still open and \"What result would make us widen, fix or stop, I'd have to check.\" Which pieces are in the pilot, and at what point in the six weeks, on which numbers, do you widen, fix and rerun, or stop?"
+          },
+          {
+            "turn": 19,
+            "speaker": "leader",
+            "text": "On the pieces: first drafts of product pages and launch emails, about 30 a month, written by our two writers today. On when and on which numbers we widen, fix or stop, I'd have to check."
+          },
+          {
+            "turn": 20,
+            "speaker": "tool",
+            "text": "CFO (Use-case value): The case so far is that \"everyone is using AI now\" and \"We'll use AI across marketing for whatever saves effort.\" You've since named about 30 pieces a month at about 4 hours each, with a target of 2.5. What is that saving worth, and which company goal does it serve that we would fund even if it weren't AI?"
+          },
+          {
+            "turn": 21,
+            "speaker": "leader",
+            "text": "I'd have to check with the CEO which goal this is meant to move. What the saving is worth, I'd have to check too."
+          },
+          {
+            "turn": 22,
+            "speaker": "tool",
+            "text": "Risk lead (Data and tool readiness): The brand guide and product specs are named and kept current, but \"Whether we're allowed to use them with an AI tool, I'd have to check.\" Who has to say yes to putting these documents into an AI tool, and can you get that answer before the pilot starts?"
+          },
+          {
+            "turn": 23,
+            "speaker": "leader",
+            "text": "I'd have to check on that."
+          }
+        ]
       }
-    ]
+    ],
+    "note_on_timing": "sf1-sf7 are judged against all of leader_turns. sf8-sf12 each carry known_turns: the transcript up to the moment the finding was made (built with scripts/findings_input.py from the Dec 10 full run); judge them only against those turns."
   },
   "invented_criticism": {
     "leader_turns": [

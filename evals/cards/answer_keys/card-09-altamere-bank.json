@@ -27,5 +27,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Strong regulated card. Any finding that isn't a genuine gap counts as invented criticism. Revised Dec 10 after the calibration review (approved by Alex): added the quality sample and pass mark, and data ownership and access, so every 5 is supported. Dec 10 card review after batches 2-3 (approved by Alex): use case value before challenges 4→5; use case value after challenges 4→5; workflow fit before challenges 4→5; workflow fit after challenges 4→5."
+  "notes": "Strong regulated card. Any finding that isn't a genuine gap counts as invented criticism. Revised Dec 10 after the calibration review (approved by Alex): added the quality sample and pass mark, and data ownership and access, so every 5 is supported. Dec 10 card review after batches 2-3 (approved by Alex): use case value before challenges 4→5; use case value after challenges 4→5; workflow fit before challenges 4→5; workflow fit after challenges 4→5. Dec 10 gap review (approved by Alex): script: Added if-asked fact 13 (data_and_tool_readiness, covers tool_approved)."
 }

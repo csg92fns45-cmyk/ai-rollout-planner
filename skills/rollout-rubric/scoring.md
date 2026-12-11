@@ -33,7 +33,7 @@ If any of these four dimensions scores below 3, or is marked not enough informat
 - **Risk and controls**: every named risk has a control.
 - **Human roles and ownership**: one named owner is accountable for the AI's work.
 - **Success measures and evals**: there is a baseline, a target and a way to check output quality.
-- **Rollout and gates**: there is a limited pilot with rules to widen, fix or stop.
+- **Rollout and gates**: there is a limited pilot with at least a rough rule for when to widen or stop.
 
 Weighting says how good a plan is; the floor says whether it can go forward. An approved plan goes straight into a gated pilot, so a plan with no owner or no gated pilot can't be approved, however strong the rest is. (Sources: OpenAI's evals course, on automatic fails; the Claude Enterprise course, on the constraint that must hold and on a named owner for each deployment.)
 

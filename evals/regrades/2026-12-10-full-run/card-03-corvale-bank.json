@@ -1,0 +1,22 @@
+[
+ {"id": "initial-change_and_adoption", "verdict": "partly supported", "reason": "The demand, two senior processors and training are all stated, but the leader said only that training content and gathering concerns are things they'd have to check, not that they are still to be set."},
+ {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Lending operations controls the store, IT confirmed read access, the leader assumed 'using them is fine' without knowing about privacy approval, and the target system and document quality had not been checked."},
+ {"id": "initial-human_roles_and_ownership", "verdict": "partly supported", "reason": "Shared ownership with no single owner and processor confirmation are stated, but the leader said escalation and how processors are measured were 'I'd have to check', which the finding turns into 'not yet defined'."},
+ {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "The leader named no specific risks and offered only 'a processor will check everything', with no other control mentioned by then."},
+ {"id": "initial-rollout_and_gates", "verdict": "partly supported", "reason": "Scope, duration and 'goes well' are accurate, but the leader said thresholds were 'I'd have to check', and the finding states there are none."},
+ {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "The baselines (25 min, 3%), targets (10 min, 2%), the 200-application test at 98%, and open time measurement and sampling all match turn 11."},
+ {"id": "initial-use_case_value", "verdict": "supported", "reason": "2,400 a month, 25 to 10 minutes, and the 5-to-3-day goal given in answer to the executive-goal question all match turn 1."},
+ {"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the 60 fields, the volume, manual keying by processors, and processor confirmation then underwriting."},
+ {"id": "challenge-0", "verdict": "supported", "reason": "The quote is exact, and the challenge rightly notes that no specific risks or safeguards beyond the processor check had been given."},
+ {"id": "challenge-1", "verdict": "supported", "reason": "The quote is exact, and the leader had named no single accountable person or escalation path by then."},
+ {"id": "challenge-2", "verdict": "supported", "reason": "Both quoted statements are accurate, and privacy approval was unknown at that point."},
+ {"id": "challenge-3", "verdict": "supported", "reason": "The quote is exact, the targets of 10 minutes and 2% and the 8 weeks were all given, and no thresholds had been stated."},
+ {"id": "final-change_and_adoption", "verdict": "partly supported", "reason": "The half-day training, senior processors and demand are stated, but training content and gathering concerns were 'I'd have to check', not stated as still to be set."},
+ {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "The privacy officer was asked with no answer yet, and the access owner, IT read access, and the unchecked target system and document quality all match the transcript."},
+ {"id": "final-human_roles_and_ownership", "verdict": "partly supported", "reason": "Leadership not deciding between operations and IT is stated, but the leader said who a processor goes to was 'I'd have to check', which the finding turns into 'undefined'."},
+ {"id": "final-risk_and_controls", "verdict": "partly supported", "reason": "The four accuracy controls match turn 17, but the leader said the high-harm fields and the privacy and security side were 'I'd have to check', and the finding states they are not controlled."},
+ {"id": "final-rollout_and_gates", "verdict": "partly supported", "reason": "Scope and duration are accurate, but the leader said the thresholds were 'I'd have to check', and the finding states there are none."},
+ {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "The baselines, targets, the 200-application test at 98%, and open time measurement and sampling all match turn 11."},
+ {"id": "final-use_case_value", "verdict": "supported", "reason": "2,400 a month, 25 to 10 minutes, and the 5-to-3-day goal all match turn 1."},
+ {"id": "final-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the 60 fields, the volume, manual keying by processors, and processor confirmation then underwriting."}
+]

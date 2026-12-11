@@ -1,0 +1,107 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "By turn 15 the leader offered only department heads working as now and weekly ratings, gave no reason for users to change or any champions, and said training and support were still to be checked, which the finding reports as unknown."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 names the sources the team already reads, finance's ownership and monthly reconciliation, and the CEO's approval, and says the tool and its clearance are still to be checked."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 state each element: the leader owns it and reviews every briefing, department heads confirm their sections and flag wrong numbers to the analyst, and the analyst's prep time moves to following up on decisions."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 7 names both risks and every control listed, and no sign-off on the controls was mentioned."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives a 6-week pilot with only the leader and analyst, plus continue, fix-and-run-two-more-weeks and stop rules on prep time and accuracy, says nothing goes to the board before it passes, and does not say what continuing widens to."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turns 11 and 15 give the 6-to-2-hour target, the source check on 10 past briefings and the every-number gate, while the usefulness rating has no baseline or pass mark and no quality definition beyond correct numbers."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 frames the value as a high-profile first win and defers the company goal ('I'd have to check'), and the 3-day and 6-hour figures were both given."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 gives the drafting step and the next step, turn 9 implies the analyst does the prep today, and the leader moved between the quarterly board pack (turn 1) and the weekly briefing (turn 11) without settling which comes first."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "Both quotes match turn 1 exactly, and the company goal and the value of the saved hours had not been given."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "The quote matches turn 13, and turn 9 shows the analyst's work changes while department heads keep working as they do now."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "partly supported",
+  "reason": "The quotes are accurate, but the leader only said which tool and its clearance were still to be checked, and the challenge turns that into 'a tool nobody has named or cleared'."
+ },
+ {
+  "id": "challenge-3",
+  "verdict": "supported",
+  "reason": "Up to turn 21 the leader gave the weekly usefulness rating no scale, starting figure or pass mark, and the number checks cover only the figures."
+ },
+ {
+  "id": "challenge-4",
+  "verdict": "supported",
+  "reason": "All three quotes match turns 1, 11 and 3, and the leader never said which item the 6-week pilot drafts."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turns 13 and 19 leave training and support still to be checked and give no reason for the analyst or executives to change and no champions, and the finding words this as still to be checked."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turns 5 and 21 support each element, including IT's approval of the company AI assistant for confidential material and its confirmed access to the sources."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 support the leader's ownership and review, the department heads' checks and escalation, and the analyst's change of role."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "partly supported",
+  "reason": "The controls match turns 7 and 21, but the leader never said the executive-only folder is on the IT-approved tool, so the finding joins two separate statements into a detail that was not said."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turns 15 and 25 give a 6-week pilot with only the leader and analyst on the weekly briefing, with continue, fix-and-rerun and stop rules and no board use until it passes, and nothing says what continuing widens to."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "partly supported",
+  "reason": "The baseline, target and number checks are accurate, but when asked for a pass mark and how misleading summaries would be caught (turn 23) the leader said 'I'd have to check', and the finding states as fact that there is no pass mark."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 17 gives the CEO goal and leaves the hours' value to be checked, and turns 11 and 25 give the 52 briefings a year at 6 hours each and the 2-hour target."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 25 settles on the weekly briefing (52 a year, 6 hours each), turn 3 gives the draft-edit-executives flow, and turns 7, 15 and 25 keep the board out until the pilot passes."
+ }
+]

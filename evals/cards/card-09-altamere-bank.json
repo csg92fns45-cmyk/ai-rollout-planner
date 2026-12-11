@@ -241,6 +241,14 @@
         "covers": [
           "feedback"
         ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Information security and compliance approved the drafting tool itself for customer messages.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved"
+        ]
       }
     ],
     "unknowns": [],

@@ -219,6 +219,15 @@
         "covers": [
           "outcomes"
         ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "IT also confirmed the tool can add actions to our project tool in the two pilot offices, and the transcripts from the 40 past meetings we tested were good enough to draft from.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "quality_check"
+        ]
       }
     ],
     "unknowns": [],

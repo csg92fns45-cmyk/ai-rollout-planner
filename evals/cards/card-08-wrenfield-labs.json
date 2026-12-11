@@ -214,6 +214,16 @@
           "pilot_scope",
           "outcomes"
         ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Executives rate each briefing from 1 to 5 on whether it gave them what they needed for the meeting; we want an average of 4 or better. A good briefing has every number traced to its source and each department's main issue as its head confirmed it.",
+        "shared": "if_asked",
+        "covers": [
+          "measurement",
+          "target",
+          "quality_test"
+        ]
       }
     ],
     "unknowns": [
@@ -254,7 +264,8 @@
         "response": "fix",
         "statement": "IT has approved our company AI assistant for confidential material and confirmed it can read the department reports and finance dashboards.",
         "covers": [
-          "access_owner"
+          "access_owner",
+          "tool_approved"
         ]
       }
     ]

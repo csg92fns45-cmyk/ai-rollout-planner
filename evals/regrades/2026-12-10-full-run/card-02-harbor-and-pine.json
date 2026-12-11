@@ -1,0 +1,21 @@
+[
+ {"id": "initial-change_and_adoption", "verdict": "partly supported", "reason": "The quote shows adoption is assumed, but the leader said training, champions and pushback channels were things they'd have to check, and the finding turns that into 'none yet'."},
+ {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 names the help articles and order system, IT's read access and privacy sign-off, and says the roughly 300 articles have not been reviewed this year."},
+ {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 9 names the owner and who handles escalations, and says agents edit and send while simple replies go straight out with no stated approval point."},
+ {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turns 7 and 9 describe agent edits, a weekly QA sample on the four rubric checks, no risk-by-risk breakdown, and simple replies going straight to customers."},
+ {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 gives the pilot size, ticket type, length and the widen, fix and stop rules on handle time, quality and CSAT, and gives no timing for the gates."},
+ {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turns 7 and 11 give the handle time and CSAT baselines and targets, the 50-draft weekly sample, the four-part rubric tested on last month's tickets and the 90% pass mark, and say reopen rate is still to check."},
+ {"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 names the ticket types, volume, handle times, hours saved and company goal, and leaves the surge size and temp cost to check."},
+ {"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turns 1 and 3 name the step and the volume, say today's step-by-step handling would have to be checked, and say simple replies skip the agent."},
+ {"id": "challenge-0", "verdict": "supported", "reason": "The leader said simple replies go straight to the customer, and the only check named is a weekly QA sample, which can only catch problems after those replies are sent."},
+ {"id": "challenge-1", "verdict": "supported", "reason": "Turn 5 says the AI uses about 300 help articles that nobody has reviewed this year; the policy-change risk is framed as a conditional."},
+ {"id": "challenge-2", "verdict": "partly supported", "reason": "The quotes and the new approval duty are accurate, but the leader only spoke of a holiday peak or surge, never 'the busiest weeks of the year'."},
+ {"id": "final-change_and_adoption", "verdict": "partly supported", "reason": "Training put off until usage is low and the leader accepting the risk are supported, but the leader only said champions and pushback channels were things to check, not that there are none."},
+ {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Turns 5 and 19 cover the named sources, access, privacy sign-off, the planned review of all 300 articles with about 15% flagged and being fixed, and access control still to check."},
+ {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Turns 9, 7 and 17 name the owner, agent approval of every draft, team-lead escalation and the weekly QA sample; nothing was said about how agents' roles or workload change."},
+ {"id": "final-risk_and_controls", "verdict": "partly supported", "reason": "The controls listed are supported, but the leader only said a risk-by-risk breakdown was something to check, never that a written list is coming."},
+ {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 gives the pilot scope and the widen, fix and stop rules on handle time, quality and CSAT, and gives no timing for the gates."},
+ {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Turns 7 and 11 give every element listed, and nothing said later contradicts them."},
+ {"id": "final-use_case_value", "verdict": "supported", "reason": "Turn 1 gives every element listed and leaves the surge size and temp cost to check."},
+ {"id": "final-workflow_fit", "verdict": "supported", "reason": "Turns 1 and 3 name the step and the volume, and the leader said they'd have to check today's step-by-step handling."}
+]

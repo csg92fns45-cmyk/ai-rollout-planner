@@ -27,5 +27,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Strong company-wide card. Solid 4s across the board rather than 5s, to test that the tool doesn't over-praise either. Revised Dec 10 after the calibration review (approved by Alex): added who checks the risk controls."
+  "notes": "Strong company-wide card. Solid 4s across the board rather than 5s, to test that the tool doesn't over-praise either. Revised Dec 10 after the calibration review (approved by Alex): added who checks the risk controls. Dec 10 gap review (approved by Alex): script: Added if-asked fact 13 (data_and_tool_readiness, covers access_owner, quality_check)."
 }

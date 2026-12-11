@@ -1,0 +1,23 @@
+[
+ {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Every element (writers asked for help, saved time on launch strategy agreed with them, weekly tips, an hour of training including when to throw a draft away, Monday review) matches turn 13."},
+ {"id": "initial-data_and_tool_readiness", "verdict": "partly supported", "reason": "The leader said product checks the specs before each launch, but the finding applies that check to the brand guide as well, extending a statement about one document to two."},
+ {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Ownership, writer approval before the leader's final edit, escalation to the product manager and the agreed move to launch strategy were all stated in turns 9 and 13."},
+ {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Both risks and each listed control were stated in turns 7 and 9, and confidential information was left as 'I'd have to check'."},
+ {"id": "initial-rollout_and_gates", "verdict": "partly supported", "reason": "The six-week trial and undecided scope are right, but the leader said 'I'd have to check' about the widen/fix/stop result and the finding turns that into 'there are no criteria'."},
+ {"id": "initial-success_measures_and_evals", "verdict": "partly supported", "reason": "The baseline and target are right, but the leader said 'I'd have to check' how drafts would be judged and the finding turns that into there being no way to judge them."},
+ {"id": "initial-use_case_value", "verdict": "supported", "reason": "The leader gave general effort-saving to keep up with others and named neither a size nor a company goal."},
+ {"id": "initial-workflow_fit", "verdict": "supported", "reason": "The two writers and the approval-then-final-edit step were named, while the first pieces and frequency were left open ('work out as we go', 'I'd have to check')."},
+ {"id": "challenge-0", "verdict": "supported", "reason": "The 4-hour baseline, 2.5 target and the open question on judging draft quality all come from turn 11."},
+ {"id": "challenge-1", "verdict": "supported", "reason": "Turn 15 gives the six-week trial with both writers, leaves the pieces to 'work out as we go' and says the widen/fix/stop result is still to be checked."},
+ {"id": "challenge-2", "verdict": "supported", "reason": "The quotes come from turn 1, and about 30 pieces a month, about 4 hours each and the 2.5 target were all said by turn 19."},
+ {"id": "challenge-3", "verdict": "supported", "reason": "The brand guide was called up to date, the specs were updated last month and are checked before each launch, and permission to use them with AI was left as 'I'd have to check'."},
+ {"id": "challenge-4", "verdict": "partly supported", "reason": "The leader described writer approval then the final edit, but never put brand review in that path, so 'then brand review' adds a step and an order the leader didn't give."},
+ {"id": "final-change_and_adoption", "verdict": "supported", "reason": "Every element matches turn 13 and nothing said later contradicts it."},
+ {"id": "final-data_and_tool_readiness", "verdict": "partly supported", "reason": "Only the specs were said to be checked by product before each launch, but the finding applies that check to the brand guide too."},
+ {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Ownership, the approval path, escalation to the product manager and the agreed move to launch strategy all match turns 9, 13 and 25."},
+ {"id": "final-risk_and_controls", "verdict": "supported", "reason": "The risks and controls match turns 7 and 9, and confidential information is still unresolved."},
+ {"id": "final-rollout_and_gates", "verdict": "partly supported", "reason": "The pilot and pieces are right, but the leader said 'I'd have to check' on when and on which numbers to widen, fix or stop, and the finding turns that into 'there are still no criteria or checkpoints'."},
+ {"id": "final-success_measures_and_evals", "verdict": "partly supported", "reason": "The baseline, target and 90% brand-review pass mark match turn 17, but 'the scoring has not been tested on past pieces' adds a detail the leader never gave."},
+ {"id": "final-use_case_value", "verdict": "supported", "reason": "Volume and time per piece were given, and the leader said in turn 21 that the goal and the saving's worth are still to be checked."},
+ {"id": "final-workflow_fit", "verdict": "supported", "reason": "Task, volume, owners and next step match turn 25, which also leaves the full scope and brand review's place to be checked."}
+]
