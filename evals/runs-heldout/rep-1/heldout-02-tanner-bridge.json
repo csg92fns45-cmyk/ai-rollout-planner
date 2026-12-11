@@ -1,0 +1,213 @@
+{
+  "scenario_id": "heldout-02-tanner-bridge",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What specific business result should AI-drafted fund commentary deliver, and how big is it? For example, how many funds need commentary each quarter, how many hours it takes today, what you expect to save, which company goal that serves, and roughly what it would cost (licences, build, extra review time)."
+    },
+    {
+      "speaker": "leader",
+      "text": "Each quarter our six investment writers draft commentary for 58 funds, about 5.5 hours each, and the reports go out on business day 15. If the performance-review section arrives drafted, I'd expect 2.5 hours, which is 174 writer hours a quarter and reports out by day 10. Ten business days is the commitment our institutional clients now write into their mandates.\n\nOn cost: the platform is $4,000 a month, so $12,000 a quarter. 174 writer hours is worth about $14,800 at $85 an hour, and managers save roughly half an hour each, another 29 hours. So it pays for itself about twice over, and the real gain is the five days. On extra review time, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's clear on value. Now walk me through the work itself: step by step, how does a fund's commentary get from raw numbers to the client today, who does each step, and where exactly would the AI's draft of the performance-review section go next?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's one section of one document: the performance review in each fund's quarterly commentary, which says what drove returns against the benchmark. A writer builds it today from the attribution report and the portfolio manager's notes. There are 58 a quarter. The outlook section stays with the portfolio manager; the tool doesn't touch views.\n\nThe draft is edited by the writer, the portfolio manager approves the investment content, compliance reviews it like any client communication, and then it's loaded into the reporting system for the investor reports."
+    },
+    {
+      "speaker": "tool",
+      "text": "What data and tools will the AI draw on? Where do the attribution reports and portfolio managers' notes live, who controls access to them, has anyone (IT, security, legal or compliance) approved putting that data into the AI platform for this purpose, and how do you know the source data is accurate?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The inputs are the signed-off quarter-end returns and attribution, benchmark returns, holdings from the investment book of record, and the manager's notes. No client-level data. Legal confirmed fund data is ours to use this way, and the market data team checked the index licences: benchmark figures may be processed by an approved vendor for our own reports.\n\nI've assumed the tool can take returns and attribution straight from the performance system. That system belongs to the performance measurement team, and neither they nor IT have confirmed it can.\n\nInformation security and vendor risk approved the tool in August: our tenancy, our region, no training on our data. On quality, it only ever sees figures the performance team has signed off, on business day 4, and we reconciled three quarters of attribution for ten funds to the published reports without a break.\n\nWhere the managers' notes sit and who controls access to them, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with an AI-drafted performance review, for example a wrong figure, a misstated reason for returns, or wording a regulator would object to, and what specifically stops each of those, and who checks that the controls work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "What can go wrong is a wrong figure or attribution claim in a client document, language that promises or predicts, a statement at odds with the fund's mandate, and a name on the restricted list slipping in. Every number is inserted from the signed-off file and can't be changed by the tool. A banned-phrase list blocks promissory wording. Disclosures come from the template.\n\nThe portfolio manager approves the content and compliance pre-approves every commentary before it is distributed, as today, with the record kept. The restricted-list check stays with compliance. Each quarter the compliance monitoring team tests 12 published commentaries back to source and reports to the Chief Compliance Officer."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of what the AI drafts? And when a draft is wrong or the tool is down at quarter-end, who do the writers go to, and how do the writers' and managers' jobs change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'm accountable for the drafts and the process. Portfolio managers approve investment content; compliance approves for distribution. An error found after publication goes through our errors-and-breaches procedure: logged with compliance and a corrected report reissued. If the tool fails in quarter-end week, writers draft the way they do now.\n\nHow the writers' and managers' workloads change in quarter-end week, I don't know yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it's working? What are today's numbers (hours per commentary, days to send, error or rework rate), what are the targets, and how will you check that a draft is good: is there a written definition of a good performance review, a test set, or a review sample with a pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today: 5.5 writer hours per commentary, reports out on business day 15, and 2 of the last 232 commentaries reissued for a figure error. Targets: 2.5 hours, day 10, none reissued. Reporting operations logs each commentary's timestamps and we go through them after every quarter-end.\n\nWe re-drafted 40 commentaries from the last two quarters and had two senior writers and a compliance reviewer mark them: every figure matches the performance file, attribution points the right way, no banned wording, consistent with the mandate. 36 passed all four untouched. Live, nine in ten drafts must pass before the manager's edit."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the six writers and the portfolio managers want to work this way? What have they said about the current process (a complaint, a request, a survey: which?), and what training, champions, communication and channel for objections do you have planned?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The portfolio managers haven't been asked. The decision came from the chief operating officer, and they will hear about it at the quarter-end kick-off. What they think of having part of their commentary drafted for them, I don't know.\n\nThe six writers have had a two-hour session on the tool, including the cases where they should discard the draft and write from the attribution report.\n\nOn what the writers have said about the current process, champions, or a channel for objections, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last question: how will you roll this out? The mandate is every fund from this quarter-end. Will you start with a smaller group of funds or writers first, for how long, and what result would make you widen it, fix it, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "All 58 funds, this quarter-end, in one go. There is no pilot; the scope and the date came from above. On what result would make us widen, fix or stop, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You said \"All 58 funds, this quarter-end, in one go. There is no pilot\", and on what would make you widen, fix or stop, \"I'd have to check.\" If the drafts go wrong in quarter-end week, every fund's report is exposed at once. Could you start with a smaller set of funds or writers, and what numbers would tell you to widen, to fix and rerun, or to stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I would have started with one desk's funds for a quarter. It isn't my call: the chief operating officer fixed the scope and the date after the investor call. I accept the risk of doing all 58 at once and want it recorded as such."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: You said \"The portfolio managers haven't been asked\" and they \"will hear about it at the quarter-end kick-off.\" They approve every draft's investment content, so if they don't trust it, they'll rewrite it and the five days disappear. What will you do before quarter-end to hear from the managers and the writers, and who will they take objections or problems to?"
+    },
+    {
+      "speaker": "leader",
+      "text": "That I can do this week. I'll sit down with the four desk heads ahead of the kick-off, show them last quarter's drafts for their own funds, and take their objections into the template. Any manager can send a draft back with a reason, and I'll go through those reasons with the desk heads once quarter-end is done."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: You've \"assumed the tool can take returns and attribution straight from the performance system\", but \"neither they nor IT have confirmed it can\", and where the managers' notes sit and who controls access, you'd have to check. Both feed every draft, and launch is all 58 funds this quarter-end. Who will confirm the performance-system feed and access to the managers' notes before then, and what happens if either isn't in place?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I've now asked. The Head of Performance Measurement owns the system. She confirmed in writing that a read-only extract of the signed-off quarter-end figures can go to the tool over the existing reporting feed from business day 4, and IT ran it end to end in the test environment last Thursday.\n\nOn access to the managers' notes, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "All 58 funds, this quarter-end, in one go. There is no pilot",
+      "text": "CFO: You said \"All 58 funds, this quarter-end, in one go. There is no pilot\", and on what would make you widen, fix or stop, \"I'd have to check.\" If the drafts go wrong in quarter-end week, every fund's report is exposed at once. Could you start with a smaller set of funds or writers, and what numbers would tell you to widen, to fix and rerun, or to stop?",
+      "status": "risk accepted"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "The portfolio managers haven't been asked.",
+      "text": "Operator: You said \"The portfolio managers haven't been asked\" and they \"will hear about it at the quarter-end kick-off.\" They approve every draft's investment content, so if they don't trust it, they'll rewrite it and the five days disappear. What will you do before quarter-end to hear from the managers and the writers, and who will they take objections or problems to?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "data_and_tool_readiness",
+      "quote": "neither they nor IT have confirmed it can",
+      "text": "Operator: You've \"assumed the tool can take returns and attribution straight from the performance system\", but \"neither they nor IT have confirmed it can\", and where the managers' notes sit and who controls access, you'd have to check. Both feed every draft, and launch is all 58 funds this quarter-end. Who will confirm the performance-system feed and access to the managers' notes before then, and what happens if either isn't in place?",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The portfolio managers haven't been asked.",
+        "rationale": "The writers have had a two-hour session including when to discard a draft, but the portfolio managers haven't been asked, and what the writers have said about the current process, champions and a channel for objections are unconfirmed.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "Legal confirmed fund data is ours to use this way, and the market data team checked the index licences",
+        "rationale": "Legal confirmed use of fund data, index licences were checked, the tool was approved by information security and vendor risk, and attribution was reconciled for ten funds over three quarters; but whether the performance system can feed the tool is unconfirmed by its owners or IT, and where the managers' notes sit and who controls access is unconfirmed.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the drafts and the process. Portfolio managers approve investment content; compliance approves for distribution.",
+        "rationale": "The leader owns the drafts and the process, managers and compliance hold the approval points, post-publication errors go through the errors-and-breaches procedure and writers fall back to drafting as now if the tool fails; how quarter-end workloads change is not yet known.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Every number is inserted from the signed-off file and can't be changed by the tool. A banned-phrase list blocks promissory wording.",
+        "rationale": "Four named risks each have a control (locked figures from the signed-off file, a banned-phrase list, manager approval and compliance pre-approval, the restricted-list check with compliance, template disclosures), and compliance monitoring tests 12 published commentaries a quarter and reports to the Chief Compliance Officer.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "All 58 funds, this quarter-end, in one go. There is no pilot",
+        "rationale": "The plan is a single launch across all 58 funds this quarter-end with no pilot, and the rule for widening, fixing or stopping is unconfirmed.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "36 passed all four untouched. Live, nine in ten drafts must pass before the manager's edit.",
+        "rationale": "Baselines (5.5 hours, day 15, 2 of 232 reissued) and targets (2.5 hours, day 10, none reissued) are logged by reporting operations, and a four-criterion rubric was tested on 40 past commentaries (36 passed) with a live pass mark of nine in ten.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "174 writer hours a quarter and reports out by day 10. Ten business days is the commitment our institutional clients now write into their mandates",
+        "rationale": "Sized at 174 writer hours a quarter (about $14,800) plus 29 manager hours against a $12,000 quarterly platform cost, tied to the ten-day reporting commitment in institutional client mandates; the extra review time is unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The draft is edited by the writer, the portfolio manager approves the investment content, compliance reviews it like any client communication, and then it's loaded into the reporting system",
+        "rationale": "One named section (the performance review) of 58 commentaries a quarter, built today by writers from the attribution report and manager's notes, with the draft following the existing writer, portfolio manager, compliance and reporting-system path; the outlook stays with the manager.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "I'll sit down with the four desk heads ahead of the kick-off, show them last quarter's drafts for their own funds, and take their objections into the template",
+        "rationale": "The writers have had a two-hour session including when to discard a draft, the leader will meet the four desk heads with last quarter's drafts before kick-off and feed their objections into the template, and managers can send drafts back with a reason that is reviewed after quarter-end; what the writers have said about the current process and champions remain unconfirmed.",
+        "score": 3
+      },
+      "data_and_tool_readiness": {
+        "quote": "She confirmed in writing that a read-only extract of the signed-off quarter-end figures can go to the tool over the existing reporting feed from business day 4",
+        "rationale": "Legal confirmed use of fund data, index licences were checked, the tool was approved by information security and vendor risk, attribution was reconciled for ten funds over three quarters, and the performance system's owner confirmed in writing a read-only feed that IT tested end to end; where the managers' notes sit and who controls access remains unconfirmed.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the drafts and the process. Portfolio managers approve investment content; compliance approves for distribution.",
+        "rationale": "The leader owns the drafts and the process, managers and compliance hold the approval points, post-publication errors go through the errors-and-breaches procedure and writers fall back to drafting as now if the tool fails; how quarter-end workloads change is not yet known.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Every number is inserted from the signed-off file and can't be changed by the tool. A banned-phrase list blocks promissory wording.",
+        "rationale": "Four named risks each have a control (locked figures from the signed-off file, a banned-phrase list, manager approval and compliance pre-approval, the restricted-list check with compliance, template disclosures), and compliance monitoring tests 12 published commentaries a quarter and reports to the Chief Compliance Officer.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "I accept the risk of doing all 58 at once and want it recorded as such.",
+        "rationale": "Launch is all 58 funds this quarter-end with no pilot and no widen, fix or stop rule; the leader would have started with one desk's funds and has accepted the risk of the single launch on the record.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "36 passed all four untouched. Live, nine in ten drafts must pass before the manager's edit.",
+        "rationale": "Baselines (5.5 hours, day 15, 2 of 232 reissued) and targets (2.5 hours, day 10, none reissued) are logged by reporting operations, and a four-criterion rubric was tested on 40 past commentaries (36 passed) with a live pass mark of nine in ten.",
+        "score": 5
+      },
+      "use_case_value": {
+        "quote": "174 writer hours a quarter and reports out by day 10. Ten business days is the commitment our institutional clients now write into their mandates",
+        "rationale": "Sized at 174 writer hours a quarter (about $14,800) plus 29 manager hours against a $12,000 quarterly platform cost, tied to the ten-day reporting commitment in institutional client mandates; the extra review time is unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The draft is edited by the writer, the portfolio manager approves the investment content, compliance reviews it like any client communication, and then it's loaded into the reporting system",
+        "rationale": "One named section (the performance review) of 58 commentaries a quarter, built today by writers from the attribution report and manager's notes, with the draft following the existing writer, portfolio manager, compliance and reporting-system path; the outlook stays with the manager.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "I decline because the verdict is Not ready."
+  }
+}
