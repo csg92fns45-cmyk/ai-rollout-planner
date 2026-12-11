@@ -33,3 +33,16 @@ Fork `data-permission~accept_risk` (session `fd6a4d820dd118b2`, from the main ru
 Side note from that interviewer (not acted on): it said it would close an accept_risk answer on data permission as "cannot fix yet", not "risk accepted", because the rubric says a leader can't accept missing data permission. The score cap and verdict are the same either way.
 
 Alex decides how to proceed. Options: (a) add an interviewer tool that returns the session's own transcript, challenges and scores (an engine change: new code fingerprint, so the main run has to be rerun before forking); or (b) amend the runbook so the orchestrator gives the forked interviewer the recorded transcript up to the cut and the open challenge id.
+
+## Dec 11, second attempt (after `74a7a73`): BLOCKED again, by the container this time
+
+Merged `origin/main` (`74a7a73`, `resume_brief.py` and the updated runbook) into `demo/run-01-bank`. Not one fork could be started, so none of the 8 was run.
+
+- This is a new cloud container. The main run's signing key (`~/.config/ai-rollout-planner/audit_key`, made by `start_session.py` in the earlier container) and its session folder (`sessions/202daf91194d5396/`, gitignored) are not here. `AIRP_AUDIT_KEY` is not set. A search of the whole container found neither the key nor the session folder.
+- `fork_session.py 202daf91194d5396 0 <main head> --choices data-permission~accept_risk` fails: "no signing key". The suite fails on the main run for the same reason.
+- Making a new key would not help. `fork_session` loads the parent from `sessions/` and checks its log's signatures with the key, so a new key would fail the check, and rebuilding `sessions/` from the committed run files would mean the orchestrator writing a session's files, which the runbook forbids. `resume_brief.py` checks signatures too.
+- Nothing was changed: no session opened, no key made, no run or log touched. The abandoned fork session `fd6a4d820dd118b2` was left alone.
+
+Options for Alex:
+(a) If the old key was saved somewhere, set it as `AIRP_AUDIT_KEY` in the environment. The parent's session folder would still be missing, so `fork_session` would also need to load the parent from the committed run files (a harness change); or
+(b) rerun the main run in one container and do all 8 forks in that same container, before it is reclaimed. Then commit the key-independent outputs (runs, heads, grades) as before. The suite only checks signatures with the same key, so the grading has to happen in that container too, or the key has to be kept as an environment secret.
