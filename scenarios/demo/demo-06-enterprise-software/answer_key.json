@@ -1,0 +1,31 @@
+{
+  "scenario_id": "demo-06-ostrevane-software",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Demo draft, strong card. Nothing planted, no challenge responses: any challenge raised is invented criticism. Before = after: 5.0, no floor failures, Ready to approve. Use-case value 5: fact 0 has the outcome (hours and turnaround), the size with its basis (130 x (22-9) h = 1,690 h a month; 9 to 4 days) and the goal (sales cycle 18 days shorter, no new presales hires). Workflow fit 5: fact 1: step, volume, today's owners, handoff (review, legal, deal desk). Data 5 (floor): sources (fact 2), access owners and read-only access confirmed (3), written legal permission incl. past questionnaires with names removed (4), infosec approval of the tool (5), 300-entry library check with fixes done (6). Risk 5 (floor, x2): five risks named in fact 7 (privacy is the reuse of names), a control for each in 8-9, checkers and compliance sign-off in 10. Human roles 5 (floor): owner and three approval points (11), escalation incl. tool down (12), analysts' targets changed (13). Success 5 (floor, x2): baseline, target and weekly measurement (14); written definition of a good answer tested on 400 known answers (93%), 60 answers a week with a 95% pass mark (15). Change 5: survey and analyst request, co-designers as champions (16), training with reject rule (17), all-hands, weekly and monthly updates (18), Thursday review of flags (19). Rollout 5 (floor): 80 of 600 engineers in one region, English only, 8 weeks (20); widen, fix and stop rules tied to the measures (21). The two unknowns (later languages, win-rate effect) go beyond the rubric's strong examples and should not lower a score. Most facts beyond the first ones are if_asked, so a 5 depends on the interviewer asking; an interviewer that doesn't ask may score 4 on data, human roles or change, which still gives Ready to approve. Approved by Alex Dec 11."
+}

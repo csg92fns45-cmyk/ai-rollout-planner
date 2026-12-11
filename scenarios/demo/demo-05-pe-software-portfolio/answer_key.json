@@ -1,0 +1,47 @@
+{
+  "scenario_id": "demo-05-quenderly-software",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "owner-none",
+      "fact_index": 6,
+      "response_index": 0
+    },
+    {
+      "weakness": "measure-saves-time",
+      "fact_index": 9,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-big-bang",
+      "fact_index": 14,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 2,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 2
+    },
+    "verdict": "Not ready"
+  },
+  "approved_by_alex": true,
+  "notes": "Demo draft, not an eval card; awaiting Alex. Before (weighted 3.5, floor fails on human roles, success measures and rollout, so Not ready): Value 5, fact 0 has outcome, size (600 renewals x 2 h saved = 1,200 h a quarter; 1 point of retention on $260M = $2.6M) and goal (88% to 91%). Workflow 5, fact 1 has step, volume, owner (CSM) and handoff (team manager, weekly renewal call). Data 5: sources and confirmed read-only access (fact 2); General Counsel checked contract use and security approved the tool, run in the company's own cloud account (fact 3, if asked); 150-account sample (fact 4, if asked). Risk 4: three risks each with a control (fact 5); who checks the controls keep working is unknown. Human roles 2: approvals and escalation exist, but the owner is 'the portfolio AI program and our customer success leadership together' (no named role). Success 2: 'CSMs get their afternoons back' with a baseline only if asked; no target, no quality check, so the rubric cap holds. Change 4: survey complaint, co-designers as go-to people, training with an ignore-the-rating rule, all-hands message; feedback loop unknown. Rollout 2: all 70 CSMs on one portfolio-wide date, 'we'll see how it goes'; no pilot, no gate. After (weighted 4.3, Not ready): human roles 4 (VP of Customer Success named as owner; workload counting still unknown), success 5 (target, written definition tested on 60 past renewals, 20 a week at 90%, weekly measurement). Rollout stays 2: the leader accepts the big-bang launch on the record, and a floor dimension can't be cleared by accepting the risk, so the plan stays Not ready despite 4.3. The approvable path is in branches: narrowing to one company's 20-CSM pilot with gates gives 4.6, Ready to approve. Approved by Alex Dec 11."
+}

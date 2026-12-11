@@ -1,0 +1,325 @@
+{
+  "id": "demo-02-tamsorrel-data",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Tamsorrel Data",
+    "industry": "software",
+    "employees": 7000,
+    "regulated": false,
+    "description": "A fictional AI data platform company that sells to enterprise data teams. It has four product areas (integration, governance, analytics and model operations) and competes with about ten vendors in most deals.",
+    "company_goals": [
+      "Lift the win rate in competitive deals from 29% to 33% this fiscal year",
+      "Get launch materials to sellers at least two weeks before every launch",
+      "Hold go-to-market headcount flat while the number of launches grows"
+    ]
+  },
+  "leader": {
+    "name": "Teodor Akinyemi",
+    "title": "VP, Product Marketing",
+    "function": "marketing",
+    "answer_style": "confident but vague"
+  },
+  "helper": {
+    "name": "Maren Solberg",
+    "role": "product marketing director"
+  },
+  "mandate": "Use AI to draft the first versions of our competitive battlecards and launch messaging, so cards stay current and sellers get launch materials on time, and bring a plan the CMO, legal and security will sign.",
+  "team": {
+    "size": 42,
+    "roles": [
+      "product marketing manager",
+      "product marketing director",
+      "competitive intelligence analyst",
+      "brand reviewer"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "battlecards-launch",
+      "name": "First drafts of competitive battlecards and launch messaging",
+      "archetype": "mkt-content-drafts",
+      "steps": [
+        "A competitor ships a change, or a launch date is set",
+        "The product marketing manager pulls intel hub entries, positioning docs and release notes",
+        "The PMM writes the battlecard or launch messaging pack",
+        "The PMM approves cards; the VP signs off launch packs, which then go to brand review",
+        "Cards are published to the sales enablement hub; launch packs go to sellers and the web team"
+      ],
+      "volume": "40 battlecards refreshed and about 9 launch packs a quarter",
+      "time_per_unit": "about 6 hours per card, 16 per launch pack",
+      "current_owner": "product marketing managers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Competitive intel hub: dated entries on 10 competitors",
+      "owner": "Competitive intelligence team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "An October review found 11 of 40 cards drew on entries older than 90 days; the intel team is refreshing them before the pilot."
+    },
+    {
+      "name": "Positioning docs and product release notes",
+      "owner": "Product marketing and product ops",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Release notes list upcoming features as well as released ones."
+    },
+    {
+      "name": "Win/loss interview summaries, customer names removed",
+      "owner": "Competitive intelligence team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "About 60 interviews a year; used for the top objections."
+    },
+    {
+      "name": "Licensed analyst reports",
+      "owner": "Market research",
+      "access": "confirmed",
+      "permission": "not allowed",
+      "quality_notes": "Kept out of the drafting tool: the license doesn't allow it."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong or out-of-date claim about a competitor's product reaches a seller or a prospect."
+    },
+    {
+      "risk": "compliance",
+      "notes": "A comparison with a competitor goes public without legal review."
+    },
+    {
+      "risk": "security",
+      "notes": "Unreleased features from release notes slip into public launch copy."
+    },
+    {
+      "risk": "brand",
+      "notes": "Launch messaging drifts from the brand voice."
+    },
+    {
+      "risk": "job-impact",
+      "notes": "Reviewing drafts is added on top of PMMs' and counsel's current work."
+    }
+  ],
+  "constraints": [
+    "Licensed analyst reports can't be put into any AI tool",
+    "No new product marketing headcount this year"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Marketing Officer",
+      "cares_about": "Win rate, launch timing and brand"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Claims about competitors and anything comparative that goes public"
+    },
+    {
+      "role": "Chief Information Security Officer",
+      "cares_about": "Unreleased product details and approved tools"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 6,
+        "target": 2.5,
+        "unit": "hours per battlecard draft"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 80,
+        "target": 90,
+        "unit": "% passing the checklist"
+      },
+      {
+        "metric": "edit-rate",
+        "baseline": 45,
+        "target": 25,
+        "unit": "% heavily edited"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "stale-data"
+      },
+      {
+        "week": 6,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "First drafts take about 380 hours a quarter: 40 battlecards at 6 hours each and 9 launch packs at 16 hours. Getting to 2.5 and 7 hours frees about 220 hours a quarter, which we put into refreshing a card within two weeks of a competitor release instead of once a quarter. That serves this year's goal of lifting our competitive win rate from 29% to 33%.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Each quarter our 28 product marketing managers refresh 40 battlecards covering 10 competitors and write messaging packs for about 9 launches. The AI writes the first draft from the intel hub and positioning docs; the PMM edits and approves it, then cards go to the sales enablement hub for about 1,400 sellers, and launch packs go to brand review.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Drafts draw on our competitive intel hub, which covers 10 competitors, plus our positioning docs, product release notes and anonymized win/loss interview summaries. Licensed analyst reports stay out, because legal says the license doesn't allow it.",
+        "shared": "volunteered",
+        "covers": [
+          "sources"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The competitive intelligence team owns the intel hub and product ops owns release notes; both have confirmed the drafting tool gets read-only access. Legal confirmed in writing that internal docs and the anonymized win/loss summaries can be used for drafting.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Security approved our internal AI assistant for confidential company material in the spring. Every intel hub entry is dated; an October review found 11 of 40 cards drew on entries older than 90 days, and the intel team is refreshing those before the pilot.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Honestly, I see the risk here as low. Battlecards are internal sales material, and launch messaging goes through the usual brand review.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own this and I'm accountable for the quality of what ships. The PMM for each product area approves every draft before it's published, and I sign off every launch pack.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The PMMs will review the AI drafts on top of what they do now. It's a few extra minutes each, so nothing else needs to change.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today a battlecard draft takes 6 hours and a launch pack 16. Sellers open a battlecard in 38% of competitive deals, and our competitive win rate is 29%. Targets: 2.5 and 7 hours, and card use at 50% by year end. We pull hours from our planning tool and card use from the enablement hub weekly; sales ops reports win rate each quarter.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Two senior PMMs wrote a checklist for a good card: matches current positioning, answers the top five objections from win/loss, one clear reply per objection, fits on two pages. AI drafts of 20 past cards passed 80%, and PMMs heavily edited 9 of the 20; we want that under a quarter. The intel lead scores every pilot draft, and 90% must pass.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test",
+          "target"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Keeping battlecards current was the top complaint in our last team survey. The two senior PMMs who wrote the checklist also built the prompts with us, and they'll coach the pilot group.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Pilot PMMs get a two-hour session, including when to throw a draft away and write it from scratch.",
+        "shared": "if_asked",
+        "covers": [
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "There's a feedback form in the drafting tool. The two coaches go through it every Thursday and adjust the prompts.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We'll start with the 8 PMMs on our integration and governance products: their 12 battlecards, refreshed monthly, and next quarter's 2 launches, for about two months. Then we'll see how it goes and roll it out to everyone.",
+        "shared": "volunteered",
+        "vague": true,
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who handles it when the drafting tool is down in a launch week, or when a seller reports a wrong card"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "how sellers will be told which battlecards were drafted with AI"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what could go wrong with drafts that make claims about competitors, and what stops it",
+        "response": "fix",
+        "statement": "Fair. Four risks: a wrong claim about a competitor, a comparison going public without legal review, unreleased features in public copy, off-brand tone. Each competitor point needs a dated source or it's cut; no competitor pricing. Outside comparisons go to product counsel. Public copy uses released features only; brand checks tone. Intel lead audits 10 cards a month. Counsel signed off the list.",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who reviews the drafts and how their workload changes",
+        "response": "fix",
+        "statement": "You're right, it can't just sit on top. PMMs stop writing first drafts, so review replaces drafting, and we've counted 2 hours per card and 5 per launch pack in their quarterly plans. Product counsel only gets comparisons going outside, about 10 a month, and has agreed a two-day turnaround with an extra 4 hours a week set aside.",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "what result tells us to widen the pilot, fix it or stop",
+        "response": "fix",
+        "statement": "OK, let's pin it down. At weeks 4 and 8: widen to all 40 cards and every launch if drafts take under 3 hours, at least 90% pass the checklist and under 25% are heavily edited; fix and rerun four weeks if the pass rate is 80 to 90% or edits are 25 to 45%; stop if a draft with a false claim about a competitor reaches a customer or goes public.",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

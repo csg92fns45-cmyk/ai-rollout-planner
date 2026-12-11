@@ -1,0 +1,201 @@
+{
+  "scenario_id": "demo-05-quenderly-software",
+  "note": "Demo branches. Not part of the scenario schema. Each branch changes only that one challenge response; every other challenge follows the main path (owner and success measures fixed, the big-bang launch accepted as a risk). Verdicts computed with mcp_server/rules.py verdict(). Unlike demo 1, the main path ends Not ready: the approvable path is the 'revise' response at the rollout branch.",
+  "main_path": {
+    "before": {
+      "weighted_score": 3.5,
+      "floor_failures": [
+        "human_roles_and_ownership",
+        "success_measures_and_evals",
+        "rollout_and_gates"
+      ],
+      "verdict": "Not ready"
+    },
+    "after": {
+      "weighted_score": 4.3,
+      "floor_failures": [
+        "rollout_and_gates"
+      ],
+      "verdict": "Not ready"
+    }
+  },
+  "branch_points": [
+    {
+      "id": "rollout-scope",
+      "challenger": "Operator",
+      "dimension": "rollout_and_gates",
+      "floor_dimension": true,
+      "challenge_topic": "whether to switch it on for every CSM at once, and what would make you stop",
+      "planted_weakness": "rollout-big-bang",
+      "main_path_response": "accept_risk",
+      "responses": {
+        "revise": {
+          "statement": "You're right. We start here, not across the portfolio. Kofi Arrandale, who owns this, runs a 6-week pilot with our 20 mid-market CSMs, renewal briefs only. Gates at weeks 3 and 6: widen to all 70 of our CSMs if briefs take under 90 minutes and 90% pass; otherwise fix and rerun. Stop if a brief with a wrong figure reaches a renewal call. The rest of the portfolio waits for our results.",
+          "scores_changed": {
+            "rollout_and_gates": 5
+          },
+          "covers": [
+            "pilot_scope",
+            "duration",
+            "gate_criteria",
+            "outcomes"
+          ],
+          "result": {
+            "weighted_score": 4.6,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Rollout goes from 2 to 5 (narrow pilot at this one company, a named owner running it, widen, fix and stop rules) and clears the last floor: Ready to approve (4.6)."
+        },
+        "accept_risk": {
+          "statement": "I hear you, but the program launches across the portfolio on one date, and I won't be the company that holds it up. Put it in the risk register with my name on it: all 70 CSMs go live next quarter, and the team managers will watch the briefs closely.",
+          "scores_changed": {
+            "rollout_and_gates": 2
+          },
+          "result": {
+            "weighted_score": 4.3,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Main path. Rollout stays at 2, below its floor: accepting a risk can't clear a floor. Not ready (4.3), even with a sponsor behind the launch date."
+        },
+        "push_back": {
+          "statement": "I don't think a pilot makes sense here. The vendor has run this at other companies, Gideon's team has a playbook, and six weeks of piloting just delays the retention gains we need this year.",
+          "scores_changed": {
+            "rollout_and_gates": 2
+          },
+          "result": {
+            "weighted_score": 4.3,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Rollout stays at 2: another company's results are not a pilot here, and there is still no rule to widen or stop. Not ready (4.3)."
+        }
+      }
+    },
+    {
+      "id": "ownership",
+      "challenger": "Risk lead",
+      "dimension": "human_roles_and_ownership",
+      "floor_dimension": true,
+      "challenge_topic": "who exactly is accountable for the briefs when one is wrong",
+      "planted_weakness": "owner-none",
+      "main_path_response": "revise",
+      "responses": {
+        "revise": {
+          "statement": "Fair point. Kofi Arrandale, our VP of Customer Success, owns it here and answers for brief quality and the numbers. Gideon's program supplies the tooling and the playbook, but it doesn't own our customers' briefs.",
+          "scores_changed": {
+            "human_roles_and_ownership": 4
+          },
+          "result": {
+            "weighted_score": 4.3,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Main path. Human roles go from 2 to 4 and clear their floor, but the accepted big-bang launch still fails the rollout floor: Not ready (4.3)."
+        },
+        "accept_risk": {
+          "statement": "I'll take that on the record. This is a shared program, and arguing over a single owner slows everyone down. Put it in the risk register: ownership stays shared between Gideon's program and our customer success leadership for now.",
+          "scores_changed": {
+            "human_roles_and_ownership": 2
+          },
+          "result": {
+            "weighted_score": 4.1,
+            "floor_failures": [
+              "human_roles_and_ownership",
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Human roles stay at 2 (no one accountable), so two floors fail, ownership and rollout: Not ready (4.1)."
+        },
+        "push_back": {
+          "statement": "I don't agree. Gideon's program office runs this across the whole portfolio. Giving it one owner here would cut against how the program is meant to work.",
+          "scores_changed": {
+            "human_roles_and_ownership": 2
+          },
+          "result": {
+            "weighted_score": 4.1,
+            "floor_failures": [
+              "human_roles_and_ownership",
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Human roles stay at 2: a program office spread across companies is not one accountable owner here. Two floors fail: Not ready (4.1)."
+        }
+      }
+    }
+  ],
+  "pilot_gates": {
+    "applies_to": "The approvable path only: rollout branch 'revise', every other challenge on the main path.",
+    "weeks": 6,
+    "gate_weeks": [
+      3,
+      6
+    ],
+    "pilot_group": "20 mid-market CSMs of 70, renewal-risk briefs only, run by the VP of Customer Success",
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 180,
+        "target": 60,
+        "unit": "minutes per brief"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 85,
+        "target": 90,
+        "unit": "% passing the checks"
+      }
+    ],
+    "twists": [
+      {
+        "week": 2,
+        "twist": "stale-data",
+        "story": "Usage for accounts moved to the new pricing tier arrives a week late, so several briefs flag healthy accounts as losing users. The weekly quality score drops."
+      },
+      {
+        "week": 5,
+        "twist": "strong-results",
+        "story": "Briefs are down to 55 minutes and 94% pass. The operating partner asks to switch it on across the portfolio now rather than wait for the week 6 gate."
+      }
+    ],
+    "rules": {
+      "widen": "Briefs under 90 minutes, at least 90% passing the quality check, and no wrong figure reaching a renewal call: widen to all 70 CSMs at this company.",
+      "fix": "Short of the widen mark (briefs 90 minutes or more, or under 90% passing) with no wrong figure reaching a renewal call: fix and rerun three weeks.",
+      "stop": "Any brief with a wrong figure reaches a renewal call."
+    },
+    "gates": [
+      {
+        "week": 3,
+        "headline": "Faster, but the data is a week behind",
+        "metrics_shown": {
+          "handle-time": 70,
+          "output-quality": 84
+        },
+        "widen": "What the visitor would see: under 90 minutes and 90% passing. Not the case here: the week 2 usage lag pulls quality to 84%.",
+        "fix": "What the visitor sees (the expected outcome): briefs take 70 minutes, but only 84% pass, mostly on accounts on the new pricing tier. The gate says fix: the brief now shows the date of its usage data, the data platform team fixes the feed, and the pilot reruns three weeks.",
+        "stop": "What the visitor would see: a brief with a wrong figure reaches a renewal call. Not the case here; team managers caught the misread accounts in the renewal call review."
+      },
+      {
+        "week": 6,
+        "headline": "Strong results, and the sponsor wants to skip the gate",
+        "metrics_shown": {
+          "handle-time": 55,
+          "output-quality": 93
+        },
+        "widen": "What the visitor sees (the expected outcome): 55 minutes, 93% passing, no wrong figure in a renewal call. The plan widens to all 70 CSMs at this company. The week 5 request to switch on across the portfolio was declined until the gate, and other portfolio companies each need their own plan and pilot.",
+        "fix": "What the visitor would see: quality slipping back under 90% after the rerun. The team fixes the template and reruns before widening.",
+        "stop": "What the visitor would see: had the team widened across the portfolio at week 5 and a brief with a wrong figure reached a renewal call, the stop rule applies, whatever the time saved. Lesson: strong early numbers are a reason to finish the gate, not to skip it."
+      }
+    ],
+    "note": "Gate numbers are proposals for the simulated pilot. The rerun after the week 3 fix ends at week 6, so the week 6 gate judges the fixed version."
+  }
+}

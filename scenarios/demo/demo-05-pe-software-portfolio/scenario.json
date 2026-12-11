@@ -1,0 +1,317 @@
+{
+  "id": "demo-05-quenderly-software",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Quenderly Software",
+    "industry": "software",
+    "employees": 1200,
+    "regulated": false,
+    "description": "A fictional B2B software company that sells subscription scheduling and field-service software to mid-sized businesses. About 2,400 customer accounts on annual contracts, roughly $260M in annual recurring revenue. Owned by Merrowgate Capital, a fictional private equity firm that runs a portfolio-wide AI program across its companies.",
+    "company_goals": [
+      "Lift gross revenue retention from 88% to 91% this year",
+      "Hold customer success cost flat while the customer base grows"
+    ]
+  },
+  "leader": {
+    "name": "Odile Varnham",
+    "title": "Chief Executive Officer",
+    "function": "company-wide",
+    "answer_style": "confident but vague"
+  },
+  "helper": {
+    "name": "Gideon Halloran",
+    "role": "PE operating partner"
+  },
+  "mandate": "Merrowgate has asked every portfolio company to put AI to work this year. I want it to cut the time our customer success managers spend preparing for renewals, so they spot at-risk accounts earlier, and I need a plan our board will approve.",
+  "team": {
+    "size": 95,
+    "roles": [
+      "customer success manager",
+      "customer success team manager",
+      "customer success operations analyst",
+      "VP of Customer Success"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "renewal-risk-brief",
+      "name": "Renewal-risk briefs ahead of each renewal",
+      "archetype": "co-exec-briefings",
+      "steps": [
+        "Renewal enters the 90-day window in the CRM",
+        "CSM pulls product usage, the last 12 months of support tickets, survey scores and billing notes",
+        "CSM writes a renewal-risk brief with a risk rating and a save plan",
+        "CS team manager reviews the brief in the weekly renewal call",
+        "Brief is saved to the account record in the CRM"
+      ],
+      "volume": "about 600 renewals a quarter",
+      "time_per_unit": "about 3 hours",
+      "current_owner": "customer success managers, with their team manager reviewing"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "CRM: account records, contacts, renewal dates and past CSM notes",
+      "owner": "Revenue operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "A check of 150 accounts found 11% with an out-of-date main contact; revenue operations is fixing them before any pilot."
+    },
+    {
+      "name": "Product usage analytics: logins, active users and feature use per account",
+      "owner": "Data platform team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Refreshed nightly; accounts moved to the new pricing tier last quarter report usage a week late."
+    },
+    {
+      "name": "Support desk: tickets from the last 12 months",
+      "owner": "Support operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Ticket text includes names of customers' staff; these are removed before the brief tool reads it."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong usage figure or a made-up churn signal leads to the wrong save plan, or none."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Names of customers' staff in support tickets used for a new purpose."
+    },
+    {
+      "risk": "security",
+      "notes": "Customer data leaving the company's own systems, including to the owner or other portfolio companies."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "CSMs accept the AI's risk rating without checking it."
+    },
+    {
+      "risk": "job-impact",
+      "notes": "CSMs read the program as a step toward bigger books or fewer roles."
+    }
+  ],
+  "constraints": [
+    "Briefs are internal and are never sent to customers",
+    "Customer data stays in the company's own systems and is not shared with the owner or other portfolio companies",
+    "No change to CSM headcount or targets during the first phase"
+  ],
+  "approvers": [
+    {
+      "role": "Operating partner, Merrowgate Capital (board member)",
+      "cares_about": "Pace and results of the portfolio-wide AI program"
+    },
+    {
+      "role": "Chief Financial Officer",
+      "cares_about": "Gross revenue retention and customer success cost"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Customer contracts and the use of customer data"
+    },
+    {
+      "role": "Head of Security",
+      "cares_about": "Customer data staying inside approved tools"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 180,
+        "target": 60,
+        "unit": "minutes per brief"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 85,
+        "target": 90,
+        "unit": "% passing the checks"
+      }
+    ],
+    "twists": [
+      {
+        "week": 2,
+        "twist": "stale-data"
+      },
+      {
+        "week": 5,
+        "twist": "strong-results"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We renew about 600 accounts a quarter, roughly $65M of recurring revenue. Each renewal-risk brief takes a CSM about 3 hours, so 1,800 hours a quarter. Getting that to 1 hour frees 1,200 hours for save plans on at-risk accounts. That serves our goal of lifting gross revenue retention from 88% to 91%; each point is about $2.6M a year.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "When a renewal is 90 days out, the CSM pulls usage, a year of support tickets, survey scores and billing notes into a risk brief, about 600 a quarter. The AI drafts that brief from the same sources; the CSM edits and approves it, and it goes to their team manager for the weekly renewal call.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The brief reads from the CRM, product usage analytics and the support desk. Revenue operations, the data platform team and support operations have each confirmed read-only access for the brief tool.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our General Counsel checked the standard customer contract: we can use account, usage and support data to service the account. Security approved the brief tool; it runs in our own cloud account, the vendor keeps nothing, and no data goes to Merrowgate or other portfolio companies.",
+        "shared": "if_asked",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We checked 150 accounts: 11% had an out-of-date main contact, which revenue operations is fixing. Usage for accounts on the new pricing tier runs a week behind.",
+        "shared": "if_asked",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks are a wrong usage figure or an invented churn signal, customers' staff names from tickets, and CSMs trusting the rating blindly. Figures are copied from the source systems with links, never written by the AI; names are removed before the tool reads tickets; and the CSM sets the final rating, not the AI.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Ownership sits with the portfolio AI program and our customer success leadership together. It's a shared effort, and Gideon's team is driving it.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Each CSM approves their own brief before it goes to the renewal call, and the team manager reviews it there.",
+        "shared": "volunteered",
+        "covers": [
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down, CSMs write briefs by hand the way they do today. A wrong brief gets flagged in the customer success operations channel, and the analyst on duty looks at it.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Success is simple: CSMs get their afternoons back and we stop getting surprised by churn.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today a brief takes about 3 hours, and gross revenue retention was 88% last year.",
+        "shared": "if_asked",
+        "covers": [
+          "baseline"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Renewal prep was the top complaint in the customer success pulse survey this spring. Six CSMs and two team managers helped design the brief template, and they'll be the go-to people on their teams.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Everyone using it gets a one-hour session, including when to ignore the AI's risk rating and write the brief themselves.",
+        "shared": "if_asked",
+        "covers": [
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I'll announce it at the customer success all-hands myself and say plainly that no one's book size or targets change because of it.",
+        "shared": "if_asked",
+        "covers": [
+          "communication"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Gideon's program switches it on for every portfolio company's customer success team on the same day at the start of next quarter. For us that's all 70 CSMs at once. We'll see how it goes from there.",
+        "shared": "volunteered",
+        "vague": true
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "who checks, once it is running, that source links and name removal keep working"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "how CSMs' time saved is counted in their workload"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "how CSMs' feedback on the briefs is collected and acted on"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who exactly is accountable for the briefs when one is wrong",
+        "response": "fix",
+        "statement": "Fair point. Kofi Arrandale, our VP of Customer Success, owns it here and answers for brief quality and the numbers. Gideon's program supplies the tooling and the playbook, but it doesn't own our customers' briefs.",
+        "covers": [
+          "owner"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "what the targets are and how anyone can tell a good brief from a bad one",
+        "response": "fix",
+        "statement": "Targets: brief time from 3 hours to 1. A good brief has every figure matching its source, every risk signal citing a ticket or usage trend, and a save plan with a named next step. On 60 past renewals, AI briefs passed 85% and flagged 21 of the 24 that churned. Customer success ops scores 20 briefs a week; 90% must pass. We pull both numbers weekly.",
+        "covers": [
+          "target",
+          "measurement",
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "whether to switch it on for every CSM at once, and what would make you stop",
+        "response": "accept_risk",
+        "statement": "I hear you, but the program launches across the portfolio on one date, and I won't be the company that holds it up. Put it in the risk register with my name on it: all 70 CSMs go live next quarter, and the team managers will watch the briefs closely."
+      }
+    ]
+  }
+}

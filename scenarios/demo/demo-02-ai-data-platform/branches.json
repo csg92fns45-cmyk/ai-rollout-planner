@@ -1,0 +1,192 @@
+{
+  "scenario_id": "demo-02-tamsorrel-data",
+  "note": "Demo branches. Not part of the scenario schema. Each branch changes only that one challenge response; every other challenge follows the main path (all fixed). Verdicts computed with mcp_server/rules.py verdict(). Awaiting Alex.",
+  "main_path": {
+    "before": {
+      "weighted_score": 3.8,
+      "floor_failures": [
+        "risk_and_controls",
+        "rollout_and_gates"
+      ],
+      "verdict": "Not ready"
+    },
+    "after": {
+      "weighted_score": 4.8,
+      "floor_failures": [],
+      "verdict": "Ready to approve"
+    }
+  },
+  "branch_points": [
+    {
+      "id": "competitor-claims",
+      "challenger": "Risk lead",
+      "dimension": "risk_and_controls",
+      "floor_dimension": true,
+      "challenge_topic": "what could go wrong with drafts that make claims about competitors, and what stops it",
+      "planted_weakness": "risk-unnamed",
+      "responses": {
+        "revise": {
+          "statement": "Fair. Four risks: a wrong claim about a competitor, a comparison going public without legal review, unreleased features in public copy, off-brand tone. Each competitor point needs a dated source or it's cut; no competitor pricing. Outside comparisons go to product counsel. Public copy uses released features only; brand checks tone. Intel lead audits 10 cards a month. Counsel signed off the list.",
+          "scores_changed": {
+            "risk_and_controls": 5
+          },
+          "result": {
+            "weighted_score": 4.8,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Risk and controls goes from 2 to 5 and clears its floor; the verdict stays on the main path: Ready to approve (4.8)."
+        },
+        "accept_risk": {
+          "statement": "I'll take that on the record. Battlecards are internal and brand already reviews launches, so I'm comfortable starting now. Log it in the risk register under my name, and we'll add controls if something goes wrong.",
+          "scores_changed": {
+            "risk_and_controls": 2
+          },
+          "result": {
+            "weighted_score": 4.2,
+            "floor_failures": [
+              "risk_and_controls"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Risk and controls stays at 2, below the floor: no risk is named, so there is nothing to control. Not ready (4.2) although every other dimension is strong; accepting a risk nobody has named doesn't close the gap."
+        },
+        "push_back": {
+          "statement": "I don't see what's new here. Our PMMs write claims about competitors every day, and sellers know cards are internal. The AI writes the same kind of content we write today, so the risk is no different.",
+          "scores_changed": {
+            "risk_and_controls": 2
+          },
+          "result": {
+            "weighted_score": 4.2,
+            "floor_failures": [
+              "risk_and_controls"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Risk and controls stays at 2: the AI can invent a competitor feature a PMM never would, and comparisons can still go public without legal review. Not ready (4.2)."
+        }
+      }
+    },
+    {
+      "id": "widen-or-stop",
+      "challenger": "CFO",
+      "dimension": "rollout_and_gates",
+      "floor_dimension": true,
+      "challenge_topic": "what result tells us to widen the pilot, fix it or stop",
+      "planted_weakness": "rollout-no-widen-rule",
+      "responses": {
+        "revise": {
+          "statement": "OK, let's pin it down. At weeks 4 and 8: widen to all 40 cards and every launch if drafts take under 3 hours, at least 90% pass the checklist and under 25% are heavily edited; fix and rerun four weeks if the pass rate is 80 to 90% or edits are 25 to 45%; stop if a draft with a false claim about a competitor reaches a customer or goes public.",
+          "scores_changed": {
+            "rollout_and_gates": 5
+          },
+          "result": {
+            "weighted_score": 4.8,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Rollout goes from 2 to 5 with widen, fix and stop rules tied to the checklist and edit rate; the verdict stays on the main path: Ready to approve (4.8)."
+        },
+        "accept_risk": {
+          "statement": "I'll own that call. Launch dates move, and I need room to adjust, so we'll run the pilot on the 12 cards for two months and I'll decide on widening from what I see.",
+          "scores_changed": {
+            "rollout_and_gates": 2
+          },
+          "result": {
+            "weighted_score": 4.5,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Rollout stays at 2: a pilot with no rule for widening or stopping fails the floor, however well the rest is planned. Not ready (4.5)."
+        },
+        "push_back": {
+          "statement": "Gate rules are overkill for drafts a PMM approves anyway. If the drafts are good, the team will tell me, and we'll expand.",
+          "scores_changed": {
+            "rollout_and_gates": 2
+          },
+          "result": {
+            "weighted_score": 4.5,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Rollout stays at 2: 'the team will tell me' is not a gate, and nothing says what result stops the pilot. Not ready (4.5)."
+        }
+      }
+    }
+  ],
+  "pilot_gates": {
+    "weeks": 8,
+    "gate_weeks": [
+      4,
+      8
+    ],
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 6,
+        "target": 2.5,
+        "unit": "hours per battlecard draft"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 80,
+        "target": 90,
+        "unit": "% passing the checklist"
+      },
+      {
+        "metric": "edit-rate",
+        "baseline": 45,
+        "target": 25,
+        "unit": "% heavily edited"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "stale-data",
+        "story": "A competitor renames and repackages its product tiers. The intel hub entry hasn't caught up, so three new drafts compare against tiers that no longer exist. The dated-source rule flags them, and the checklist pass rate falls."
+      },
+      {
+        "week": 6,
+        "twist": "near-miss",
+        "story": "A launch pack draft says the new connector is 'twice as fast as' a named competitor, taken from an internal benchmark nobody published. Product counsel catches it in review before anything goes out."
+      }
+    ],
+    "rules": {
+      "widen": "Drafts under 3 hours, at least 90% passing the checklist and under 25% heavily edited: widen to all 40 cards and every launch.",
+      "fix": "Pass rate 80 to 90%, or edits 25 to 45%: fix and rerun four weeks.",
+      "stop": "A draft with a false claim about a competitor reaches a customer or goes public."
+    },
+    "gates": [
+      {
+        "week": 4,
+        "headline": "Faster, but stale intel drags quality down",
+        "metrics_shown": {
+          "handle-time": 3.4,
+          "output-quality": 84,
+          "edit-rate": 31
+        },
+        "widen": "What the visitor would see: drafts under 3 hours, at least 90% passing and edits under 25%, so the plan widens to all 40 cards. Not the case here: the week 3 tier change pulled the pass rate below the mark.",
+        "fix": "What the visitor sees (the expected outcome): drafts take 3.4 hours, 84% pass and 31% are heavily edited, mostly cards citing the out-of-date tier entry. The gate says fix: the intel team now updates an entry within two days of a competitor release, the tool won't use entries older than 90 days, and the pilot reruns four weeks. Widening now would skip the gate.",
+        "stop": "What the visitor would see: a draft with a false claim about a competitor reaches a customer or goes public. Not the case here: the flagged drafts never left product marketing."
+      },
+      {
+        "week": 8,
+        "headline": "The near miss tests whether legal review really works",
+        "metrics_shown": {
+          "handle-time": 2.7,
+          "output-quality": 92,
+          "edit-rate": 23
+        },
+        "widen": "What the visitor sees (the expected outcome): drafts take 2.7 hours, 92% pass and 23% are heavily edited. Counsel caught the week 6 'twice as fast' claim before it went out, so the stop rule was not triggered; the control worked and is logged. The plan widens to all 40 cards and every launch, with a new rule that speed or cost comparisons need a published test.",
+        "fix": "What the visitor would see: the pass rate or edits still short of the mark after the rerun, or the near miss showing that comparisons can reach the web team without counsel. The team fixes the routing and reruns before widening.",
+        "stop": "What the visitor would see: had the 'twice as fast' claim gone out in the launch, the stop rule applies, whatever the time saved. The pilot halts and counsel reviews the controls. Lesson: the stop rule has to be applied honestly even when the numbers look good."
+      }
+    ],
+    "note": "Gate numbers are proposals for the simulated pilot. About 13 card drafts are written in each four-week block (12 cards refreshed monthly plus ad hoc updates), so 84% is 11 of 13 and 92% is 12 of 13. The rerun after the week 4 fix ends at week 8, so the week 8 gate judges the fixed version."
+  }
+}

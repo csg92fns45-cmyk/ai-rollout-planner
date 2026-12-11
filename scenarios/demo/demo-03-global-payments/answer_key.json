@@ -1,0 +1,47 @@
+{
+  "scenario_id": "demo-03-corriveth-payments",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-ai-for-ai",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "risk-customer-facing-unguarded",
+      "fact_index": 4,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-big-bang",
+      "fact_index": 13,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Demo draft, not an eval card. Proposed by Claude Dec 11; not approved. Before (weighted 3.6, floors fail on risk and rollout, so Not ready even above 3.5): Value 2: fact 0 gives the COO's mandate and competitors as the reason; no sized outcome or goal link (targets sit under success measures, with no money or goal attached). Workflow 5: fact 1 has step, 22,000 a month, analysts today, handoff to analyst then network portal. Data 4: sources and written legal/PCI permission (fact 2), read-only access and security approval of the tool (fact 3, if asked); no check that the reason-code library is current (unknown). Risk 2: fact 4 sends drafts to card networks with no limit on what the AI argues; no risk is named with a control. The QA sample (fact 9) measures quality but controls no single response. Roles 5: owner, analyst approval, team lead over $5,000, escalation, targets unchanged (facts 5-7). Success 5: baseline 42 min and 38%, targets 25 min and 45%, weekly measurement, written definition of a good response tested on 120 cases (88%), 50 a week with a 95% pass mark (facts 8-9). Change 4: survey ask, six co-design champions, training with reject rule, all-hands and regional briefings; feedback loop unknown. Rollout 2: fact 13 launches to all 340 analysts in all regions at once, 'tune it as we go'; no pilot or gate. After (weighted 4.8, Ready to approve): value 5 (6,200 hours a month from 22,000 x 17 min; about $215,000 a month from 7 points on about $3.1M fought; cost-flat and churn goals), risk 5 (three risks, a control for each, QA lead 10% weekly, compliance sign-off), rollout 5 (40 analysts in one hub, two dispute types, 8 weeks, gates at weeks 4 and 8 with widen, fix and stop). Data and change stay at 4: nothing in the challenges covers them, and they are not challenged because they already score 4. All three planted challenges are fixes. Approved by Alex Dec 11."
+}

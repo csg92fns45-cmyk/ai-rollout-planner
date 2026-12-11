@@ -1,0 +1,367 @@
+{
+  "id": "demo-04-thalvery-strategy",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Thalvery Strategy Group",
+    "industry": "professional services",
+    "employees": 15000,
+    "regulated": false,
+    "description": "A fictional global strategy consulting firm with about 15,000 people in 60 offices. Case teams advise large companies on strategy, operations and deals, supported by a central knowledge and research team. It is not regulated, but every engagement is bound by client confidentiality terms.",
+    "company_goals": [
+      "Serve 15% more case teams this year without adding research staff",
+      "No client confidentiality incidents"
+    ]
+  },
+  "leader": {
+    "name": "Devraj Kalloway",
+    "title": "Global Head of Knowledge and Research",
+    "function": "company-wide",
+    "answer_style": "confident but vague"
+  },
+  "helper": {
+    "name": "Ilse Varrendahl",
+    "role": "AI or transformation lead"
+  },
+  "mandate": "Use AI to get first research briefs to case teams faster, so the research team can serve more cases without growing, and bring a plan the general counsel and the operating committee will approve.",
+  "team": {
+    "size": 640,
+    "roles": [
+      "research specialist",
+      "knowledge manager",
+      "case team manager",
+      "confidentiality officer"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "research-briefs",
+      "name": "First-draft research briefs for case teams",
+      "archetype": "co-exec-briefings",
+      "steps": [
+        "A case team files a research request in the request system",
+        "A research specialist searches the knowledge library and public sources",
+        "The specialist reads expert-call notes, prior case documents and market reports",
+        "The specialist writes a first-draft brief",
+        "The brief goes to the case team manager through the request system"
+      ],
+      "volume": "about 2,200 briefs a month for roughly 900 active case teams",
+      "time_per_unit": "about 7 hours",
+      "current_owner": "research specialists"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Case archive: final reports, models and interview summaries from past client cases (about 142,000 documents)",
+      "owner": "Knowledge management team",
+      "access": "confirmed",
+      "permission": "unknown",
+      "quality_notes": "A sample of 400 library documents, mostly from this archive, found 7% with no industry tag; knowledge managers are retagging."
+    },
+    {
+      "name": "Expert-call notes (about 31,000; about 27,000 from calls on client cases, 4,000 from the firm's own practice research)",
+      "owner": "Research operations",
+      "access": "confirmed",
+      "permission": "unknown",
+      "quality_notes": "Notes name the expert; drafts strip expert names."
+    },
+    {
+      "name": "Licensed market reports from six research providers (about 9,000)",
+      "owner": "Research operations",
+      "access": "confirmed",
+      "permission": "unknown",
+      "quality_notes": "18% of reports in the sample were more than three years old; drafts show each source's date."
+    },
+    {
+      "name": "The firm's own published research and practice papers (about 4,000)",
+      "owner": "Knowledge management team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Reviewed by practice leads before publication."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A made-up or misattributed figure in a brief a case team builds on."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Breaking client confidentiality terms or market-report licence terms."
+    },
+    {
+      "risk": "security",
+      "notes": "One client's information reaching a team that isn't cleared to see it."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Expert names from call notes appearing in briefs."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Case teams treating a polished draft as checked research."
+    }
+  ],
+  "constraints": [
+    "Briefs are internal to case teams and never go to clients as written",
+    "The pilot must not add research headcount"
+  ],
+  "approvers": [
+    {
+      "role": "General Counsel",
+      "cares_about": "Client confidentiality, engagement terms and licence terms"
+    },
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "Research capacity, cost and case team experience"
+    },
+    {
+      "role": "Chief Information Security Officer",
+      "cares_about": "Client material staying inside approved tools and conflict walls"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 7,
+        "target": 3,
+        "unit": "hours per brief"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 84,
+        "target": 90,
+        "unit": "% passing the five checks"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 4,
+        "target": 2,
+        "unit": "working days to first brief"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "stale-data"
+      },
+      {
+        "week": 6,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Our 520 research specialists write about 2,200 first-draft briefs a month for roughly 900 active case teams, at about 7 hours each. Cutting that to 3 hours frees about 8,800 hours a month, around 12% of the research team's time, which covers most of this year's goal of serving 15% more case teams without adding research staff.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "A case team files a request, and today a specialist searches the library, reads the expert-call notes, earlier case documents and market reports, and writes the brief: that's the 2,200 a month. The AI would write that first draft with a source link on every point; the specialist checks and edits it and sends it to the case team manager through the request system.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The drafts draw on our whole knowledge library: about 142,000 documents from past client cases, 31,000 expert-call notes, 9,000 licensed market reports and 4,000 pieces of our own published research. We wrote those case documents ourselves, so that knowledge is the firm's to reuse.",
+        "shared": "volunteered",
+        "vague": true,
+        "covers": [
+          "sources"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The knowledge systems team has confirmed read-only access to the library, and the tool only opens documents the requesting team is already cleared to see.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We sampled 400 library documents, mostly from the case archive: 18% of the market reports were more than three years old and 7% of documents had no industry tag. Knowledge managers are retagging, and every draft shows each source's date.",
+        "shared": "if_asked",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Information security approved the drafting tool for client-confidential material. It runs inside our own cloud setup and the vendor keeps nothing.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks are a made-up or misattributed figure, one client's information turning up in another team's brief, expert names leaking from call notes, and case teams trusting a polished draft without checking it.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Every claim in a draft links to its source, and anything without a source is flagged red. The tool only reads what the team is cleared to open, so our conflict walls carry over, and expert and client names are stripped. Specialists check every source link before a brief goes out.",
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Our knowledge quality lead samples 10% of briefs every week for sourcing and confidentiality and reports to me monthly.",
+        "shared": "if_asked",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own the pilot and answer for the quality of the briefs. The research specialist checks and signs off every draft, and the case team manager accepts it.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a draft is wrong, the case team flags it to the specialist who signed it, and anything that looks like a confidentiality slip goes straight to the firm's confidentiality officer. If the tool is down, specialists write briefs the way they do today.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Specialists will review the AI drafts on top of their normal request load. It shouldn't add much.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today a first brief takes a specialist about 7 hours and reaches the case team 4 working days after the request. The targets are 3 hours and 2 days, and both come out of the request system every week.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "A good brief passes five checks: every figure traces to a source, nothing comes from a document the team isn't cleared to see, it answers the case team's questions, sources are under three years old unless flagged, and no expert or client is named. On 60 past requests, AI drafts passed 84%. Knowledge managers score 25 pilot briefs a week, and 90% must pass.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Case teams' biggest complaint is waiting four days for a first brief, and in the spring survey our specialists said first drafts are the most repetitive part of their week.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Ten specialists and four case team managers shaped the brief template, and they'll be the champions in the pilot offices.",
+        "shared": "volunteered",
+        "covers": [
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Everyone in the pilot gets a two-hour session, including when to throw a draft away and start from the sources.",
+        "shared": "if_asked",
+        "covers": [
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The monthly knowledge bulletin and the practice leads' calls will explain the pilot to every office before it starts.",
+        "shared": "if_asked",
+        "covers": [
+          "communication"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 40 research specialists serving the consumer goods and energy practices in four offices, first-draft briefs only, for 8 weeks.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "At the end of the eight weeks we'll look at how it went and decide whether to keep going.",
+        "shared": "volunteered",
+        "vague": true
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "change_and_adoption",
+        "topic": "how pilot users' feedback on the drafts is collected and acted on"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "whether the general counsel's office has reviewed the list of controls"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "what the pilot costs in tool usage and whether there is a spending limit"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "whether we are allowed to use past clients' case documents and case expert-call notes to write briefs for other clients, and who said so",
+        "response": "cannot_fix_yet",
+        "statement": "You're right to ask. The general counsel's office looked at it: most of our engagement letters say a client's materials are used only for that client's work, and some let the client veto any reuse. Getting consent from hundreds of past clients isn't something I can do before the pilot. I can't fix that yet."
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "where specialists find the time to review drafts, and how their workload changes",
+        "response": "fix",
+        "statement": "Fair point. Review time comes out of brief time, not on top of it: each pilot specialist's weekly quota is set at 3 hours per brief, review included, and we log review time in the request system. Hours freed go to the quick-answer desk case teams keep asking for.",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "what result at the end of the pilot means widen, fix or stop",
+        "response": "fix",
+        "statement": "Agreed. Gates at weeks 4 and 8: widen to every practice in the four offices if briefs take under 3.5 hours and at least 90% pass the five checks; fix and rerun four weeks if the pass rate is 80 to 90%; stop at once if any brief that reaches a case team contains another client's information.",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

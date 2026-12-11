@@ -1,0 +1,47 @@
+{
+  "scenario_id": "demo-02-tamsorrel-data",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "risk-unnamed",
+      "fact_index": 5,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-roles-unchanged",
+      "fact_index": 7,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-no-widen-rule",
+      "fact_index": 13,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 3,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Demo draft, not an eval card; awaiting Alex. Before (weighted 3.8; floor fails on risk and rollout, so Not ready): Use-case value 5: fact 0 has outcome, size (40 x 6 h + 9 x 16 h = 384 h; at 2.5 and 7 h = 163 h; about 220 h freed) and the win-rate goal. Workflow fit 5: fact 1 has step, volume, owner (28 PMMs) and handoff (enablement hub, brand review). Data 5: sources (fact 2), read-only access confirmed by owners and written legal permission (fact 3), tool approved by security and a dated-entry quality review (fact 4); licensed reports kept out. Risk 2: fact 5 says the risk is low and names no risk; brand review is the only control mentioned, and only for launch packs. A 1 is arguable; the verdict is the same (3.6). Human roles 3: one owner and per-draft approval (fact 6), like the rubric's adequate example; fact 7 puts review on top of current work, and escalation is unknown. Success 5: baselines 6 h, 16 h, 38% card use, 29% win rate; targets; weekly and quarterly measurement (fact 8); a written checklist tried on 20 past cards (80% pass), every pilot draft scored, 90% pass mark (fact 9). The checklist is about usefulness, not legal safety, so it does not count as a risk control. Change 4: survey complaint, co-designers as coaches, training with a reject rule, Thursday feedback review; how sellers are told is unknown. Rollout 2: scope and duration (fact 13) but 'then we'll see how it goes', so no gate criteria; the rubric caps it at 2. After (weighted 4.8, Ready to approve): risk 5 (four named risks, a control each, intel lead audit, counsel sign-off), human roles 4 (review time counted, counsel capacity agreed; escalation still unknown), rollout 5 (gates at weeks 4 and 8 with widen, fix and stop). All three planted challenges are fixes. Note: rollout-no-widen-rule is not flagged floor in weaknesses.json, but the coverage cap on gate_criteria makes it fail the floor here. Approved by Alex Dec 11."
+}

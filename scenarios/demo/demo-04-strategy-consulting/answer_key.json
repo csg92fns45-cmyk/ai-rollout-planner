@@ -1,0 +1,47 @@
+{
+  "scenario_id": "demo-04-thalvery-strategy",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-no-permission",
+      "fact_index": 2,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-roles-unchanged",
+      "fact_index": 11,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-no-stop-rule",
+      "fact_index": 19,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 3,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 2,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Not ready"
+  },
+  "approved_by_alex": true,
+  "notes": "Demo draft, not an eval card. Before (weighted 3.9; floor fails on data and rollout, so Not ready): Value 5, fact 0 has outcome, size (2,200 briefs x 4 h saved = 8,800 h, about 12% of 520 specialists' time) and goal. Workflow 5, fact 1 has step, volume, owner, handoff. Data 2: sources, access, a 400-document sample and tool approval are all there (4 of 5), but the leader assumes the firm may reuse past clients' case documents ('that knowledge is the firm's to reuse'); the rubric caps data at 2 without permission. Risk 4: four risks named, a control for each (source links, red flags, conflict walls, names stripped), a checker (10% weekly sample); not 5 because nobody has said the general counsel's office reviewed the controls. Human roles 3: owner, approvals, escalation and a downtime fallback, but review lands 'on top of their normal request load'. Success 5: baseline, target, weekly measurement, five-check definition tested on 60 requests (84%), 25 a week, 90% pass mark. Change 4: survey complaint, co-designers as champions, training with a discard rule, communication; how feedback is heard is unknown. Rollout 2: narrow pilot and 8 weeks, but 'look at how it went and decide' is a then-decide rule, which the rubric scores 2. After (weighted 4.4; Not ready): data stays 2 because the leader cannot fix the permission yet (engagement letters restrict reuse). Human roles 5 (review time counted in the quota, freed hours named). Rollout 5 (gates at weeks 4 and 8 with widen, fix, stop). Branch: narrowing to the firm's own research, its own practice expert calls, licensed reports and public sources, with written counsel sign-off, takes data to 4 (the quality sample was mostly case archive) and the plan to Ready to approve (4.6). Approved by Alex Dec 11."
+}

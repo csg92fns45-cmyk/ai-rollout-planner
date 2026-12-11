@@ -1,0 +1,224 @@
+{
+  "scenario_id": "demo-04-thalvery-strategy",
+  "note": "Demo branches. Not part of the scenario schema. Each branch changes only that one challenge response; every other challenge follows the main path (data cannot be fixed yet; human roles and rollout fixed). Because the main path fails the data floor, branch 2 also shows result_if_scope_narrowed: the same response on top of branch 1's revise. Verdicts computed with mcp_server/rules.py verdict().",
+  "main_path": {
+    "before": {
+      "weighted_score": 3.9,
+      "floor_failures": [
+        "data_and_tool_readiness",
+        "rollout_and_gates"
+      ],
+      "verdict": "Not ready"
+    },
+    "after": {
+      "weighted_score": 4.4,
+      "floor_failures": [
+        "data_and_tool_readiness"
+      ],
+      "verdict": "Not ready"
+    }
+  },
+  "branch_points": [
+    {
+      "id": "client-confidentiality",
+      "challenger": "Risk lead",
+      "dimension": "data_and_tool_readiness",
+      "floor_dimension": true,
+      "challenge_topic": "whether we are allowed to use past clients' case documents and case expert-call notes to write briefs for other clients, and who said so",
+      "planted_weakness": "data-no-permission",
+      "main_path_response": "cannot_fix_yet",
+      "responses": {
+        "revise": {
+          "statement": "Then let's narrow it. The pilot drafts only from our own published research, the 4,000 expert-call notes from our own practice research, the six providers' market reports and public sources such as company filings. The general counsel's office has confirmed in writing that this use is allowed and that the providers' licences permit it. Past client case documents stay out until we have a firm-wide answer.",
+          "covers": [
+            "sources",
+            "permission"
+          ],
+          "scores_changed": {
+            "data_and_tool_readiness": 4
+          },
+          "result": {
+            "weighted_score": 4.6,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Data readiness goes from 2 to 4 and clears its floor; at a smaller scope the plan becomes Ready to approve (4.6). Not 5, because the 400-document quality sample was drawn mostly from the case archive that is now left out."
+        },
+        "accept_risk": {
+          "statement": "I'll take that on the record. Clients hire us for what we've learned across hundreds of cases, so they'd expect us to draw on it. The pilot goes ahead on the full library; put it in the risk register with my name on it.",
+          "scores_changed": {
+            "data_and_tool_readiness": 2
+          },
+          "result": {
+            "weighted_score": 4.4,
+            "floor_failures": [
+              "data_and_tool_readiness"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Data readiness stays at 2: breaking client confidentiality terms isn't a risk one leader can accept. Not ready (4.4), however strong the rest is."
+        },
+        "push_back": {
+          "statement": "I don't agree. Our consultants already read old case documents for ideas every day. The AI just does the same reading faster, so there's nothing new to approve.",
+          "scores_changed": {
+            "data_and_tool_readiness": 2
+          },
+          "result": {
+            "weighted_score": 4.4,
+            "floor_failures": [
+              "data_and_tool_readiness"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Data readiness stays at 2: a person reading a document doesn't make machine reuse across clients permitted. Not ready (4.4)."
+        }
+      }
+    },
+    {
+      "id": "pilot-stop-rule",
+      "challenger": "CFO",
+      "dimension": "rollout_and_gates",
+      "floor_dimension": true,
+      "challenge_topic": "what result at the end of the pilot means widen, fix or stop",
+      "planted_weakness": "rollout-no-stop-rule",
+      "main_path_response": "fix",
+      "responses": {
+        "revise": {
+          "statement": "Agreed. Gates at weeks 4 and 8: widen to every practice in the four offices if briefs take under 3.5 hours and at least 90% pass the five checks; fix and rerun four weeks if the pass rate is 80 to 90%; stop at once if any brief that reaches a case team contains another client's information.",
+          "scores_changed": {
+            "rollout_and_gates": 5
+          },
+          "result": {
+            "weighted_score": 4.4,
+            "floor_failures": [
+              "data_and_tool_readiness"
+            ],
+            "verdict": "Not ready"
+          },
+          "result_if_scope_narrowed": {
+            "weighted_score": 4.6,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Rollout goes from 2 to 5 and clears its floor. On the main path the plan is still Not ready (4.4) because of data; with the narrowed scope it is Ready to approve (4.6)."
+        },
+        "accept_risk": {
+          "statement": "I'll accept that on the record. It's 40 specialists on internal briefs for eight weeks, so I'd rather judge the results when we see them than fix the rules now.",
+          "scores_changed": {
+            "rollout_and_gates": 2
+          },
+          "result": {
+            "weighted_score": 4.1,
+            "floor_failures": [
+              "data_and_tool_readiness",
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "result_if_scope_narrowed": {
+            "weighted_score": 4.3,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Rollout stays at 2 ('judge the results when we see them' is a then-decide rule). Not ready on both paths: 4.1 on the main path, 4.3 even with the narrowed scope."
+        },
+        "push_back": {
+          "statement": "I don't think we need one. These briefs are internal and every one is checked by a specialist, so if the drafts are poor we'll know straight away.",
+          "scores_changed": {
+            "rollout_and_gates": 2
+          },
+          "result": {
+            "weighted_score": 4.1,
+            "floor_failures": [
+              "data_and_tool_readiness",
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "result_if_scope_narrowed": {
+            "weighted_score": 4.3,
+            "floor_failures": [
+              "rollout_and_gates"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Rollout stays at 2: knowing drafts are poor isn't a rule for what happens next. Not ready on both paths (4.1 main, 4.3 narrowed)."
+        }
+      }
+    }
+  ],
+  "pilot_gates": {
+    "applies_to": "Branch 1 revise (narrowed scope) with the main-path fixes: the only path that reaches Ready to approve.",
+    "weeks": 8,
+    "gate_weeks": [
+      4,
+      8
+    ],
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 7,
+        "target": 3,
+        "unit": "hours per brief"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 84,
+        "target": 90,
+        "unit": "% passing the five checks"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 4,
+        "target": 2,
+        "unit": "working days to first brief"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "stale-data",
+        "story": "Energy-practice briefs lean on market reports more than three years old; without the case archive there is less to balance them, and the weekly pass rate falls."
+      },
+      {
+        "week": 6,
+        "twist": "near-miss",
+        "story": "A past client's case summary had been misfiled in the firm's own research folder, and a draft quotes from it. The specialist spots the client's figures before the brief goes to the case team."
+      }
+    ],
+    "rules": {
+      "widen": "Briefs under 3.5 hours and at least 90% passing the five checks: widen to every practice in the four offices.",
+      "fix": "Pass rate 80 to 90%: fix and rerun four weeks.",
+      "stop": "Any brief that reaches a case team contains another client's information."
+    },
+    "gates": [
+      {
+        "week": 4,
+        "headline": "Faster, but old reports pull quality down",
+        "metrics_shown": {
+          "handle-time": 3.8,
+          "output-quality": 86,
+          "cycle-time": 2.5
+        },
+        "widen": "What the visitor would see: under 3.5 hours and 90% passing. Not the case here: the week 3 stale reports keep quality at 86%.",
+        "fix": "What the visitor sees (the expected outcome): briefs take 3.8 hours, down from 7, but 86% pass. The gate says fix: drafts now leave out reports over three years old unless the specialist adds them, and the pilot reruns four weeks. Widening now would skip the gate.",
+        "stop": "What the visitor would see: a brief with another client's information reaches a case team. Not the case here."
+      },
+      {
+        "week": 8,
+        "headline": "The near miss tests the stop rule",
+        "metrics_shown": {
+          "handle-time": 3.2,
+          "output-quality": 92,
+          "cycle-time": 2
+        },
+        "widen": "What the visitor sees (the expected outcome): 3.2 hours, 92% passing, first briefs in 2 days. The misfiled case summary was caught before it reached the case team, so the stop rule was not triggered; it is logged, and knowledge managers check the research folder for other misfiled case documents. The plan widens to every practice in the four offices.",
+        "fix": "What the visitor would see: quality still under 90% after the rerun, or the near miss showing the conflict walls don't cover misfiled documents. The team fixes the filing check and reruns before widening.",
+        "stop": "What the visitor would see: had the draft with the past client's figures reached the case team, the pilot stops, whatever the time saved, and the general counsel's office reviews the controls."
+      }
+    ],
+    "note": "Gate numbers are proposals for the simulated pilot. Handle time is measured on the narrowed source set; savings per brief may be smaller than on the full library. The rerun after the week 4 fix ends at week 8."
+  }
+}

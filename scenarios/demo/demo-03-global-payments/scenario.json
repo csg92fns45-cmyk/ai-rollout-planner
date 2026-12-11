@@ -1,0 +1,324 @@
+{
+  "id": "demo-03-corriveth-payments",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Corriveth Payments",
+    "industry": "other",
+    "employees": 8000,
+    "regulated": true,
+    "description": "A fictional global payments company that processes card payments for about 400,000 merchants through four regional hubs: North America, Latin America, Europe and Asia-Pacific. Its disputes operations team handles chargebacks on merchants' behalf: it gathers each merchant's evidence and answers the card network before the network's deadline. It is licensed and supervised as a payment institution wherever it operates.",
+    "company_goals": [
+      "Hold operations cost flat while transaction volume grows 18% this year",
+      "Cut merchant churn from 9% to 7% this year; dispute losses are one of the top three reasons merchants give for leaving",
+      "No findings in this year's card-network compliance reviews or regulatory exams"
+    ]
+  },
+  "leader": {
+    "name": "Kofi Lindahl",
+    "title": "Head of Disputes Operations",
+    "function": "operations",
+    "answer_style": "confident but vague"
+  },
+  "helper": {
+    "name": "Mei-Lin Ashworth",
+    "role": "chief of staff"
+  },
+  "mandate": "Our COO has asked every function to put AI into one core process this year, and the COO's chief of staff is running the program. Mine is disputes: use AI to draft our responses to merchant disputes and chargebacks, and bring a plan the COO and the risk committee will sign.",
+  "team": {
+    "size": 420,
+    "roles": [
+      "disputes analyst",
+      "disputes team lead",
+      "regional shift lead",
+      "QA lead",
+      "disputes policy analyst"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "chargeback-responses",
+      "name": "Draft responses to chargebacks the merchant wants to fight",
+      "archetype": "ops-exception-review",
+      "steps": [
+        "Card network sends the chargeback with a reason code and a response deadline",
+        "Case system asks the merchant for evidence, due within 10 days",
+        "Analyst reads the evidence and the transaction record",
+        "Analyst writes the response to the card network for that reason code",
+        "Response and evidence are filed through the network's portal from the case system"
+      ],
+      "volume": "about 22,000 responses a month across four regional hubs",
+      "time_per_unit": "about 42 minutes",
+      "current_owner": "disputes analysts, with team leads signing off large cases"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Disputes case system: case history, reason codes and network deadlines",
+      "owner": "Disputes platform team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "System of record for every case and deadline."
+    },
+    {
+      "name": "Merchant evidence uploads: receipts, delivery proof, customer messages",
+      "owner": "Merchant services",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Card numbers are masked before the drafting tool sees any file."
+    },
+    {
+      "name": "Transaction records: amounts, dates and authorization data, card numbers masked",
+      "owner": "Payments data platform team",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Reason-code guidance library: internal summaries of each card network's evidence rules",
+      "owner": "Disputes policy team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "When it was last checked against the networks' current rules is not known."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "compliance",
+      "notes": "A response claims something the merchant's evidence doesn't show, which breaks card-network rules."
+    },
+    {
+      "risk": "accuracy",
+      "notes": "A wrong amount, date or reason code in a response, losing a case the merchant should have won."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Card numbers or cardholder details leave the masked case files."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Analysts submit drafts without reading the argument once they look polished."
+    }
+  ],
+  "constraints": [
+    "A response filed after the card network's deadline is an automatic loss",
+    "Full card numbers never leave the masked case system",
+    "No added disputes headcount this year"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "The company-wide AI mandate delivered, with operations cost flat while volume grows"
+    },
+    {
+      "role": "Chief Risk and Compliance Officer",
+      "cares_about": "Card-network rules, regulators and harm to merchants or cardholders"
+    },
+    {
+      "role": "Chief Information Security Officer",
+      "cares_about": "Cardholder data staying masked and inside approved tools"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 42,
+        "target": 25,
+        "unit": "minutes per response"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 88,
+        "target": 95,
+        "unit": "% passing QA"
+      },
+      {
+        "metric": "conversion",
+        "baseline": 38,
+        "target": 45,
+        "unit": "% of fought disputes won"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "stale-data"
+      },
+      {
+        "week": 6,
+        "twist": "edge-case-surge"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Our COO wants AI in every function this year, and our competitors already say they use it for disputes. Disputes is a visible place to show we're serious about it.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "We fight about 22,000 chargebacks a month across our four hubs. Today an analyst reads the merchant's evidence and writes the response to the card network, about 42 minutes each. The AI drafts that response from the case file; the analyst edits and approves it, and it's filed through the network's portal from our case system.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Drafts use the case system, the merchant's uploaded evidence, the transaction record and our reason-code guidance library. Legal and our PCI compliance lead approved in writing using those for drafting, with card numbers masked first.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The disputes platform team, merchant services and the payments data team have each confirmed read-only access for the drafting tool, and information security approved the tool for masked case data.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The draft goes to the network once the analyst has attached the evidence and pressed submit. I don't want to box the AI in on what it argues: it knows the reason codes better than most new analysts, and a stronger argument wins more cases.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own the pilot and answer for every response we submit. Analysts approve each draft before it's filed, and a team lead signs off any response over $5,000.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If the tool is down or a draft is wrong, analysts write the response by hand as they do today. Anything within three days of its deadline goes to the regional shift lead, and suspected merchant fraud goes to the merchant risk team.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Analysts' daily case targets stay the same during the pilot; the time saved goes to the backlog of high-value disputes. The team leads agreed that.",
+        "shared": "if_asked",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today a response takes 42 minutes and we win 38% of the disputes we fight. Targets: 25 minutes and 45%. Handling time comes from the case system every week; win rate is counted on cases the networks have decided, which takes 30 to 75 days.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "A good response has the right reason code, every document the network requires for that code, amounts and dates that match the transaction record, and is filed before the deadline. On 120 closed cases, AI drafts passed 88%. The QA lead scores 50 drafts a week; 95% must pass.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Analysts asked for this: writing responses was the most repetitive part of the job in our last team survey. Six analysts from different hubs helped design the draft layout and will be champions.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Everyone gets a two-hour session before go-live, including when to throw a draft away and write the response themselves.",
+        "shared": "if_asked",
+        "covers": [
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "It's announced at the COO's monthly all-hands, and each regional lead briefs their team the week before.",
+        "shared": "if_asked",
+        "covers": [
+          "communication"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We go live for all 340 analysts in all four regions on the same day in March. The COO wants one launch, and we'll tune it as we go.",
+        "shared": "volunteered",
+        "vague": true
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "when the reason-code guidance library was last checked against the card networks' current rules"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "how analysts' feedback on the drafts is collected and acted on"
+      },
+      {
+        "dimension": "use_case_value",
+        "topic": "what the drafting tool costs per response"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "what the drafts are worth, measured how, and which company goal they serve",
+        "response": "fix",
+        "statement": "Fair. Cutting 42 minutes to 25 on 22,000 responses frees about 6,200 analyst hours a month, which is how we hold cost flat while volume grows 18%. Lifting the win rate from 38% to 45% on about $3.1 million a month we fight recovers about $215,000 a month for merchants, and dispute losses are a top reason merchants leave us.",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what the worst thing a draft could tell a card network is, and what stops it",
+        "response": "fix",
+        "statement": "Good challenge. Risks: a claim the evidence doesn't support, a wrong amount, exposed card data. The AI may state only facts in the attached documents, each linked to its source; amounts and dates come from the transaction record; card numbers are masked. The case system won't file without analyst approval. The QA lead checks 10% a week; compliance signed off the list.",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "launching to every analyst in every region at once, and what tells us to widen or stop",
+        "response": "fix",
+        "statement": "Fair. Pilot: 40 analysts in the Europe hub, two dispute types (card-not-present fraud and item not received), 8 weeks. Gates at weeks 4 and 8: widen to the next hub if a response takes under 30 minutes, 95% pass QA and the win rate holds at 38% or more; fix and rerun if QA is 85 to 95%; stop if any filed response makes an unsupported claim or shows a card number.",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

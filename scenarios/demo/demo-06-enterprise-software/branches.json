@@ -1,0 +1,171 @@
+{
+  "scenario_id": "demo-06-ostrevane-software",
+  "note": "Demo branches. Not part of the scenario schema. This is a strong card: nothing is planted and no challenge is needed, so the two branch points are the two pilot gates, not challenges. At each gate the visitor picks what Nadia decides: widen, fix or stop. Gate choices act on the pilot, not on the plan, so they change no dimension score: the plan's verdict stays as computed with mcp_server/rules.py verdict(). Gate numbers are fictional and proposed for the simulated pilot.",
+  "main_path": {
+    "before": {
+      "weighted_score": 5.0,
+      "floor_failures": [],
+      "verdict": "Ready to approve"
+    },
+    "after": {
+      "weighted_score": 5.0,
+      "floor_failures": [],
+      "verdict": "Ready to approve"
+    }
+  },
+  "branch_points": [
+    {
+      "id": "gate-week-4",
+      "week": 4,
+      "headline": "Quality held, but a new regulation slowed the questionnaires that asked about it",
+      "metrics_shown": {
+        "handle-time": 12.5,
+        "cycle-time": 6.4,
+        "output-quality": 96,
+        "error-rate": 0.4
+      },
+      "what_the_data_says": "About 18 questionnaires so far. In week 3, five arrived asking about a new (fictional) rule on how software suppliers report security incidents to customers. The library had no approved answers on it, so about 60 questions in each were marked 'no approved answer' and sent to the security assurance queue. The weekly re-check found no invented answers. But the queue went from 1.5 to 5 business days, so those five took about 10 days; the other 13 took about 5. Overall: 12.5 hours and 6.4 days, both in the fix band; quality 96% and no wrong commitment, so no stop trigger.",
+      "expected_choice": "fix",
+      "responses": {
+        "widen": {
+          "statement": "Quality is 96% and nothing wrong went out. The only delay is the new regulation, and that will settle. Open it to every region now.",
+          "what_happens": "Every region starts sending regulation questionnaires through the tool at once. All of those questions land on the same 14 analysts, the expert queue passes two weeks, and deals that need the questionnaire back start to slip. Analysts under that pressure are more likely to rush answers, the risk the controls were built to prevent.",
+          "right_call": false,
+          "why": "Two of the widen criteria are not met: 12.5 hours is above 11 and 6.4 days is above 5. Widening now skips the gate the plan set and spreads a known library gap to every region.",
+          "plan_verdict": {
+            "weighted_score": 5.0,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "scores_changed": {}
+        },
+        "fix": {
+          "statement": "Hours and turnaround are both in the fix band, so we fix. Security assurance and compliance write approved answers for the new regulation, and we rerun four weeks.",
+          "what_happens": "In week 5, security assurance and compliance write and approve 48 library answers on the regulation, with legal reviewing those that are commitments. The team adds a weekly library-gap report: any topic marked 'no approved answer' in three or more questionnaires in a week goes to the library owners. The rerun covers weeks 5 to 8, and the week 8 gate judges the fixed version.",
+          "right_call": true,
+          "why": "This is what the gate data says to do: hours and turnaround are in the fix band, quality is above the mark and no stop trigger fired. The cause is specific (missing library answers), and it can be fixed without changing the controls.",
+          "plan_verdict": {
+            "weighted_score": 5.0,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "scores_changed": {}
+        },
+        "stop": {
+          "statement": "Turnaround went the wrong way on the new questionnaires. I'm stopping the pilot until the library covers the regulation.",
+          "what_happens": "Engineers and analysts go back to answering everything by hand. The regulation questions still need the same analysts, so the gap is still there, and the pilot's savings on every other questionnaire (12.5 hours instead of 22) are lost.",
+          "right_call": false,
+          "why": "Neither stop trigger fired: no wrong commitment reached a customer and 96% of answers passed. The tool did what the controls said it should: it sent unknown questions to an expert instead of guessing. Stopping would treat a working control as a failure.",
+          "plan_verdict": {
+            "weighted_score": 5.0,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "scores_changed": {}
+        }
+      }
+    },
+    {
+      "id": "gate-week-8",
+      "week": 8,
+      "headline": "Targets met after the fix, after holding off pressure to widen early",
+      "metrics_shown": {
+        "handle-time": 9.0,
+        "cycle-time": 4.0,
+        "output-quality": 97,
+        "error-rate": 0.5
+      },
+      "what_the_data_says": "With the 48 new answers in the library, regulation questionnaires came back in 4 to 5 days. In week 6, results beat the target early (8.5 hours, 3.8 days), and the sales VP of another region asked to join at once. Nadia held to the week 8 gate, as the plan says. At week 8: 9 hours, 4 days, 97% passing, corrections at 0.5% (target: no higher than 1.2%), no wrong commitment. The gap report caught one more new topic, answered by the queue within two days. The weekly re-check found no wrong answers among those approved with no edits.",
+      "expected_choice": "widen",
+      "responses": {
+        "widen": {
+          "statement": "Every widen criterion is met, including on the regulation questionnaires. We widen to every region, English questionnaires only, and keep the weekly sample and the gap report.",
+          "what_happens": "Sales operations widens region by region over the next quarter. The 60-answer weekly sample, the 10% re-check and the library-gap report continue, and the stop rule still applies. Other languages wait for their own plan.",
+          "right_call": true,
+          "why": "Every widen criterion is met with room to spare: 9 hours against 11, 4 days against 5, 97% against 95%, and no wrong commitment. The week 4 fix has been tested for four weeks, as the plan required.",
+          "plan_verdict": {
+            "weighted_score": 5.0,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "scores_changed": {}
+        },
+        "fix": {
+          "statement": "The numbers are good, but the regulation answers are only three weeks old. Let's rerun another four weeks before we widen.",
+          "what_happens": "The pilot runs four more weeks with no new criteria. The other regions, about 110 questionnaires a month, keep taking 22 hours each, so roughly 1,400 hours of engineer and analyst time a month is not saved while they wait.",
+          "right_call": false,
+          "why": "No fix criterion applies: hours, turnaround and quality are all inside the widen band. Rerunning without a reason in the data moves the goalposts the plan set. Caution belongs in the controls that continue after widening, not in a second rerun.",
+          "plan_verdict": {
+            "weighted_score": 5.0,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "scores_changed": {}
+        },
+        "stop": {
+          "statement": "The push to widen early worries me. People may be getting comfortable approving drafts, so I'd rather stop here.",
+          "what_happens": "The pilot ends and everyone goes back to answering by hand, although none of the gate measures had a problem.",
+          "right_call": false,
+          "why": "No stop trigger fired, and the worry is already covered by a control with data: the weekly re-check found no wrong answers among drafts approved without edits. Stopping on a feeling, against the gate data, is as much a break from the plan as widening early.",
+          "plan_verdict": {
+            "weighted_score": 5.0,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "scores_changed": {}
+        }
+      }
+    }
+  ],
+  "pilot_gates": {
+    "weeks": 8,
+    "gate_weeks": [
+      4,
+      8
+    ],
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 22,
+        "target": 9,
+        "unit": "hours per questionnaire"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 9,
+        "target": 4,
+        "unit": "business days"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 93,
+        "target": 95,
+        "unit": "% of sampled answers passing"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 1.2,
+        "target": 1.2,
+        "unit": "% corrected later"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "edge-case-surge",
+        "story": "Five questionnaires arrive asking about a new (fictional) rule on how software suppliers report security incidents to customers. The library has no approved answers on it yet. The tool marks about 60 questions in each 'no approved answer' and routes them to security assurance; the expert queue grows from 1.5 to 5 business days."
+      },
+      {
+        "week": 6,
+        "twist": "strong-results",
+        "story": "After the fix, results beat the target two weeks early (8.5 hours, 3.8 days, 97% passing). Another region's sales VP asks to join now. Nadia keeps the week 8 gate, because the fixed version has only run for two weeks."
+      }
+    ],
+    "rules": {
+      "widen": "11 hours or less per questionnaire, turnaround 5 business days or less, at least 95% of sampled answers passing, and no wrong commitment reaching a customer: widen to every region, English questionnaires.",
+      "fix": "11 to 15 hours, 5 to 8 days, or 88 to 95% passing: fix and rerun four weeks.",
+      "stop": "Any wrong commitment reaches a customer, or fewer than 88% of sampled answers pass: stop, go back to writing answers by hand, and the CISO and General Counsel review the controls."
+    },
+    "what_stop_would_look_like": "Had a draft claiming a control the company doesn't have reached a customer, or had fewer than 88% of sampled answers passed, the stop rule applies whatever the time saved: the pilot halts, teams answer by hand, and the CISO and General Counsel review the controls before any rerun."
+  }
+}

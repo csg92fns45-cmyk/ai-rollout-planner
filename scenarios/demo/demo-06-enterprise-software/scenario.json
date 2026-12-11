@@ -1,0 +1,361 @@
+{
+  "id": "demo-06-ostrevane-software",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Ostrevane Software",
+    "industry": "software",
+    "employees": 30000,
+    "regulated": false,
+    "description": "A fictional enterprise software company selling finance and supply-chain planning software to large businesses. Many of its customers are banks, insurers and hospitals, which send detailed security and compliance questionnaires before they sign.",
+    "company_goals": [
+      "Shorten the average enterprise sales cycle by 18 days this year",
+      "Grow new enterprise customers without adding presales headcount",
+      "No security commitment in a signed contract that the company can't meet"
+    ]
+  },
+  "leader": {
+    "name": "Nadia Farrow",
+    "title": "VP of Sales Operations",
+    "function": "sales",
+    "answer_style": "precise"
+  },
+  "helper": {
+    "name": "Samuel Adjei",
+    "role": "program manager"
+  },
+  "mandate": "Use AI to get security and compliance questionnaires back to customers faster during deals, without our sales engineers or security team signing up to anything we can't stand behind.",
+  "team": {
+    "size": 700,
+    "roles": [
+      "sales engineer",
+      "security assurance analyst",
+      "deal desk specialist",
+      "commercial counsel"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "security-questionnaires",
+      "name": "First answers to customers' security and compliance questionnaires",
+      "archetype": "sales-proposal-drafts",
+      "steps": [
+        "Customer sends a security and compliance questionnaire during the deal",
+        "Sales engineer loads it into the deal desk portal",
+        "AI drafts each answer from the approved answer library, citing the entry, or marks it 'no approved answer'",
+        "Sales engineer reviews product and commercial answers; a security assurance analyst reviews security and compliance answers",
+        "Questions with no approved answer go to the security assurance queue",
+        "Commercial legal reviews answers marked as commitments",
+        "Deal desk returns the questionnaire to the customer"
+      ],
+      "volume": "about 130 questionnaires a month, about 220 questions each",
+      "time_per_unit": "about 22 hours per questionnaire",
+      "current_owner": "sales engineers and security assurance analysts"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Approved answer library (2,300 security and compliance answers)",
+      "owner": "Security assurance team",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Each answer has an owner and a review date. A check of 300 found 7% past their date; all were re-approved before the pilot."
+    },
+    {
+      "name": "Completed questionnaire archive (about 2,100 from the last 18 months)",
+      "owner": "Deal desk",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Customer and contact names removed before use. Used only to match questions to library answers, never as a source of answers."
+    },
+    {
+      "name": "Incoming customer questionnaires",
+      "owner": "Deal desk",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Covered by the standard customer NDA; legal confirmed processing in approved internal tools."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A draft claims a control or certification the company doesn't have, and it becomes a contract commitment."
+    },
+    {
+      "risk": "compliance",
+      "notes": "A statement about a certification or regulation that is out of date or out of scope."
+    },
+    {
+      "risk": "security",
+      "notes": "A customer's confidential questionnaire leaves approved systems."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Customer and contact names from past questionnaires reused in new drafts."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Reviewers approve drafts without reading them once they look polished."
+    }
+  ],
+  "constraints": [
+    "The AI never writes a security or compliance claim that isn't in the approved library",
+    "No new presales or security assurance headcount for the pilot"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Revenue Officer",
+      "cares_about": "Shorter deal cycles and sales engineer time"
+    },
+    {
+      "role": "Chief Information Security Officer",
+      "cares_about": "Accurate security answers and customer data staying in approved tools"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "No contract commitment the company can't meet"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 22,
+        "target": 9,
+        "unit": "hours per questionnaire"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 9,
+        "target": 4,
+        "unit": "business days"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 93,
+        "target": 95,
+        "unit": "% of sampled answers passing"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 1.2,
+        "target": 1.2,
+        "unit": "% corrected later"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "edge-case-surge"
+      },
+      {
+        "week": 6,
+        "twist": "strong-results"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We get about 130 security and compliance questionnaires a month on enterprise deals, at about 22 hours each. Getting that to 9 hours frees about 1,690 hours a month, and cutting turnaround from 9 to 4 business days takes 5 days off each deal. That serves this year's goal: an enterprise sales cycle 18 days shorter, with no new presales hires.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Each of those 130 questionnaires has about 220 questions, and today a sales engineer and a security assurance analyst answer every one by hand. In the plan, the engineer loads the questionnaire into the deal desk portal and the AI drafts each answer from the approved answer library. They review their sections, legal checks commitments, and the deal desk returns it to the customer.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Drafts come from our approved answer library: 2,300 answers, each owned by someone in security assurance. The tool also looks at about 2,100 questionnaires we completed in the last 18 months, only to find which library answer fits a question.",
+        "shared": "volunteered",
+        "covers": [
+          "sources"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Security assurance controls access to the library and the deal desk controls the questionnaire archive. IT has set up read-only access for the tool, and both owners have confirmed it.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Legal confirmed in writing that our standard customer NDA lets us process questionnaires in approved internal tools, and approved using the past questionnaires once customer and contact names are removed.",
+        "shared": "if_asked",
+        "covers": [
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Information security approved the tool for confidential customer data in October. It runs in our own cloud account and the model provider keeps nothing.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Every library answer has a review date. We checked 300 of them: 7% were past their date, and all of those were re-approved by their owners before the pilot.",
+        "shared": "if_asked",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Four risks: a draft claims a control or certification we don't have and it ends up in a contract; a customer's confidential questionnaire leaves our approved systems; customer names from old questionnaires get reused; and reviewers start approving drafts without really reading them.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The AI may only answer from the library and cites the entry it used. If nothing fits, it marks the question 'no approved answer' and routes it to an analyst; it never writes its own security claim. Certifications and regulatory statements come only from a locked list that compliance owns.",
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The tool stays inside our cloud account and keeps nothing, and old questionnaires were stripped of names before use. Against rubber-stamping, we track the share of drafts approved with no edits, and 10% of approved answers are re-checked every week.",
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The head of security assurance runs that weekly re-check, commercial legal reviews every answer marked as a commitment, and our chief compliance officer signed off the control list on November 20.",
+        "shared": "if_asked",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own the pilot and answer for its results. Sales engineers approve product and commercial answers, a security assurance analyst approves every security and compliance answer, and commercial legal approves anything marked as a commitment before it goes out.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Questions with no approved answer go to the security assurance queue, which answers within two business days. If the tool is down, teams search the library by hand, as they do now. Wrong answers are reported to the pilot desk my program manager runs.",
+        "shared": "if_asked",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Analysts move from writing answers to reviewing them and keeping the library current. With the head of security assurance, we changed their targets from questionnaires completed to review turnaround and library answers refreshed.",
+        "shared": "if_asked",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today a questionnaire takes about 22 hours of engineer and analyst time and 9 business days from arrival to submission, and 1.2% of submitted answers need a correction later. Targets: 9 hours, 4 days, and corrections no higher than 1.2%. The deal desk portal reports all three every week.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "We wrote down what a good answer is: it matches the current library, answers the question actually asked, commits us to nothing beyond the approved answer, and cites its source. On 400 past questions with known approved answers, 93% of drafts passed. In the pilot, security assurance scores 60 drafted answers a week; 95% must pass.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Questionnaires were the biggest time drain in this year's sales engineer survey, and the analysts asked for help with their backlog. Six sales engineers and three analysts designed the review screen with us, and they're the pilot champions.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Everyone in the pilot gets a two-hour session, including when to reject a draft and how to send a question to the expert queue.",
+        "shared": "if_asked",
+        "covers": [
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I announce the pilot at the monthly sales all-hands, the program manager posts results each week in the presales channel, and regions outside the pilot get a monthly sales operations update.",
+        "shared": "if_asked",
+        "covers": [
+          "communication"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Reviewers can mark a bad draft from the review screen. The champions and the program manager read every mark on Thursdays, and changes go out every two weeks.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: one sales region, about 80 of our 600 sales engineers and 4 of the 14 analysts, English-language questionnaires only, for 8 weeks.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Gates at weeks 4 and 8. Widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 days or less, 95% of sampled answers pass, and no wrong commitment reached a customer. Fix and rerun four weeks if it's 11 to 15 hours, 5 to 8 days, or 88 to 95% passing. Stop if a wrong commitment reaches a customer or fewer than 88% pass.",
+        "shared": "volunteered",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "when questionnaires in languages other than English will be added after the pilot"
+      },
+      {
+        "dimension": "use_case_value",
+        "topic": "whether faster questionnaires will change the win rate, not just the cycle time"
+      }
+    ],
+    "challenge_responses": []
+  }
+}
