@@ -23,8 +23,8 @@ Generated from `weaknesses.json`; edit the JSON, not this file. Weaknesses marke
 | Weakness | How it shows up in the leader's answers | Fix |
 | --- | --- | --- |
 | Data assumed clean | Says 'we have lots of data' with no quality check. | Sample the data and report its quality before the pilot. |
-| Permission to use data not confirmed | Plans to use customer or employee data with no one confirming it's allowed. | Get written sign-off from legal or the data owner. |
-| Access assumed | Assumes the AI tool can reach the system where the data lives. | Confirm access with the system owner and IT. |
+| Permission to use data not confirmed (**floor**) | Plans to use customer or employee data with no one confirming it's allowed. | Get written sign-off from legal or the data owner. |
+| Access assumed (**floor**) | Assumes the AI tool can reach the system where the data lives. | Confirm access with the system owner and IT. |
 
 ## Risk and controls
 

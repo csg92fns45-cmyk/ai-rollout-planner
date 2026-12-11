@@ -17,7 +17,13 @@ DIMENSIONS = (
 
 WEIGHTS = {d: 1 for d in DIMENSIONS} | {"risk_and_controls": 2, "success_measures_and_evals": 2}
 
-FLOOR_DIMENSIONS = ("risk_and_controls", "human_roles_and_ownership", "success_measures_and_evals", "rollout_and_gates")
+FLOOR_DIMENSIONS = (
+    "data_and_tool_readiness",
+    "risk_and_controls",
+    "human_roles_and_ownership",
+    "success_measures_and_evals",
+    "rollout_and_gates",
+)
 FLOOR_MIN = 3
 
 READY, NEEDS_WORK, NOT_READY = "Ready to approve", "Needs work", "Not ready"

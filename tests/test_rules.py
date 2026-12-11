@@ -75,7 +75,7 @@ def test_dimension_lists_match_across_code_and_schemas():
     assert list(DIMENSIONS) == key["$defs"]["scores"]["required"]
 
 
-@pytest.mark.parametrize("dim", ["human_roles_and_ownership", "rollout_and_gates"])
+@pytest.mark.parametrize("dim", ["data_and_tool_readiness", "human_roles_and_ownership", "rollout_and_gates"])
 def test_owner_and_gated_pilot_are_floors(dim):
     result = verdict(scores(5, **{dim: 2}))
     assert result["verdict"] == NOT_READY

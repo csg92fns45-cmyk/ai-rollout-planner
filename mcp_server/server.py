@@ -44,8 +44,8 @@ def score_plan(session_id: str, token: str, stage: str, scores: dict) -> dict:
     challenge) or 'final' (after every challenge is resolved). Each dimension needs
     {score 1-5, rationale, quote of the leader's own words} or {score null, rationale, follow_up}.
     The verdict is computed by code, with Risk and controls and Success measures counting double,
-    and a floor of 3 on four dimensions: Risk and controls, Human roles and ownership, Success
-    measures and evals, and Rollout and gates."""
+    and a floor of 3 on five dimensions: Data and tool readiness, Risk and controls, Human roles
+    and ownership, Success measures and evals, and Rollout and gates."""
     return eng().score_plan(session_id, token, stage, scores)
 
 

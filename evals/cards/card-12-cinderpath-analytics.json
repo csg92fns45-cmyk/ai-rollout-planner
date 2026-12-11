@@ -199,6 +199,14 @@
         "covers": [
           "tool_approved"
         ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "shared": "if_asked",
+        "statement": "Legal confirmed we can use public reports and our own CRM records for account research.",
+        "covers": [
+          "permission"
+        ]
       }
     ],
     "unknowns": [],

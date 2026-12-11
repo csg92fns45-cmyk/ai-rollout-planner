@@ -66,13 +66,15 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 - **Adequate (3):** "AI drafts the weekly product-update email that our content manager writes today."
 - **Strong (5):** "AI drafts the first version of the 40 product-detail pages we write each month. Today two writers spend about 3 hours per page; AI's draft goes to the writer, then brand review, then publishing, the same path as now."
 
-## 3. Data and tool readiness
+## 3. Data and tool readiness (floor applies)
 
 **What it judges:** whether the data and tools the use case needs exist, can be accessed, are allowed to be used, and are good enough.
 
 **Look for:** the named sources, who controls access, permission to use the data for this purpose, whether the AI tool itself is approved for this data (by IT, security or legal), and a quality check.
 
 **Typical weakness:** assumes data is clean, available or allowed to be used.
+
+**Cap:** if permission to use the data for this purpose is not confirmed, this dimension scores 2 at most. A leader can't accept that risk on their own: using data without permission isn't theirs to approve.
 
 - **Weak (2):** "We have lots of customer data, so the AI will have what it needs."
 - **Adequate (3):** "Replies will draw on the help-center articles and past ticket resolutions in our ticketing system; IT has confirmed read access."
@@ -218,14 +220,15 @@ Weighted score = sum of (score × weight) ÷ sum of weights over the dimensions 
 
 ## The floor
 
-If any of these four dimensions scores below 3, or is marked not enough information, the plan cannot be "Ready to approve", whatever its weighted score. Its fixes are listed first.
+If any of these five dimensions scores below 3, or is marked not enough information, the plan cannot be "Ready to approve", whatever its weighted score. Its fixes are listed first.
 
+- **Data and tool readiness**: the data is reachable and permitted for this use, and the AI tool is approved for it. No permission, no plan.
 - **Risk and controls**: every named risk has a control.
 - **Human roles and ownership**: one named owner is accountable for the AI's work.
 - **Success measures and evals**: there is a baseline, a target and a way to check output quality.
 - **Rollout and gates**: there is a limited pilot with at least a rough rule for when to widen or stop.
 
-Weighting says how good a plan is; the floor says whether it can go forward. An approved plan goes straight into a gated pilot, so a plan with no owner or no gated pilot can't be approved, however strong the rest is. (Sources: OpenAI's evals course, on automatic fails; the Claude Enterprise course, on the constraint that must hold and on a named owner for each deployment.)
+Weighting says how good a plan is; the floor says whether it can go forward. An approved plan goes straight into a gated pilot, so a plan without permission for its data, without an owner or without a gated pilot can't be approved, however strong the rest is. (Sources: OpenAI's evals course, on automatic fails; the Claude Enterprise course, on the constraint that must hold and on a named owner for each deployment.)
 
 ## Verdict (draft thresholds for Alex to approve)
 

@@ -10,8 +10,8 @@
     {"id": "workflow-no-handoff", "dimension": "workflow_fit", "name": "No handoff defined", "tell": "Says AI will produce output but not where it goes next or who uses it.", "fix": "Map where the output goes and who acts on it."},
 
     {"id": "data-assumed-clean", "dimension": "data_and_tool_readiness", "name": "Data assumed clean", "tell": "Says 'we have lots of data' with no quality check.", "fix": "Sample the data and report its quality before the pilot."},
-    {"id": "data-no-permission", "dimension": "data_and_tool_readiness", "name": "Permission to use data not confirmed", "tell": "Plans to use customer or employee data with no one confirming it's allowed.", "fix": "Get written sign-off from legal or the data owner."},
-    {"id": "data-access-assumed", "dimension": "data_and_tool_readiness", "name": "Access assumed", "tell": "Assumes the AI tool can reach the system where the data lives.", "fix": "Confirm access with the system owner and IT."},
+    {"id": "data-no-permission", "dimension": "data_and_tool_readiness", "floor": true, "name": "Permission to use data not confirmed", "tell": "Plans to use customer or employee data with no one confirming it's allowed.", "fix": "Get written sign-off from legal or the data owner."},
+    {"id": "data-access-assumed", "dimension": "data_and_tool_readiness", "floor": true, "name": "Access assumed", "tell": "Assumes the AI tool can reach the system where the data lives.", "fix": "Confirm access with the system owner and IT."},
 
     {"id": "risk-human-will-check", "dimension": "risk_and_controls", "floor": true, "name": "'A human will check' is the only control", "tell": "Every risk is answered with 'someone reviews it'.", "fix": "Name what is checked, by whom, how often, and what's blocked by design."},
     {"id": "risk-unnamed", "dimension": "risk_and_controls", "floor": true, "name": "Risks not named", "tell": "Says the risk is low without naming any specific risk.", "fix": "List accuracy, privacy, compliance, brand and security risks that apply."},

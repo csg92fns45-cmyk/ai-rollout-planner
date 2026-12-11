@@ -49,7 +49,8 @@
       },
       {
         "id": "permission",
-        "text": "Permission to use the data for this purpose"
+        "text": "Permission to use the data for this purpose",
+        "required_for_3": true
       },
       {
         "id": "quality_check",

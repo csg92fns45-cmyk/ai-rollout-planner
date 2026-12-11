@@ -214,8 +214,13 @@
       {
         "dimension": "data_and_tool_readiness",
         "topic": "access to recordings and the CRM",
-        "response": "cannot_fix_yet",
-        "statement": "I haven't confirmed it with the CRM admin yet. I'll ask this week."
+        "response": "fix",
+        "statement": "The CRM admin has now confirmed the tool can read the recordings and write to the CRM, and legal confirmed our recording notice covers internal notes.",
+        "covers": [
+          "access_owner",
+          "permission",
+          "tool_approved"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",

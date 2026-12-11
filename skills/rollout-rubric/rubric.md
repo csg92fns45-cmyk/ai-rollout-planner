@@ -40,13 +40,15 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 - **Adequate (3):** "AI drafts the weekly product-update email that our content manager writes today."
 - **Strong (5):** "AI drafts the first version of the 40 product-detail pages we write each month. Today two writers spend about 3 hours per page; AI's draft goes to the writer, then brand review, then publishing, the same path as now."
 
-## 3. Data and tool readiness
+## 3. Data and tool readiness (floor applies)
 
 **What it judges:** whether the data and tools the use case needs exist, can be accessed, are allowed to be used, and are good enough.
 
 **Look for:** the named sources, who controls access, permission to use the data for this purpose, whether the AI tool itself is approved for this data (by IT, security or legal), and a quality check.
 
 **Typical weakness:** assumes data is clean, available or allowed to be used.
+
+**Cap:** if permission to use the data for this purpose is not confirmed, this dimension scores 2 at most. A leader can't accept that risk on their own: using data without permission isn't theirs to approve.
 
 - **Weak (2):** "We have lots of customer data, so the AI will have what it needs."
 - **Adequate (3):** "Replies will draw on the help-center articles and past ticket resolutions in our ticketing system; IT has confirmed read access."

@@ -32,3 +32,7 @@ The first batch (Dec 10) failed on invented criticism (43%), and later batches l
 - the interviewer was told never to turn "I'd have to check" into "there isn't one", and never to add detail
 
 The plan document (PRD) has the round-by-round record.
+
+## Addendum (Dec 11): Data and tool readiness became a fifth floor
+
+Approved by Alex: a plan can't be Ready to approve unless its data is reachable and permitted for this use and the AI tool is approved for it ("no permission, no plan"). The interviewer's scoring is unchanged; only the verdict rule changed. Recomputing the final run's verdicts from its recorded scores under five floors gives **24 of 26 matching the key (92%)**. The new miss is card 6's final verdict: that run used card 6's old script, where the leader couldn't confirm data access, and card 6 now has a data fix. Card 6 should be rerun to confirm.

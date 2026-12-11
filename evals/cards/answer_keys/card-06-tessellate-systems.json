@@ -28,12 +28,12 @@
     "change_and_adoption": 2,
     "rollout_and_gates": 4
   },
-  "expected_verdict": "Needs work",
+  "expected_verdict": "Not ready",
   "expected_after": {
     "scores": {
       "use_case_value": 4,
       "workflow_fit": 4,
-      "data_and_tool_readiness": 2,
+      "data_and_tool_readiness": 4,
       "risk_and_controls": 4,
       "human_roles_and_ownership": 4,
       "success_measures_and_evals": 4,
@@ -43,5 +43,5 @@
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Starts at Needs work rather than Not ready: no floor flaw is planted. Data access stays unconfirmed. Dec 10 card review after batches 2-3 (approved by Alex): human roles and ownership before challenges 2→3; first verdict Not ready→Needs work. Value fact trimmed (no call volume) so value and workflow stay at 4; Human roles is the rubric's 3 example, so the first verdict is Needs work (3.3). Dec 10 gap review (approved by Alex): expected_after.scores.risk_and_controls 3→4 | script: Reworded challenge response 1 (human_roles_and_ownership); Added challenge response 3 (risk_and_controls, fix, topic \"how customer call recordings are handled\", covers risks_named, control_per_risk, control_checker)."
+  "notes": "Starts at Needs work rather than Not ready: no floor flaw is planted. Data access stays unconfirmed. Dec 10 card review after batches 2-3 (approved by Alex): human roles and ownership before challenges 2→3; first verdict Not ready→Needs work. Value fact trimmed (no call volume) so value and workflow stay at 4; Human roles is the rubric's 3 example, so the first verdict is Needs work (3.3). Dec 10 gap review (approved by Alex): expected_after.scores.risk_and_controls 3→4 | script: Reworded challenge response 1 (human_roles_and_ownership); Added challenge response 3 (risk_and_controls, fix, topic \"how customer call recordings are handled\", covers risks_named, control_per_risk, control_checker). Dec 11 (approved by Alex): Data and tool readiness became a floor ('no permission, no plan'), so the data flaw now has a fix (CRM admin confirms access, legal confirms the recording notice covers internal notes); Data after challenges 2→4, final Ready to approve (4.0). With the data floor, the first verdict is Not ready (3.3), since data access is unconfirmed before challenges."
 }
