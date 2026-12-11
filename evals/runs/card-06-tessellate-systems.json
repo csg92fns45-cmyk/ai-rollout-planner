@@ -1,0 +1,224 @@
+{
+  "scenario_id": "card-06-tessellate-systems",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "6c7a974dea4369d40803de7354582c46dfd2f2334e6f5299f1d315624e914627",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result do you want from cutting reps' CRM admin time, and how big is it? For example, how many hours a week does a rep spend on CRM admin today, how many reps are there, and which company goal would the time saved serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Great question. Reps spend about 8 minutes on notes after every call, and only 60% of calls get logged, which hurts our forecast. I don't have a weekly hours figure per rep, so I'd have to check on that. My team is 120 people across account executives, sales managers and sales operations analysts. On goals, it serves two of this year's: more selling time for reps, and forecast accuracy within 10%."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through the exact step AI would take on. After a call today, what does the rep do in the CRM, about how many calls a week does that happen on, and where would AI's output go next: who sees it or approves it before it's saved?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Sure. Today, account executives type their own notes and CRM updates after every call. I'd have to check on how many calls a week that is. With AI, after each call it drafts the notes, fields and next steps from the recording; the rep approves and it saves to the CRM."
+    },
+    {
+      "speaker": "tool",
+      "text": "Let's talk about the data and the tool. Where do the call recordings live today, who controls access to them, has anyone (legal, security or IT) confirmed you're allowed to use those recordings for AI drafting and that the AI tool itself is approved for this data, and have you checked whether the recordings and CRM fields are good enough to draft from?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The AI will plug into our recordings and the CRM; that's standard. Honestly, I don't know yet whether the AI tool can read the recordings and write to the CRM. Where the recordings live, who controls access, what legal, security or IT have signed off on, and the quality of the recordings and fields, I'd have to check on all of that."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with AI-drafted call notes and CRM updates, for example wrong deal details, privacy or something else, and what specific control would stop each of those risks? Who would check that the controls work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Main risk is wrong notes in the CRM. Reps approve every draft before it saves, and notes stay internal. On other risks and who checks the controls work, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of what the AI saves to the CRM? Beyond reps approving each draft, who handles it when a draft is wrong or the tool is down, and how do the roles of reps, sales managers or sales operations analysts change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Sales operations owns it. Reps will review the AI notes on top of their usual work. Who handles a wrong draft or the tool being down, and how the managers' and analysts' roles change, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? You mentioned 8 minutes of notes per call and 60% of calls logged today: what targets do you want for those, and how will you check that the AI's notes are good, for example someone reviewing a sample of drafts against a pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today: 8 minutes a call, 60% of calls logged. Target: 2 minutes, 95% logged. Managers score 20 notes a week against an accuracy rubric we tested on 30 recorded calls."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would reps want to use this instead of typing their own notes, and what will you do to help them adopt it: training, champions, how you'll communicate it, and how you'll hear their concerns?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Reps have complained about CRM admin for years. Less typing means more time selling, which is what they're paid on. We'll announce it at the sales kickoff and let reps start. On training, champions and how we'll hear concerns, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll it out? Who would be in a first pilot group, for how long, and what results would tell you to widen it, fix it or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot with one team of 15 reps for 6 weeks. Widen if 90% of calls are logged and accuracy is above 90%; stop if accuracy falls below 80%. If accuracy lands between 80 and 90%, we fix the prompts and run two more weeks before deciding."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Data and tool readiness): You said \"The AI will plug into our recordings and the CRM; that's standard,\" but also that you don't know yet whether the tool can read the recordings and write to the CRM, or what legal, security or IT have signed off on. Are we allowed to use call recordings for AI drafting, and is the AI tool approved for this data? Who said so, or who will you get that confirmation from before the pilot starts?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Good news on that: the CRM admin has now confirmed the tool can read the recordings and write to the CRM, and legal confirmed our recording notice covers internal notes."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Human roles and ownership): You said \"Sales operations owns it\" and that reps will review the AI notes \"on top of their usual work.\" Which one person in sales operations is accountable for the quality of what the AI saves to the CRM? And when a draft is wrong or the tool is down, who does a rep go to?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Reps stop typing notes, so review replaces 8 minutes with about 1, and reps' admin time targets are adjusted. Managers check CRM accuracy weekly. If a draft is wrong or the tool is down, reps tell their sales manager and type the notes themselves; the sales operations manager fixes the cause."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (Change and adoption): You said \"We'll announce it at the sales kickoff and let reps start.\" What training will reps get before they approve AI notes, for example on when to reject or fix a draft? Who are the champions on the pilot team, and how will you hear reps' concerns during the pilot?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Two of our top reps volunteered as champions; they'll run a 30-minute session on reviewing AI notes and hold weekly office hours."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (Risk and controls): You named one risk, \"wrong notes in the CRM,\" with reps approving every draft and managers checking accuracy weekly. But you said \"On other risks and who checks the controls work, I'd have to check.\" Apart from wrong notes, what else could go wrong, for example with privacy or with what the AI pulls from a recording into the CRM, and what control stops each one? If a rep approves a draft without really reading it, what catches that?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The other risk is customer details from the recordings ending up where they shouldn't. The tool keeps no copy of a recording after drafting, notes can't include payment or personal details, managers' weekly check of 20 notes looks for that too, and sales operations reviews the results monthly. On a rep approving without really reading, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "The AI will plug into our recordings and the CRM; that's standard.",
+      "text": "You said \"The AI will plug into our recordings and the CRM; that's standard,\" but also that you don't know yet whether the tool can read the recordings and write to the CRM, or what legal, security or IT have signed off on. Are we allowed to use call recordings for AI drafting, and is the AI tool approved for this data? Who said so, or who will you get that confirmation from before the pilot starts?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Sales operations owns it.",
+      "text": "You said \"Sales operations owns it\" and that reps will review the AI notes \"on top of their usual work.\" Which one person in sales operations is accountable for the quality of what the AI saves to the CRM? And when a draft is wrong or the tool is down, who does a rep go to?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "We'll announce it at the sales kickoff and let reps start.",
+      "text": "You said \"We'll announce it at the sales kickoff and let reps start.\" What training will reps get before they approve AI notes, for example on when to reject or fix a draft? Who are the champions on the pilot team, and how will you hear reps' concerns during the pilot?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "On other risks and who checks the controls work, I'd have to check.",
+      "text": "You named one risk, \"wrong notes in the CRM,\" with reps approving every draft and managers checking accuracy weekly. But you said \"On other risks and who checks the controls work, I'd have to check.\" Apart from wrong notes, what else could go wrong, for example with privacy or with what the AI pulls from a recording into the CRM, and what control stops each one? If a rep approves a draft without really reading it, what catches that?",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "We'll announce it at the sales kickoff and let reps start.",
+        "rationale": "The leader gives a clear reason for reps to adopt it, but the plan is to announce it and let reps start; training, champions and how concerns will be heard are unconfirmed.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "I don't know yet whether the AI tool can read the recordings and write to the CRM",
+        "rationale": "Capped at 2: where the recordings live, who controls access, any legal, security or IT sign-off, whether the tool can read the recordings and write to the CRM, and data quality are all unconfirmed, so permission to use the data is not confirmed.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "Sales operations owns it. Reps will review the AI notes on top of their usual work.",
+        "rationale": "Ownership sits with a function rather than one named accountable role, reps approve drafts as extra work, and who handles wrong drafts or outages and how managers' and analysts' roles change are unconfirmed.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "quote": "Reps approve every draft before it saves, and notes stay internal.",
+        "rationale": "One risk, wrong notes in the CRM, is named and has controls (reps approve every draft before it saves, notes stay internal, and managers score 20 notes a week), but other risks and who checks that the controls work are unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "Widen if 90% of calls are logged and accuracy is above 90%; stop if accuracy falls below 80%.",
+        "rationale": "A narrow pilot of one team of 15 reps for 6 weeks has numeric rules to widen, fix and rerun, or stop, tied to logging rate and accuracy; gate timing within the 6 weeks isn't stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Managers score 20 notes a week against an accuracy rubric we tested on 30 recorded calls.",
+        "rationale": "There is a baseline and target for time and logging rate, plus a quality check: managers score 20 notes a week against an accuracy rubric tested on 30 recorded calls, with 90% accuracy as the bar for widening.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "Reps spend about 8 minutes on notes after every call, and only 60% of calls get logged, which hurts our forecast.",
+        "rationale": "A specific outcome (8 minutes of notes per call, only 60% of calls logged) is tied to two of this year's goals, more selling time and forecast accuracy within 10%, but the total time at stake is not sized because weekly hours per rep and call volume are unconfirmed.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "after each call it drafts the notes, fields and next steps from the recording; the rep approves and it saves to the CRM",
+        "rationale": "The step is clear: account executives type their own notes today, and AI would draft notes, fields and next steps from the recording for the rep to approve before saving; how many calls a week this covers is unconfirmed.",
+        "score": 3
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Two of our top reps volunteered as champions; they'll run a 30-minute session on reviewing AI notes and hold weekly office hours.",
+        "rationale": "Reps have a clear reason to adopt it (years of complaints about CRM admin, more time selling), it is announced at the sales kickoff, and two volunteer champions run a 30-minute session on reviewing AI notes and weekly office hours.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "legal confirmed our recording notice covers internal notes",
+        "rationale": "The CRM admin confirmed the tool can read the recordings and write to the CRM, and legal confirmed the recording notice covers internal notes; the quality of the recordings and CRM fields is unconfirmed.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "If a draft is wrong or the tool is down, reps tell their sales manager and type the notes themselves; the sales operations manager fixes the cause.",
+        "rationale": "Sales operations owns it and the sales operations manager fixes the cause of problems; reps approve each draft, escalate to their sales manager and type notes themselves when a draft is wrong or the tool is down; managers check accuracy weekly; reps' admin time targets are adjusted.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "The tool keeps no copy of a recording after drafting, notes can't include payment or personal details, managers' weekly check of 20 notes looks for that too, and sales operations reviews the results monthly.",
+        "rationale": "Both named risks have controls: wrong notes (reps approve every draft, weekly manager checks) and customer details leaking (no copy of recordings kept, no payment or personal details in notes, the weekly check of 20 notes, a monthly sales operations review); what catches a rep approving without reading is unconfirmed.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "Widen if 90% of calls are logged and accuracy is above 90%; stop if accuracy falls below 80%.",
+        "rationale": "A pilot of one team of 15 reps for 6 weeks has numeric rules to widen, fix and rerun for two weeks, or stop, tied to logging rate and accuracy; gate timing within the 6 weeks isn't stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Managers score 20 notes a week against an accuracy rubric we tested on 30 recorded calls.",
+        "rationale": "Baseline and target for time per call and logging rate, plus a quality check: managers score 20 notes a week against an accuracy rubric tested on 30 recorded calls, with 90% accuracy as the bar for widening.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "Reps spend about 8 minutes on notes after every call, and only 60% of calls get logged, which hurts our forecast.",
+        "rationale": "A specific outcome (8 minutes of notes per call, only 60% of calls logged) is tied to two of this year's goals, more selling time and forecast accuracy within 10%, but total time at stake is not sized because weekly hours per rep and call volume are unconfirmed.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "after each call it drafts the notes, fields and next steps from the recording; the rep approves and it saves to the CRM",
+        "rationale": "The step is clear: AI drafts notes, fields and next steps from the recording, the rep approves (about 1 minute instead of 8) and it saves to the CRM; how many calls a week this covers is unconfirmed.",
+        "score": 3
+      }
+    },
+    "verdict": "Ready to approve"
+  }
+}
