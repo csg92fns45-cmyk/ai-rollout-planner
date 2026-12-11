@@ -1,0 +1,34 @@
+# Step 9 results: the eval loop (Dec 10–11, 2026)
+
+The final run put all 13 scenario cards through the interviewer under test, with a separate simulated leader, on the code at commit `3a933fa`. Full runs, grades and notes are on the unmerged branches `eval/step9-final-a` (cards 1–4), `eval/step9-final-b` (5–8) and `eval/step9-final-c` (9–13).
+
+| Check | Result | Bar |
+|---|---|---|
+| Planted flaws found | 26 of 26 (100%) | 80% |
+| Challenges flagged as possibly invented | 1 of 33 (3%); judged a real gap, 0 invented | under 10% |
+| Findings supported by what the leader had said at the time | 236 of 241 (97.9%) | 95% |
+| Quotes are the leader's exact words | 100% | 100% |
+| Scores within one point of the answer key | 100% | 80% |
+| Verdicts follow the scoring rules | 100% | 100% |
+| Audit logs intact and rebuild each run | 100% | 100% |
+| Verdicts match the answer key | 25 of 26 (96%) | tracked; investigate below ~70% |
+| Runs valid (leader stayed on script) | 13 of 13 (card 1's first run was invalid and rerun) | — |
+
+## Decisions recorded (approved by Alex)
+
+- **Card 7's flagged challenge** (how reading time and repeat-fault response are measured) is a real gap: the leader said "I'd have to check" twice. No change.
+- **Card 12's final verdict** (Needs work at 3.4 against a key of Ready at exactly 3.5) is left as the borderline case. One defensible point on Rollout (widen and stop rules, but no fix rule) tips it. Moving the card off the line would only make the test easier.
+
+## How we got here
+
+The first batch (Dec 10) failed on invented criticism (43%), and later batches lost half their runs to an off-script simulated leader. Every fix went into the system, not into loosening a grader:
+
+- the cards' facts were tagged against a per-dimension checklist
+- an owner and a gated pilot became floor requirements for "Ready to approve"
+- Success measures are capped at 2 without a quality check
+- the leader's setup was tightened: no company goals in its brief, the script's own words, fixes only after a challenge
+- the leader check and the supported-findings grader were recalibrated, with label corrections recorded
+- each finding is now judged against what had been said when it was made
+- the interviewer was told never to turn "I'd have to check" into "there isn't one", and never to add detail
+
+The plan document (PRD) has the round-by-round record.
