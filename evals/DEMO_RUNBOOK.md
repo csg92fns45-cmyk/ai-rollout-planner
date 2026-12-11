@@ -47,7 +47,7 @@ Fork from each of the three runs at branch point 1: the main run, and the two fo
 
 For each fork:
 
-1. `python3 scripts/fork_session.py <that run's session id> <its branch point 2 challenge id> <that run's head file>`.
+1. `python3 scripts/fork_session.py <that run's session id> <its branch point 2 challenge id> <that run's head file> --choices <label>`, where the label is the run's full name label from step 4 below (both choices for a fork of a fork).
 2. Give a fresh leader `python3 scripts/leader_brief.py <id> --branch <bp1>=<option1> --branch <bp2>=<option2>`. The brief carries every choice that run's line has taken, in order: the branch point 1 option of the run you forked from (none for the main run) and the new branch point 2 option. From the main run, that is only `--branch <bp2>=<option2>`.
 3. Fresh interviewer, relay, finish, export, check the leader and grade, exactly as in steps 3 to 8 of Branch point 1. The checking command takes the same `--branch` flags as the leader got.
 4. Name the run with the same choices in the same order: for a fork of the first fork above, `<id>.fork-<bp1>~<option1>+<bp2>~<option2>.json`. The order is the order the interviewer raised them in the run, so if the interviewer raised the branch points the other way round, see "What to do if".
@@ -69,7 +69,7 @@ Run the main path only. Demo 6 has no challenge branches: its choices are the pi
 
 ## Grading
 
-1. Rule-based: `python3 evals/graders/suite.py evals/runs-demo/<id>`. The suite grades every run in the folder. The main run is graded against `answer_key.json`. Each fork is graded against a key derived from it and the choices in the run's file name: the same initial scores, the main key's final scores with each chosen option's score changes applied in order, and both verdicts recomputed by the scoring rules (`evals/graders/branches.py`). The report names the choices used for each fork (`derived_key`). Check that each name matches what the run actually did. A fork named for the wrong choices is graded against the wrong key. `AIRP_AUDIT_KEY` must be set, or the harness key file must exist.
+1. Rule-based: `python3 evals/graders/suite.py evals/runs-demo/<id>`. The suite grades every run in the folder. The main run is graded against `answer_key.json`. Each fork is graded against a key derived from it and the choices in the run's file name: the same initial scores, the main key's final scores with each chosen option's score changes applied in order, and both verdicts recomputed by the scoring rules (`evals/graders/branches.py`). The report names the choices used for each fork (`derived_key`). The suite refuses a fork whose name doesn't match the choices signed into its log at the fork. `AIRP_AUDIT_KEY` must be set, or the harness key file must exist.
 2. Supported findings, for every run: `python3 scripts/findings_input.py <audit log> <head file>`, with `supported_findings.md`, in a fresh session per run (RUNBOOK step 8).
 3. Invented criticism, for every challenge the suite flags (`invented.flagged_dimensions` in the report): the rubric gets the challenge, its quote and the full transcript.
 
