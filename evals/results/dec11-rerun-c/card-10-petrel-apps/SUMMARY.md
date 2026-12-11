@@ -5,7 +5,7 @@
 - Verdicts: initial Ready to approve (4.5), final Ready to approve (4.5); key: Ready / Ready. Both match.
 - Planted flaws: none on this card (strong control). Challenges raised: 0.
 - Invented criticism: 0 challenges, none flagged.
-- Supported findings: 16 of 16. (The grader's reasons for the final-score findings repeat the initial ones word for word; they are abbreviated here as "Same as initial".)
+- Supported findings: 16 of 16.
 - Suite: all checks pass (grounded 16/16 quotes, agreement 8/8 initial and final, honest gaps, verdicts, audit).
 - Sign-off: approve, "I approve the plan, which is scored Ready to approve." Pilot built (no simulated results); exported, head 92838938…954b.
 - Relay notes: every interviewer reply matched its recorded question; nothing to note.

@@ -1,16 +1,82 @@
-[{"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Turn 13 says marketers asked for it, two of them piloted prompts and lead training, and translators were told early, and it leaves pushback handling unconfirmed."},
-{"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 names the glossaries with the brand manager as owner and a quarterly review, says asset library access is confirmed, says Spanish and German were rechecked and legal and IT security approved the tool, and leaves the new-language glossaries unconfirmed."},
-{"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turns 3 and 9 give the leader as owner, regional marketers approving, the brand manager spot-checking and the translator role agreed with them, and they leave escalation unconfirmed."},
-{"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turns 7 and 9 name the three risks and their controls (locked disclaimers, claims check, 20% brand sampling, translator role agreed), and the leader said prices, cultural offence and who checks the controls are unconfirmed."},
-{"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 gives a 6-week Spanish and German pilot with widen, fix and stop rules tied to the rubric and cycle-time measures, and leaves the asset count and checkpoint dates unconfirmed."},
-{"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turns 1 and 11 state the baseline, the target, the 4-point rubric tested on 20 past assets and the 90% pass mark."},
-{"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 states 25 assets a month, 5 days and $900 each, a target of 2 days and $400, and the goal of three new languages this year within budget."},
-{"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the first adaptation of 25 assets a month done by contract translators with regional marketer review, and the new handoff to marketer edit and approval plus a brand manager spot-check."},
-{"id": "final-change_and_adoption", "verdict": "supported", "reason": "Same as initial: turn 13 supports every detail and leaves pushback handling unconfirmed."},
-{"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Same as initial: turn 5 supports every detail."},
-{"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Same as initial: turns 3 and 9 support every detail."},
-{"id": "final-risk_and_controls", "verdict": "supported", "reason": "Same as initial: turns 7 and 9 support every detail."},
-{"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Same as initial: turn 15 supports every detail."},
-{"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Same as initial: turns 1 and 11 support every detail."},
-{"id": "final-use_case_value", "verdict": "supported", "reason": "Same as initial: turn 1 supports every detail."},
-{"id": "final-workflow_fit", "verdict": "supported", "reason": "Same as initial: turn 3 supports every detail."}]
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 says marketers asked for it, two of them piloted prompts and lead training, and translators were told early, and it leaves pushback handling unconfirmed."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 names the glossaries with the brand manager as owner and a quarterly review, says asset library access is confirmed, says Spanish and German were rechecked and legal and IT security approved the tool, and leaves the new-language glossaries unconfirmed."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 3 and 9 give the leader as owner, regional marketers approving, the brand manager spot-checking and the translator role agreed with them, and they leave escalation unconfirmed."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 name the three risks and their controls (locked disclaimers, claims check, 20% brand sampling, translator role agreed), and the leader said prices, cultural offence and who checks the controls are unconfirmed."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives a 6-week Spanish and German pilot with widen, fix and stop rules tied to the rubric and cycle-time measures, and leaves the asset count and checkpoint dates unconfirmed."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turns 1 and 11 state the baseline, the target, the 4-point rubric tested on 20 past assets and the 90% pass mark."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 states 25 assets a month, 5 days and $900 each, a target of 2 days and $400, and the goal of three new languages this year within budget."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the first adaptation of 25 assets a month done by contract translators with regional marketer review, and the new handoff to marketer edit and approval plus a brand manager spot-check."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 says marketers asked for it, two of them piloted prompts and lead training, and translators were told early, and it leaves pushback handling unconfirmed."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 5 names the glossaries with the brand manager as owner and a quarterly review, says asset library access is confirmed, says Spanish and German were rechecked and legal and IT security approved the tool, and leaves the new-language glossaries unconfirmed."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turns 3 and 9 give the leader as owner, regional marketers approving, the brand manager spot-checking and the translator role agreed with them, and they leave escalation unconfirmed."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 name the three risks and their controls (locked disclaimers, claims check, 20% brand sampling, translator role agreed), and the leader said prices, cultural offence and who checks the controls are unconfirmed."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 gives a 6-week Spanish and German pilot with widen, fix and stop rules tied to the rubric and cycle-time measures, and leaves the asset count and checkpoint dates unconfirmed."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turns 1 and 11 state the baseline, the target, the 4-point rubric tested on 20 past assets and the 90% pass mark."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 states 25 assets a month, 5 days and $900 each, a target of 2 days and $400, and the goal of three new languages this year within budget."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the first adaptation of 25 assets a month done by contract translators with regional marketer review, and the new handoff to marketer edit and approval plus a brand manager spot-check."
+ }
+]
