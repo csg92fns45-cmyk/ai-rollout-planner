@@ -1,0 +1,209 @@
+{
+  "scenario_id": "card-05-quillmark-insurance",
+  "model": "unspecified",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2a1282fa36a7f0b914a94948f5fc56d083b06c5f3e546bb77303aa6c6752d4a9",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result should AI email routing deliver, and how big is it? For example, how many customer emails come in each month, how many are urgent claims, how long do those urgent claims sit in the wrong queue today, and which company goal does fixing that serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We route 40,000 emails a month by hand. Misrouted urgent claims are the main reason we miss our 4-hour first-response goal. How many of those are urgent claims, and how long they sit in the wrong queue, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through how an email is routed by hand today. Who reads the 40,000 emails and picks the queue, how long does that take, and where exactly would the AI's routing decision go next: straight into a queue, or to a person who confirms it first?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Six routing coordinators read and tag all 40,000 emails a month by hand today. They spend about 2 minutes on each email, around 1,300 hours a month, and we need to get through enrollment without overtime. With AI, it suggests a queue and tags for each email; a coordinator confirms or changes it before it lands in the queue."
+    },
+    {
+      "speaker": "tool",
+      "text": "What data and tools would the AI need to suggest a queue and tags? Where do the emails and any past routing decisions live today, who controls access to them, has anyone (legal, compliance, privacy or IT security) confirmed you're allowed to use customer emails for this, and is the AI tool itself approved for that data?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We have two years of routed emails; privacy approved using them for internal routing with names masked. Customer operations owns the email archive, and IT has confirmed the routing tool can read it. IT security approved the routing tool itself for customer emails."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with AI routing, and what stops each problem? For example, an urgent claim suggested into a low-priority queue and confirmed anyway, a coordinator approving suggestions without really reading them, or customer details being exposed. Who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Risks are urgent claims misrouted, privacy and unfair routing. Anything mentioning injury, fire or theft always goes to a person; low-confidence suggestions go to manual routing; we audit 200 routings a week across languages and regions. A quality analyst in customer operations runs the weekly audit of 200 routings. If it finds urgent claims misrouted, or one language or region doing worse than the others, the analyst and the two senior coordinators retune the queue labels that week. On coordinators approving without really reading, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns the AI routing as a whole and is accountable when it gets something wrong? And who do coordinators go to when they're unsure about a suggestion or the tool is down?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The customer operations director owns it, and coordinators confirm every routing. If the AI gets one wrong, the queue will sort it out. Who coordinators go to when they're unsure or the tool is down, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know the routing is working? What's today's number for misrouted emails or urgent claims, what target are you aiming for, and what does a correct routing mean in the weekly audit of 200, with what pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We want routing to be much more accurate and faster. The routing team can pull last quarter's misroute rate and time to first touch. What counts as a correct routing in the audit, and the pass mark, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you get the six routing coordinators to work this way? What's in it for them, how will they be trained, is anyone acting as a champion, and how will you hear their concerns?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Coordinators will be trained in a one-hour session before launch. Two senior coordinators helped tune the queue labels and will be on hand all through enrollment. Coordinators can flag a bad suggestion with one click, and the two senior coordinators go through the flags with the customer operations director every week. What's in it for them, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll it out? Who is in the pilot and on which emails, for how long, and what result would make you widen it, fix it or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Enrollment starts next month, so we'll switch it on for all 14 queues at once. What result would make us widen, fix or stop it, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO challenge (Success measures and evals): You say \"We want routing to be much more accurate and faster.\" What are last quarter's misroute rate and time to first touch, what targets are you setting against them, and what counts as a correct routing in the weekly audit of 200, with what pass mark? Without those, at the end we can't tell whether it worked."
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point. Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit. Exactly what counts as a correct routing in the audit, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Rollout and gates): You plan to \"switch it on for all 14 queues at once\" as enrollment starts. If routing goes wrong, every queue is hit at the busiest time. Could you start with fewer queues or coordinators for a set number of weeks, and what result would make you widen it, fix it or stop it? For example, using your 8% misroute and 2.5-hour targets."
+    },
+    {
+      "speaker": "leader",
+      "text": "I understand the risk, but enrollment won't wait. We'll go live on all queues and watch the audit closely."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Human roles and ownership): You say that if the AI gets one wrong, \"the queue will sort it out.\" Who in the queue is responsible for spotting and re-routing a wrong email? And who do coordinators go to when they're unsure about a suggestion or the tool is down, especially during enrollment?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning. Who coordinators go to when they're unsure or the tool is down, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "cfo",
+      "dimension": "success_measures_and_evals",
+      "quote": "We want routing to be much more accurate and faster",
+      "text": "You say \"We want routing to be much more accurate and faster.\" What are last quarter's misroute rate and time to first touch, what targets are you setting against them, and what counts as a correct routing in the weekly audit of 200, with what pass mark? Without those, at the end we can't tell whether it worked.",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "rollout_and_gates",
+      "quote": "we'll switch it on for all 14 queues at once",
+      "text": "You plan to \"switch it on for all 14 queues at once\" as enrollment starts. If routing goes wrong, every queue is hit at the busiest time. Could you start with fewer queues or coordinators for a set number of weeks, and what result would make you widen it, fix it or stop it? For example, using your 8% misroute and 2.5-hour targets.",
+      "status": "risk accepted"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "the queue will sort it out",
+      "text": "You say that if the AI gets one wrong, \"the queue will sort it out.\" Who in the queue is responsible for spotting and re-routing a wrong email? And who do coordinators go to when they're unsure about a suggestion or the tool is down, especially during enrollment?",
+      "status": "fixed"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Coordinators can flag a bad suggestion with one click, and the two senior coordinators go through the flags with the customer operations director every week",
+        "rationale": "A one-hour training before launch, two senior coordinators who helped tune the labels and will be on hand through enrollment, and a one-click flag reviewed weekly with the director; what's in it for the coordinators is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "privacy approved using them for internal routing with names masked",
+        "rationale": "Two years of routed emails, owned by customer operations, are approved by privacy for internal routing with names masked, IT has confirmed read access and IT security approved the tool; no check of the data's quality was described.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "The customer operations director owns it, and coordinators confirm every routing",
+        "rationale": "The customer operations director owns it, coordinators confirm every routing, a quality analyst runs the weekly audit and two senior coordinators review flags, but who coordinators go to when unsure or the tool is down is unconfirmed and accountability for a wrong routing is left to the queue.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "Anything mentioning injury, fire or theft always goes to a person; low-confidence suggestions go to manual routing; we audit 200 routings a week across languages and regions",
+        "rationale": "Three risks are named, each with a control: injury, fire or theft emails always go to a person and low-confidence suggestions go to manual routing, names are masked, and a quality analyst audits 200 routings a week across languages and regions with retuning that week; whether coordinators approve without really reading is unconfirmed.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "we'll switch it on for all 14 queues at once",
+        "rationale": "The plan switches on all 14 queues at once with no limited pilot, and the rule for widening, fixing or stopping is unconfirmed.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "We want routing to be much more accurate and faster",
+        "rationale": "Success is stated as more accurate and faster with no target; a baseline can be pulled but isn't in hand, and what counts as a correct routing in the audit and its pass mark are unconfirmed, so output quality can't yet be checked.",
+        "score": 2
+      },
+      "use_case_value": {
+        "quote": "They spend about 2 minutes on each email, around 1,300 hours a month, and we need to get through enrollment without overtime",
+        "rationale": "Volume and manual effort are sized and tied to the 4-hour first-response goal and getting through enrollment without overtime, but how many urgent claims are misrouted and for how long is unconfirmed, and no saving from the AI is targeted.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "With AI, it suggests a queue and tags for each email; a coordinator confirms or changes it before it lands in the queue",
+        "rationale": "The step (reading and tagging emails), its volume (40,000 a month at about 2 minutes each), today's owners (six routing coordinators) and where the AI's output goes (a coordinator confirms or changes it before it lands in the queue) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Coordinators can flag a bad suggestion with one click, and the two senior coordinators go through the flags with the customer operations director every week",
+        "rationale": "A one-hour training before launch, two senior coordinators who helped tune the labels and will be on hand through enrollment, and a one-click flag reviewed weekly with the director; what's in it for the coordinators is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "privacy approved using them for internal routing with names masked",
+        "rationale": "Two years of routed emails, owned by customer operations, are approved by privacy for internal routing with names masked, IT has confirmed read access and IT security approved the tool; no check of the data's quality was described.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "Misrouted urgent claims go straight to the duty supervisor, and each queue owner reviews misroutes every morning",
+        "rationale": "The customer operations director owns it, coordinators confirm every routing, misrouted urgent claims go to the duty supervisor, queue owners review misroutes every morning, a quality analyst runs the weekly audit and senior coordinators review flags; who coordinators go to when unsure or the tool is down is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "Anything mentioning injury, fire or theft always goes to a person; low-confidence suggestions go to manual routing; we audit 200 routings a week across languages and regions",
+        "rationale": "Three risks are named, each with a control: injury, fire or theft emails always go to a person and low-confidence suggestions go to manual routing, names are masked, and a quality analyst audits 200 routings a week across languages and regions with retuning that week; whether coordinators approve without really reading is unconfirmed.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We'll go live on all queues and watch the audit closely",
+        "rationale": "The leader kept the plan to go live on all 14 queues at once with no limited pilot, and accepted that risk; the rule for widening, fixing or stopping is unconfirmed beyond watching the audit closely.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "Last quarter 22% of emails were misrouted and first touch took 6 hours on average. Target: 8% and under 2.5 hours, checked against the weekly audit",
+        "rationale": "Baselines (22% misrouted, 6 hours to first touch) and targets (8%, under 2.5 hours) are set and checked against the weekly audit of 200 routings, but exactly what counts as a correct routing in the audit is unconfirmed.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "They spend about 2 minutes on each email, around 1,300 hours a month, and we need to get through enrollment without overtime",
+        "rationale": "Volume and manual effort are sized and tied to the 4-hour first-response goal and getting through enrollment without overtime, but how many urgent claims are misrouted and for how long is unconfirmed, and no hours saving from the AI is targeted.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "With AI, it suggests a queue and tags for each email; a coordinator confirms or changes it before it lands in the queue",
+        "rationale": "The step (reading and tagging emails), its volume (40,000 a month at about 2 minutes each), today's owners (six routing coordinators) and where the AI's output goes (a coordinator confirms or changes it before it lands in the queue) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  }
+}
