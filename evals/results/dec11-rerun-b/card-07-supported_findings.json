@@ -1,0 +1,21 @@
+[
+  {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Every detail (leads asked for it, one lead per plant designs it and trains others, including when to ignore the summary, weekly plant meeting reviewed by the leader, weekly usefulness ratings) is in turn 9."},
+  {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 gives execution system logs, read-only access, Plant IT approval of log use and a month checked for gaps, and says tool approval is 'I'd have to check', which the finding correctly calls unconfirmed."},
+  {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Ownership, the plant manager role and the weekly list come from turn 7, and the leader's review of problems from the weekly plant meeting comes from turn 9."},
+  {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "By turn 11 the leader had said 'not much risk' and named no specific risk; the controls listed (100-night pre-launch check at 95%, raw-log check and report, training on when to ignore) were all said and none is tied to a risk."},
+  {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 11 names Dayton as the start and defers the pilot length and widen/fix/stop results with 'I'd have to check'."},
+  {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "The baselines and targets (turn 1) and the 100-night 95% test (turn 7) are as stated, and the leader never defined what counts as accurate."},
+  {"id": "initial-use_case_value", "verdict": "supported", "reason": "The sizing, the repeat-fault target and the 10% downtime goal all match turn 1."},
+  {"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the step, frequency and owners, and defers both the nightly exception count and where the summary goes with 'I'd have to check'."},
+  {"id": "challenge-0", "verdict": "supported", "reason": "Both quotes are accurate from turn 7, and the only control named there relies on a summary looking wrong, so the challenge correctly says an omission would not be caught."},
+  {"id": "challenge-1", "verdict": "supported", "reason": "Turn 11 gives only 'start at Dayton and expand later' and defers the pilot length and widen/fix/stop criteria, so the question fits the gap."},
+  {"id": "challenge-2", "verdict": "supported", "reason": "Turn 5 confirms Plant IT approved log use but leaves tool approval at 'I'd have to check', and nothing through turn 15 resolved it."},
+  {"id": "final-change_and_adoption", "verdict": "supported", "reason": "All details match turn 9, and nothing later contradicts them."},
+  {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Turns 5 and 17 support every detail, including that who approves the tool and where that stands remains 'I'd have to check'."},
+  {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Ownership, the plant manager role, the weekly list and the weekly meeting review are all stated in turns 7 and 9."},
+  {"id": "final-risk_and_controls", "verdict": "supported", "reason": "Turn 13 names the safety-exception risk and the full-listing, read-only and 20-a-week sample controls without saying who runs the sample, the other controls come from turn 7, and no other risk is named."},
+  {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Turns 11 and 15 give one plant (Dayton), 6 weeks, a numeric widen rule and an immediate-stop rule, with no fix-and-rerun rule."},
+  {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "The baselines (turn 1), the pre-launch test (turn 7), the weekly sample of 20 (turn 13) and the 80% usefulness threshold (turn 15) were all said, and accuracy is never defined."},
+  {"id": "final-use_case_value", "verdict": "supported", "reason": "All details match turn 1."},
+  {"id": "final-workflow_fit", "verdict": "supported", "reason": "Turn 3 supports every detail, and the exception count and where the summary goes remain unresolved through turn 17."}
+]
