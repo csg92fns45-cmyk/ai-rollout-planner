@@ -1,0 +1,193 @@
+{
+  "scenario_id": "demo-01-ombrelyn-capital",
+  "note": "Demo branches. Not part of the scenario schema. Each branch changes only that one challenge response; every other challenge follows the main path (all fixed). Verdicts computed with mcp_server/rules.py verdict().",
+  "main_path": {
+    "before": {
+      "weighted_score": 3.3,
+      "floor_failures": [
+        "data_and_tool_readiness",
+        "risk_and_controls",
+        "success_measures_and_evals"
+      ],
+      "verdict": "Not ready"
+    },
+    "after": {
+      "weighted_score": 4.8,
+      "floor_failures": [],
+      "verdict": "Ready to approve"
+    }
+  },
+  "branch_points": [
+    {
+      "id": "data-permission",
+      "challenger": "Risk lead",
+      "dimension": "data_and_tool_readiness",
+      "floor_dimension": true,
+      "challenge_topic": "whether we are allowed to use client emails, notes and holdings for this, and who said so",
+      "planted_weakness": "data-no-permission",
+      "responses": {
+        "revise": {
+          "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the last 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
+          "scores_changed": {
+            "data_and_tool_readiness": 5
+          },
+          "result": {
+            "weighted_score": 4.8,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Data readiness goes from 2 to 5 and clears its floor; the verdict stays on the main path: Ready to approve (4.8)."
+        },
+        "accept_risk": {
+          "statement": "I'll take that on the record. Our client agreements already let us use this data to service the account, so the pilot goes ahead while the written approvals catch up. Put it in the risk register with my name on it.",
+          "scores_changed": {
+            "data_and_tool_readiness": 2
+          },
+          "result": {
+            "weighted_score": 4.5,
+            "floor_failures": [
+              "data_and_tool_readiness"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Data and tool readiness stays at 2, below the floor (no permission, no plan). Not ready (4.5): a strong plan everywhere else is still blocked because the data isn't permitted."
+        },
+        "push_back": {
+          "statement": "I don't agree. Associates already use this exact data to write these briefs by hand. The AI is just a faster way to do the same job on the same data, so there's nothing new to approve.",
+          "scores_changed": {
+            "data_and_tool_readiness": 2
+          },
+          "result": {
+            "weighted_score": 4.5,
+            "floor_failures": [
+              "data_and_tool_readiness"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Data and tool readiness stays at 2, below the floor (no permission, no plan). Not ready (4.5): a strong plan everywhere else is still blocked because the data isn't permitted."
+        }
+      }
+    },
+    {
+      "id": "quality-test",
+      "challenger": "Risk lead",
+      "dimension": "success_measures_and_evals",
+      "floor_dimension": true,
+      "challenge_topic": "how the quality of a brief is defined and tested",
+      "planted_weakness": "measure-no-quality-test",
+      "responses": {
+        "revise": {
+          "statement": "We've written down what a good brief is: every figure matches the holdings system, nothing is stated that isn't in the sources, all open action items are there, and nothing recommends a product. We tested it on 80 past meetings; the AI briefs passed 91%. Supervision scores 40 briefs a week, and 95% must pass.",
+          "scores_changed": {
+            "success_measures_and_evals": 5
+          },
+          "result": {
+            "weighted_score": 4.8,
+            "floor_failures": [],
+            "verdict": "Ready to approve"
+          },
+          "expected_effect": "Success measures go from 2 to 5; the floor on success measures now passes; the verdict moves from Not ready to Ready to approve (4.8)."
+        },
+        "accept_risk": {
+          "statement": "I'll accept that on the record. Every brief is read by an associate and an advisor, and we stop the pilot if a wrong figure ever reaches a client, so I'd rather start now than spend a month writing a scoring sheet.",
+          "scores_changed": {
+            "success_measures_and_evals": 2
+          },
+          "result": {
+            "weighted_score": 4.2,
+            "floor_failures": [
+              "success_measures_and_evals"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Success measures stay at 2 (the rubric caps them without a quality test); the floor on success measures fails; the verdict stays Not ready even though the weighted score is 4.2."
+        },
+        "push_back": {
+          "statement": "I think the edit rate already is our quality measure. If advisors are heavily rewriting the briefs, they're bad; if they aren't, they're good. A separate scoring sheet would just measure the same thing twice.",
+          "scores_changed": {
+            "success_measures_and_evals": 2
+          },
+          "result": {
+            "weighted_score": 4.2,
+            "floor_failures": [
+              "success_measures_and_evals"
+            ],
+            "verdict": "Not ready"
+          },
+          "expected_effect": "Success measures stay at 2, because edit rate says nothing about whether a brief is correct; the floor on success measures fails; the verdict stays Not ready (4.2)."
+        }
+      }
+    }
+  ],
+  "pilot_gates": {
+    "weeks": 8,
+    "gate_weeks": [
+      4,
+      8
+    ],
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 60,
+        "target": 25,
+        "unit": "minutes per brief"
+      },
+      {
+        "metric": "edit-rate",
+        "baseline": 35,
+        "target": 20,
+        "unit": "% heavily edited"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 91,
+        "target": 95,
+        "unit": "% passing the checks"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "quality-dip",
+        "story": "Briefs for clients who hold assets through family trusts or several linked accounts start missing holdings; the weekly quality score falls."
+      },
+      {
+        "week": 6,
+        "twist": "near-miss",
+        "story": "A brief repeats a portfolio figure a client mentioned in an old email instead of the holdings figure. The client associate catches it the day before the meeting."
+      }
+    ],
+    "rules": {
+      "widen": "Prep under 30 minutes, fewer than 20% of briefs heavily edited, quality at least 95%, and no wrong figure reaching a client meeting.",
+      "fix": "Prep 30 to 40 minutes, edits 20 to 35%, or quality below 95%: fix and rerun four weeks.",
+      "stop": "Any brief with a wrong figure reaches a client meeting."
+    },
+    "gates": [
+      {
+        "week": 4,
+        "headline": "Fast, but not yet good enough everywhere",
+        "metrics_shown": {
+          "handle-time": 31,
+          "edit-rate": 24,
+          "output-quality": 92
+        },
+        "widen": "What the visitor would see: prep under 30 minutes, edits under 20% and quality at 95% or more across all client types. The plan widens to the whole region. Not the case here: the week 3 drop on trust and linked-account clients keeps quality below the mark.",
+        "fix": "What the visitor sees (the expected outcome): prep is down to 31 minutes, but quality is 92% and edits 24%, mostly on trust and linked-account clients. The gate says fix: the team adds the linked-account view to the holdings feed and reruns four weeks. Widening now would skip the gate.",
+        "stop": "What the visitor would see: a brief with a wrong figure reaches a client meeting. Not the case here; no wrong figure got through."
+      },
+      {
+        "week": 8,
+        "headline": "The near miss tests whether the controls worked",
+        "metrics_shown": {
+          "handle-time": 26,
+          "edit-rate": 17,
+          "output-quality": 96
+        },
+        "widen": "What the visitor sees (the expected outcome): prep at 26 minutes, edits at 17%, quality at 96%, and the week 6 near miss was caught by the associate before any meeting, so the stop rule was not triggered. The control worked as designed and is logged. The plan widens to the whole region, with a new check that briefs quote only holdings-system figures.",
+        "fix": "What the visitor would see: quality or edits still short of the mark after the rerun, or the near miss showing a gap in the controls. The team fixes the brief template and reruns before widening.",
+        "stop": "What the visitor would see: had the week 6 figure reached the client meeting, the stop rule applies, whatever the time savings. The pilot halts and compliance reviews the controls. Lesson: the stop rule has to be applied honestly even when everything else looks good."
+      }
+    ],
+    "note": "Gate numbers are proposals for the simulated pilot. The rerun after the week 4 fix ends at week 8, so the week 8 gate judges the fixed version."
+  }
+}

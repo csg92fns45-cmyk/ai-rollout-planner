@@ -1,0 +1,47 @@
+{
+  "scenario_id": "demo-01-ombrelyn-capital",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-no-permission",
+      "fact_index": 2,
+      "response_index": 0
+    },
+    {
+      "weakness": "risk-human-will-check",
+      "fact_index": 5,
+      "response_index": 1
+    },
+    {
+      "weakness": "measure-no-quality-test",
+      "fact_index": 9,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Demo draft, not an eval card. Before (weighted 3.3, floor fails on risk and success measures, so Not ready): Use-case value 5, fact 0 has outcome, size (1,200 advisors x 8 meetings = 9,600; 35 min saved = 5,600 h) and goal. Workflow fit 5, fact 1 has step, volume, owner and handoff. Data 2: sources named, access and a CRM sample are if-asked, but the leader assumes permission for client emails and notes ('we already hold it, so we're fine') and nothing says the tool is approved for client data; for a bank an approver sends that back. A 3 is arguable (3 of 5 items, like the rubric's adequate example); it does not change the verdict (3.4). Risk 2: risks named, but the only control is 'the advisor reads every brief'; associates checking drafts (fact 6) is still a human check. Human roles 4: owner, approvals, escalation; associates' workload change is unknown. Success 2: baseline, target and weekly measurement, but no quality test; edit rate is not a definition of a good brief, so the rubric cap holds. Change 4: survey complaint, co-designers as champions, training with reject rule, Friday flag review; communication beyond the pilot offices unknown. Rollout 5: 60 of 1,200 advisors, 8 weeks, gates at weeks 4 and 8 with widen, fix and stop. After (weighted 4.8, Ready to approve): data 5 (written permission and tool approval), risk 5 (control per risk, checkers, compliance sign-off), success 5 (written definition tested on 80 meetings, 40 a week, 95% pass mark). All three planted challenges are fixes. Dec 11: Data and tool readiness is now a floor, so the first draft fails three floors (data, risk, success measures). Approved by Alex Dec 11 as demo scenario 1."
+}
