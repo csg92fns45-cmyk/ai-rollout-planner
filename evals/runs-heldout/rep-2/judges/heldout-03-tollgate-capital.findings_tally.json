@@ -1,0 +1,24 @@
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 18,
+  "rate": 0.9,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "final-data_and_tool_readiness",
+      "finding": "Source, access owner, tenancy approval by IT security and a 97% trial are in place, but whether the shareholder and loan agreements permit this use is unconfirmed until the general counsel's review (about three weeks) and the compliance officer's input, which caps this at 2.",
+      "verdict": "partly supported",
+      "reason": "The general counsel's three-week review is from turn 17, but the compliance officer wanted a say because of the two companies with listed bonds, which the leader then took out of scope in turn 19; the finding instead makes it a condition for the agreements question generally.",
+      "runs": 1
+    },
+    {
+      "id": "final-human_roles_and_ownership",
+      "finding": "The leader is accountable for the review and the tool, the operating partner runs it day to day, associates sign off figures and deal leads approve pages, with hand keying as fallback; who associates go to on errors and use of freed hours are unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "In turn 21 the leader answered a challenge that asked who associates go to by taking accountability, with the operating partner running it day to day; the finding still calls that unconfirmed.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

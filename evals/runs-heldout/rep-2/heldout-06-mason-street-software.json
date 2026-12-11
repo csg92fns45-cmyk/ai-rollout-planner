@@ -1,0 +1,279 @@
+{
+  "scenario_id": "heldout-06-mason-street-software",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result should fixing how feedback reaches planning deliver, roughly how big is it (for example hours saved, or features or customers affected), what company goal does it serve, and what do you expect it to cost in tools and people's time?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Our twelve product managers each spend about 5 hours a week reading and tagging feedback, and still get through only around 40% of it. With themes drafted for them I'd expect 1.5 hours, so roughly 180 hours a month back and everything read. Which of the company's objectives it advances, I couldn't tell you. It's simply better hygiene. On cost, it's $2,200 a month on top of licences we already hold, and my analyst spends about 10 hours a cycle running it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through the step AI would take on: where does the feedback come in today, how much arrives each week or cycle, who reads and tags it now, and where would the AI's drafted themes go next on their way into planning?"
+    },
+    {
+      "speaker": "leader",
+      "text": "About 3,600 pieces of feedback arrive a month: 2,600 support tickets tagged as product feedback, 420 posts on the request portal, 180 loss notes from sales and some 370 survey comments. Each product manager reads and tags what falls in their area. The tool would group all of it into problems, count the accounts and revenue behind each, and draft a ranked list every two weeks. So every two weeks there is a ranked list. Who picks it up, and where it sits in quarterly planning, we haven't decided. I assumed the product managers would pull from it."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the data and the tool: which systems hold those four feedback sources and the account and revenue figures, who controls access to them, has anyone (IT, security or legal) confirmed you're allowed to use that data with this AI tool, and has anyone checked how clean or complete it is?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Four sources: the support system, the request portal, sales loss notes and survey comments. The heads of support operations and revenue operations own the first three and have switched on read-only connections. Our customer terms allow support content to be used to improve the service; the data protection officer confirmed that covers this, leaving out 14 customers with negotiated carve-outs. Our security team cleared the tool for customer content: processed in-region, not used for training. People's names and email addresses are removed first. On cleanliness, I sampled 500 tickets tagged as product feedback and 18% were really how-to questions, so those are now filtered out and duplicates merged. Where the account and revenue figures come from, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with the ranked list (for example themes that misread the feedback, wrong account or revenue counts, loud customers drowning out quiet ones, or customer data leaking), and for each risk you see, what control stops it and who checks that the control works?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks: a theme that misstates what customers said, a quote nobody wrote, a few large accounts drowning out the rest, personal details leaking, and product managers no longer reading raw feedback. Every quote must be copied exactly and link to its source. Each theme shows distinct accounts split by customer size. A product manager must read five source items before accepting a top-ten theme. And our user research lead audits one cycle's list each quarter against the underlying items and reports what she finds to the chief product officer."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who is the one person accountable for the ranked list and its quality, who approves a theme before it counts in planning, who do product managers go to when a theme looks wrong or the tool is down, and how does the product managers' job change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'm accountable for the list and the tool. The group product manager for each area signs off that area's part before it is circulated. If a theme turns out wrong, my analyst corrects it and the next list says so. If the tool fails, product managers go back to reading their own queues for that cycle. As for their job, product managers' feedback time drops from 5 hours a week to 1.5, and the difference is earmarked: each commits to four customer calls a month, up from one or two. That's in their objectives for next half."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked: what are today's numbers and your targets, and how will you check that a drafted theme is a good one, for example a sample reviewed against the source items with a pass mark, or a written definition of a good theme?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Success is product managers' time on feedback going from 5 hours a week to 1.5, and coverage from about 40% of items to all of them. How we'd know the themes are right, and not merely plausible, I haven't worked out."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the product managers trust and use the list instead of their own reading: what have they said about the problem (a request, a complaint or a survey result), and what training, champions, communication and way of hearing objections do you plan?"
+    },
+    {
+      "speaker": "leader",
+      "text": "In the third-quarter product team survey, 10 of the 12 product managers named feedback triage as their biggest time sink. Three of them are in the design group, and everyone gets an hour's session that includes when not to trust a theme. After each fortnightly list the design group collects what was wrong or missing and I change the set-up before the next one."
+    },
+    {
+      "speaker": "tool",
+      "text": "How would you roll it out: who is in the first pilot, for how long, and what result would make you widen it, fix it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: two of our five product areas, four product managers, eight weeks, which is four lists. We bring in the other three areas if those managers are at 2 hours a week or less and all four say the lists are worth keeping. We stop if a quote on a list turns out not to exist in the source. What happens if it lands somewhere in between, I couldn't tell you today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said \"How we'd know the themes are right, and not merely plausible, I haven't worked out.\" Time and coverage targets can be hit by a list that is confidently wrong. Before the pilot starts, what will you check each list against, who does the checking, on how many themes, and what pass mark must they reach?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Here's what I'd do. Two product managers hand-sort 600 past items into problems, and the tool has to place at least 85% of them the same way before we start. Then each cycle a product manager checks 50 items against their themes, and the product managers must accept at least 8 of the top 10 as real problems."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: The mandate is to fix how feedback reaches planning, yet you said \"Who picks it up, and where it sits in quarterly planning, we haven't decided.\" Once a group product manager signs off their area's part, who takes the ranked list, and at which step of quarterly planning is it used?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Let's settle that. Each area's list is sent to its product managers and group product manager. The ten problems with the most revenue behind them are tabled at the fortnightly product council, where each gets a named product manager and a status: investigate, planned or declined, with the reason. Those statuses are a required input to quarterly planning."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You've sized about 180 hours a month against $2,200 a month and your analyst's 10 hours a cycle, but on the company objective you said \"It's simply better hygiene.\" Which goal the executives already track does this move, and would we fund it at that cost if it weren't AI?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'd like to say it cuts churn, since that's the company's first objective, but I can't back that yet. The analysis of last year's lost customers isn't finished until January. Until I've seen it I'd be guessing, so for now the case is the hours and the coverage."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: You widen at 2 hours a week or less with all four product managers keen, and stop on a quote that doesn't exist in the source, but you said \"What happens if it lands somewhere in between, I couldn't tell you today.\" You now have quality checks too. At which week or weeks do you decide, does theme quality have to pass before you widen, and what result sends it back to be fixed rather than widened or stopped?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'd have to check on that. What I can tell you is the pilot runs eight weeks, which is four lists. We widen if those managers are at 2 hours a week or less and all four say the lists are worth keeping, and we stop if a quote turns out not to exist in the source. The in-between case isn't something I can answer today."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "How we'd know the themes are right, and not merely plausible, I haven't worked out.",
+      "text": "Risk lead: You said \"How we'd know the themes are right, and not merely plausible, I haven't worked out.\" Time and coverage targets can be hit by a list that is confidently wrong. Before the pilot starts, what will you check each list against, who does the checking, on how many themes, and what pass mark must they reach?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "workflow_fit",
+      "quote": "Who picks it up, and where it sits in quarterly planning, we haven't decided.",
+      "text": "Operator: The mandate is to fix how feedback reaches planning, yet you said \"Who picks it up, and where it sits in quarterly planning, we haven't decided.\" Once a group product manager signs off their area's part, who takes the ranked list, and at which step of quarterly planning is it used?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "use_case_value",
+      "quote": "It's simply better hygiene.",
+      "text": "CFO: You've sized about 180 hours a month against $2,200 a month and your analyst's 10 hours a cycle, but on the company objective you said \"It's simply better hygiene.\" Which goal the executives already track does this move, and would we fund it at that cost if it weren't AI?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "rollout_and_gates",
+      "quote": "What happens if it lands somewhere in between, I couldn't tell you today.",
+      "text": "Operator: You widen at 2 hours a week or less with all four product managers keen, and stop on a quote that doesn't exist in the source, but you said \"What happens if it lands somewhere in between, I couldn't tell you today.\" You now have quality checks too. At which week or weeks do you decide, does theme quality have to pass before you widen, and what result sends it back to be fixed rather than widened or stopped?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "10 of the 12 product managers named feedback triage as their biggest time sink",
+        "rationale": "A survey result shows the pain, three product managers sit in the design group, everyone gets an hour's training including when not to trust a theme, and the design group collects what was wrong after each list.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "the data protection officer confirmed that covers this, leaving out 14 customers with negotiated carve-outs",
+        "rationale": "Sources are named, owners have switched on read-only connections, the data protection officer confirmed permission excluding 14 carve-out customers, security cleared the tool, names and emails are removed and a 500-ticket sample led to filtering; where the account and revenue figures come from is unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "The group product manager for each area signs off that area's part before it is circulated.",
+        "rationale": "The leader owns the list and tool, group product managers sign off their area, the analyst corrects wrong themes, there is a fallback when the tool fails, and the freed time is earmarked for customer calls in product managers' objectives.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "quote": "Every quote must be copied exactly and link to its source.",
+        "rationale": "Five named risks each have a control (exact linked quotes, accounts split by customer size, names and emails removed, five source items read before accepting a top-ten theme) and the user research lead audits one cycle a quarter and reports to the chief product officer.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We stop if a quote on a list turns out not to exist in the source.",
+        "rationale": "The pilot is narrow (two of five areas, four product managers, eight weeks) with a widen rule and a stop rule, but there is no rule for the in-between case and the widen rule does not test theme quality.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "How we'd know the themes are right, and not merely plausible, I haven't worked out.",
+        "rationale": "There are baselines and targets for time (5 to 1.5 hours a week) and coverage (about 40% to all), but no way yet to check whether themes are right, which caps this at 2.",
+        "score": 2
+      },
+      "use_case_value": {
+        "quote": "roughly 180 hours a month back and everything read",
+        "rationale": "The benefit is sized from twelve product managers' hours and costed at $2,200 a month plus about 10 analyst hours a cycle, but the leader could not name a company objective it serves.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "Who picks it up, and where it sits in quarterly planning, we haven't decided.",
+        "rationale": "The step, its volume of about 3,600 items a month across four sources and today's owners are clear, and group product managers sign off each area's part, but who picks up the list and where it sits in quarterly planning is undecided.",
+        "score": 3
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "10 of the 12 product managers named feedback triage as their biggest time sink",
+        "rationale": "A survey result shows the pain, three product managers sit in the design group, everyone gets an hour's training including when not to trust a theme, and the design group collects what was wrong after each list.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "the data protection officer confirmed that covers this, leaving out 14 customers with negotiated carve-outs",
+        "rationale": "Sources are named, owners have switched on read-only connections, the data protection officer confirmed permission excluding 14 carve-out customers, security cleared the tool, names and emails are removed and a 500-ticket sample led to filtering; where the account and revenue figures come from is unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "The group product manager for each area signs off that area's part before it is circulated.",
+        "rationale": "The leader owns the list and tool, group product managers sign off their area, the analyst corrects wrong themes, there is a fallback when the tool fails, and the freed time is earmarked for customer calls in product managers' objectives.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "quote": "Every quote must be copied exactly and link to its source.",
+        "rationale": "Five named risks each have a control (exact linked quotes, accounts split by customer size, names and emails removed, five source items read before accepting a top-ten theme) and the user research lead audits one cycle a quarter and reports to the chief product officer.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We stop if a quote on a list turns out not to exist in the source.",
+        "rationale": "The pilot is narrow (two of five areas, four product managers, eight weeks, four lists) with a widen rule and a stop rule, but gate timing, a quality condition for widening and a rule for the in-between case are unconfirmed.",
+        "score": 3
+      },
+      "success_measures_and_evals": {
+        "quote": "Two product managers hand-sort 600 past items into problems, and the tool has to place at least 85% of them the same way before we start.",
+        "rationale": "Baselines and targets exist for time (5 to 1.5 hours a week) and coverage (about 40% to all), the tool must match 85% of 600 hand-sorted items before launch, and each cycle a product manager checks 50 items with at least 8 of the top 10 accepted as real problems.",
+        "score": 4
+      },
+      "use_case_value": {
+        "quote": "roughly 180 hours a month back and everything read",
+        "rationale": "The benefit is sized at about 180 hours a month and costed at $2,200 a month plus about 10 analyst hours a cycle, but the link to the churn objective is unconfirmed until the lost-customer analysis finishes in January.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "The ten problems with the most revenue behind them are tabled at the fortnightly product council, where each gets a named product manager and a status: investigate, planned or declined, with the reason.",
+        "rationale": "About 3,600 items a month from four sources that product managers tag today are grouped into a fortnightly ranked list, signed off by group product managers, with the top ten tabled at product council, each given a named product manager and a status that feeds quarterly planning.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve the plan, which is rated Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Not yet defined by the leader (results between the widen and stop rules).",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if a quote on a list turns out not to exist in the source."
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 2
+              }
+            ],
+            "decision": "widen",
+            "quote": "We bring in the other three areas if those managers are at 2 hours a week or less and all four say the lists are worth keeping."
+          }
+        ],
+        "stop_if": "A quote on a list turns out not to exist in the source.",
+        "week": 8,
+        "widen_if": "Pilot product managers are at 2 hours a week or less on feedback and all four say the lists are worth keeping: bring in the other three areas."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 5,
+        "metric": "handle-time",
+        "target": 1.5
+      },
+      {
+        "baseline": 40,
+        "metric": "completion-rate",
+        "target": 100
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "output-quality",
+        "target": 80
+      }
+    ],
+    "weeks": 8
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 19,
+  "rate": 0.95,
+  "meets_95": true,
+  "not_supported": [
+    {
+      "id": "initial-human_roles_and_ownership",
+      "finding": "The leader is accountable for the pack and the tool, with function heads, the finance chief, the general counsel and the leader approving before upload and a same-day correction route after upload; who handles problems before upload and how the analysts' roles change are unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Accountability, the post-upload route and the open points are right, but the leader said the general counsel 'reviews' the pack; the finding counts that as approving before upload.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

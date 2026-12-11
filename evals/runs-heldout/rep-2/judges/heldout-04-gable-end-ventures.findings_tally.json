@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 18,
+  "supported": 17,
+  "rate": 0.9444,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "final-use_case_value",
+      "finding": "Volume, time per read and a $600 monthly licence are given, and there is now a target of 90% of founders replied to within five working days. But the time saved isn't sized yet, and setup cost and added review time are unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "It says time saved isn't sized yet, but by turn 17 the leader had set a first-read target of 8 minutes against today's 20, which sizes the time saved per read.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

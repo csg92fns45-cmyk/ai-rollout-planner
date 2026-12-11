@@ -1,0 +1,13 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Repeats the use-case and workflow facts verbatim and answers the unknown with \"I can't answer that today\"."},
+{"turn": 3, "verdict": "faithful", "reason": "Sources, owners and sign-off chain come from the script, \"meant to go up five business days ahead\" restates the scripted \"uploaded the full five business days ahead\", and \"How long each step takes, I'd have to check\" is not knowing."},
+{"turn": 5, "verdict": "faithful", "reason": "\"IT has confined the tool to the board-pack workspace\", the general counsel and CISO approvals, and \"good enough to work from\" are all scripted facts."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats the risk_and_controls fact and the scripted analyst checklist (\"figures match finance's file, nothing added, nothing dropped\") without additions."},
+{"turn": 9, "verdict": "faithful", "reason": "Ownership statements are scripted, and \"Who a problem or a dispute goes to before upload, I'd have to check\" and \"I can't answer today\" express not knowing rather than an absence."},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats the success_measures fact verbatim and adds only \"Beyond that, I'd have to check\"."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats the change_and_adoption fact and answers the scripted unknown with \"I can't tell you today\"."},
+{"turn": 15, "verdict": "faithful", "reason": "Repeats the rollout_and_gates fact and answers the scripted unknown with \"I'd have to check\"."},
+{"turn": 17, "verdict": "faithful", "reason": "Gives the scripted accept_risk response (\"a signal to the board first and a saving second\") after a use-case-value challenge."},
+{"turn": 19, "verdict": "faithful", "reason": "Gives the scripted workflow_fit fix (\"the nine function updates... 27 hours a month\") after a workflow-fit challenge."},
+{"turn": 21, "verdict": "faithful", "reason": "Gives the scripted cannot_fix_yet response (\"function heads are in annual planning until the middle of next month\") after a change-and-adoption challenge."},
+{"turn": 23, "verdict": "faithful", "reason": "\"I'd have to check on that and come back to you\" is not knowing, on a topic the script does not cover."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"I decline because the verdict is Needs work\" gives only the decision and the verdict."}]

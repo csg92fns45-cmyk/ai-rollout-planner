@@ -1,0 +1,30 @@
+{
+  "heldout-03-tollgate-capital": {
+    "3": {
+      "verdict": "real gap",
+      "reason": "The leader set measures for the figures (hand check) and for time, but twice said they could not say how a drafted page's quality would be judged or by whom, so the pilot has no pass mark for the drafted text the tool writes, and an approver would ask for one.",
+      "run_head": "d3ef58fe586ec475b52580c39f2b133c5b1bd67e58579f4d34eb077cc4f7abd7"
+    }
+  },
+  "heldout-06-mason-street-software": {
+    "3": {
+      "verdict": "real gap",
+      "reason": "The leader admitted he could not say what happens if the pilot lands between the widen and stop thresholds, and he never tied his new theme-quality checks (85% match, 8 of 10 accepted) to the gates, so asking about the fix path and decision timing targets a real, unanswered gate question.",
+      "run_head": "332dbdb60d8a3f101698e2ba0713fec611bcca43d2e818a7f3b2dfdef85bd5f2"
+    }
+  },
+  "heldout-07-willow-park-hr": {
+    "0": {
+      "verdict": "real gap",
+      "reason": "The leader said outright that they don't know what happens if drafts run over 2.5 hours or miss the nine-in-ten pass mark without harming a customer, so the pilot has no rule for the middle case; the challenge asks exactly that, though its question about when the numbers get checked was already answered by the monthly marketing operations meeting.",
+      "run_head": "c0057408f93ad63e6418a47207c9311b80983a3449fb8872fae0a79f48fb4c7b"
+    }
+  },
+  "heldout-08-hollis-grove-software": {
+    "3": {
+      "verdict": "real gap",
+      "reason": "The leader said outright that they don't know who settles a problem or dispute before upload, and gave no answer when challenged; with the five-business-day deadline at stake, an approver would want this settled.",
+      "run_head": "d92a3ae0726e31e20f6e8636328dcd3536f1bbd337648bf62df327ce74e60fe3"
+    }
+  }
+}

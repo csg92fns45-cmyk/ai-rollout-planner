@@ -1,0 +1,9 @@
+{
+  "runs": 1,
+  "distinct_findings": 16,
+  "supported": 16,
+  "rate": 1.0,
+  "meets_95": true,
+  "not_supported": [],
+  "graders_disagreed": []
+}

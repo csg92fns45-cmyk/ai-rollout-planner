@@ -1,0 +1,31 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 16,
+  "rate": 0.8421,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-risk_and_controls",
+      "finding": "Four risks are named (uncleared credential, unsupported results claim, cross-client leakage, wrong fee), with controls in the approved-only library, re-confirmed citing permissions, excluded old proposals, the proposal managers' line-by-line check and the partner's read, but who checks month to month that the controls work is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The four risks and the unconfirmed monthly check are right, but the leader said the partner's read is the control for all four, so presenting the library features and the managers' check as controls for these risks goes further than the leader did and hides the single-control weakness the quote shows.",
+      "runs": 1
+    },
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Baselines of 46 hours, 7 declined and a 24% win rate, with targets measured from time codes, and quality tested on 12 past requests blind-scored by three partners on the five-point scorecard (10 of 12 at 4 or better), plus a live pass mark of 8 in 10.",
+      "verdict": "partly supported",
+      "reason": "The baselines, the blind test on 12 past requests and the live pass mark are right, but 'targets measured from time codes' extends to every target what the leader said only about hours; declines and win rate were not tied to time codes.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines of 46 hours, 7 declined and a 24% win rate, with targets measured from time codes, and quality tested on 12 past requests blind-scored by three partners on the five-point scorecard (10 of 12 at 4 or better), plus a live pass mark of 8 in 10.",
+      "verdict": "partly supported",
+      "reason": "Same as the first-round finding: 'targets measured from time codes' applies to all targets what the leader said only about hours.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

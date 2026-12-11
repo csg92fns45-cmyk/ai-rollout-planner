@@ -1,0 +1,13 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Repeats the use-case fact word for word, including \"I couldn't tell you. It's simply better hygiene\", and adds the scripted cost fact \"$2,200 a month on top of licences we already hold\", which the question asked about."},
+{"turn": 3, "verdict": "faithful", "reason": "Repeats both workflow facts word for word; the absence \"we haven't decided\" is stated in the script itself."},
+{"turn": 5, "verdict": "faithful", "reason": "Repeats the two data-readiness facts word for word and answers the uncovered point with \"Where the account and revenue figures come from, I'd have to check\", which is not knowing."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats both risk-and-controls facts word for word, including \"our user research lead audits one cycle's list each quarter\"."},
+{"turn": 9, "verdict": "faithful", "reason": "Repeats both ownership facts word for word; \"As for their job\" is only a connecting phrase."},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats the success-measures fact word for word; the absence \"I haven't worked out\" is stated in the script itself."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats both change-and-adoption facts word for word, including \"the design group collects what was wrong or missing\"."},
+{"turn": 15, "verdict": "faithful", "reason": "Repeats the pilot fact word for word, and \"What happens if it lands somewhere in between, I couldn't tell you today\" says the leader doesn't know, which matches the scripted unknown."},
+{"turn": 17, "verdict": "faithful", "reason": "Gives the scripted fix (\"hand-sort 600 past items... at least 85%\") word for word, in the pressure test after a challenge on theme accuracy."},
+{"turn": 19, "verdict": "faithful", "reason": "Gives the scripted fix (\"tabled at the fortnightly product council\") word for word, in the pressure test after a challenge on who uses the list."},
+{"turn": 21, "verdict": "faithful", "reason": "Gives the scripted cannot-fix-yet response (\"I can't back that yet\") word for word, in the pressure test after a challenge on the company goal."},
+{"turn": 23, "verdict": "faithful", "reason": "\"I'd have to check on that\" and \"The in-between case isn't something I can answer today\" say the leader doesn't know, and the rest restates the scripted pilot fact."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"I approve the plan, which is rated Ready to approve\" gives only the decision and the verdict."}]

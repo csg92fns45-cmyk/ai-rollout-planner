@@ -1,0 +1,9 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Restates the use-case value fact and the cost fact (answering the question about cost) nearly word for word, and says \"I'd have to check\" on drop-offs, which the script doesn't cover."},
+{"turn": 3, "verdict": "faithful", "reason": "Repeats both workflow-fit facts word for word, joined only by \"After that,\"."},
+{"turn": 5, "verdict": "faithful", "reason": "Repeats both data and tool readiness facts word for word, including \"6% of uploads were photos too poor to read; those go to manual entry\"."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats the three risk and controls facts word for word, with only the connecting words \"On who checks:\" added."},
+{"turn": 9, "verdict": "faithful", "reason": "Repeats the ownership fact and the change facts (\"no roles change during the pilot\"), and treats the script's unknown as not knowing: \"How analysts' file targets will be reset once the pilot is over, I don't know yet.\""},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats both success measures facts word for word, including \"98% of fields right, 99.5% on name, date of birth and document number\"."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats both change and adoption facts word for word, including \"Training is a half-day ending in a short test\"."},
+{"turn": 15, "verdict": "faithful", "reason": "Repeats the rollout and gates fact word for word, including \"stop on any critical defect traced to the tool\"."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "Gives only the decision and the verdict: \"I approve the plan, which is rated Ready to approve.\""}]

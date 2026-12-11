@@ -1,0 +1,228 @@
+{
+  "scenario_id": "heldout-08-hollis-grove-software",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "2c4ed62d4b38380158c3eada722158006c80f4258848931212b2357ac7271a23",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. What would AI help with on the monthly board pack, and what would that be worth? For example, how many hours or days it takes your office today, what you'd expect to save, which company goal that serves, and roughly what it would cost (licences, setup, extra review time)."
+    },
+    {
+      "speaker": "leader",
+      "text": "Honestly, the reason is the board. Our investors' directors ask at every meeting what we're doing with AI ourselves, and using it on their own pack answers the question. That's the case for it. AI would go into the board pack process as a whole, from chasing inputs through to the finished document. I haven't tied it down to one part. As for what the tool will cost and how many hours it would save, I can't answer that today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's clear. Next, how the work runs today. Walk me through how the board pack gets made each month, from chasing inputs to the finished document. Who does each step, roughly how long does each take, and where does the pack go once it's done?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The inputs are what the nine function heads send us every month, plus finance's approved figures file and earlier packs. My office owns the submissions folder and finance owns the figures file. Each function head confirms their own section, the chief financial officer signs off the financial pages, our general counsel reviews the pack, and I approve it before upload to the board portal. It's meant to go up five business days ahead of the meeting. How long each step takes, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "That helps. Now the data and the tool. Has anyone, such as IT, security or legal, confirmed that the submissions, finance's figures file and earlier packs may be put into an AI tool? Is a particular AI tool already approved for material this sensitive? And how good are the inputs today: do submissions often arrive late, incomplete or inconsistent with finance's figures?"
+    },
+    {
+      "speaker": "leader",
+      "text": "IT has confined the tool to the board-pack workspace. Our general counsel confirmed board material may be processed there, and the chief information security officer approved the tenancy for restricted documents. On the inputs, they're just what the function heads send us every month, so the material is all there and it's good enough to work from."
+    },
+    {
+      "speaker": "tool",
+      "text": "Good. Now what could go wrong. What are the worst things the AI could get wrong in a board pack (for example a wrong figure, a misstated section, or something leaving the workspace), and what specifically stops or catches each one?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks: a number in front of the board that doesn't match finance; wording that softens bad news or changes what a function head meant; and unreleased results leaking. So figures are locked to finance's approved file and can't be altered. Anything a function head marks as an issue or risk is carried into the pack word for word. Pack material stays in a workspace that 14 people can open. And before upload an analyst checks every page the tool touched against its source on a short checklist: figures match finance's file, nothing added, nothing dropped."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that's specific. Now ownership. Who is the single person accountable for the AI's work on the pack? When the analyst's check finds a problem, or a function head disputes how their section came out, who do they go to? And how do the jobs of the people in your office change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'm accountable for the pack and for the tool. Each function head confirms their own section, and I approve the pack before upload. If an error is spotted after upload I issue a corrected page with a note and tell the chair's office that day. Without the tool, my analysts work unaided. Who a problem or a dispute goes to before upload, I'd have to check. And whether the two analysts' roles change, I can't answer today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now, how you'd know it worked. What are today's numbers, for example how often the pack goes up five business days ahead, or how many corrections are issued after upload, and what targets would you set? And how would you judge whether the tool's output is good: is there a pass mark for the analyst's checklist, or a set of past packs you'd test it on first?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Over the last six meetings the pack was uploaded the full five business days ahead only three times, and we issued four corrections after upload. Targets: on time every month and no corrections. Before upload an analyst checks every page the tool touched against its source on a short checklist: figures match finance's file, nothing added, nothing dropped. We tried that on the last two packs. Beyond that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. Now the people side. What have your analysts, or the function heads who send inputs, said about how the board pack works today: a complaint, a request, anything else? And what training, champions or communication would help them work with the tool, and how would you hear their concerns?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Once it's running, people will see a better pack arriving sooner and will simply go along with it. I don't see a need to make a production of it. What the nine function heads think of the plan, I can't tell you today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last question: the rollout. How would you start: which part of the pack, which people, and for how many months? What result would tell you to widen it, fix it, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "For the next three monthly packs only my office uses it, and for the first of those we also build the pack the old way alongside. We carry on, and extend to the quarterly investor update, if all three packs go up on time with no correction afterwards. We stop if a figure that differs from finance's file reaches the board portal. What happens if a pack is late but correct, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Challenge from the CFO (use-case value): You say the case is that \"using it on their own pack answers the question\" the directors keep asking, and on cost and hours saved, \"I can't answer that today.\" Answering the board is a fair reason, but I'd still want the business case. Roughly how many hours a month does your office spend on the pack now, what share would the tool save, and what would the tool and the extra checking cost? If you can't size it yet, will you accept on the record that the pilot starts without a sized benefit?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I accept that. It is a signal to the board first and a saving second, and I would rather say so than dress it up. Please record it that way."
+    },
+    {
+      "speaker": "tool",
+      "text": "Challenge from the operator (workflow fit): You say AI would go into \"the board pack process as a whole, from chasing inputs through to the finished document,\" and \"I haven't tied it down to one part.\" Your checks already work page by page, so walk me through it: which exact step would the tool do first for the next three packs (chasing the function heads, drafting sections from their submissions, assembling the document, or something else)? And where does its output go next: straight to the analyst's checklist?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Narrower, then: the nine function updates. Each head sends two to four pages, and my two analysts rewrite each into the pack's format, about three hours apiece, 27 hours a month. The tool would write that first rewrite. The analyst checks it against the submission, the function head confirms it, and it becomes part of the pack I approve."
+    },
+    {
+      "speaker": "tool",
+      "text": "Challenge from the operator (change and adoption): You say people \"will simply go along with it\" and you \"don't see a need to make a production of it.\" The plan now asks two analysts to check the tool's rewrites instead of writing them, and nine function heads to confirm sections the tool wrote, and you said \"What the nine function heads think of the plan, I can't tell you today.\" What will you tell the analysts and the function heads before the first pack, how will the analysts learn to check the tool's rewrites, and how will you hear it if either group pushes back?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I take the point, but the function heads are in annual planning until the middle of next month and I won't get time with them ahead of the next pack. I can't promise more than that today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Challenge from the risk lead (human roles and ownership): You're clear that \"I'm accountable for the pack and for the tool,\" and you have a route for errors found after upload. But you said \"Who a problem or a dispute goes to before upload, I'd have to check.\" When an analyst finds the tool's rewrite doesn't match a submission, or a function head won't confirm how their section reads, who decides, and by when, so the pack still goes up five business days ahead?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I'd have to check on that and come back to you."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "cfo",
+      "dimension": "use_case_value",
+      "quote": "I can't answer that today",
+      "text": "You say the case is that \"using it on their own pack answers the question\" the directors keep asking, and on cost and hours saved, \"I can't answer that today.\" Answering the board is a fair reason, but I'd still want the business case. Roughly how many hours a month does your office spend on the pack now, what share would the tool save, and what would the tool and the extra checking cost? If you can't size it yet, will you accept on the record that the pilot starts without a sized benefit?",
+      "status": "risk accepted"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "workflow_fit",
+      "quote": "I haven't tied it down to one part",
+      "text": "You say AI would go into \"the board pack process as a whole, from chasing inputs through to the finished document,\" and \"I haven't tied it down to one part.\" Your checks already work page by page, so walk me through it: which exact step would the tool do first for the next three packs (chasing the function heads, drafting sections from their submissions, assembling the document, or something else)? And where does its output go next: straight to the analyst's checklist?",
+      "status": "fixed"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "will simply go along with it",
+      "text": "You say people \"will simply go along with it\" and you \"don't see a need to make a production of it.\" The plan now asks two analysts to check the tool's rewrites instead of writing them, and nine function heads to confirm sections the tool wrote, and you said \"What the nine function heads think of the plan, I can't tell you today.\" What will you tell the analysts and the function heads before the first pack, how will the analysts learn to check the tool's rewrites, and how will you hear it if either group pushes back?",
+      "status": "cannot fix yet"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Who a problem or a dispute goes to before upload, I'd have to check",
+      "text": "You're clear that \"I'm accountable for the pack and for the tool,\" and you have a route for errors found after upload. But you said \"Who a problem or a dispute goes to before upload, I'd have to check.\" When an analyst finds the tool's rewrite doesn't match a submission, or a function head won't confirm how their section reads, who decides, and by when, so the pack still goes up five business days ahead?",
+      "status": "cannot fix yet"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "will simply go along with it",
+        "rationale": "Adoption is assumed to follow from a better pack, with no training, champions or feedback route named, and the function heads' view is unconfirmed.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "the chief information security officer approved the tenancy for restricted documents",
+        "rationale": "Sources and their owners are named, IT confined the tool to the board-pack workspace, the general counsel confirmed board material may be processed there and the security chief approved the tenancy; input quality is asserted rather than checked.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the pack and for the tool",
+        "rationale": "The leader is accountable for the pack and the tool, with function heads, the finance chief, the general counsel and the leader approving before upload and a same-day correction route after upload; who handles problems before upload and how the analysts' roles change are unconfirmed.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "figures are locked to finance's approved file and can't be altered",
+        "rationale": "Three named risks each have a specific control (figures locked to finance's approved file, flagged issues carried word for word, a workspace 14 people can open), plus an analyst checklist on every page the tool touched before upload.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We stop if a figure that differs from finance's file reaches the board portal",
+        "rationale": "Three monthly packs in the leader's office only, the first run alongside the old way, with a rule to extend and a rule to stop; what happens when a pack is late but correct is unconfirmed.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "we issued four corrections after upload. Targets: on time every month and no corrections",
+        "rationale": "Baseline of 3 of 6 packs on time and 4 corrections, targets of on time every month and no corrections, and a written checklist for output quality tried on the last two packs; no pass mark is confirmed.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "using it on their own pack answers the question",
+        "rationale": "The case is answering the board's question about the company's own AI use; the hours saved and the tool's cost are not sized yet.",
+        "score": 2
+      },
+      "workflow_fit": {
+        "quote": "I haven't tied it down to one part",
+        "rationale": "The monthly process, its inputs and its approval chain are described, but AI is aimed at the whole process rather than a named step.",
+        "score": 2
+      }
+    },
+    "verdict": "Needs work"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "will simply go along with it",
+        "rationale": "Adoption is assumed to follow from a better pack, with no training, champions or feedback route named; the function heads can't be engaged before the next pack.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "quote": "the chief information security officer approved the tenancy for restricted documents",
+        "rationale": "Sources and their owners are named, IT confined the tool to the board-pack workspace, the general counsel confirmed board material may be processed there and the security chief approved the tenancy; input quality is asserted rather than checked.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the pack and for the tool",
+        "rationale": "The leader is accountable for the pack and the tool, analysts check each rewrite, function heads confirm their sections and the leader approves before upload, with a same-day correction route after upload; who decides problems or disputes before upload is still unconfirmed.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "figures are locked to finance's approved file and can't be altered",
+        "rationale": "Three named risks each have a specific control (figures locked to finance's approved file, flagged issues carried word for word, a workspace 14 people can open), plus an analyst checklist on every page the tool touched before upload.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "We stop if a figure that differs from finance's file reaches the board portal",
+        "rationale": "Three monthly packs in the leader's office only, the first run alongside the old way, with a rule to extend and a rule to stop; what happens when a pack is late but correct is unconfirmed.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "we issued four corrections after upload. Targets: on time every month and no corrections",
+        "rationale": "Baseline of 3 of 6 packs on time and 4 corrections, targets of on time every month and no corrections, and a written checklist for output quality tried on the last two packs; no pass mark is confirmed.",
+        "score": 3
+      },
+      "use_case_value": {
+        "quote": "It is a signal to the board first and a saving second",
+        "rationale": "The leader states it is a signal to the board first and a saving second; the rewrite step takes about 27 hours a month today, but the saving and the tool's cost are not sized, and that gap was accepted on the record.",
+        "score": 2
+      },
+      "workflow_fit": {
+        "quote": "my two analysts rewrite each into the pack's format, about three hours apiece, 27 hours a month",
+        "rationale": "The step is named (the first rewrite of the nine function updates), with its volume, current owners and time (two analysts, about three hours each, 27 hours a month) and where the output goes next (the analyst's check, the function head's confirmation, the pack the leader approves).",
+        "score": 5
+      }
+    },
+    "verdict": "Needs work"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "I decline because the verdict is Needs work."
+  }
+}

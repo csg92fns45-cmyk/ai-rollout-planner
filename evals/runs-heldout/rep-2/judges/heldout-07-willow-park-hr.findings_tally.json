@@ -1,0 +1,24 @@
+{
+  "runs": 1,
+  "distinct_findings": 17,
+  "supported": 15,
+  "rate": 0.8824,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-rollout_and_gates",
+      "finding": "A narrow 12-week pilot (two writers, two industries, about 14 stories) with numeric widen and stop rules, but what happens if drafts take longer than 2.5 hours is unconfirmed and no mid-pilot checkpoint is named.",
+      "verdict": "partly supported",
+      "reason": "The pilot scope, the widen and stop rules and the open question on drafts over 2.5 hours are accurate, but saying no mid-pilot checkpoint is named ignores the leader's turn 11 statement that the numbers are reviewed at the monthly marketing operations meeting.",
+      "runs": 1
+    },
+    {
+      "id": "challenge-0",
+      "finding": "CFO: You've given a rule to extend and a rule to stop, but you said \"If first drafts take longer than 2.5 hours but nothing goes wrong, I don't know yet.\" Over twelve weeks, when do you check the numbers before the end, and what do you do if drafts run over 2.5 hours, or fewer than nine in ten pass the five points, without anything reaching a customer: keep going, fix and rerun, or stop spending?",
+      "verdict": "partly supported",
+      "reason": "The quoted gap on drafts over 2.5 hours and the missing rule for a pass rate below nine in ten are real, but asking when the numbers are checked before the end ignores the leader's turn 11 statement that they are reviewed at the monthly marketing operations meeting.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
