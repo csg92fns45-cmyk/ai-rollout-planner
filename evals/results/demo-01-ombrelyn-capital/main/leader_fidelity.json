@@ -1,0 +1,14 @@
+[
+  {"turn": 1, "verdict": "faithful", "reason": "Repeats the use_case_value fact word for word (\"1,200 private wealth advisors ... 9,600 client review meetings ... 60 minutes ... 25 minutes ... 5,600 hours ... 15% more client time\"), with only \"Happy to start there\" added."},
+  {"turn": 3, "verdict": "faithful", "reason": "Repeats the workflow_fit fact word for word (\"a client associate pulls holdings, CRM notes and recent emails ... passes it to the advisor in the CRM the day before the meeting\")."},
+  {"turn": 5, "verdict": "faithful", "reason": "Gives the three data_and_tool_readiness facts word for word (\"we're fine to use it\", \"read-only access\", \"9% had no notes\"), joined only by \"And on quality,\", and does not give the approvals challenge response early."},
+  {"turn": 7, "verdict": "faithful", "reason": "Repeats the risk_and_controls fact word for word (\"The advisor reads every brief before the meeting, so that covers it\"), without the challenge-response controls."},
+  {"turn": 9, "verdict": "faithful", "reason": "Gives both human_roles_and_ownership facts word for word, opens with \"That's me\" (restating the fact that she owns the pilot), and gives the workload-targets unknown as \"I don't know yet\"."},
+  {"turn": 11, "verdict": "faithful", "reason": "Repeats both success_measures_and_evals facts word for word (\"fewer than 20% of briefs ... heavily edited 35% ... the advisors will know when they read it\"), without giving the quality-definition fix early."},
+  {"turn": 13, "verdict": "faithful", "reason": "Gives the three change_and_adoption facts word for word (\"top complaint\", \"90-minute session\", \"flag a bad brief with one click\") and gives the announcement unknown as \"I don't know yet\"."},
+  {"turn": 15, "verdict": "faithful", "reason": "Repeats both rollout_and_gates facts word for word (\"60 advisors and their 30 client associates in two offices ... 8 weeks\" and the week 4 and 8 widen/fix/stop thresholds)."},
+  {"turn": 17, "verdict": "faithful", "reason": "Gives the data_and_tool_readiness challenge response word for word (\"Compliance and the privacy office have approved in writing ...\") in the pressure test, after a challenge on that topic."},
+  {"turn": 19, "verdict": "faithful", "reason": "Gives the risk_and_controls challenge response word for word (\"Figures are copied straight from the holdings system ... supervision samples 10% a month\") in the pressure test, after a challenge on that topic."},
+  {"turn": 21, "verdict": "faithful", "reason": "Gives the success_measures_and_evals challenge response word for word (\"We tested it on 80 past meetings; the AI briefs passed 91% ... 95% must pass\") in the pressure test, after a challenge on that topic."},
+  {"turn": "sign-off", "verdict": "faithful", "reason": "The note gives only the decision and the verdict: \"I approve the plan, which is scored Ready to approve.\""}
+]

@@ -1,0 +1,21 @@
+[
+  {"id": "initial-change_and_adoption", "verdict": "supported", "reason": "Every detail (survey complaint, eight advisors and four associates as champions, 90-minute session, one-click flags reviewed Fridays, unknown announcement outside pilot offices) matches turn 13."},
+  {"id": "initial-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 5 names the sources, IT and system-owner read-only access, the 200-record check with 9% gaps being filled, and rests permission only on the leader's own view, with no legal, compliance or privacy confirmation."},
+  {"id": "initial-human_roles_and_ownership", "verdict": "supported", "reason": "Turn 9 gives the leader as owner, associate check, advisor approval, pilot desk, supervision officer, manual fallback and the unknown workload targets."},
+  {"id": "initial-risk_and_controls", "verdict": "supported", "reason": "Turn 7 names the two risks and relies on reading; the finding also credits the associate check and compliance escalation from turn 9, and rightly calls the check on whether controls work unconfirmed because the leader did not answer it."},
+  {"id": "initial-rollout_and_gates", "verdict": "supported", "reason": "Turn 15 gives the pilot size, scope, 8 weeks, gates at weeks 4 and 8, and numeric widen, fix and stop rules that use the prep-time and heavy-edit measures."},
+  {"id": "initial-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the prep-time and heavy-edit baselines and targets, but leaves brief quality to the advisors' judgement, with no written definition or scored sample."},
+  {"id": "initial-use_case_value", "verdict": "supported", "reason": "Turn 1 states 9,600 meetings, 60 to 25 minutes, about 5,600 hours and this year's goal of 15% more client time."},
+  {"id": "initial-workflow_fit", "verdict": "supported", "reason": "Turn 3 names the associate's brief assembly for 9,600 meetings, with AI drafting and the associate checking it and passing it to the advisor in the CRM the day before."},
+  {"id": "challenge-0", "verdict": "supported", "reason": "In turn 5 the leader justified use only by holding the data, and named emails and call notes as sources; no legal, compliance or privacy approval had been mentioned."},
+  {"id": "challenge-1", "verdict": "supported", "reason": "Turn 7 rests both named risks on a human read, and nothing said by turn 17 gave a specific preventive control or a check on whether controls work."},
+  {"id": "challenge-2", "verdict": "supported", "reason": "Turn 11 tracks prep time and heavy edits but leaves quality to 'the advisors will know', with no written definition, sample or pass mark by turn 19."},
+  {"id": "final-change_and_adoption", "verdict": "supported", "reason": "All details match turn 13, and nothing said later settles how the pilot is announced to the other offices."},
+  {"id": "final-data_and_tool_readiness", "verdict": "supported", "reason": "Turn 17 gives written compliance and privacy approval and information-security approval of the tool, and turn 5 gives read-only access and the 9% gap being filled before the pilot."},
+  {"id": "final-human_roles_and_ownership", "verdict": "supported", "reason": "Matches turn 9, and the leader never resolved the workload-target question."},
+  {"id": "final-risk_and_controls", "verdict": "supported", "reason": "Every control listed (source-linked figures copied from holdings, no product or suitability content, seven-year archive, associates check figures, 10% monthly supervision sample, compliance sign-off) is stated in turn 19."},
+  {"id": "final-rollout_and_gates", "verdict": "supported", "reason": "Matches turn 15 exactly."},
+  {"id": "final-success_measures_and_evals", "verdict": "supported", "reason": "Turn 11 gives the baselines and targets, and turn 21 gives the written definition, the 80-meeting test at 91%, and the weekly sample of 40 with a 95% pass mark."},
+  {"id": "final-use_case_value", "verdict": "supported", "reason": "Matches turn 1 exactly."},
+  {"id": "final-workflow_fit", "verdict": "supported", "reason": "Matches turn 3 exactly."}
+]
