@@ -507,3 +507,36 @@ def test_fork_choices_must_be_well_formed_and_are_signed(demo_runs):
             e.fork_session(demo_runs["main"], 0, None, bad)
     forked = [x for x in e._load(demo_runs["a"])[1].events() if x["event"] == "forked_from"][0]["data"]
     assert forked["choices"] == f"{DP}~accept_risk"
+
+
+def test_resume_brief_gives_a_fork_interviewer_what_it_had_seen_and_nothing_else(demo_runs):
+    import resume_brief
+    e = demo_runs["e"]
+    f = e.fork_session(demo_runs["main"], 0, None, f"{DP}~revise")
+    out = resume_brief.build(e._load(f["session_id"])[1].events())
+    assert set(out) == {"about", "history", "open_challenges", "next"}
+    allowed = ({"turn", "speaker", "text"}, {"challenge_raised"}, {"challenge_closed"},
+               {"score", "card", "weighted_score", "verdict", "floor_failures"})
+    assert all(set(h) in [set(a) for a in allowed] for h in out["history"])
+    assert all(set(h["challenge_raised"]) == {"id", "challenger", "dimension", "quote", "text"}
+               for h in out["history"] if "challenge_raised" in h)
+    turns = [h for h in out["history"] if "turn" in h]
+    assert [t["turn"] for t in turns] == list(range(len(turns))) and turns[-1]["speaker"] == "tool"
+    assert [c["id"] for c in out["open_challenges"]] == [0]
+    assert any(h.get("score") == "initial" and "verdict" in h for h in out["history"])
+    # the same brief after the run goes on: it stops at the cut
+    e.save_answers(f["session_id"], f["leader_token"], "An answer.")
+    assert resume_brief.build(e._load(f["session_id"])[1].events()) == out
+    # a fork of a fork stops at its own cut, with that challenge open and the earlier ones closed
+    ab = resume_brief.build(e._load(demo_runs["ab"])[1].events())
+    assert [c["id"] for c in ab["open_challenges"]] == [2]
+    assert {h["challenge_closed"]["id"] for h in ab["history"] if "challenge_closed" in h} == {0, 1}
+
+
+def test_resume_brief_refuses_a_log_that_stops_before_the_cut(demo_runs):
+    import resume_brief
+    events = demo_runs["e"]._load(demo_runs["a"])[1].events()
+    with pytest.raises(ValueError):
+        resume_brief.build(events[:5])
+    with pytest.raises(ValueError):
+        resume_brief.build(demo_runs["e"]._load(demo_runs["main"])[1].events())

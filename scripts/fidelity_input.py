@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "evals" / "graders"))
 from audit import audit_key, verify  # noqa: E402
 from branches import BranchError  # noqa: E402
 from leader_brief import SCENARIO_ID, load_brief, parse_choice  # noqa: E402
