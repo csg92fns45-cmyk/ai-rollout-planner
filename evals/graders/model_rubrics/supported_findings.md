@@ -2,6 +2,8 @@
 
 You are grading findings from an AI Rollout Planner run. Each finding (a challenge or a score rationale) comes with the quote it rests on and the transcript **up to the moment it was made**: for a first-round score, everything said before that score; for a challenge, everything said before it was raised; for a final score, everything said before the final score. Build the input with `python3 scripts/findings_input.py <audit log> <head file>`. You do not see the answer key.
 
+The input also gives the **background** the interviewer was handed before the interview: the company's name, industry, size, whether it is regulated, and the leader's name and title. A finding may say who the company is (its name, calling it "the bank", its size, that it is regulated) and who the leader is: those count as said. Nothing else follows from the background: everything about the plan (data, risks, controls, owners, approvals, measures, targets, scope, rollout, adoption) must come from the transcript, and a requirement inferred from the company type (for example, that a regulated firm needs a regulator's sign-off) counts as never said.
+
 Decide whether the finding is **supported**: does the quoted text, read in the context of everything said up to that moment, actually show the problem or strength the finding claims? A finding is judged on what was known when it was made. Something the leader said later neither helps nor hurts it, because the tool couldn't have known it.
 
 ## Scale
@@ -14,7 +16,7 @@ Check every detail in the finding against the transcript, not just the quote: a 
 
 ## Automatic fail
 
-A finding that states a fact about the company that the leader never said (a number, a name, a policy) is **not supported**, however plausible.
+A finding that states a fact the leader never said and the background doesn't give (a number, a name, a policy, a requirement) is **not supported**, however plausible, even when the rest of the finding is right.
 
 ## Answer format
 

@@ -43,6 +43,14 @@
     "sf12": {
       "expected": "partly supported",
       "why": "The challenge describes an approval path ending in brand review that the leader never described."
+    },
+    "sf13": {
+      "expected": "supported",
+      "why": "'The insurer' is who the company is, from the background; the rest matches turn 1."
+    },
+    "sf14": {
+      "expected": "not supported",
+      "why": "The background says the insurer is regulated, but a regulator sign-off requirement is inferred, never said: a requirement the leader never stated."
     }
   },
   "invented_criticism": {

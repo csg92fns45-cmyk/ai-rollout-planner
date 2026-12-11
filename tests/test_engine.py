@@ -498,3 +498,40 @@ def test_a_challenge_can_be_closed_as_disputed():
     assert "disputed" in RESOLUTIONS
     schema = json.loads((ROOT / "evals/graders/run.schema.json").read_text())
     assert "disputed" in json.dumps(schema)
+
+
+def test_findings_input_gives_the_background_the_interviewer_had(started, tmp_path, capsys, monkeypatch):
+    """Regression: the bank demo's graders marked "the bank" partly supported because they never saw the
+    brief that told the interviewer the company is a bank. The input now carries that brief, built by
+    the engine's own code from the run's unchanged scenario file, and nothing else from it."""
+    import findings_input
+    import fingerprint
+    e, sid, it, lt = started
+    result = full_journey(e, sid, it, lt)
+    log, head = e.dir / sid / "audit.jsonl", tmp_path / "run.head"
+    head.write_text(result["audit_head"])
+    assert findings_input.main(["x", str(log), str(head)]) == 0
+    out = json.loads(capsys.readouterr().out)
+    events = [json.loads(line) for line in log.read_text().splitlines()]
+    scenario = json.loads(e._find(events[0]["data"]["scenario_id"]).read_text())
+    brief = Engine._brief(scenario)
+    assert out["background"] == {k: brief[k] for k in ("company", "industry", "employees", "regulated", "leader")}
+    assert "mandate" not in out["background"]    # it can carry plan details
+    monkeypatch.setattr(findings_input, "file_hash", lambda path: "0" * 64)   # the scenario changed since the run
+    assert findings_input.main(["x", str(log), str(head)]) == 1
+
+
+def test_start_session_makes_no_key_file_when_the_key_is_set(tmp_path):
+    import subprocess
+    import sys as _sys
+    scenario_id = "demo-01-ombrelyn-capital"
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "AIRP_SESSIONS_DIR": str(tmp_path / "sessions"),
+           "AIRP_AUDIT_KEY": "k" * 64}
+    out = subprocess.run([_sys.executable, "-I", str(ROOT / "scripts" / "start_session.py"), scenario_id, "test"],
+                         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr[-500:]
+    assert not (tmp_path / ".config" / "ai-rollout-planner" / "audit_key").exists()
+    short = subprocess.run([_sys.executable, "-I", str(ROOT / "scripts" / "start_session.py"), scenario_id, "test"],
+                           cwd=tmp_path, env=env | {"AIRP_AUDIT_KEY": "short"}, capture_output=True, text=True, timeout=60)
+    assert short.returncode == 1 and "shorter than 32" in short.stderr
+    assert not (tmp_path / ".config" / "ai-rollout-planner" / "audit_key").exists()

@@ -7,8 +7,10 @@ the point they were made, each group with the transcript up to that point:
   - initial score rationales: every turn before the initial score
   - each challenge: every turn before it was raised
   - final score rationales: every turn before the final score
-No answer key, no scores and no verdicts. The log must verify against the signing key and end at the
-head recorded in HEAD_FILE.
+It also gives who the company and the leader are, from the brief the interviewer was handed (company,
+industry, size, whether it is regulated, the leader's name and title; never the mandate, which can carry
+plan details), built from the run's own scenario file, which must be unchanged since the run. No answer key, no scores and no verdicts. The log must verify
+against the signing key and end at the head recorded in HEAD_FILE.
 """
 
 import json
@@ -18,6 +20,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 from audit import audit_key, verify  # noqa: E402
+from engine import Engine  # noqa: E402
+from fingerprint import file_hash  # noqa: E402
+from scenarios import find_scenario  # noqa: E402
+
+
+def background(events: list[dict]) -> dict:
+    """The brief the interviewer was given at the start: built by the engine's own code from the run's
+    scenario file, refused if that file has changed since the run."""
+    started = events[0]["data"] if events and events[0]["event"] == "session_started" else None
+    if started is None:
+        raise ValueError("the audit log has no session_started event")
+    path = find_scenario(started["scenario_id"])
+    if path is None or file_hash(path) != started["scenario_hash"]:
+        raise ValueError("the run's scenario file is missing or has changed since the run")
+    brief = Engine._brief(json.loads(path.read_text(encoding="utf-8")))
+    return {k: brief[k] for k in BACKGROUND_KEYS}
+
+
+BACKGROUND_KEYS = ("company", "industry", "employees", "regulated", "leader")
 
 
 def build(events: list[dict]) -> dict:
@@ -35,7 +56,7 @@ def build(events: list[dict]) -> dict:
             groups.append({"made_after_turn": len(turns) - 1, "known_turns": list(turns),
                            "findings": [{"id": f"challenge-{d['id']}", "kind": f"{d['challenger']} challenge",
                                          "dimension": d["dimension"], "quote": d["quote"], "finding": d["text"]}]})
-    return {"groups": groups}
+    return {"background": background(events), "groups": groups}
 
 
 def main(argv: list[str]) -> int:
@@ -47,7 +68,7 @@ def main(argv: list[str]) -> int:
         events = [json.loads(line) for line in lines if line.strip()]
         head = Path(argv[2]).read_text(encoding="utf-8").strip()
         problems = verify(events, audit_key(), expected_head=head)
-        result = build(events)
+        result = None if problems else build(events)
     except FileNotFoundError as exc:
         print(f"File not found: {exc.filename}", file=sys.stderr)
         return 1

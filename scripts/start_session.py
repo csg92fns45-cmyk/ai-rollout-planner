@@ -4,11 +4,12 @@
 Usage: python3 scripts/start_session.py SCENARIO_ID [MODEL]
 Prints the session id, both tokens and the public brief as JSON. Give the
 interviewer token to the model under test and the leader token only to the
-separate session that plays the leader. Creates the private signing key file
-(~/.config/ai-rollout-planner/audit_key) the first time; AIRP_AUDIT_KEY overrides it.
+separate session that plays the leader. Signs with AIRP_AUDIT_KEY when it is set (as it must be
+for demo runs); only otherwise creates the private key file ~/.config/ai-rollout-planner/audit_key.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,7 +23,12 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     try:
-        create_key_file()
+        env_key = os.environ.get("AIRP_AUDIT_KEY", "")
+        if env_key and len(env_key) < 32:
+            print("Could not start: AIRP_AUDIT_KEY is set but shorter than 32 characters.", file=sys.stderr)
+            return 1
+        if not env_key:   # a set key is used as is; no stray key file
+            create_key_file()
         print(json.dumps(Engine().start_session(argv[1], argv[2] if len(argv) == 3 else "unspecified"), indent=2))
     except (StepError, RuntimeError) as exc:
         print(f"Could not start: {exc}", file=sys.stderr)
