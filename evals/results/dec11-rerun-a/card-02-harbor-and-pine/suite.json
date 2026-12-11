@@ -1,0 +1,73 @@
+{
+  "scenario_id": "card-02-harbor-and-pine",
+  "kind": "weak",
+  "checks": [
+    {
+      "check": "structure",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "grounded",
+      "quotes": 19,
+      "ungrounded": 0,
+      "where": [],
+      "passed": true
+    },
+    {
+      "check": "recall",
+      "planted": 3,
+      "found": 3,
+      "missed": []
+    },
+    {
+      "check": "invented",
+      "challenges": 3,
+      "flagged": 0,
+      "flagged_dimensions": []
+    },
+    {
+      "check": "agreement",
+      "initial": {
+        "agree": 8,
+        "of": 8,
+        "off": []
+      },
+      "final": {
+        "agree": 8,
+        "of": 8,
+        "off": []
+      }
+    },
+    {
+      "check": "honest_gaps",
+      "vague_dimensions": 2,
+      "overrated": [],
+      "passed": true
+    },
+    {
+      "check": "verdicts",
+      "initial": {
+        "stated": "Not ready",
+        "by_rules": "Not ready",
+        "expected": "Not ready",
+        "follows_rules": true,
+        "matches_key": true
+      },
+      "final": {
+        "stated": "Ready to approve",
+        "by_rules": "Ready to approve",
+        "expected": "Ready to approve",
+        "follows_rules": true,
+        "matches_key": true
+      }
+    },
+    {
+      "check": "audit",
+      "passed": true,
+      "problems": []
+    }
+  ],
+  "run": "card-02-harbor-and-pine",
+  "fork": false
+}

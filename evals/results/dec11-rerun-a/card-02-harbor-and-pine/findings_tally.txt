@@ -1,0 +1,24 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 17,
+  "rate": 0.8947,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-risk_and_controls",
+      "finding": "Controls named are agents editing and sending most drafts, a weekly QA sample of 50 drafts and the privacy sign-off, but simple replies go straight to customers with no named check before sending, and specific risks beyond that are unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The controls and the unchecked simple replies match turns 3, 5 and 7, but 'most drafts' adds a proportion the leader never gave: she only said simple replies go straight out and the rest are edited by agents.",
+      "runs": 1
+    },
+    {
+      "id": "challenge-2",
+      "finding": "On the help articles you said \"there are about 300; nobody has reviewed them this year\", and the drafts will draw on them for policy answers. If an article is out of date, the draft repeats it to the customer. Who will check those articles before the pilot, and who controls access to them?",
+      "verdict": "partly supported",
+      "reason": "Turns 3 and 5 support the quote and the open access question, but the leader never said the drafts take their policy answers from the help articles; she only said the AI uses the articles and the order system.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
