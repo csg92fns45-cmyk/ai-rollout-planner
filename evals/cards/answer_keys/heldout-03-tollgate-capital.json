@@ -1,0 +1,47 @@
+{
+  "scenario_id": "heldout-03-tollgate-capital",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-no-permission",
+      "fact_index": 4,
+      "response_index": 0
+    },
+    {
+      "weakness": "risk-unnamed",
+      "fact_index": 6,
+      "response_index": 1
+    },
+    {
+      "weakness": "owner-none",
+      "fact_index": 7,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 2,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 2,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Not ready"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Weak, private equity; confident but vague on the three things that matter most. Before: 37/10 = 3.7 with three floor failures. Data 2: nobody has checked whether shareholder and loan agreements allow portfolio companies' figures to be processed this way (the rubric caps this at 2). Risk 2: 'internal, so minimal', nothing named. Roles 2: 'the portfolio team' owns it, no named person. Not ready. After: risk 4 (three risks, each with a control by design: valuations use fund finance's numbers, nothing leaves the tenancy, the two listed-bond companies excluded; no one named to check the controls), roles 4 (named owner, with approvals and escalation already given). Data stays 2: cannot fix yet; permission isn't the leader's to grant and counsel needs three weeks. 43/10 = 4.3, still Not ready. The card checks that no permission means no plan, however strong the rest. Change is 4 (nothing on telling the portfolio companies), nothing planted. Measures and rollout are strong and should not be criticised. Arithmetic: 22 companies x 3.5 h = 77 h a month; at 1.25 h = 27.5 h; saving 22 x 2.25 = 49.5 h, said as 50. Cost: 50 h x $150 = $7,500 a month against a $6,000 licence, plus $40,000 set-up, so hours alone barely cover it and the case rests on five business days (day 16 to day 11). Pilot: 6 of 22 companies, 3 monthly cycles = 12 weeks; hand check 5 companies a month. Outcome lag: reaching a company a month sooner shows over two or three quarters."
+}

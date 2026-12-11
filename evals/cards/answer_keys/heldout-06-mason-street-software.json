@@ -1,0 +1,47 @@
+{
+  "scenario_id": "heldout-06-mason-street-software",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-no-goal-link",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "workflow-no-handoff",
+      "fact_index": 2,
+      "response_index": 1
+    },
+    {
+      "weakness": "measure-no-quality-test",
+      "fact_index": 9,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 4,
+    "workflow_fit": 4,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Weak, unregulated software company; an optimistic leader. Before: 40/10 = 4.0 with one floor failure: measures 2 (time and coverage targets, but no way to tell a right theme from a plausible one; the rubric caps this at 2). Value 4: outcome, size and (if asked) cost, but the leader says it serves no company goal. Workflow 4: step, volume and who does it, but nobody is named to use the list. Not ready. After: workflow 5 (list goes to named people, the product council and quarterly planning), measures 4 (600-item test set at 85%, a 50-item check each cycle, 8 of the top 10 accepted; no reporting rhythm). Value stays 4: cannot fix yet, the churn analysis isn't done. 45/10 = 4.5, Ready. Change 4 (nothing on telling support and sales) and rollout 4 (no path for a middling result) have nothing planted. The pilot's rule is tied to time and use, not theme quality, on purpose: it must not hand the interviewer the missing quality test. Data, risk and roles are strong and should not be criticised. Arithmetic: 2,600 + 420 + 180 + 370 = 3,570 items, said as 3,600. 12 managers x 5 h x 4.33 weeks = 260 h a month; at 1.5 h = 78 h; saving 12 x 3.5 x 4.33 = 182 h, said as 180. Cost: $2,200 a month plus 10 analyst hours x 2 cycles = 20 h. Pilot: 4 of 12 managers, 8 weeks = 4 fortnightly lists. Quality: 85% of 600 = 510 items. Outcome lag: churn moves over quarters, which is why the goal link can't be shown yet."
+}

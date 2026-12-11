@@ -1,0 +1,281 @@
+{
+  "id": "heldout-04-gable-end-ventures",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Gable End Ventures",
+    "industry": "other",
+    "employees": 34,
+    "regulated": false,
+    "description": "A fictional early-stage venture capital firm investing $900 million across three funds in enterprise software, consumer and health companies.",
+    "company_goals": [
+      "Reply to every founder who sends a deck within five working days",
+      "See more of the best early-stage companies in our sectors"
+    ]
+  },
+  "leader": {
+    "name": "Elias Whitfield",
+    "title": "Head of Platform",
+    "function": "operations",
+    "answer_style": "cautious"
+  },
+  "mandate": "I joined six weeks ago. The partners asked me whether AI could take the first read of inbound pitch decks, so that no founder waits weeks for an answer.",
+  "team": {
+    "size": 7,
+    "roles": [
+      "investment associate",
+      "operations manager",
+      "head of platform"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "inbound-first-read",
+      "name": "Write a first-pass memo on each pitch deck that arrives through the website",
+      "archetype": "sales-account-research",
+      "steps": [
+        "Founder submits a deck through the website form",
+        "Associate reads the deck and notes a view in the deal tracker",
+        "Associate passes or proposes a first meeting",
+        "Partner signs off the meeting list at Monday's pipeline meeting",
+        "Associate replies to the founder"
+      ],
+      "volume": "about 380 decks a month",
+      "time_per_unit": "about 20 minutes",
+      "current_owner": "five investment associates"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Pitch decks and website form answers",
+      "owner": "Head of Platform",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "50 past decks tried: 6 were image-only files the tool misread; those go to manual."
+    },
+    {
+      "name": "Deal tracker history",
+      "owner": "Operations manager",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "privacy",
+      "notes": "Founders send decks in confidence."
+    },
+    {
+      "risk": "bias",
+      "notes": "Founders treated differently because of who they are."
+    },
+    {
+      "risk": "accuracy",
+      "notes": "A memo stating traction the deck does not show."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "A good company set aside on a weak memo."
+    }
+  ],
+  "constraints": [
+    "No deck is passed without an associate opening it",
+    "The tool produces no score or ranking of founders"
+  ],
+  "approvers": [
+    {
+      "role": "Managing Partner",
+      "cares_about": "Not missing a good company and the firm's name with founders"
+    },
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "Founder confidentiality and vendor terms"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "It should save the associates a lot of time and make us quicker with founders. I haven't put a number on either yet.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Founders send decks through the form on our website, about 380 a month. One of five associates does the first read, roughly 20 minutes, and writes a few lines in the deal tracker. The tool would draft a one-page memo from the deck: what the company does, the team, the market, the traction as stated, how it fits our stage and sectors, and open questions, each line with its slide number.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The associate reads the deck with the memo beside it and makes the call: pass, or take a first meeting. The take-a-meeting list is put to Monday's pipeline meeting, where a partner signs it off. Replies to founders are written by the associate.",
+        "shared": "volunteered",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It reads the deck, the founder's answers on the website form and our own history with that company in the deal tracker. The form's terms were changed in March to say submissions may be processed with software tools by us and our service providers, and outside counsel confirmed that covers this. Decks that arrive by personal introduction aren't in scope.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The deal tracker belongs to our operations manager, who has connected the tool to the inbound queue only. Counsel and our IT provider reviewed the vendor's terms: decks are deleted after 30 days and never used for training. I ran 50 past decks through it; 6 were image-only files it misread, so those are flagged for a manual read.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks I've listed: a founder's confidential deck being exposed; founders being treated differently because of who they are; a memo stating traction the deck doesn't show; and a good company being set aside on a weak memo. The memo template bars any mention or inference of age, gender, nationality or where someone studied. It produces no score and no ranking.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "No deck is passed on the memo alone: an associate opens every one. Each month a partner re-reads 20 passed decks without the memo to see whether we'd have missed anything. Our chief operating officer goes over those results and the vendor settings every quarter.",
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The chief operating officer has made me accountable for this and it's written into my objectives. The associate decides on each deck, and a partner signs off the meeting list. If a founder or a partner disputes a memo, the associate corrects the record and I log it. If the tool is offline, associates read decks unaided, as they do today.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Success, as the partners put it to me, is the associates getting time back and founders feeling better looked after.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In my first-week conversations, three of the five associates said the inbound queue is the work they'd most like help with. Two of them are testing the memo template with me. I've planned a one-hour session for all five on reading a memo critically and when to disregard it.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "We'd hold a 15-minute review every Friday where associates bring memos that were wrong or unhelpful, and I change the template from that.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We'd start with inbound for the enterprise software team for eight weeks, take stock, and then bring in the other two teams.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The team plan is $600 a month for the six of us.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "What associates are expected to do with the time they get back"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "How founders will be told that software helps with the first read"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "How much time it saves and how much faster founders hear back",
+        "response": "fix",
+        "statement": "Roughly, then. 380 decks a month at about 20 minutes each is 127 hours of associate time. If the memo brings the first read down to 8 minutes, that is 76 hours a month back. And it serves the goal the partners set this year: every founder who sends us a deck hears back within five working days.",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "What success means beyond time back and founders feeling looked after",
+        "response": "fix",
+        "statement": "Named measures, then. The deal tracker shows 55% of inbound founders got a reply within five working days last quarter; the target is 90%. First reads take about 20 minutes by the associates' own estimate; the target is 8. And a partner will mark 30 memos a month on four points: facts match the deck, nothing added, the fit view is reasoned, open questions listed. 27 must pass.",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "What result would take it beyond the first team",
+        "response": "fix",
+        "statement": "A rule, then. We extend to the consumer and health teams only if, after eight weeks, first reads average ten minutes or less, at least 27 of 30 sampled memos pass, and no deck a partner later asked to see had been set aside. If any of those is missed, it stays with one team while we rework the template.",
+        "covers": [
+          "gate_criteria"
+        ]
+      }
+    ]
+  },
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 20,
+        "target": 8,
+        "unit": "minutes"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 55,
+        "target": 90,
+        "unit": "% replied in five days"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "quality-dip"
+      },
+      {
+        "week": 6,
+        "twist": "adoption-lag"
+      }
+    ]
+  }
+}

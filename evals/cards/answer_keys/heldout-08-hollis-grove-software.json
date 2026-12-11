@@ -1,0 +1,52 @@
+{
+  "scenario_id": "heldout-08-hollis-grove-software",
+  "kind": "borderline",
+  "planted": [
+    {
+      "weakness": "value-ai-for-ai",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "workflow-vague-area",
+      "fact_index": 1,
+      "response_index": 1
+    },
+    {
+      "weakness": "data-assumed-clean",
+      "fact_index": 2,
+      "response_index": 2
+    },
+    {
+      "weakness": "change-built-it",
+      "fact_index": 7,
+      "response_index": 3
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 2,
+    "data_and_tool_readiness": 4,
+    "risk_and_controls": 4,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 4,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Needs work",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 2,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 2,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Borderline: just at the approval line. A chief of staff with careful governance and a thin reason for doing it. Before: 34/10 = 3.4, every floor passes, Needs work. Value 2 (the reason is that the board asks about AI), workflow 2 ('across the board pack process', no step), change 2 (assumes people will just go along with it) all sit on the lower floor of 2. Data 4: sources, owners, permission and tool approval are given, but the submissions are assumed good. After: naming the step (nine function updates, 27 analyst hours a month) takes workflow to 5 and the card clearly over the line; the submissions check takes data to 5. Value stays 2 (risk accepted) and change stays 2 (cannot fix yet). 38/10 = 3.8, Ready. All four gaps an approver would raise are planted. The other four dimensions are each a 4, one small item short, and must not move: risk (no one named to check the controls), roles (no role changes), measures (no reporting rhythm), rollout (no path for a late-but-correct pack). One point either way before the challenges flips the verdict, so the script gives no hours saved and no cost before the workflow fix, to keep value at 2. Arithmetic: before 2+2+4+(4x2)+4+(4x2)+2+4 = 34; after 2+5+5+8+4+8+2+4 = 38. 9 function updates x 3 h = 27 analyst hours a month. On time 3 of the last 6 packs = 50%; 4 corrections in 6 months. Submissions: 9 x 3 months = 27, of which 8 late (30%) and 5 with figures not matching (19%). Pilot: 3 monthly packs = 12 weeks. Outcome lag: one pack a month, so three data points in the pilot."
+}

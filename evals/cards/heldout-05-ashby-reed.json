@@ -1,0 +1,291 @@
+{
+  "id": "heldout-05-ashby-reed",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Ashby Reed Partners",
+    "industry": "professional services",
+    "employees": 1900,
+    "regulated": false,
+    "description": "A fictional strategy consulting firm of 1,900 people advising large companies and public bodies, which wins most of its work through competitive proposals.",
+    "company_goals": [
+      "Submit 430 proposals next year, up from 360, without growing the proposals team",
+      "Keep consultants on client work"
+    ]
+  },
+  "leader": {
+    "name": "Angela Ortiz",
+    "title": "Head of Proposal Development",
+    "function": "sales",
+    "answer_style": "precise"
+  },
+  "helper": {
+    "name": "Ravi Nair",
+    "role": "consultant"
+  },
+  "mandate": "We answered 31 requests for proposals last month with nine proposal managers, and partners are pulling consultants off client work to write. I've been asked for an AI plan, and I'm fitting it in around live bids.",
+  "team": {
+    "size": 11,
+    "roles": [
+      "proposal manager",
+      "knowledge manager",
+      "head of proposal development"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "rfp-first-response",
+      "name": "Write the first full response to each request for proposals",
+      "archetype": "sales-proposal-drafts",
+      "steps": [
+        "Client issues a request for proposals",
+        "Proposal manager and consultants write the first full response",
+        "Engagement partner writes win themes and the commercial section",
+        "Engagement partner signs off",
+        "Proposal is submitted through the client's procurement portal"
+      ],
+      "volume": "about 30 requests for proposals a month",
+      "time_per_unit": "46 hours to a first full draft",
+      "current_owner": "proposal managers and consultants"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Approved content library (640 items)",
+      "owner": "Knowledge manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Audited in the autumn: 22% of items retired; every credential's permission to cite re-confirmed."
+    },
+    {
+      "name": "Clients' request documents",
+      "owner": "Engagement partner",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Public-sector and defence requests that forbid outside processing stay manual."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "compliance",
+      "notes": "Citing a credential without the client's permission."
+    },
+    {
+      "risk": "accuracy",
+      "notes": "A results claim the firm cannot support, or a wrong fee."
+    },
+    {
+      "risk": "privacy",
+      "notes": "One client's material appearing in another's proposal."
+    },
+    {
+      "risk": "job-impact",
+      "notes": "Proposal managers already carry full bid loads."
+    }
+  ],
+  "constraints": [
+    "The engagement partner writes the commercial section and signs off every proposal",
+    "Past proposals are not used as source material"
+  ],
+  "approvers": [
+    {
+      "role": "Managing Partner",
+      "cares_about": "More proposals without pulling consultants off client work"
+    },
+    {
+      "role": "Risk Partner",
+      "cares_about": "Client confidentiality and what the firm claims"
+    },
+    {
+      "role": "Chief Financial Officer",
+      "cares_about": "Cost against billable hours recovered"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We answered 31 requests for proposals last month. A first full draft takes about 46 hours: 18 from a proposal manager, 28 from consultants pulled off client work. From a drafted response I'd expect 22, around 720 hours a month across 30 bids. It would also let us answer the 7 or so invitations a month we decline for lack of hands; the partners want 430 proposals next year against 360.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "When a request for proposals arrives, a proposal manager and two or three consultants write the first full response: our understanding, approach, team, credentials. That happens about 30 times a month. The tool would produce that first response from the request and our approved content library.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The proposal manager edits it. The engagement partner writes the win themes and the commercial section personally, signs off the whole document, and it is submitted to the client through their procurement portal.",
+        "shared": "volunteered",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It works from the client's request document and our content library: 640 approved items covering firm description, methods, credentials and CVs. Old proposals are excluded: they carry other clients' details. Our general counsel reviewed it: requests received under confidentiality terms may be processed in our own tenancy, except public-sector and defence bids that forbid it, which stay manual.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our knowledge manager controls the library; the tool reads only items she has marked approved. The chief information security officer and general counsel cleared the tool: our tenancy, no training on our material. We audited the library in the autumn, retired the 22% of items that had aged past three years, and re-confirmed each credential's permission to cite.",
+        "shared": "volunteered",
+        "covers": [
+          "access_owner",
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks are a credential we aren't allowed to cite, a results claim we can't support, something from one client's work turning up in another's proposal, and a wrong fee. For all four my control is the one we have always had: the engagement partner reads the proposal before it goes.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I'm accountable for the tool and for the draft that reaches the partner. The engagement partner approves every proposal. If an error is found after submission, the partner tells the client and our risk partner that day. If the tool fails we write from the library ourselves.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The proposal managers will check every drafted response line by line, in addition to the bids they already carry. I haven't taken anything off them. There is nothing I can take off them right now.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline: 46 hours to a first full draft, 31 submitted last month, 7 declined, and we win 24% of what we submit. Targets: 22 hours, none declined for capacity, win rate no lower. Hours come from time codes and I report them monthly. Clients take about seven weeks to decide, so I'd judge win rate after two quarters.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "We re-drafted 12 past requests with the tool, and three partners scored those drafts and the original first drafts, unlabelled, on our five-point proposal scorecard. The tool's drafts scored 4 or better on 10 of the 12. Live, 8 in 10 first drafts must score at least 4 before the partner's edit.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In last year's consultant survey, proposal writing was the most-cited cause of weekend work, and two of my nine proposal managers left naming workload.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Nobody on the proposals team or among the consultants has been involved; I specified this alone, mostly late at night. No training has been arranged.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: the operations practice only, two proposal managers, about 8 requests a month, ten weeks. At weeks five and ten: add two more practices if drafts take 26 hours or less, 8 in 10 score at least 4, and nothing went out with an uncleared credential or a wrong fee; rework the library and prompts and rerun five weeks if 6 or 7 in 10 pass; stop if a proposal reaches a client with either error.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The licence is $14,000 a month. Cleaning the library took about 300 hours, already spent. Against that, 450 of the 720 hours are consultants' time that can go back to client work.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "Who would check, month to month, that any controls on the tool are working"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "How partners and consultants will be told about the change"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "One partner read-through as the answer to all four risks",
+        "response": "fix",
+        "statement": "You're right that it's one control doing four jobs. By design, then: the tool can use only library items flagged as cleared to cite, so an uncleared credential cannot appear. It never writes the commercial section; fees are typed by the partner. And every client name in a draft is checked against the conflicts list before the draft opens. The partner still reads everything.",
+        "covers": [
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "Proposal managers checking every draft with nothing taken off them",
+        "response": "fix",
+        "statement": "That doesn't hold together, I agree. Assembling a first draft is 18 of a manager's hours today and should be about 9. I'll count checking inside that 9, cap each manager at four live bids, down from five, for the first quarter, and put both in the capacity plan.",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "Nobody from the team involved and no training arranged",
+        "response": "cannot_fix_yet",
+        "statement": "It's a fair gap and I can't close it yet. Bid season runs to the end of March and I can't release a manager or a consultant for design sessions or training before then. I'll name two managers in April. Until then, I have no one to offer."
+      }
+    ]
+  },
+  "pilot": {
+    "weeks": 10,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 46,
+        "target": 22,
+        "unit": "hours per first draft"
+      },
+      {
+        "metric": "throughput",
+        "baseline": 31,
+        "target": 37,
+        "unit": "proposals a month"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "edge-case-surge"
+      },
+      {
+        "week": 7,
+        "twist": "adoption-lag"
+      }
+    ]
+  }
+}

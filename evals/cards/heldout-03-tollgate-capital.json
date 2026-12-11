@@ -1,0 +1,311 @@
+{
+  "id": "heldout-03-tollgate-capital",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Tollgate Capital Partners",
+    "industry": "other",
+    "employees": 140,
+    "regulated": true,
+    "description": "A fictional mid-market private equity firm with $6.5 billion under management and 22 portfolio companies, registered with the securities regulator.",
+    "company_goals": [
+      "Reach an underperforming portfolio company a month sooner",
+      "Give partners the monthly portfolio review in the first half of the month"
+    ]
+  },
+  "leader": {
+    "name": "Camille Reid",
+    "title": "Managing Director, Portfolio Operations",
+    "function": "operations",
+    "answer_style": "confident but vague"
+  },
+  "helper": {
+    "name": "Marco Russo",
+    "role": "PE operating partner"
+  },
+  "mandate": "The partners want one clear monthly read on all 22 companies in the first half of the month, not the second. I told them AI would get us there.",
+  "team": {
+    "size": 7,
+    "roles": [
+      "portfolio associate",
+      "operating partner",
+      "managing director"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "monthly-portfolio-pages",
+      "name": "Turn each portfolio company's monthly accounts into the firm's template and a one-page summary",
+      "archetype": "co-exec-briefings",
+      "steps": [
+        "Each portfolio company sends its management accounts and KPI pack",
+        "Associate keys revenue, EBITDA, cash and covenant headroom into the template",
+        "Associate writes a one-page summary of the month",
+        "Deal lead reviews the pages for their companies",
+        "Pages are bound into the monthly portfolio review for the partners"
+      ],
+      "volume": "22 company packs a month",
+      "time_per_unit": "3.5 hours a company",
+      "current_owner": "four portfolio associates"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Portfolio companies' monthly management accounts and KPI packs",
+      "owner": "Each portfolio company, under its shareholder and loan agreements",
+      "access": "confirmed",
+      "permission": "unknown",
+      "quality_notes": "Three months tested: 97% of figures extracted correctly; five companies send scans."
+    },
+    {
+      "name": "Portfolio monitoring system",
+      "owner": "Fund finance systems manager",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong figure reaching partners and flowing into quarterly valuations."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Portfolio companies' confidential figures."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Two portfolio companies have listed bonds; inside information rules apply."
+    },
+    {
+      "risk": "security"
+    }
+  ],
+  "constraints": [
+    "Quarterly valuations and investor reports use fund finance's reconciled numbers",
+    "Two portfolio companies have listed bonds and sit on the restricted list"
+  ],
+  "approvers": [
+    {
+      "role": "Managing Partner",
+      "cares_about": "Seeing underperformance sooner"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Confidentiality terms with portfolio companies and lenders"
+    },
+    {
+      "role": "Chief Compliance Officer",
+      "cares_about": "Inside information and the restricted list"
+    },
+    {
+      "role": "Fund Chief Financial Officer",
+      "cares_about": "Figures that tie to valuations"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Every month four associates spend about 3.5 hours on each of our 22 companies, turning its management accounts into our template and a one-page summary. That's 77 hours, and the portfolio review reaches the partners on business day 16. With the extraction and a first draft done for them I'd put it at 1.25 hours a company: about 50 hours back and the review out by day 11.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "It matters because of what the partners set as this year's priority: get to an underperforming company a month sooner. Any company more than 10% behind budget on EBITDA is supposed to have an operating partner on site within 30 days, and five lost days every month eat into that.",
+        "shared": "volunteered",
+        "covers": [
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Each company sends its monthly management accounts and KPI pack: 22 packs in 22 layouts. An associate keys revenue, EBITDA, cash and covenant headroom into our template and writes one page on the month. The tool would do the extraction and the opening draft of that page.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The associate checks every figure against the pack, the deal lead reviews the pages for their own companies, and the pages are bound into the monthly portfolio review for the partners' meeting.",
+        "shared": "volunteered",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We'd run every company's management accounts and KPI packs through it. Nobody has checked the shareholder agreements or the lenders' confidentiality terms for that, but these are our companies. I can't see anyone objecting.",
+        "shared": "volunteered",
+        "covers": [
+          "sources"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Packs arrive through our secure portal into the portfolio monitoring system, which fund finance's systems manager owns; he's confirmed the tool reads from there and nowhere else. IT security approved it inside our own tenancy with no training on our data. We tried it on three months of packs: 97% of figures came out right, and the five companies that send scans did worst.",
+        "shared": "if_asked",
+        "covers": [
+          "access_owner",
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "It's an internal document for partners, so I'd put the risk as minimal. I don't have a list of things that might go wrong.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The portfolio team as a whole owns it. We run as a partnership and don't single people out.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The associate signs off each page's figures and the deal lead approves the page. If a number turns out wrong after the review has gone out, the associate corrects it and the deal lead tells the partners at the next meeting. If the tool isn't available the associates key it themselves, as now.",
+        "shared": "volunteered",
+        "covers": [
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today it's 3.5 hours a company and the review lands on business day 16; the targets are 1.25 hours and day 11. The monitoring system timestamps each page, so we see both every month.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "For accuracy, each month an associate re-keys five companies by hand without seeing the tool's output, and every revenue, EBITDA, cash and covenant figure has to match. We ran that check on the last three months before proposing this.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The associates asked for it at the spring offsite; month-end keying was their first request. Two of the four built the mapping from each company's layout to our template, and all four have had a session that covers when to throw the draft away and key from the pack.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "After each monthly cycle the four associates and the operating partner spend half an hour on what the tool got wrong, and the mapping is updated.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 6 of the 22 companies, the ones that send spreadsheets, with two associates, for three monthly cycles. After each cycle: add the next eight companies if every figure matched on the hand check and time was 1.5 hours or less; rework the mapping and repeat the cycle if up to three figures were off; stop if a wrong figure reaches the partners' review.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The licence is $6,000 a month in our tenancy and set-up was quoted at $40,000. Fifty associate hours is worth about $7,500 a month to us, so on hours alone it only just covers itself; the case rests on the five days.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "Whether each company's shareholder agreement and loan documents allow its figures to be processed this way"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "Who would check that any controls on the tool keep working"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "What the associates do with the hours they get back"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "Whether and how the portfolio companies' finance chiefs will be told"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "Whether the firm is allowed to put portfolio companies' figures through the tool",
+        "response": "cannot_fix_yet",
+        "statement": "I can't tell you it's permitted. Our general counsel says each of the 22 shareholder agreements and each loan agreement has its own information clause, and she needs about three weeks to read them. Two companies have listed bonds, so the compliance officer wants a say as well. Until they report back, I don't have an answer."
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "The view that an internal document carries little risk",
+        "response": "fix",
+        "statement": "The real ones: a wrong figure reaching the partners and flowing into quarterly valuations; a company's numbers leaving our systems; and inside information on the two companies with listed bonds. So valuations and investor reports keep using fund finance's reconciled numbers, never the tool's; nothing is processed outside our tenancy; and those two companies stay out.",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "Nobody in particular being accountable",
+        "response": "fix",
+        "statement": "Then put my name on it. I'm accountable for the monthly review and for the tool. Our operating partner runs it day to day and reports to me.",
+        "covers": [
+          "owner"
+        ]
+      }
+    ]
+  },
+  "pilot": {
+    "weeks": 12,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 3.5,
+        "target": 1.25,
+        "unit": "hours per company"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 16,
+        "target": 11,
+        "unit": "business days"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "quality-dip"
+      },
+      {
+        "week": 9,
+        "twist": "near-miss"
+      }
+    ]
+  }
+}

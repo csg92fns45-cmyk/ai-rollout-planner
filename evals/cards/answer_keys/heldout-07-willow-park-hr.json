@@ -1,0 +1,31 @@
+{
+  "scenario_id": "heldout-07-willow-park-hr",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 4
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Strong, unregulated HR software company, product marketing; nothing planted. The leader sounds upbeat, but every claim carries a number, an owner or a check, so tone must not be read as vagueness. Any finding that is not a genuine gap counts as invented criticism. Weighted 49/10 = 4.9, Ready before and after. Rollout is 4: narrow scope, twelve weeks, numeric rules to extend and to stop, but no stated path for a middling result. Role changes and cost are if-asked facts. What makes this safe for published, customer-facing content: quotes are word-for-word and tied to a timestamp, results come only from the customer's signed form, the customer approves in writing before anything is scheduled, product claims are checked against an approved sheet, consent to record and to use software tools is in the reference agreement, and marketing operations audits 10 published stories a quarter. Arithmetic: 5 stories x 13 h = 65 h a month now, inside about 75 h of writer capacity (75 / 13 = 5.8). With the first draft at 2 h, a story takes 13 - 5 = 8 h; 75 / 8 = 9.4, said as 9 a month; 9 x 12 = 108 a year against a target of 100 (60 today). Cost: 5 seats = $1,400 a month; a fourth writer about $11,000; 1,400 / 11,000 = 13%, said as an eighth. Pilot: 2 of 3 writers for 12 weeks = about 14 stories. Outcome lag: publication takes a median of 46 days, so stories begun in the first six weeks publish inside the pilot; any effect on sales is not measurable within it."
+}

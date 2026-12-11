@@ -1,0 +1,308 @@
+{
+  "id": "heldout-06-mason-street-software",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Mason Street Software",
+    "industry": "software",
+    "employees": 950,
+    "regulated": false,
+    "description": "A fictional software company of 950 people selling scheduling and dispatch software to field-service businesses.",
+    "company_goals": [
+      "Cut yearly customer churn from 12% to 9%",
+      "Ship the improvements customers ask for most, every quarter"
+    ]
+  },
+  "leader": {
+    "name": "Maria Novak",
+    "title": "Director of Product Operations",
+    "function": "product",
+    "answer_style": "optimistic"
+  },
+  "mandate": "Our product managers say they are drowning in feedback and still get told they don't listen. The chief product officer asked me to fix how feedback reaches planning.",
+  "team": {
+    "size": 14,
+    "roles": [
+      "product manager",
+      "product operations analyst",
+      "director of product operations"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "feedback-to-problems",
+      "name": "Group customer feedback into a ranked list of problems every two weeks",
+      "archetype": "cs-ticket-triage",
+      "steps": [
+        "Feedback arrives as support tickets, portal posts, sales loss notes and survey comments",
+        "Each product manager reads and tags what falls in their area",
+        "Product managers raise what they consider the main problems",
+        "Product council discusses priorities"
+      ],
+      "volume": "about 3,600 pieces of feedback a month",
+      "time_per_unit": "5 hours a week per product manager",
+      "current_owner": "twelve product managers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Support tickets tagged as product feedback",
+      "owner": "Head of Support Operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "500 sampled: 18% were how-to questions; now filtered out, duplicates merged."
+    },
+    {
+      "name": "Request portal posts",
+      "owner": "Head of Support Operations",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Sales loss notes",
+      "owner": "Head of Revenue Operations",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Customer survey comments",
+      "owner": "Product Operations",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A theme that misstates what customers said, or a quote nobody wrote."
+    },
+    {
+      "risk": "bias",
+      "notes": "A few large accounts drowning out smaller customers."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Personal details in tickets and notes."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Product managers no longer reading raw feedback."
+    }
+  ],
+  "constraints": [
+    "14 customers with contractual carve-outs are excluded",
+    "Names and email addresses are removed before processing"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Product Officer",
+      "cares_about": "Planning that reflects what customers actually said"
+    },
+    {
+      "role": "Data Protection Officer",
+      "cares_about": "Use of customer content within contract terms"
+    },
+    {
+      "role": "Chief Financial Officer",
+      "cares_about": "Customer churn"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Our twelve product managers each spend about 5 hours a week reading and tagging feedback, and still get through only around 40% of it. With themes drafted for them I'd expect 1.5 hours, so roughly 180 hours a month back and everything read. Which of the company's objectives it advances, I couldn't tell you. It's simply better hygiene.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "About 3,600 pieces of feedback arrive a month: 2,600 support tickets tagged as product feedback, 420 posts on the request portal, 180 loss notes from sales and some 370 survey comments. Each product manager reads and tags what falls in their area. The tool would group all of it into problems, count the accounts and revenue behind each, and draft a ranked list every two weeks.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "So every two weeks there is a ranked list. Who picks it up, and where it sits in quarterly planning, we haven't decided. I assumed the product managers would pull from it.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Four sources: the support system, the request portal, sales loss notes and survey comments. The heads of support operations and revenue operations own the first three and have switched on read-only connections. Our customer terms allow support content to be used to improve the service; the data protection officer confirmed that covers this, leaving out 14 customers with negotiated carve-outs.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our security team cleared the tool for customer content: processed in-region, not used for training. People's names and email addresses are removed first. I sampled 500 tickets tagged as product feedback and 18% were really how-to questions, so those are now filtered out and duplicates merged.",
+        "shared": "if_asked",
+        "covers": [
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks: a theme that misstates what customers said, a quote nobody wrote, a few large accounts drowning out the rest, personal details leaking, and product managers no longer reading raw feedback. Every quote must be copied exactly and link to its source. Each theme shows distinct accounts split by customer size. A product manager must read five source items before accepting a top-ten theme.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Our user research lead audits one cycle's list each quarter against the underlying items and reports what she finds to the chief product officer.",
+        "shared": "if_asked",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I'm accountable for the list and the tool. The group product manager for each area signs off that area's part before it is circulated. If a theme turns out wrong, my analyst corrects it and the next list says so. If the tool fails, product managers go back to reading their own queues for that cycle.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "Product managers' feedback time drops from 5 hours a week to 1.5, and the difference is earmarked: each commits to four customer calls a month, up from one or two. That's in their objectives for next half.",
+        "shared": "if_asked",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Success is product managers' time on feedback going from 5 hours a week to 1.5, and coverage from about 40% of items to all of them. How we'd know the themes are right, and not merely plausible, I haven't worked out.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In the third-quarter product team survey, 10 of the 12 product managers named feedback triage as their biggest time sink. Three of them are in the design group, and everyone gets an hour's session that includes when not to trust a theme.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "After each fortnightly list the design group collects what was wrong or missing and I change the set-up before the next one.",
+        "shared": "if_asked",
+        "covers": [
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: two of our five product areas, four product managers, eight weeks, which is four lists. We bring in the other three areas if those managers are at 2 hours a week or less and all four say the lists are worth keeping. We stop if a quote on a list turns out not to exist in the source.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "It's $2,200 a month on top of licences we already hold, and my analyst spends about 10 hours a cycle running it.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "use_case_value",
+        "topic": "Whether the analysis of lost customers, due in January, links unresolved problems to churn"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "How often time on feedback and coverage will be reported"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "How support and sales staff will be told what happens to their notes"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "What happens if the pilot lands between carrying on and stopping"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "Which company goal the list serves",
+        "response": "cannot_fix_yet",
+        "statement": "I'd like to say it cuts churn, since that's the company's first objective, but I can't back that yet. The analysis of last year's lost customers isn't finished until January. Until I've seen it I'd be guessing, so for now the case is the hours and the coverage."
+      },
+      {
+        "dimension": "workflow_fit",
+        "topic": "Who uses the ranked list and where it enters planning",
+        "response": "fix",
+        "statement": "Let's settle that. Each area's list is sent to its product managers and group product manager. The ten problems with the most revenue behind them are tabled at the fortnightly product council, where each gets a named product manager and a status: investigate, planned or declined, with the reason. Those statuses are a required input to quarterly planning.",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "How anyone would know the themes are right",
+        "response": "fix",
+        "statement": "Here's what I'd do. Two product managers hand-sort 600 past items into problems, and the tool has to place at least 85% of them the same way before we start. Then each cycle a product manager checks 50 items against their themes, and the product managers must accept at least 8 of the top 10 as real problems.",
+        "covers": [
+          "quality_test"
+        ]
+      }
+    ]
+  },
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 5,
+        "target": 1.5,
+        "unit": "hours a week per manager"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 40,
+        "target": 100,
+        "unit": "% of feedback read"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "quality-dip"
+      },
+      {
+        "week": 6,
+        "twist": "adoption-lag"
+      }
+    ]
+  }
+}

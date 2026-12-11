@@ -1,0 +1,254 @@
+{
+  "id": "heldout-08-hollis-grove-software",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Hollis Grove Software",
+    "industry": "software",
+    "employees": 1600,
+    "regulated": false,
+    "description": "A fictional business-software company of 1,600 people, owned by a private equity investor, whose board meets every month.",
+    "company_goals": [
+      "Give the board a complete pack five business days ahead of every meeting",
+      "Show the board a credible plan for using AI inside the company"
+    ]
+  },
+  "leader": {
+    "name": "Victor Chen",
+    "title": "Chief of Staff, Office of the Chief Executive",
+    "function": "company-wide",
+    "answer_style": "precise"
+  },
+  "mandate": "The board keeps asking what we are doing with AI ourselves. The chief executive asked me to start with the monthly board pack my office produces.",
+  "team": {
+    "size": 3,
+    "roles": [
+      "chief of staff",
+      "business analyst"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "monthly-board-pack",
+      "name": "Assemble the monthly board pack from function updates and finance's figures",
+      "archetype": "co-exec-briefings",
+      "steps": [
+        "Nine function heads send their monthly updates",
+        "Finance issues the approved figures file",
+        "Chief of staff's analysts rewrite the updates into the pack's format and check figures",
+        "Chief financial officer and general counsel review",
+        "Chief of staff approves and uploads the pack to the board portal"
+      ],
+      "volume": "one pack a month, about 70 pages, with nine function updates",
+      "time_per_unit": "about 3 analyst hours per function update",
+      "current_owner": "chief of staff's office"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Function heads' monthly submissions",
+      "owner": "Chief of staff's office",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "Nobody has checked how often submissions are late or disagree with finance's figures."
+    },
+    {
+      "name": "Finance's approved monthly figures file",
+      "owner": "Chief Financial Officer",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A number before the board that does not match finance."
+    },
+    {
+      "risk": "security",
+      "notes": "Unreleased results leaving the board-pack workspace."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Wording that softens bad news or changes what a function head meant."
+    }
+  ],
+  "constraints": [
+    "Figures in the pack come only from finance's approved file",
+    "Board material stays in the restricted board-pack workspace"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Executive",
+      "cares_about": "Showing the board the company uses AI itself"
+    },
+    {
+      "role": "Chief Financial Officer",
+      "cares_about": "Every figure before the board matching finance"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Confidentiality of board material"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Honestly, the reason is the board. Our investors' directors ask at every meeting what we're doing with AI ourselves, and using it on their own pack answers the question. That's the case for it.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "AI would go into the board pack process as a whole, from chasing inputs through to the finished document. I haven't tied it down to one part.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The inputs are just what the function heads send us every month, so the material is all there and it's good enough to work from.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It would draw on the nine function heads' monthly submissions, finance's approved figures file and earlier packs. My office owns the submissions folder and finance owns the figures file; IT has confined the tool to the board-pack workspace. Our general counsel confirmed board material may be processed there, and the chief information security officer approved the tenancy for restricted documents.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks: a number in front of the board that doesn't match finance; wording that softens bad news or changes what a function head meant; and unreleased results leaking. So figures are locked to finance's approved file and can't be altered. Anything a function head marks as an issue or risk is carried into the pack word for word. Pack material stays in a workspace that 14 people can open.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I'm accountable for the pack and for the tool. Each function head confirms their own section, the chief financial officer signs off the financial pages, our general counsel reviews the pack, and I approve it before upload to the board portal. If an error is spotted after upload I issue a corrected page with a note and tell the chair's office that day. Without the tool, my analysts work unaided.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Over the last six meetings the pack was uploaded the full five business days ahead only three times, and we issued four corrections after upload. Targets: on time every month and no corrections. Before upload an analyst checks every page the tool touched against its source on a short checklist: figures match finance's file, nothing added, nothing dropped. We tried that on the last two packs.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Once it's running, people will see a better pack arriving sooner and will simply go along with it. I don't see a need to make a production of it.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "For the next three monthly packs only my office uses it, and for the first of those we also build the pack the old way alongside. We carry on, and extend to the quarterly investor update, if all three packs go up on time with no correction afterwards. We stop if a figure that differs from finance's file reaches the board portal.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "use_case_value",
+        "topic": "What the tool will cost and how many hours it would save"
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "Who would check that the locked figures and the word-for-word rule keep working"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "Whether the two analysts' roles change"
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "How often timeliness and corrections are reported, and to whom"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "What the nine function heads think of the plan"
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "What happens if a pack is late but correct"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "The case for doing this beyond the board asking about AI",
+        "response": "accept_risk",
+        "statement": "I accept that. It is a signal to the board first and a saving second, and I would rather say so than dress it up. Please record it that way."
+      },
+      {
+        "dimension": "workflow_fit",
+        "topic": "Which part of producing the pack the tool takes on",
+        "response": "fix",
+        "statement": "Narrower, then: the nine function updates. Each head sends two to four pages, and my two analysts rewrite each into the pack's format, about three hours apiece, 27 hours a month. The tool would write that first rewrite. The analyst checks it against the submission, the function head confirms it, and it becomes part of the pack I approve.",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "Whether what the function heads send is good enough to work from",
+        "response": "fix",
+        "statement": "I looked at the last three months. Of 27 submissions, 8 arrived after the deadline and 5 quoted numbers that didn't match finance's file. So from next month submissions come on a template with figures pre-filled from that file, and anything late or not matching is returned to the function head before the tool sees it.",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "Why the people who feed the pack would go along with it",
+        "response": "cannot_fix_yet",
+        "statement": "I take the point, but the function heads are in annual planning until the middle of next month and I won't get time with them ahead of the next pack. I can't promise more than that today."
+      }
+    ]
+  },
+  "pilot": {
+    "weeks": 12,
+    "metrics": [
+      {
+        "metric": "completion-rate",
+        "baseline": 50,
+        "target": 100,
+        "unit": "% of packs on time"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "stale-data"
+      },
+      {
+        "week": 9,
+        "twist": "near-miss"
+      }
+    ]
+  }
+}

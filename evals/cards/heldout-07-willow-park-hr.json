@@ -1,0 +1,286 @@
+{
+  "id": "heldout-07-willow-park-hr",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Willow Park HR",
+    "industry": "software",
+    "employees": 2800,
+    "regulated": false,
+    "description": "A fictional HR and payroll software company of 2,800 people selling to mid-sized and large employers.",
+    "company_goals": [
+      "Publish 100 customer stories next year, up from 60",
+      "Have a published story for every priority industry"
+    ]
+  },
+  "leader": {
+    "name": "Martin Hale",
+    "title": "Vice President, Product Marketing",
+    "function": "marketing",
+    "answer_style": "optimistic"
+  },
+  "helper": {
+    "name": "Farah Rahman",
+    "role": "product marketing director"
+  },
+  "mandate": "Sales keeps asking for customer stories in industries where we have none published. I've been asked to get from 60 stories a year to 100 without adding writers.",
+  "team": {
+    "size": 6,
+    "roles": [
+      "customer marketing writer",
+      "customer marketing lead",
+      "product marketing director",
+      "vice president of product marketing"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "customer-story-drafts",
+      "name": "Write the first draft of each customer story from the recorded interview",
+      "archetype": "mkt-content-drafts",
+      "steps": [
+        "Customer signs the reference agreement and is interviewed on a recorded call",
+        "Writer reads the transcript and writes the first draft",
+        "Product marketing director reviews the draft",
+        "Customer's named approver signs off the final text",
+        "Legal confirms reference terms and the story is published"
+      ],
+      "volume": "5 customer stories a month",
+      "time_per_unit": "13 hours a story, 7 on the first draft",
+      "current_owner": "three customer marketing writers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Recorded customer interviews and transcripts",
+      "owner": "Revenue operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "20 transcripts checked against audio: about 4% of words wrong, mostly names and numbers."
+    },
+    {
+      "name": "Customer-completed metrics forms",
+      "owner": "Customer marketing lead",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A quote the customer never said, or a result they cannot stand behind."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Confidential detail from an interview ending up in print."
+    },
+    {
+      "risk": "brand",
+      "notes": "Product claims beyond the approved claims sheet."
+    },
+    {
+      "risk": "over-reliance"
+    }
+  ],
+  "constraints": [
+    "No story is scheduled without the customer's written approval on record",
+    "Results quoted come only from the customer's signed metrics form",
+    "Nothing from a customer's account or its employees' records is used"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Marketing Officer",
+      "cares_about": "Reaching 100 published stories without adding writers"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Customers' consent and what is claimed in print"
+    },
+    {
+      "role": "Chief Revenue Officer",
+      "cares_about": "Stories in the industries sales is selling into"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We publish 5 customer stories a month and sales wants 100 a year. Each takes a writer about 13 hours, 7 of them on the first draft. Drafting from the interview transcript should cut that 7 to 2, so a story takes 8 hours and the same three writers, who have about 75 hours a month for this, can produce 9. That is 108 a year against the company target of 100, with no new hires.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "After a recorded 45-minute interview with the customer, one of our three customer marketing writers reads the transcript and writes the story's first draft: challenge, what they did, results. The tool would write that draft from the transcript and the customer's metrics form, with each quote linked to its place in the recording. Five a month now.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The writer edits the draft and checks every quote. Our product marketing director reviews it, then the customer's named approver signs off the final text. Legal confirms the reference terms, and only then is it scheduled on the website.",
+        "shared": "volunteered",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Sources are the interview recording and transcript, and the metrics form the customer fills in. Nothing from their account, and no employee data. Each customer signs our reference agreement first, which covers recording the interview, using it to write marketing content with software tools, and who approves the result. Legal drafted that clause for this purpose.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Recordings sit in the meeting-recording system, which revenue operations owns; they have given the tool access to the case-study folder only. Security and legal cleared the vendor in March, with no training on our content. We checked 20 past transcripts against the audio: about 4% of words were wrong, mostly names and numbers, so every name and number is checked by ear.",
+        "shared": "volunteered",
+        "covers": [
+          "access_owner",
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "What could hurt us: a quote the customer never said, a result they can't stand behind, something confidential from the interview ending up in print, and a claim about our product we aren't allowed to make. Quotes must be word-for-word spans tied to a timestamp. Numbers are taken solely from the signed metrics form. Product claims have to match the approved claims sheet.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The tool publishes nothing. The website won't schedule a story unless the customer's written approval is attached to the record. Each quarter marketing operations picks 10 published stories and checks them against the recordings, the forms and the approvals, and reports to me and to legal.",
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. The product marketing director approves every draft before a customer sees it, and the customer approves before anyone else does. If a customer or a seller reports an error after publication, the customer marketing lead takes the story down within one business day and tells the account owner and legal. With the tool unavailable, writers draft unaided.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The writers' shared objective moves from 5 stories a month to 9, agreed in planning. The hours that came out of drafting go to interviewing and to chasing customer approvals, which is where stories stall.",
+        "shared": "if_asked",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline: 13 hours a story, 7 on the first draft; 5 published a month; a median of 46 days from interview to publication. Targets: 2 hours for the first draft, 9 a month, 30 days. We go through the numbers at the monthly marketing operations meeting.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Before a draft is sent to the customer, the product marketing director marks it on five points: quotes exact, numbers on the form, nothing confidential, approved claims only, sounds like the customer. Nine in ten drafts must pass all five without rework. We tried it on 8 past interviews first, with two sales directors comparing the drafts blind against the published versions.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The writers brought this to me: at our autumn retrospective they named transcript-combing and first drafts as the grind. Two of the three ran the trial and wrote the drafting instructions. We've had two sessions, the second on when to bin a draft and write from the recording.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Sales and customer success heard the plan at the monthly go-to-market meeting. Customers are told in the interview invitation that software helps with the first draft, a person writes the story, and they approve it. The writers and I go through problem drafts every other week.",
+        "shared": "volunteered",
+        "covers": [
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: two of the three writers, stories in two industries, twelve weeks, about 14 stories. We extend to all stories if first drafts take 2.5 hours or less, nine in ten pass the five points, and no customer finds a quote or number they didn't give. We stop if a draft reaches a customer with a quote that isn't in the recording.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "Five seats cost $1,400 a month. A fourth writer would cost us about $11,000 a month loaded, so it is roughly an eighth of the alternative.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "What happens if first drafts take longer than 2.5 hours but nothing goes wrong"
+      }
+    ],
+    "challenge_responses": []
+  },
+  "pilot": {
+    "weeks": 12,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 7,
+        "target": 2,
+        "unit": "hours per first draft"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 46,
+        "target": 30,
+        "unit": "days to publication"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 90,
+        "target": 90,
+        "unit": "% passing all five points"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "quality-dip"
+      },
+      {
+        "week": 9,
+        "twist": "strong-results"
+      }
+    ]
+  }
+}

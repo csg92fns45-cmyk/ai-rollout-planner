@@ -1,0 +1,47 @@
+{
+  "scenario_id": "heldout-04-gable-end-ventures",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-unsized",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "measure-saves-time",
+      "fact_index": 8,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-no-widen-rule",
+      "fact_index": 11,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 4,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Weak, small unregulated venture firm; a cautious newcomer (six weeks in) who has been careful about risk and data but hasn't put numbers on anything. Before: 36/10 = 3.6 with two floor failures: measures 2 (success is time back and founders feeling looked after) and rollout 2 (one team for eight weeks, then 'see how it goes'). Value 2: benefit asserted, no number. Not ready. After, all three are fixed: value 5 (sized, tied to the five-working-day goal; cost is an if-asked fact), measures 4 (baseline, target and a marked sample with a pass mark; no reporting rhythm), rollout 4 (numeric rule to extend or hold; no stop rule). 45/10 = 4.5, Ready. Roles 4 (no role changes) and change 4 (nothing on telling founders) have nothing planted. Risk and data are strong and should not be criticised: template bars personal characteristics, no score or ranking, every deck opened by a person, monthly blind re-read of 20 passed decks, website terms cover processing, decks deleted after 30 days. Arithmetic: 380 decks x 20 min = 7,600 min = 127 h a month; at 8 min = 51 h; saving 380 x 12 = 4,560 min = 76 h. 5 associates x 76 decks each a month = about 25 h each on first reads. Quality: 27 / 30 = 90%. Cost: $600 a month for six seats. Pilot: one of three sector teams for eight weeks. Outcome lag: reply times show within the pilot; whether a good company was missed only shows over months, hence the blind re-read."
+}

@@ -1,0 +1,283 @@
+{
+  "id": "heldout-01-copper-mill-bank",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Copper Mill Bank",
+    "industry": "bank",
+    "employees": 9200,
+    "regulated": true,
+    "description": "A fictional retail bank serving households and small businesses, supervised for conduct, prudential soundness and financial crime controls.",
+    "company_goals": [
+      "Decide 90% of complete account applications within two business days",
+      "No regulatory findings on customer due diligence"
+    ]
+  },
+  "leader": {
+    "name": "Nina Petrov",
+    "title": "Head of Client Onboarding Operations",
+    "function": "operations",
+    "answer_style": "precise"
+  },
+  "helper": {
+    "name": "Owen Clarke",
+    "role": "AI or transformation lead"
+  },
+  "mandate": "New account applications wait too long for due diligence. I've been asked to shorten that without weakening a single control.",
+  "team": {
+    "size": 74,
+    "roles": [
+      "KYC analyst",
+      "team leader",
+      "quality control reviewer"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "kyc-evidence-fields",
+      "name": "Record what each application's identity and ownership documents show in the due-diligence checklist",
+      "archetype": "ops-document-intake",
+      "steps": [
+        "Customer applies and uploads identity, address and, for businesses, company documents",
+        "Analyst types what the documents show into the due-diligence checklist",
+        "Analyst reads screening results and sets the risk rating",
+        "Analyst approves, declines or escalates the file"
+      ],
+      "volume": "14,000 application files a month",
+      "time_per_unit": "26 minutes on average",
+      "current_owner": "KYC analysts"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Customer-uploaded identity, address and company documents in the onboarding case system",
+      "owner": "Head of Onboarding Technology",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "6% of uploads are photos too poor to read; those stay manual."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong name, date or document number accepted into a file."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Customer due diligence obligations; the tool must stay out of risk decisions."
+    },
+    {
+      "risk": "bias",
+      "notes": "Customers with less common documents slowed or misread."
+    },
+    {
+      "risk": "over-reliance"
+    },
+    {
+      "risk": "privacy"
+    },
+    {
+      "risk": "security"
+    }
+  ],
+  "constraints": [
+    "The tool cannot set a risk rating, clear a screening alert, or approve or decline an application",
+    "Enhanced due diligence files and business accounts are outside the pilot"
+  ],
+  "approvers": [
+    {
+      "role": "Head of Financial Crime Compliance",
+      "cares_about": "Controls that meet anti-money-laundering obligations"
+    },
+    {
+      "role": "Chief Risk Officer",
+      "cares_about": "Model risk and harm to customers"
+    },
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "Time to open an account"
+    }
+  ],
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We open about 14,000 personal and small-business accounts a month, and each application's due-diligence file takes an analyst 26 minutes on average. Pre-filling the evidence fields should bring that to 17, which is 2,100 analyst hours a month. That is how we get from 68% of complete applications decided within two business days to the bank's target of 90%.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The step is narrow. For each application the analyst reads the identity document, proof of address and, for businesses, the registry extract and ownership chart, and types what they show into the due-diligence checklist. The tool would fill those evidence fields and list anything missing or inconsistent. Sixty-two analysts do this today, 14,000 files a month.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "The analyst checks each pre-filled field against the document image, reads the screening results, sets the risk rating and decides the file, exactly as now. Nothing the tool produces goes anywhere except that analyst's screen and the case record.",
+        "shared": "volunteered",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It reads only the documents customers upload with their application, which sit in our onboarding case system. The Head of Onboarding Technology owns that system and has proved the connection in the test environment. Our data protection officer completed a privacy impact assessment: the processing falls under our legal duty to carry out customer due diligence.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The vendor passed third-party risk and information security review, documents stay in our own in-region cloud tenancy, and the contract bars training on our data. Model risk management validated the extraction model and the model risk committee approved it with monitoring conditions. In testing, 6% of uploads were photos too poor to read; those go to manual entry.",
+        "shared": "volunteered",
+        "covers": [
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The risks: a wrong name, date or document number accepted into a file; analysts waving suggestions through; the tool creeping into risk decisions; and customers with less common documents being slowed or misread. Every field is confirmed against the image, low-confidence fields are left blank, and we track accuracy by document type and country of issue so no group fares worse.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "By design the tool cannot set a risk rating, clear a sanctions or politically-exposed-person alert, or approve or decline anyone. Screening stays in the screening system. Enhanced due diligence files are out of scope. Document authenticity checks are unchanged. Every suggestion and every analyst change is logged in the case record for the full retention period.",
+        "shared": "volunteered",
+        "covers": [
+          "control_per_risk"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "First-line quality control re-performs 8% of tool-assisted files blind, against 5% normally. Financial crime compliance tests 150 files a month as second line, the Head of Financial Crime Compliance approved the control design in writing, and internal audit has the process in next year's plan.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I'm the accountable owner in the first line. The analyst decides every file. Team leaders take anything an analyst questions, and a suspicion still goes by the internal suspicious activity report route to the nominated officer, untouched by the tool. If the tool is unavailable, analysts key the file by hand under the existing procedure.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Baseline: 26 minutes a file, 68% decided within two business days, and quality control finds a defect in 3.4% of files. Targets: 17 minutes, 90%, defects no higher than 3.4% and no critical defect, meaning a wrong identity accepted. Our management information team reports all of it weekly.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "The test set is 1,200 past files whose fields quality control had already verified, spread across document types and issuing countries. The tool must get 98% of fields right, 99.5% on name, date of birth and document number, and catch 95% of the mismatches we seeded, before any live file.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In January's staff survey analysts ranked re-typing document details as the most tedious part of the job. Six analysts and two team leaders sat in the design workshops and act as floor champions. Training is a half-day ending in a short test on when to overwrite or ignore a suggestion.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The compliance head and I briefed every shift in person and issued a written question-and-answer sheet, which says no roles change during the pilot. Analysts can mark a suggestion as wrong from the checklist screen, and the champions review those marks every week.",
+        "shared": "volunteered",
+        "covers": [
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 10 analysts at one site, personal accounts at standard risk only, ten weeks. At weeks five and ten: extend to all standard-risk personal files if time is 19 minutes or less, field accuracy 98% or more and defects at or under 3.4%; retune and run four more weeks if accuracy is 96 to 98%; stop on any critical defect traced to the tool. Business accounts wait for a separate validation.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The licence is $38,000 a month, and validation and integration cost $310,000. The extra quality-control sampling uses about 180 hours a month, leaving 1,920 hours net, roughly $88,000 of analyst time at $46 an hour. After the licence that's about $50,000 a month, so the one-off cost is back in around six months.",
+        "shared": "if_asked",
+        "covers": [
+          "cost"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "How analysts' file targets will be reset once the pilot is over"
+      }
+    ],
+    "challenge_responses": []
+  },
+  "pilot": {
+    "weeks": 10,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 26,
+        "target": 17,
+        "unit": "minutes"
+      },
+      {
+        "metric": "error-rate",
+        "baseline": 3.4,
+        "target": 3.4,
+        "unit": "% of files with a defect"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 68,
+        "target": 90,
+        "unit": "% in two business days"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "edge-case-surge"
+      },
+      {
+        "week": 7,
+        "twist": "near-miss"
+      }
+    ]
+  }
+}

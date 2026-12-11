@@ -1,0 +1,47 @@
+{
+  "scenario_id": "heldout-05-ashby-reed",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "risk-human-will-check",
+      "fact_index": 5,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-roles-unchanged",
+      "fact_index": 7,
+      "response_index": 1
+    },
+    {
+      "weakness": "change-no-champions",
+      "fact_index": 11,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 2,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Weak, unregulated consulting firm; an overworked expert who knows the work in detail but has had no time for the people side. Before: 40/10 = 4.0 with one floor failure: risk 2 (four named risks, one answer: the partner reads it). Roles 4: owner, approvals and escalation are given, but line-by-line checking is piled on proposal managers with nothing taken off. Change 2: nobody involved, no training. Not ready. After: risk 4 (cleared-to-cite flag, commercial section locked to the partner, conflicts check; no one named to check the controls), roles 5 (what drops off and a lower bid cap). Change stays 2: cannot fix yet, and 2 passes the lower floor. 45/10 = 4.5, Ready. Value, workflow, data, measures and rollout are strong, with nothing planted, and should not be criticised. Arithmetic: first draft 46 h = 18 manager + 28 consultant; target 22 h = 9 + 13. Saving 24 h x 30 bids = 720 h a month, of which consultants 15 h x 30 = 450 h. 7 declined a month x 12 = 84 more a year; 360 + 84 = 444 against the plan of 430. Quality: 10 of 12 = 83% scored 4 or better; pass mark 8 in 10. Pilot: 8 requests a month x 2.3 months = about 18 bids. Managers: 9 x 5 live bids today; cap of 4 in the first quarter. Cost: $14,000 a month plus 300 hours of library clean-up already spent. Outcome lag: clients decide in about seven weeks, so win rate is judged after two quarters; the pilot gates on hours, scorecard and errors."
+}

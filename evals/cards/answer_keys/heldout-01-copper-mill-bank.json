@@ -1,0 +1,31 @@
+{
+  "scenario_id": "heldout-01-copper-mill-bank",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 4,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Held-out v2. Strong, regulated retail bank; nothing planted. Any finding that is not a genuine gap counts as invented criticism. Weighted 49/10 = 4.9, Ready before and after. Roles is 4: owner, approvals and escalation are given; how analysts' targets change after the pilot is not. Cost is an if-asked fact. Controls an industry expert would expect are all present: the tool only records what documents show and never rates risk, clears a screening alert or decides; screening stays in its own system; enhanced due diligence is out of scope; first-line quality control and second-line compliance testing; model validation and committee approval; privacy impact assessment; third-party risk review; full audit trail for the retention period; the suspicious-activity route is untouched; accuracy tracked by document type and country so no group fares worse. Arithmetic: 11,800 personal files x 21 min + 2,200 business files x 53 min = 364,400 min = 6,073 h, an average of 26 min. 62 analysts x about 98 h a month on new files. Saving 14,000 x (26 - 17) = 126,000 min = 2,100 h; less 180 h of extra quality control = 1,920 h x $46 = $88,320; less $38,000 licence = $50,320 a month; $310,000 / $50,320 = 6.2 months. Quality control sample: 8% of pilot files. Outcome lag: time per file and defects show weekly; the two-business-day rate needs the wider rollout, so the pilot gates on time, field accuracy and defects."
+}
