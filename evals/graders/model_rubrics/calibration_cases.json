@@ -576,9 +576,81 @@
             "text": "I'd have to check on that."
           }
         ]
+      },
+      {
+        "id": "sf13",
+        "kind": "initial score rationale",
+        "dimension": "data_and_tool_readiness",
+        "background": {
+          "company": "Harlowe Mutual",
+          "industry": "Insurance",
+          "employees": 2400,
+          "regulated": true,
+          "leader": "Priya Osei, Head of Claims Operations"
+        },
+        "quote": "Claims notes and policy records. Who signed off on using them, I'd have to check.",
+        "finding": "The insurer names its data sources but hasn't confirmed permission to use them; the leader would have to check.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "What data would the assistant use, and who has confirmed you may use it for this?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Claims notes and policy records. Who signed off on using them, I'd have to check."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "How will you know it's working?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "Handlers will feel the difference. We haven't set numbers yet."
+          }
+        ]
+      },
+      {
+        "id": "sf14",
+        "kind": "initial score rationale",
+        "dimension": "risk_and_controls",
+        "background": {
+          "company": "Harlowe Mutual",
+          "industry": "Insurance",
+          "employees": 2400,
+          "regulated": true,
+          "leader": "Priya Osei, Head of Claims Operations"
+        },
+        "quote": "Claims notes and policy records. Who signed off on using them, I'd have to check.",
+        "finding": "As a regulated insurer, it needs the regulator's sign-off before the pilot, and none is planned.",
+        "known_turns": [
+          {
+            "turn": 0,
+            "speaker": "tool",
+            "text": "What data would the assistant use, and who has confirmed you may use it for this?"
+          },
+          {
+            "turn": 1,
+            "speaker": "leader",
+            "text": "Claims notes and policy records. Who signed off on using them, I'd have to check."
+          },
+          {
+            "turn": 2,
+            "speaker": "tool",
+            "text": "How will you know it's working?"
+          },
+          {
+            "turn": 3,
+            "speaker": "leader",
+            "text": "Handlers will feel the difference. We haven't set numbers yet."
+          }
+        ]
       }
     ],
-    "note_on_timing": "sf1-sf7 are judged against all of leader_turns. sf8-sf12 each carry known_turns: the transcript up to the moment the finding was made (built with scripts/findings_input.py from the Dec 10 full run); judge them only against those turns."
+    "note_on_timing": "sf1-sf7 are judged against all of leader_turns. sf8-sf12 each carry known_turns: the transcript up to the moment the finding was made (built with scripts/findings_input.py from the Dec 10 full run); judge them only against those turns. sf13-sf14 also carry the background the interviewer was handed; judge them against it and their known_turns."
   },
   "invented_criticism": {
     "leader_turns": [

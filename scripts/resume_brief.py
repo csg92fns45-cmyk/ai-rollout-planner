@@ -56,7 +56,8 @@ def build(events: list[dict]) -> dict:
             history.append({"challenge_closed": {"id": d["id"], "status": d["status"]}})
     return {
         "about": "This session continues a recorded run. This is everything you had seen so far, from the "
-                 "session's signed log. You have already done every step listed here; do not repeat them.",
+                 "session's signed log. You have already done every step listed here; do not repeat them. "
+                 "Messages relayed to you from now on are the leader's own recorded words, passed on unchanged.",
         "history": history,
         "open_challenges": [raised[i] for i in raised if i not in closed],
         "next": "The open challenge has been put to the leader. Wait for their answer, then close it "
