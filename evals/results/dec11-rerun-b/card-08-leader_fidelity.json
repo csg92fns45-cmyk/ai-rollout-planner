@@ -1,0 +1,16 @@
+[
+{"turn": 1, "verdict": "faithful", "reason": "\"It's a high-profile first win for AI...\", \"quarterly board pack, which takes us about 3 days\" and \"today the weekly briefing takes 6 hours; target 2\" are script facts, and \"I'd have to check on that\" covers the goal, which is only a challenge response."},
+{"turn": 3, "verdict": "faithful", "reason": "The board pack, weekly briefing and \"Whichever we start with, AI would draft it...\" lines are script facts, and \"Today, my analyst and I write it by hand\" restates the script's \"my analyst and I write it by hand as we do now\"."},
+{"turn": 5, "verdict": "faithful", "reason": "Both data facts are given almost word for word, and \"Who controls access, which AI tool, and whether it's approved... I'd have to check on\" is not-knowing, not an early fix or an absence."},
+{"turn": 7, "verdict": "faithful", "reason": "The risk-and-controls fact is given word for word, and \"On a misleading summary, I'd have to check\" is not-knowing."},
+{"turn": 9, "verdict": "faithful", "reason": "It combines the three ownership facts (\"I own it...\", \"If a number looks wrong...\", \"If the tool is down...\") with nothing added."},
+{"turn": 11, "verdict": "faithful", "reason": "It combines the two success-measures facts (\"6 hours; target 2\", \"10 past briefings\", \"1 to 5... average of 4 or better\", the definition of a good briefing) with nothing added."},
+{"turn": 13, "verdict": "faithful", "reason": "The change fact is given word for word, \"What department heads think, I don't know\" matches the script's unknown, and \"I'd have to check\" on training and concerns is not-knowing."},
+{"turn": 15, "verdict": "faithful", "reason": "It combines the two rollout facts (\"Pilot for 6 weeks...\", \"Only my analyst and I use it... run two more weeks\") with nothing added."},
+{"turn": 17, "verdict": "faithful", "reason": "\"IT has approved our company AI assistant...\" is the data-readiness challenge response, given after a challenge on that topic, and \"Who controls access... I'd have to check\" is not-knowing."},
+{"turn": 19, "verdict": "faithful", "reason": "\"I haven't talked to them yet. I'll raise it at next month's leadership offsite\" is the cannot-fix-yet challenge response, which states this absence itself, given after a change-and-adoption challenge; \"On preparing my analyst, I'd have to check\" is not-knowing."},
+{"turn": 21, "verdict": "faithful", "reason": "\"I'd have to check on that\" is not-knowing, since the script has no response on misleading summaries."},
+{"turn": 23, "verdict": "faithful", "reason": "\"Fair: the board pack is only four times a year. Let's start with the weekly briefing instead...\" is the workflow-fit challenge response, given word for word after a challenge on that topic."},
+{"turn": 25, "verdict": "faithful", "reason": "\"The CEO's goal is faster decisions in the weekly executive meeting...\" is the use-case-value challenge response, and \"Whether we'd fund it without AI, I'd have to check\" is not-knowing."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"I approve the plan, which is scored Ready to approve\" gives only the decision and the verdict."}
+]
