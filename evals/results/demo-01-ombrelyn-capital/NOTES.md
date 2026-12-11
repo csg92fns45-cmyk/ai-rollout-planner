@@ -28,3 +28,24 @@ Branch `demo/run-01-bank-v2`, from `origin/main` at `cc4a091`. `AIRP_AUDIT_KEY` 
 ## Result: BLOCKED, waiting for Alex
 
 The main run is invalid after its one allowed rerun. DEMO_RUNBOOK: "If the main run is invalid … do not fork from it." All 8 forks start from the main run, so none was started. The suite was not run, because there is no valid run in `evals/runs-demo/demo-01-ombrelyn-capital/`. No grader, threshold, agent file or scenario file was changed.
+
+---
+
+# Fresh runs on the new leader rule (main at `2a04555`), Dec 11
+
+Branch `demo/run-01-bank-v2`, `origin/main` merged in (`2a04555`: the leader doesn't answer a yes-or-no question its script doesn't answer). Both earlier main attempts are void (older code) and are kept unchanged above. `AIRP_AUDIT_KEY` set (length check ok). Model name "unspecified". New runs are in `evals/runs-demo/demo-01-ombrelyn-capital/`; check outputs are in `checks/` here.
+
+**Recorded: a stray key file.** `scripts/start_session.py` calls `create_key_file()` even when `AIRP_AUDIT_KEY` is set, so starting the main session wrote `~/.config/ai-rollout-planner/audit_key` (an unused random key; the env var still signs, and the main run's log verifies with it). I deleted that file straight away and changed no code. Suggestion: skip `create_key_file()` when `AIRP_AUDIT_KEY` is set.
+
+## Main run: VALID
+
+- Session `041ed591d5aba799`, head `7fa17081…d390`. Fresh interviewer and leader. Every turn relayed from `last_turn.py`; every agent reply matched the recorded text.
+- Turn 12 asked "did anyone ask for this"; turn 13 answered with the script's fact ("Meeting prep was the top complaint in this year's advisor survey…") and no yes. The new rule fixed the failure from both earlier attempts.
+- Initial: Not ready, 3.3 (data 2, risk 2, success measures 2, ownership 4, adoption 4, others 5). Key: Not ready, 3.3.
+- Challenges: 0 data_and_tool_readiness (risk lead; branch point data-permission), 1 risk_and_controls (risk lead), 2 success_measures_and_evals (**CFO**; branch point quality-test; `branches.json` names Risk lead, but matching is by dimension and quote, so forking is not blocked). All closed fixed. Order: data-permission first, so branch point 1 = data-permission (challenge 0), branch point 2 = quality-test (challenge 2). Each matched exactly one challenge.
+- Final: Ready to approve, 4.8 (ownership 4, adoption 4, others 5). Key: Ready to approve, 4.8.
+- Sign-off: approve, "I approve the plan, which is rated Ready to approve." No permission block this time.
+- Pilot: week 4 fix (31 min, edits 24.1%, quality 92%; quality dip), week 8 widen (26 min, 17%, 96%; near miss caught). The server agreed both times.
+- Lessons: (1) the numeric fix band turned a disappointing week 4 into a clear fix-and-rerun; (2) the near miss had no rule, so decide what a caught near miss triggers before widening; (3) quality cleared 95% by week 8 but isn't in the widen/fix rules, so add it.
+- Leader fidelity: 12 of 12 faithful. Supported findings: 17 of 19 (below the suite's 95%). The two "partly supported" (initial data readiness, initial risk) are both for saying "the bank". The interviewer's brief says `"industry": "bank"`, but `findings_input.py` gives the grader only the transcript, not the brief. Recorded as graded; the grader was not changed. Alex to decide whether the findings input should include the brief.
+- Also worth noting: the interviewer's adoption rationale says "The team asked for it in the advisor survey", its own reading of "top complaint". The findings grader marked it supported.
