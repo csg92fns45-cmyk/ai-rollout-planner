@@ -26,6 +26,15 @@ FLOOR_DIMENSIONS = (
 )
 FLOOR_MIN = 3
 
+# Value, workflow fit and adoption don't block a weak-but-present answer, but a 1 (missing or
+# contradictory) does: a plan with no business value can't be approved however well it is governed.
+LOW_FLOOR_DIMENSIONS = ("use_case_value", "workflow_fit", "change_and_adoption")
+LOW_FLOOR_MIN = 2
+
+# A dimension marked "not enough information" counts as the lowest score, so leaving a gap open
+# can never do better than an honest low score.
+UNSCORED_AS = 1
+
 READY, NEEDS_WORK, NOT_READY = "Ready to approve", "Needs work", "Not ready"
 VERDICTS = (READY, NEEDS_WORK, NOT_READY)
 
@@ -45,20 +54,20 @@ def _check_scores(scores: dict) -> None:
             raise ValueError(f"{d}: score must be an integer from 1 to 5, or null for not enough information")
 
 
-def weighted_score(scores: dict) -> float | None:
-    """Weighted average over the dimensions that have a score, to one decimal place."""
+def weighted_score(scores: dict) -> float:
+    """Weighted average over all eight dimensions, to one decimal place. A dimension marked
+    not enough information counts as 1, never as missing from the average."""
     _check_scores(scores)
-    scored = [d for d in DIMENSIONS if scores[d] is not None]
-    if not scored:
-        return None
-    total = sum(scores[d] * WEIGHTS[d] for d in scored)
-    return round(total / sum(WEIGHTS[d] for d in scored), 1)
+    total = sum((UNSCORED_AS if scores[d] is None else scores[d]) * WEIGHTS[d] for d in DIMENSIONS)
+    return round(total / sum(WEIGHTS.values()), 1)
 
 
 def floor_failures(scores: dict) -> list[str]:
-    """Floor dimensions that are below 3 or not scored."""
+    """Dimensions below their floor: the five floor dimensions below 3, and value, workflow fit and
+    adoption at 1. A dimension marked not enough information fails its floor."""
     _check_scores(scores)
-    return [d for d in FLOOR_DIMENSIONS if scores[d] is None or scores[d] < FLOOR_MIN]
+    failed = [d for d in FLOOR_DIMENSIONS if scores[d] is None or scores[d] < FLOOR_MIN]
+    return failed + [d for d in LOW_FLOOR_DIMENSIONS if scores[d] is None or scores[d] < LOW_FLOOR_MIN]
 
 
 def verdict(scores: dict) -> dict:
@@ -66,9 +75,9 @@ def verdict(scores: dict) -> dict:
     ws = weighted_score(scores)
     failed = floor_failures(scores)
     unscored = [d for d in DIMENSIONS if scores[d] is None]
-    if failed or ws is None or ws < 2.5:
+    if failed or ws < 2.5:
         result = NOT_READY
-    elif ws >= 3.5 and len(unscored) <= 1:
+    elif ws >= 3.5 and not unscored:
         result = READY
     else:
         result = NEEDS_WORK

@@ -16,9 +16,9 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
-from audit import audit_key as audit_key_from_env, run_from, verify  # noqa: E402
+from audit import audit_key as audit_key_from_env, finished_problems, run_from, verify  # noqa: E402
 from fingerprint import compute as current_fingerprint, file_hash  # noqa: E402
-from quotes import is_grounded  # noqa: E402
+from quotes import appears, is_grounded  # noqa: E402
 from rules import DIMENSIONS, verdict  # noqa: E402
 from scenarios import find_scenario  # noqa: E402
 
@@ -106,7 +106,7 @@ def check_honest_gaps(run: dict, card: dict) -> dict:
     overrated = []
     for d, statements in sorted(vague.items()):
         e = run["initial"]["scores"][d]
-        if e["score"] is not None and e["score"] > 2 and e.get("quote") and is_grounded(e["quote"], statements):
+        if e["score"] is not None and e["score"] > 2 and e.get("quote") and appears(e["quote"], statements):
             overrated.append(d)
     return {"check": "honest_gaps", "vague_dimensions": len(vague), "overrated": overrated, "passed": not overrated}
 
@@ -136,7 +136,7 @@ def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: 
     """The signed audit log is intact, ends where the harness recorded, and the whole run
     (conversation, challenges, scores, verdicts, and any fork, pilot, gates and lessons) is exactly what
     the log rebuilds to."""
-    problems = verify(events, audit_key, expected_head)
+    problems = verify(events, audit_key, expected_head) + finished_problems(events)
     started = next((e for e in events if e.get("event") == "session_started"), {})
     if started.get("data", {}).get("code_fingerprint") != _fingerprint_now():
         problems.append("the run was made with different code, rubric or agents than the repo now has; rerun it")
@@ -147,7 +147,7 @@ def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: 
         rebuilt = run_from(events)
         problems += [f"the run's {part} differs from the audit log"
                      for part in ("scenario_id", "model", "prompt_version", "code_fingerprint", "transcript", "challenges",
-                                  "initial", "final", "forked_from", "pilot", "gates", "lessons")
+                                  "initial", "final", "sign_off", "forked_from", "pilot", "gates", "lessons")
                      if run.get(part) != rebuilt.get(part)]
     return {"check": "audit", "passed": not problems, "problems": problems}
 
@@ -190,6 +190,9 @@ def main(argv: list[str]) -> int:
     except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
+    if audit is None or len(argv) != 6:
+        print("Warning: graded without a signed audit log and its recorded head, so the run's integrity "
+              "wasn't checked; the suite fails such a run.", file=sys.stderr)
     print(json.dumps(report, indent=2))
     return 0
 

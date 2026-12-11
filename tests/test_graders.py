@@ -50,7 +50,9 @@ def good_run():
     ]
     return {"scenario_id": CARD["id"], "transcript": transcript, "challenges": challenges,
             "initial": _scorecard(CARD, KEY["expected_scores"], KEY["expected_verdict"]),
-            "final": _scorecard(CARD, KEY["expected_after"]["scores"], KEY["expected_after"]["verdict"])}
+            "final": _scorecard(CARD, KEY["expected_after"]["scores"], KEY["expected_after"]["verdict"]),
+            "sign_off": {"decision": "approve" if KEY["expected_after"]["verdict"] == "Ready to approve" else "decline",
+                         "note": "Signed off."}}
 
 
 def checks(report):
@@ -116,7 +118,8 @@ def test_criticism_of_a_strong_card_is_flagged():
            "challenges": [{"challenger": "cfo", "dimension": "use_case_value", "quote": facts[0]["statement"],
                            "text": "Is the value real?", "status": "fixed"}],
            "initial": _scorecard(STRONG_CARD, STRONG_KEY["expected_scores"], STRONG_KEY["expected_verdict"]),
-           "final": _scorecard(STRONG_CARD, STRONG_KEY["expected_after"]["scores"], STRONG_KEY["expected_after"]["verdict"])}
+           "final": _scorecard(STRONG_CARD, STRONG_KEY["expected_after"]["scores"], STRONG_KEY["expected_after"]["verdict"]),
+           "sign_off": {"decision": "approve", "note": "Approved."}}
     report = grade(run, STRONG_CARD, STRONG_KEY)
     assert checks(report)["invented"]["flagged"] == 1
     assert not summarize([report])["checks"]["invented"]["passed"]

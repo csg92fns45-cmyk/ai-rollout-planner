@@ -157,11 +157,17 @@ def test_leader_prompt_knows_push_back():
 
 # -- 3. the leader check for a fork -----------------------------------------------------------
 
-def scores_from(scores):
+def scores_from(scores, replies=None):
+    """Scores quoting the first fact on each dimension; with replies (the leader's challenge answers, in
+    challenge order), a challenged dimension quotes its answer, as a real final score would."""
     _, scenario, _ = demo(DEMO1)
     facts = scenario["leader_script"]["facts"]
+    answered = {}
+    for r, text in zip(scenario["leader_script"]["challenge_responses"], replies or []):
+        answered[r["dimension"]] = text
     return {d: {"score": s, "rationale": "From the interview.",
-                "quote": next(f["statement"] for f in facts if f["dimension"] == d)} for d, s in scores.items()}
+                "quote": answered.get(d) or next(f["statement"] for f in facts if f["dimension"] == d)}
+            for d, s in scores.items()}
 
 
 PATH1, SCENARIO1, KEY1 = demo(DEMO1)
@@ -208,7 +214,7 @@ def main_run(e):
     assert e.score_plan(sid, it, "initial", scores_from(KEY1["expected_scores"]))["verdict"] == "Not ready"
     for n, r in enumerate(MAIN_REPLIES):
         answer_challenge(e, sid, it, lt, n, r["statement"], "fixed")
-    assert e.score_plan(sid, it, "final", scores_from(KEY1["expected_after"]["scores"]))["verdict"] == "Ready to approve"
+    assert e.score_plan(sid, it, "final", scores_from(KEY1["expected_after"]["scores"], [r["statement"] for r in MAIN_REPLIES]))["verdict"] == "Ready to approve"
     e.sign_off(sid, lt, "approve", "Approved for the pilot.")
     e.build_pilot(sid, it, 8, PILOT_METRICS, GATES)
     lines = []
@@ -227,7 +233,10 @@ def main_run(e):
 def fork_run(e, parent, challenge, replies, statuses, head=None, choices=None):
     """Fork `parent` at a challenge; the leader answers with replies[0] (the branch), later challenges follow
     the main path (fixed). The final scores come from the derived key, so the verdict is Not ready; the leader declines."""
-    f = e.fork_session(parent, challenge, head, choices)
+    if isinstance(parent, Path):     # a committed run's audit log, as the demo runbook forks
+        f = e.fork_from_run(parent, head, challenge, choices)
+    else:
+        f = e.fork_session(parent, challenge, head, choices)
     sid, it, lt = f["session_id"], f["interviewer_token"], f["leader_token"]
     e.save_answers(sid, lt, replies[challenge])
     e.resolve_challenge(sid, it, challenge, statuses[challenge])
@@ -257,20 +266,20 @@ def demo_runs(tmp_path_factory):
     main_replies = [r["statement"] for r in MAIN_REPLIES]
 
     a_replies = [BP1[DP]["responses"]["accept_risk"]["statement"]] + main_replies[1:]
-    a_id, it, lt = fork_run(e, main_id, 0, a_replies, ["risk accepted", "fixed", "fixed"], out["audit_head"],
+    a_id, it, lt = fork_run(e, runs / f"{DEMO1}.audit.jsonl", 0, a_replies, ["risk accepted", "fixed", "fixed"], out["audit_head"],
                            f"{DP}~accept_risk")
     key_a = derived_key(PATH1, KEY1, [(DP, "accept_risk")])
-    e.score_plan(a_id, it, "final", scores_from(key_a["expected_after"]["scores"]))
+    e.score_plan(a_id, it, "final", scores_from(key_a["expected_after"]["scores"], a_replies))
     e.sign_off(a_id, lt, "decline", "Declined: the plan is not ready.")
     a_out = e.export_plan(a_id, it)
     name_a = f"{DEMO1}.fork-{DP}~accept_risk"
     export_to(e, a_id, runs, name_a, a_out["audit_head"])
 
     ab_replies = a_replies[:2] + [BP1[QT]["responses"]["push_back"]["statement"]]
-    ab_id, it, lt = fork_run(e, a_id, 2, ab_replies, ["risk accepted", "fixed", "disputed"], a_out["audit_head"],
+    ab_id, it, lt = fork_run(e, runs / f"{name_a}.audit.jsonl", 2, ab_replies, ["risk accepted", "fixed", "disputed"], a_out["audit_head"],
                              f"{DP}~accept_risk+{QT}~push_back")
     key_ab = derived_key(PATH1, KEY1, [(DP, "accept_risk"), (QT, "push_back")])
-    e.score_plan(ab_id, it, "final", scores_from(key_ab["expected_after"]["scores"]))
+    e.score_plan(ab_id, it, "final", scores_from(key_ab["expected_after"]["scores"], ab_replies))
     e.sign_off(ab_id, lt, "decline", "Declined: the plan is not ready.")
     ab_out = e.export_plan(ab_id, it)
     name_ab = f"{DEMO1}.fork-{DP}~accept_risk+{QT}~push_back"
@@ -444,6 +453,7 @@ def test_a_run_named_for_other_choices_than_it_made_is_refused(demo_runs, tmp_pa
     src = demo_runs["runs"] / f"{demo_runs['name_a']}"
     for suffix in (".json", ".audit.jsonl", ".head"):
         (runs / f"{name}{suffix}").write_text(Path(f"{src}{suffix}").read_text())
+        (runs / f"{DEMO1}{suffix}").write_text((demo_runs["runs"] / f"{DEMO1}{suffix}").read_text())
     code, result, err = run_suite(runs, capsys)
     assert code != 0 and "don't match the choices signed" in err
 
@@ -459,6 +469,7 @@ def test_suite_refuses_fork_labels_that_do_not_fit_the_scenario(demo_runs, tmp_p
         runs.mkdir()
         for suffix in (".json", ".audit.jsonl", ".head"):
             (runs / f"{scenario}.fork-{label}{suffix}").write_text(Path(f"{src}{suffix}").read_text())
+            (runs / f"{DEMO1}{suffix}").write_text((demo_runs["runs"] / f"{DEMO1}{suffix}").read_text())
         assert suite.main(["suite.py", str(runs)]) == 1
         assert message in capsys.readouterr().err, label
 
@@ -491,8 +502,8 @@ def test_the_main_run_has_a_pilot_gates_and_lessons_and_the_forks_share_its_star
     assert all("alternatives" in g for g in main["gates"])
     a = json.loads((e.dir / demo_runs["a"] / "run.json").read_text())
     ab = json.loads((e.dir / demo_runs["ab"] / "run.json").read_text())
-    assert a["forked_from"]["parent_session_id"] == demo_runs["main"] and a["forked_from"]["challenge_id"] == 0
-    assert ab["forked_from"]["parent_session_id"] == demo_runs["a"] and ab["forked_from"]["challenge_id"] == 2
+    assert a["forked_from"]["parent_run"] == DEMO1 and a["forked_from"]["challenge_id"] == 0
+    assert ab["forked_from"]["parent_run"] == demo_runs["name_a"] and ab["forked_from"]["challenge_id"] == 2
     assert a["final"]["verdict"] == "Not ready" and ab["final"]["verdict"] == "Not ready"
     assert [c["status"] for c in ab["challenges"]] == ["risk accepted", "fixed", "disputed"]
     shared = a["transcript"][: len(FACTS1) * 2]
@@ -564,7 +575,8 @@ def test_a_committed_run_forks_in_a_new_workspace_and_grades_like_a_live_fork(de
     e.resolve_challenge(sid, it, 0, "risk accepted")
     for n in (1, 2):
         answer_challenge(e, sid, it, lt, n, replies[n], "fixed")
-    e.score_plan(sid, it, "final", scores_from(derived_key(PATH1, KEY1, [(DP, "accept_risk")])["expected_after"]["scores"]))
+    e.score_plan(sid, it, "final", scores_from(derived_key(PATH1, KEY1, [(DP, "accept_risk")])["expected_after"]["scores"],
+                                               replies))
     e.sign_off(sid, lt, "decline", "Declined: the plan is not ready.")
     out = e.export_plan(sid, it)
     export_to(e, sid, runs, demo_runs["name_a"], out["audit_head"])
@@ -663,3 +675,41 @@ def test_findings_tally_counts_each_finding_once_and_the_worst_verdict(demo_runs
     log.write_text(log.read_text().replace('"speaker": "leader"', '"speaker": "tool"', 1))
     with pytest.raises(ValueError, match="failed its check"):
         findings_tally.tally(copy, checks)
+
+
+def test_fork_choices_must_fit_the_scenario_the_challenge_and_the_parent(demo_runs, tmp_path):
+    """Regression (external review, Dec 11): a fork at the data challenge could be labelled as the quality
+    branch, and a fork of a fork could claim choices its parent never made."""
+    runs = demo_runs["runs"]
+    e = Engine(tmp_path / "s")
+    main_log, main_head = runs / f"{DEMO1}.audit.jsonl", (runs / f"{DEMO1}.head").read_text()
+    a_log, a_head = runs / f"{demo_runs['name_a']}.audit.jsonl", (runs / f"{demo_runs['name_a']}.head").read_text()
+    with pytest.raises(StepError, match="dimension"):
+        e.fork_from_run(main_log, main_head, 0, f"{QT}~accept_risk")      # challenge 0 is the data challenge
+    with pytest.raises(StepError, match="isn't a branch choice"):
+        e.fork_from_run(main_log, main_head, 0, "made-up~revise")
+    with pytest.raises(StepError, match="parent fork's own"):
+        e.fork_from_run(a_log, a_head, 2, f"{DP}~push_back+{QT}~push_back")   # the parent chose accept_risk
+    with pytest.raises(StepError, match="parent fork's own"):
+        e.fork_from_run(a_log, a_head, 2, f"{QT}~push_back")
+    assert e.fork_from_run(a_log, a_head, 2, f"{DP}~accept_risk+{QT}~push_back")["forked_from"]["parent_run"]
+
+
+def test_a_fork_of_a_fork_cant_branch_at_or_before_its_parents_fork_point(demo_runs, tmp_path):
+    """Regression (security review, Dec 11): forking a fork at an earlier challenge kept the parent's label
+    but cut off the parent's branch answer, so the run never carried the choice it claimed."""
+    runs = demo_runs["runs"]
+    e = Engine(tmp_path / "s")
+    main_log, main_head = runs / f"{DEMO1}.audit.jsonl", (runs / f"{DEMO1}.head").read_text()
+    p = e.fork_from_run(main_log, main_head, 2, f"{QT}~push_back")      # a parent forked at challenge 2
+    events = e._load(p["session_id"])[1].events()
+    at_0 = next(n for n, x in enumerate(events) if x["event"] == "challenge_raised" and x["data"]["id"] == 0)
+    with pytest.raises(StepError, match="after its parent's own fork point"):
+        e._check_choices(PATH1, events, at_0, f"{QT}~push_back+{DP}~revise")
+
+
+def test_week_day_and_month_references_cant_pass_as_thresholds():
+    from engine import _numbers_stated
+    assert _numbers_stated("at week-4 and week 8 we widen if under 30 minutes") == {30.0}
+    assert _numbers_stated("by day 30 or month 3, if edits are under 20%") == {20.0}
+    assert 8.0 in _numbers_stated("at week 4 and 8% drop we stop")

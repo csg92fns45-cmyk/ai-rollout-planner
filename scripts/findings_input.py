@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
-from audit import audit_key, verify  # noqa: E402
+from audit import audit_key, finished_problems, verify  # noqa: E402
 from engine import Engine  # noqa: E402
 from fingerprint import file_hash  # noqa: E402
 from scenarios import find_scenario  # noqa: E402
@@ -67,7 +67,7 @@ def main(argv: list[str]) -> int:
         lines = Path(argv[1]).read_text(encoding="utf-8").splitlines()
         events = [json.loads(line) for line in lines if line.strip()]
         head = Path(argv[2]).read_text(encoding="utf-8").strip()
-        problems = verify(events, audit_key(), expected_head=head)
+        problems = verify(events, audit_key(), expected_head=head) + finished_problems(events)
         result = None if problems else build(events)
     except FileNotFoundError as exc:
         print(f"File not found: {exc.filename}", file=sys.stderr)

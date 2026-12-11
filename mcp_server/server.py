@@ -77,7 +77,8 @@ def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], ga
     starting figure, such as a quality pass rate, and is then measured in week 1); gates as
     {week, widen_if, fix_if, stop_if, rules}. rules are the same conditions in a form the server can check:
     a list of {decision: 'widen'|'fix'|'stop', all or any: [{metric, op: '<'|'<='|'>'|'>=', threshold} or
-    {event: a pilot twist id such as 'near-miss'}]}, using the pilot's own metrics. Rules are needed when
+    {event: a pilot twist id such as 'near-miss'}]}, using the pilot's own metrics, and a quote: the leader's words stating the rule with every threshold in it
+    (a list of up to 3 quotes when the numbers came in different answers). Rules are needed when
     the reply says the pilot has simulated results. An approved plan can only be exported after this."""
     return eng().build_pilot(session_id, token, weeks, metrics, gates)
 

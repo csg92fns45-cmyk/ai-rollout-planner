@@ -124,7 +124,7 @@ def finish_fork(e, child, tokens, from_challenge=0, status="fixed"):
         e.save_answers(child, it, "Challenge.")
         e.save_answers(child, lt, reply["statement"])
         e.resolve_challenge(child, it, cid, "fixed")
-    e.score_plan(child, it, "final", scores_for(KEY["expected_after"]["scores"]))
+    e.score_plan(child, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
     e.sign_off(child, lt, "approve", "Approved for the pilot.")
     e.build_pilot(child, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
                   [{"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}])
@@ -319,7 +319,9 @@ def test_check_audit_checks_a_demo_runs_scenario_file(started, tmp_path, monkeyp
     assert seen == [CARD_ID] and any("scenario card" in p for p in result["problems"])   # looked up by id, hash differs
 
 
-def test_suite_accepts_many_forks_of_one_scenario_but_only_one_plain_run(started, tmp_path, monkeypatch, capsys):
+def test_suite_refuses_a_fork_of_an_eval_card(started, tmp_path, monkeypatch, capsys):
+    """Regression (external review, Dec 11): copies of one eval-card fork, each under a new fork name,
+    diluted a failing suite into a pass. Eval cards are run once per suite and never forked."""
     e, sid, head = parent_run(started)
     runs = tmp_path / "runs"
     runs.mkdir()
@@ -330,17 +332,26 @@ def test_suite_accepts_many_forks_of_one_scenario_but_only_one_plain_run(started
         (runs / f"{name}.head").write_text(head_hash)
 
     export(sid, CARD_ID, head)
-    for n in (0, 1):
-        fork = e.fork_session(sid, n, head)
-        out = finish_fork(e, fork["session_id"], (fork["interviewer_token"], fork["leader_token"]), from_challenge=n)
-        export(fork["session_id"], f"{CARD_ID}.fork-{n}", out["audit_head"])
+    fork = e.fork_session(sid, 0, head)
+    out = finish_fork(e, fork["session_id"], (fork["interviewer_token"], fork["leader_token"]), from_challenge=0)
+    export(fork["session_id"], f"{CARD_ID}.fork-0", out["audit_head"])
     monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
-    suite.main(["suite.py", str(runs)])
-    out = capsys.readouterr()
-    assert "Could not grade" not in out.err, out.err
-    result = json.loads(out.out)
-    assert result["summary"]["runs"] == 3 and result["summary"]["checks"]["audit"]["passed"]
-    assert result["summary"]["checks"]["structure"]["passed"]
+    assert suite.main(["suite.py", str(runs)]) == 1
+    assert "never forked" in capsys.readouterr().err
+
+
+def test_suite_refuses_a_copied_run(started, tmp_path, monkeypatch, capsys):
+    e, sid, head = parent_run(started)
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    for name in (CARD_ID, "card-01-brightloom"):   # the same signed log under another card's name
+        (runs / f"{name}.json").write_text((e.dir / sid / "run.json").read_text())
+        (runs / f"{name}.audit.jsonl").write_text((e.dir / sid / "audit.jsonl").read_text())
+        (runs / f"{name}.head").write_text(head)
+    monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
+    assert suite.main(["suite.py", str(runs)]) == 1
+    err = capsys.readouterr().err
+    assert "copy of another run" in err or "scenario" in err
 
 
 def test_suite_still_rejects_two_plain_runs_of_one_scenario():
@@ -731,3 +742,54 @@ def test_a_unit_that_could_read_as_a_gate_result_is_ignored():
     from engine import UNIT
     assert UNIT.match("% wrong details") and UNIT.match("hours per draft")
     assert not UNIT.match("% ; decision widen") and not UNIT.match("")
+
+
+def test_a_rule_can_quote_numbers_given_in_different_answers():
+    """Regression (external review, Dec 11): a widen rule whose numbers came in two answers (time and
+    edits in the interview, a quality mark under challenge) couldn't be checked, so the 95% was dropped."""
+    leader = ["We widen if prep is under 30 minutes and fewer than 20% of briefs are heavily edited.",
+              "And quality has to reach 95% before we widen."]
+    rule = {"decision": "widen", "all": [{"metric": "handle-time", "op": "<", "threshold": 30},
+                                         {"metric": "error-rate", "op": "<", "threshold": 20},
+                                         {"metric": "error-rate", "op": "<=", "threshold": 95}],
+            "quote": ["widen if prep is under 30 minutes and fewer than 20%", "quality has to reach 95% before"]}
+    assert Engine._rules([rule], ["handle-time", "error-rate"], "gate", leader)[0]["quote"] == rule["quote"]
+    with pytest.raises(StepError, match="threshold 95"):
+        Engine._rules([rule | {"quote": rule["quote"][:1]}], ["handle-time", "error-rate"], "gate", leader)
+    with pytest.raises(StepError, match="up to 3"):
+        Engine._rules([rule | {"quote": rule["quote"] * 2}], ["handle-time", "error-rate"], "gate", leader)
+
+
+def test_a_week_number_cant_pass_as_a_threshold():
+    """Regression (external review, Dec 11): "At weeks 4 and 8" let 4 and 8 pass as metric thresholds."""
+    leader = ["At weeks 4 and 8 we widen if prep is under 30 minutes, over a 6-week pilot."]
+    rule = {"decision": "widen", "all": [{"metric": "handle-time", "op": "<", "threshold": 4}],
+            "quote": "At weeks 4 and 8 we widen if prep is under 30 minutes"}
+    with pytest.raises(StepError, match="threshold 4"):
+        Engine._rules([rule], ["handle-time"], "gate", leader)
+    rule["all"][0]["threshold"] = 30
+    assert Engine._rules([rule], ["handle-time"], "gate", leader)
+
+
+def test_the_run_schema_allows_the_longest_projection():
+    """Regression (external review, Dec 11): a 10-week pilot projects 4 weeks past its last gate, to week
+    14, which the run schema capped at 12, so the export failed."""
+    schema = json.loads((ROOT / "evals" / "graders" / "run.schema.json").read_text())
+    scen = json.loads((ROOT / "scenarios" / "library" / "scenario.schema.json").read_text())
+    found = []
+
+    def walk(o, key=None):
+        if isinstance(o, dict):
+            if key in ("through_week", "weeks", "follow_weeks") and "maximum" in o:
+                found.append((key, o["maximum"]))
+            for k, v in o.items():
+                walk(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, key)
+    walk(schema)
+    through = min(m for k, m in found if k == "through_week")
+    found.clear()
+    walk(scen)
+    longest = max(m for k, m in found if k == "weeks") + max(m for k, m in found if k == "follow_weeks")
+    assert through >= longest

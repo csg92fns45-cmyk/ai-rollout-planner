@@ -102,6 +102,18 @@ def _first(events: list[dict], name: str) -> dict | None:
     return next((e["data"] for e in events if e["event"] == name), None)
 
 
+def finished_problems(events: list[dict]) -> list[str]:
+    """Problems with a log that should hold a finished run: it must end at the export and hold the leader's
+    sign-off. Every prefix of a signed log is itself a validly signed log, so without this a log cut short
+    (before a decline, say) would still verify."""
+    problems = []
+    if not events or events[-1].get("event") != "exported":
+        problems.append("the audit log doesn't end at the export; it may have been cut short")
+    if not any(e.get("event") == "signed_off" and e.get("role") == "leader" for e in events):
+        problems.append("the audit log has no sign-off by the leader")
+    return problems
+
+
 def run_from(events: list[dict]) -> dict:
     """The full run (conversation, challenges, scorecards, and any fork, pilot, gates and lessons),
     rebuilt only from audit events."""
@@ -124,7 +136,9 @@ def run_from(events: list[dict]) -> dict:
            "initial": cards.get("initial"), "final": cards.get("final")}
     gates = [e["data"] for e in events if e["event"] == "gate_decided"]
     lessons = _first(events, "lessons_recorded")
-    for name, value in (("forked_from", _first(events, "forked_from")), ("pilot", _first(events, "pilot_built")),
+    signed = _first(events, "signed_off")
+    for name, value in (("sign_off", signed), ("forked_from", _first(events, "forked_from")),
+                        ("pilot", _first(events, "pilot_built")),
                         ("gates", gates or None), ("lessons", lessons["lessons"] if lessons else None)):
         if value is not None:
             run[name] = value

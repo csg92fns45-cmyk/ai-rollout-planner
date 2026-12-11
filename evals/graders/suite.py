@@ -137,7 +137,7 @@ def main(argv: list[str]) -> int:
     path = runs[0]
     try:
         key = audit_key_from_env()
-        reports = []
+        reports, heads = [], set()
         for path in runs:
             sid = path.stem
             audit_path, head_path = path.with_name(f"{sid}.audit.jsonl"), path.with_name(f"{sid}.head")
@@ -149,7 +149,16 @@ def main(argv: list[str]) -> int:
             is_fork = FORK_NAME.match(sid) is not None
             if is_fork != ("forked_from" in run):
                 raise ValueError("a forked run must be named <scenario id>.fork-<label>.json, and only forked runs may be")
+            if audit:
+                if audit[-1].get("hash") in heads:   # a copied run would count twice and dilute the checks
+                    raise ValueError("this run is a copy of another run in the folder (same signed log)")
+                heads.add(audit[-1].get("hash"))
+            if is_fork and scenario_file.name != "scenario.json":
+                raise ValueError("only demo scenarios branch; an eval card is run once per suite, never forked")
             parent_run = run.get("forked_from", {}).get("parent_run")
+            if is_fork and parent_run is None:
+                raise ValueError("a demo fork is graded only when it was forked from a committed run in this folder "
+                                 "(fork_session.py <run>.audit.jsonl ...)")
             if parent_run is not None:   # forked from committed files: its parent must be here, ending where the fork says
                 parent_head = path.with_name(f"{parent_run}.head")
                 if (path.with_name(f"{parent_run}.json") not in runs or not parent_head.is_file() or parent_head.is_symlink()

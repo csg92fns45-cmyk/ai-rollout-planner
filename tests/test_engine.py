@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "evals" / "graders"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from audit import _sign, verify  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
+from rules import DIMENSIONS  # noqa: E402
 from grade import grade, load_audit  # noqa: E402
 
 CARD_ID = "card-02-harbor-and-pine"
@@ -22,11 +23,13 @@ FACTS = CARD["leader_script"]["facts"]
 REPLIES = CARD["leader_script"]["challenge_responses"]
 
 
-def scores_for(expected: dict) -> dict:
-    """Scores matching the answer key, each quoting the first fact (or reply) on that dimension."""
+def scores_for(expected: dict, after: bool = False) -> dict:
+    """Scores matching the answer key, each quoting the first fact on that dimension; after the challenges,
+    a dimension the leader answered a challenge on quotes that answer, as a real final score would."""
     out = {}
     for d, s in expected.items():
-        quote = next(f["statement"] for f in FACTS if f["dimension"] == d)
+        reply = next((r["statement"] for r in REPLIES if r["dimension"] == d), None) if after else None
+        quote = reply or next(f["statement"] for f in FACTS if f["dimension"] == d)
         out[d] = {"score": s, "rationale": "From the interview.", "quote": quote}
     return out
 
@@ -60,7 +63,7 @@ def full_journey(e, sid, it, lt, pilot=True, extra_answer=None):
         e.save_answers(sid, lt, extra_answer)
     assert e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))["verdict"] == "Not ready"
     challenge_all(e, sid, it, lt)
-    final = e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"]))
+    final = e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
     assert final["verdict"] == "Ready to approve"
     e.sign_off(sid, lt, "approve", "Approved for the pilot.")
     if not pilot:
@@ -160,7 +163,7 @@ def test_final_score_waits_for_every_challenge(started):
     e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
     e.raise_challenge(sid, it, "cfo", "change_and_adoption", FACTS[7]["statement"], "Why?")
     with pytest.raises(StepError, match="still open"):
-        e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"]))
+        e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
 
 
 def test_floor_blocks_approval(started):
@@ -247,7 +250,7 @@ def test_pressure_test_cannot_be_skipped(started):
     interview(e, sid, it, lt)
     e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
     with pytest.raises(StepError, match="not yet challenged"):
-        e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"]))
+        e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
 
 
 def test_export_waits_for_the_leaders_decision(started):
@@ -255,7 +258,7 @@ def test_export_waits_for_the_leaders_decision(started):
     interview(e, sid, it, lt)
     e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
     challenge_all(e, sid, it, lt)
-    e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"]))
+    e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
     with pytest.raises(StepError, match="export after the leader declines"):
         e.export_plan(sid, it)
 
@@ -535,3 +538,93 @@ def test_start_session_makes_no_key_file_when_the_key_is_set(tmp_path):
                            cwd=tmp_path, env=env | {"AIRP_AUDIT_KEY": "short"}, capture_output=True, text=True, timeout=60)
     assert short.returncode == 1 and "shorter than 32" in short.stderr
     assert not (tmp_path / ".config" / "ai-rollout-planner" / "audit_key").exists()
+
+
+def _to_final(e, sid, it, lt, statuses):
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    for reply, status in zip(REPLIES, statuses):
+        quote = next(f["statement"] for f in FACTS if f["dimension"] == reply["dimension"])
+        cid = e.raise_challenge(sid, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
+        e.save_answers(sid, it, "Challenge.")
+        e.save_answers(sid, lt, reply["statement"])
+        e.resolve_challenge(sid, it, cid, status)
+
+
+@pytest.mark.parametrize("status", ["disputed", "cannot fix yet", "risk accepted"])
+def test_a_challenge_closed_without_a_fix_cannot_raise_the_score(started, status):
+    """Regression (external review, Dec 11): a disputed data challenge let the final score rise 2 to 5."""
+    e, sid, it, lt = started
+    _to_final(e, sid, it, lt, (status, "fixed", "risk accepted"))
+    dim = REPLIES[0]["dimension"]
+    final = scores_for(KEY["expected_after"]["scores"], after=True)
+    final[dim]["score"] = KEY["expected_scores"][dim] + 1
+    with pytest.raises(StepError, match="without a fix"):
+        e.score_plan(sid, it, "final", final)
+    final[dim]["score"] = KEY["expected_scores"][dim]
+    e.score_plan(sid, it, "final", final)
+
+
+def test_the_final_score_cannot_leave_a_dimension_unscored(started):
+    e, sid, it, lt = started
+    _to_final(e, sid, it, lt, ("fixed", "fixed", "risk accepted"))
+    final = scores_for(KEY["expected_after"]["scores"], after=True)
+    final["workflow_fit"] = {"score": None, "rationale": "Unclear.", "follow_up": "Which step does it replace?"}
+    with pytest.raises(StepError, match="score every dimension"):
+        e.score_plan(sid, it, "final", final)
+
+
+def test_one_challenge_is_put_to_the_leader_at_a_time(started):
+    """Regression (external review, Dec 11): several challenges could be raised and closed off one reply."""
+    e, sid, it, lt = started
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    quote = FACTS[0]["statement"]
+    e.raise_challenge(sid, it, "risk lead", FACTS[0]["dimension"], quote, "First.")
+    with pytest.raises(StepError, match="one challenge"):
+        e.raise_challenge(sid, it, "cfo", FACTS[0]["dimension"], quote, "Second.")
+
+
+def test_a_log_cut_short_with_a_matching_head_is_refused(started, tmp_path):
+    """Regression (external review, Dec 11): every prefix of a signed log is itself validly signed, so a log
+    cut before the leader's decline, with a .head rewritten to match and the run rebuilt, used to pass."""
+    import findings_input
+    from audit import finished_problems, run_from
+    from grade import check_audit
+    e, sid, it, lt = started
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    challenge_all(e, sid, it, lt)
+    e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
+    e.sign_off(sid, lt, "decline", "Not this quarter.")
+    e.export_plan(sid, it)
+    events = [json.loads(x) for x in (e.dir / sid / "audit.jsonl").read_text().splitlines()]
+    assert not finished_problems(events)
+    cut = next(n for n, x in enumerate(events) if x["event"] == "signed_off")
+    short = events[:cut]
+    problems = check_audit(run_from(short), short, SIGNING_KEY, short[-1]["hash"])["problems"]
+    assert any("cut short" in p for p in problems) and any("sign-off" in p for p in problems)
+    log = tmp_path / "short.audit.jsonl"
+    log.write_text("".join(json.dumps(x) + "\n" for x in short))
+    head = tmp_path / "short.head"
+    head.write_text(short[-1]["hash"])
+    assert findings_input.main(["x", str(log), str(head)]) == 1
+
+
+def test_a_jump_of_more_than_1_needs_something_said_after_the_initial_score(started):
+    """Regression (security review, Dec 11): a challenge marked fixed after a throwaway reply let a score
+    jump on the strength of what was already said before the initial score."""
+    e, sid, it, lt = started
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    for reply, status in zip(REPLIES, ("fixed", "fixed", "risk accepted")):
+        quote = next(f["statement"] for f in FACTS if f["dimension"] == reply["dimension"])
+        cid = e.raise_challenge(sid, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
+        e.save_answers(sid, it, "Challenge.")
+        e.save_answers(sid, lt, "Noted, we will look at it.")
+        e.resolve_challenge(sid, it, cid, status)
+    final = scores_for(KEY["expected_after"]["scores"])            # quotes from before the initial score
+    jumps = [d for d in DIMENSIONS if final[d]["score"] > KEY["expected_scores"][d] + 1]
+    assert jumps
+    with pytest.raises(StepError, match="more than 1"):
+        e.score_plan(sid, it, "final", final)

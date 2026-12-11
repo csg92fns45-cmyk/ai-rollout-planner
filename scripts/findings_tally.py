@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from audit import audit_key, verify  # noqa: E402
+from audit import audit_key, finished_problems, verify  # noqa: E402
 from findings_input import build  # noqa: E402
 
 RANK = {"supported": 0, "partly supported": 1, "not supported": 2}
@@ -42,13 +42,17 @@ def tally(runs_dir: Path, checks_dir: Path, suffix: str = "supported_findings.js
     if expect is not None and len(runs) != expect:
         raise ValueError(f"expected {expect} runs, found {len(runs)}")
     seen: dict[tuple, dict] = {}
+    heads: set[str] = set()
     for run in runs:
         stem = run.name.removesuffix(".json")
         log, head = run.with_name(f"{stem}.audit.jsonl"), run.with_name(f"{stem}.head")
         events = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
-        problems = verify(events, key, expected_head=head.read_text(encoding="utf-8").strip()[:64])
+        problems = verify(events, key, expected_head=head.read_text(encoding="utf-8").strip()[:64]) + finished_problems(events)
         if problems:
             raise ValueError(f"{log.name} failed its check: {problems[0]}")
+        if events[-1]["hash"] in heads:
+            raise ValueError(f"{run.name} is a copy of another run in the folder (same signed log)")
+        heads.add(events[-1]["hash"])
         findings = {}
         for g in build(events)["groups"]:
             context = hashlib.sha256(json.dumps(g["known_turns"], sort_keys=True).encode()).hexdigest()

@@ -34,7 +34,7 @@ from audit import AuditLog, audit_key, run_from, state_from, transcript_from, ve
 import fingerprint
 from fingerprint import AT_START as CODE_FINGERPRINT
 from quotes import MIN_QUOTE_WORDS, is_grounded
-from rules import DIMENSIONS, verdict
+from rules import DIMENSIONS, UNSCORED_AS, verdict
 from scenarios import ScenarioError, SCENARIO_DIRS, find_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,6 +99,18 @@ def _hash_token(token: str) -> str:
 def _load_json(path: Path) -> dict:
     with path.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+
+WEEK_REF = re.compile(r"\b(?:weeks?|wks?|days?|months?)[\s-]*\d+(?:\s*(?:,|and|or|to|-)\s*\d+(?![\d.%]))*"
+                      r"|\b\d+\s*(?:-\s*)?(?:weeks?|wks?|days?|months?)\b", re.I)
+
+
+def _numbers_stated(quote: str) -> set:
+    """The numbers a quote states as values, leaving out week references ("at weeks 4 and 8", "6 weeks"),
+    so a week number can't be passed off as a threshold."""
+    text = WEEK_REF.sub(" ", quote.replace(",", ""))
+    return {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text)}
 
 
 class Engine:
@@ -248,6 +260,29 @@ class Engine:
         else:
             raise StepError("stage must be 'initial' or 'final'")
         card, result = self._scorecard(s, scores)
+        if stage == "final":
+            unscored = [d for d, e in card.items() if e["score"] is None]
+            if unscored:
+                raise StepError(f"the final score must score every dimension; ask the follow-up first: {unscored}")
+            before = s["initial"]["scores"]
+            events = log.events()
+            initial_at = max(n for n, x in enumerate(events) if x["event"] == "scored")
+            since = [x["data"]["text"] for x in events[initial_at:] if x["event"] == "turn" and x["role"] == "leader"]
+            raised, unsupported = [], []
+            for d, e in card.items():
+                closed = [c["status"] for c in s["challenges"] if c["dimension"] == d]
+                was = UNSCORED_AS if before[d]["score"] is None else before[d]["score"]
+                if closed and "fixed" not in closed and e["score"] > was:
+                    raised.append(d)
+                elif e["score"] > was + 1 and not is_grounded(e["quote"], since):
+                    unsupported.append(d)
+            if raised:
+                raise StepError("a dimension whose challenges all closed without a fix (risk accepted, cannot fix yet "
+                                f"or disputed) can't score higher than before (a dimension first marked not enough "
+                                f"information counts as 1): {raised}")
+            if unsupported:
+                raise StepError("a score that rises by more than 1 must quote something the leader said after the "
+                                f"initial score: {unsupported}")
         s[stage] = {"scores": card, "verdict": result["verdict"]}
         s["stage"] = "scored_initial" if stage == "initial" else "scored_final"
         self._save(s)
@@ -269,6 +304,9 @@ class Engine:
             raise StepError(f"dimension must be one of {', '.join(DIMENSIONS)}")
         if len(s["challenges"]) >= MAX_CHALLENGES:
             raise StepError(f"a session holds at most {MAX_CHALLENGES} challenges")
+        open_now = [c["id"] for c in s["challenges"] if c["status"] == "open"]
+        if open_now:
+            raise StepError(f"put one challenge to the leader at a time; close challenge {open_now[0]} first")
         quote = _text(quote, "quote", MAX_SHORT)
         if not is_grounded(quote, self._leader_texts(s)):
             raise StepError("the quote must be at least 3 words the leader actually said, in one answer")
@@ -370,10 +408,13 @@ class Engine:
                 else:
                     raise StepError(f"{label}: each condition is {{metric, op, threshold}} or {{event}}")
             quote = r.get("quote")
-            if not isinstance(quote, str) or not is_grounded(quote, leader_texts):
+            quotes = [quote] if isinstance(quote, str) else quote
+            if (not isinstance(quotes, list) or not 1 <= len(quotes) <= 3
+                    or not all(isinstance(q, str) and len(q) <= 400 and is_grounded(q, leader_texts) for q in quotes)):
                 raise StepError(f"{label}: each rule needs a quote of at least {MIN_QUOTE_WORDS} words the leader said "
-                                "that states it")
-            stated = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote.replace(",", ""))}
+                                "that states it, or a list of up to 3 such quotes when the leader gave the numbers "
+                                "in different answers")
+            stated = set().union(*(_numbers_stated(q) for q in quotes))
             unstated = [c["threshold"] for c in cleaned if "threshold" in c and float(c["threshold"]) not in stated]
             if unstated:
                 raise StepError(f"{label}: the quote doesn't state the threshold {unstated[0]}; use the leader's own numbers")
@@ -639,6 +680,32 @@ class Engine:
         if path is None or fingerprint.file_hash(path) != started["scenario_hash"]:
             raise StepError("the parent's scenario file has changed since it ran; rerun the parent")
 
+    @staticmethod
+    def _check_choices(path: Path, events: list[dict], raised: int, choices: str) -> None:
+        """A fork's branch choices must fit its scenario and its parent: every branch point and option is in
+        the scenario's branches.json, the last one is the challenge being forked (same dimension), and the
+        earlier ones are exactly the parent fork's own choices."""
+        branches_file = path.with_name("branches.json")
+        if path.name != "scenario.json" or not branches_file.is_file():
+            raise StepError("only a demo scenario has branch choices; fork an eval card without them")
+        points = {bp["id"]: bp for bp in _load_json(branches_file)["branch_points"]}
+        picked = [c.split("~") for c in choices.split("+")]
+        for bp, option in picked:
+            if bp not in points or option not in points[bp].get("responses", {}):
+                raise StepError(f"'{bp}~{option}' isn't a branch choice in this scenario")
+        if len({bp for bp, _ in picked}) != len(picked):
+            raise StepError("a branch point can be chosen only once")
+        last = points[picked[-1][0]]
+        if last.get("dimension") != events[raised]["data"]["dimension"]:
+            raise StepError(f"the challenge being forked isn't on branch point '{picked[-1][0]}'s dimension")
+        own = next((e["data"] for e in events if e["event"] == "forked_from"), None)
+        if own is not None and raised < own["cut_seq"] + 2:   # at or before the parent's own fork point
+            raise StepError("a fork of a fork must branch at a challenge after its parent's own fork point")
+        parent = own.get("choices") if own else None
+        earlier = "+".join("~".join(c) for c in picked[:-1]) or None
+        if earlier != parent:
+            raise StepError(f"the choices must start with the parent fork's own ({parent or 'none: it is a main run'})")
+
     def _fork(self, events: list[dict], parent: dict, challenge_id: int, choices: str | None) -> dict:
         path = self._find(events[0]["data"]["scenario_id"])
         raised = None if isinstance(challenge_id, bool) else next(
@@ -659,6 +726,7 @@ class Engine:
         if choices is not None:
             if not isinstance(choices, str) or not CHOICES.match(choices):
                 raise StepError("choices must look like <branch point>~<option>, joined with +")
+            self._check_choices(path, events, raised, choices)
             forked["choices"] = choices   # signed into the log, so a fork's file name can be checked against it
         (self.dir / sid).mkdir()
         try:
