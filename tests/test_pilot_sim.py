@@ -81,3 +81,44 @@ def test_summary_line_reads_in_plain_words():
             "decision": "fix", "events": []}
     units = {"handle-time": "minutes", "output-quality": "%"}
     assert pilot_sim.summary_line(data, units) == "Week 4: handle-time 31 minutes, output-quality 92%; decision fix"
+
+
+def test_the_last_gate_projects_each_choice_past_the_pilot():
+    """At the last gate, widen, fix and stop must show different futures, not three identical rows."""
+    sim = {"metrics": [{"metric": "handle-time", "week1": 10, "end": 6}],
+           "decisions": {"widen": {"scale": 4, "effects": {"handle-time": 2}},
+                         "fix": {"weeks": 2, "effects": {"handle-time": -1}},
+                         "stop": {}}}
+    alts = {a["decision"]: a for a in pilot_sim.alternatives(sim, ["handle-time"], 6, 6, [], 6)}
+    assert alts["widen"]["through_week"] == 10 and alts["widen"]["after_pilot"]
+    assert alts["widen"]["values"]["handle-time"] == 8 and alts["widen"]["scale"] == 4
+    assert alts["fix"]["values"]["handle-time"] == 5
+    assert alts["stop"]["pilot_ends"] and alts["stop"]["through_week"] == 6 and not alts["stop"]["after_pilot"]
+    sim["follow_weeks"] = 2
+    assert {a["decision"]: a for a in pilot_sim.alternatives(sim, ["handle-time"], 6, 6, [], 6)}["fix"]["through_week"] == 8
+
+
+def test_projection_keeps_the_trend_at_its_end_value():
+    sim = {"metrics": [{"metric": "handle-time", "week1": 10, "end": 6}],
+           "decisions": {"widen": {"scale": 2, "effects": {}}, "fix": {"weeks": 1, "effects": {}}, "stop": {}}}
+    v = pilot_sim.weekly_values(sim, ["handle-time"], 5, through=8)["handle-time"]
+    assert v == [10, 9, 8, 7, 6, 6, 6, 6]
+
+
+def test_percent_units_sit_next_to_the_number():
+    line = pilot_sim.summary_line({"week": 4, "values": {"output-quality": [92], "handle-time": [3.4]},
+                                   "events": [], "decision": "fix"},
+                                  {"output-quality": "% passing", "handle-time": "hours per draft"})
+    assert line == "Week 4: output-quality 92% passing, handle-time 3.4 hours per draft; decision fix"
+
+
+def test_a_second_fix_keeps_the_first_repair_and_percentages_stay_in_range():
+    sim = {"metrics": [{"metric": "output-quality", "week1": 90, "end": 96, "max": 100},
+                       {"metric": "handle-time", "week1": 4, "end": 1}],
+           "decisions": {"widen": {"scale": 2, "effects": {}},
+                         "fix": {"weeks": 1, "effects": {"output-quality": 5, "handle-time": -2}},
+                         "stop": {}}}
+    v = pilot_sim.weekly_values(sim, ["output-quality", "handle-time"], 4, [(2, "fix"), (3, "fix")], through=8)
+    assert max(v["output-quality"]) == 100          # capped, and the second fix doesn't add another 5
+    assert v["output-quality"][2] == 99 and v["output-quality"][-1] == 100
+    assert min(v["handle-time"]) == 0               # never below zero

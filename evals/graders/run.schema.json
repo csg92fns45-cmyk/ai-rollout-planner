@@ -395,6 +395,10 @@
                 },
                 "pilot_ends": {
                   "type": "boolean"
+                },
+                "after_pilot": {
+                  "type": "boolean",
+                  "description": "True when this choice is projected past the pilot's last week."
                 }
               }
             }

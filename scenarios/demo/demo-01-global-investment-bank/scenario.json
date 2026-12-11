@@ -140,7 +140,68 @@
         "week": 6,
         "twist": "near-miss"
       }
-    ]
+    ],
+    "sim": {
+      "metrics": [
+        {
+          "metric": "handle-time",
+          "week1": 34,
+          "end": 27
+        },
+        {
+          "metric": "edit-rate",
+          "week1": 26,
+          "end": 17,
+          "max": 100
+        },
+        {
+          "metric": "output-quality",
+          "week1": 92.5,
+          "end": 96,
+          "max": 100
+        }
+      ],
+      "twists": [
+        {
+          "twist": "quality-dip",
+          "start_week": 3,
+          "duration_weeks": 6,
+          "effects": {
+            "output-quality": -2,
+            "edit-rate": 2
+          }
+        },
+        {
+          "twist": "near-miss",
+          "start_week": 6,
+          "duration_weeks": 1,
+          "effects": {
+            "edit-rate": 1,
+            "output-quality": -1
+          },
+          "stop_event": false
+        }
+      ],
+      "decisions": {
+        "widen": {
+          "scale": 6,
+          "effects": {
+            "handle-time": 2,
+            "edit-rate": 3,
+            "output-quality": -1
+          }
+        },
+        "fix": {
+          "weeks": 4,
+          "effects": {
+            "handle-time": -1,
+            "edit-rate": -2,
+            "output-quality": 2
+          }
+        },
+        "stop": {}
+      }
+    }
   },
   "leader_script": {
     "facts": [
@@ -148,57 +209,83 @@
         "dimension": "use_case_value",
         "statement": "Our 1,200 private wealth advisors hold about 9,600 client review meetings a month, and prep takes about 60 minutes each. Getting that to 25 minutes frees about 5,600 hours a month, which goes straight to this year's goal of 15% more client time per advisor without adding headcount.",
         "shared": "volunteered",
-        "covers": ["outcome", "size", "goal"]
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
       },
       {
         "dimension": "workflow_fit",
         "statement": "Today a client associate pulls holdings, CRM notes and recent emails into a brief for each of those 9,600 meetings. The AI drafts the brief from the same sources; the associate checks it and passes it to the advisor in the CRM the day before the meeting.",
         "shared": "volunteered",
-        "covers": ["step", "volume", "current_owner", "handoff"]
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "The brief pulls from the CRM, the holdings system and the last 90 days of client emails and call notes. It's our clients' data and we already hold it, so we're fine to use it.",
         "shared": "volunteered",
         "vague": true,
-        "covers": ["sources"]
+        "covers": [
+          "sources"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "IT and the owners of all three systems have confirmed the brief tool gets read-only access.",
         "shared": "if_asked",
-        "covers": ["access_owner"]
+        "covers": [
+          "access_owner"
+        ]
       },
       {
         "dimension": "data_and_tool_readiness",
         "statement": "We checked 200 CRM records: 9% had no notes from the last meeting. The CRM team is filling those gaps before the pilot.",
         "shared": "if_asked",
-        "covers": ["quality_check"]
+        "covers": [
+          "quality_check"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "statement": "The risks are a wrong figure in front of a client, or something in the brief we shouldn't have said. The advisor reads every brief before the meeting, so that covers it.",
         "shared": "volunteered",
         "vague": true,
-        "covers": ["risks_named"]
+        "covers": [
+          "risks_named"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "I own the pilot and answer for the quality of the briefs. Client associates check each draft, and the advisor approves it before the meeting.",
         "shared": "volunteered",
-        "covers": ["owner", "approvals"]
+        "covers": [
+          "owner",
+          "approvals"
+        ]
       },
       {
         "dimension": "human_roles_and_ownership",
         "statement": "If the tool is down, associates write briefs by hand as they do today. Advisors report a wrong brief to the pilot desk in my team, and anything that looks like a compliance issue goes to that office's supervision officer.",
         "shared": "if_asked",
-        "covers": ["escalation"]
+        "covers": [
+          "escalation"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "statement": "Today prep takes about 60 minutes a meeting. The target is 25 minutes, with advisors heavily editing fewer than 20% of briefs; in a dry run on 50 past meetings they heavily edited 35%. We'll pull both numbers from the brief tool every week.",
         "shared": "volunteered",
-        "covers": ["baseline", "target", "measurement"]
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
@@ -210,31 +297,44 @@
         "dimension": "change_and_adoption",
         "statement": "Meeting prep was the top complaint in this year's advisor survey. Eight advisors and four associates designed the brief layout with us, and they'll be the champions in their offices.",
         "shared": "volunteered",
-        "covers": ["team_benefit", "champions"]
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Everyone in the pilot gets a 90-minute session, including when to throw a brief out and prepare by hand.",
         "shared": "if_asked",
-        "covers": ["training"]
+        "covers": [
+          "training"
+        ]
       },
       {
         "dimension": "change_and_adoption",
         "statement": "Advisors can flag a bad brief with one click, and the champions go through the flags every Friday.",
         "shared": "if_asked",
-        "covers": ["feedback"]
+        "covers": [
+          "feedback"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "Pilot: 60 advisors and their 30 client associates in two offices, review meetings only, for 8 weeks.",
         "shared": "volunteered",
-        "covers": ["pilot_scope", "duration"]
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
       },
       {
         "dimension": "rollout_and_gates",
         "statement": "At weeks 4 and 8: widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited; fix and rerun four weeks if prep is 30 to 40 minutes or edits are 20 to 35%; stop if any brief with a wrong figure reaches a client meeting.",
         "shared": "volunteered",
-        "covers": ["gate_criteria", "outcomes"]
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
       }
     ],
     "unknowns": [
@@ -253,21 +353,30 @@
         "topic": "whether we are allowed to use client emails, notes and holdings for this, and who said so",
         "response": "fix",
         "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the last 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
-        "covers": ["permission", "tool_approved"]
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
       },
       {
         "dimension": "risk_and_controls",
         "topic": "what the advisor actually checks in each brief, and what stops a wrong figure or an improper statement",
         "response": "fix",
         "statement": "Good challenge. Figures are copied straight from the holdings system, never written by the AI, and each links to its source. Briefs can't recommend products or comment on suitability. Every brief is kept in the records archive for seven years. Associates check every figure, supervision samples 10% a month, and compliance has signed off the control list.",
-        "covers": ["control_per_risk", "control_checker"]
+        "covers": [
+          "control_per_risk",
+          "control_checker"
+        ]
       },
       {
         "dimension": "success_measures_and_evals",
         "topic": "how the quality of a brief is defined and tested",
         "response": "fix",
         "statement": "We've written down what a good brief is: every figure matches the holdings system, nothing is stated that isn't in the sources, all open action items are there, and nothing recommends a product. We tested it on 80 past meetings; the AI briefs passed 91%. Supervision scores 40 briefs a week, and 95% must pass.",
-        "covers": ["quality_test", "measurement"]
+        "covers": [
+          "quality_test",
+          "measurement"
+        ]
       }
     ]
   }

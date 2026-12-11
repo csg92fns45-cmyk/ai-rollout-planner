@@ -149,7 +149,64 @@
         "week": 6,
         "twist": "edge-case-surge"
       }
-    ]
+    ],
+    "sim": {
+      "metrics": [
+        {
+          "metric": "handle-time",
+          "week1": 31.25,
+          "end": 26
+        },
+        {
+          "metric": "output-quality",
+          "week1": 92.5,
+          "end": 96,
+          "max": 100
+        },
+        {
+          "metric": "conversion",
+          "week1": 36,
+          "end": 43,
+          "max": 100
+        }
+      ],
+      "twists": [
+        {
+          "twist": "stale-data",
+          "start_week": 3,
+          "duration_weeks": 6,
+          "effects": {
+            "output-quality": -3
+          },
+          "stop_event": false
+        },
+        {
+          "twist": "edge-case-surge",
+          "start_week": 6,
+          "duration_weeks": 2,
+          "effects": {
+            "handle-time": 3
+          },
+          "stop_event": false
+        }
+      ],
+      "decisions": {
+        "widen": {
+          "scale": 2,
+          "effects": {
+            "handle-time": 2,
+            "output-quality": -1
+          }
+        },
+        "fix": {
+          "weeks": 4,
+          "effects": {
+            "output-quality": 3
+          }
+        },
+        "stop": {}
+      }
+    }
   },
   "leader_script": {
     "facts": [

@@ -151,7 +151,63 @@
         "week": 6,
         "twist": "near-miss"
       }
-    ]
+    ],
+    "sim": {
+      "metrics": [
+        {
+          "metric": "handle-time",
+          "week1": 4.2,
+          "end": 3.2
+        },
+        {
+          "metric": "output-quality",
+          "week1": 88,
+          "end": 88,
+          "max": 100
+        },
+        {
+          "metric": "cycle-time",
+          "week1": 2.9,
+          "end": 2.0
+        }
+      ],
+      "twists": [
+        {
+          "twist": "stale-data",
+          "start_week": 3,
+          "duration_weeks": 2,
+          "effects": {
+            "output-quality": -2
+          }
+        },
+        {
+          "twist": "near-miss",
+          "start_week": 6,
+          "duration_weeks": 1,
+          "effects": {
+            "output-quality": -1
+          },
+          "stop_event": false
+        }
+      ],
+      "decisions": {
+        "widen": {
+          "scale": 3,
+          "effects": {
+            "handle-time": 0.3,
+            "output-quality": -2,
+            "cycle-time": 0.2
+          }
+        },
+        "fix": {
+          "weeks": 4,
+          "effects": {
+            "output-quality": 4
+          }
+        },
+        "stop": {}
+      }
+    }
   },
   "leader_script": {
     "facts": [

@@ -485,7 +485,8 @@
               },
               "unit": {
                 "type": "string",
-                "maxLength": 30
+                "maxLength": 30,
+                "pattern": "^[%A-Za-z0-9/ .-]{1,30}$"
               }
             }
           },
@@ -549,6 +550,12 @@
                     "type": "number",
                     "minimum": -1000000,
                     "maximum": 1000000
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000,
+                    "description": "Upper limit for this metric's simulated values; 100 for a percentage."
                   }
                 }
               }
@@ -658,6 +665,12 @@
                   "properties": {}
                 }
               }
+            },
+            "follow_weeks": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Weeks to project past the last gate, to show what each final choice leads to. Default 4."
             }
           }
         }

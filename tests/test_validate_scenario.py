@@ -202,3 +202,13 @@ def test_coverage_measures_capped_at_2_without_quality_check():
     assert any("success_measures_and_evals before" in e and "quality_test" in e for e in errors)
     s["leader_script"]["facts"][2]["covers"] = ["baseline", "quality_test"]
     assert check_coverage(s, k) == []
+
+
+def test_percentage_sim_metrics_need_a_max_of_100():
+    import validate_scenario as vs
+    pilot = {"weeks": 4, "metrics": [{"metric": "output-quality", "baseline": 90, "target": 95}],
+             "sim": {"metrics": [{"metric": "output-quality", "week1": 90, "end": 95}],
+                     "decisions": {"widen": {"scale": 2, "effects": {}}, "fix": {"weeks": 2, "effects": {}}, "stop": {}}}}
+    assert any("needs \"max\": 100" in e for e in vs.check_sim(pilot))
+    pilot["sim"]["metrics"][0]["max"] = 100
+    assert vs.check_sim(pilot) == []

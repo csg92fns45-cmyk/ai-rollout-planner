@@ -27,7 +27,7 @@ RUN_SCHEMA = json.loads((ROOT / "evals/graders/run.schema.json").read_text())
 
 SIM = {
     "metrics": [{"metric": "handle-time", "week1": 7, "end": 5}, {"metric": "csat", "week1": 4.0, "end": 4.4},
-                {"metric": "error-rate", "week1": 2.0, "end": 1.0}],
+                {"metric": "error-rate", "week1": 2.0, "end": 1.0, "max": 100}],
     "twists": [{"twist": "stale-data", "start_week": 2, "duration_weeks": 2, "effects": {"error-rate": 1.5, "csat": -0.2}}],
     "decisions": {"widen": {"scale": 2, "effects": {"error-rate": 0.5}},
                   "fix": {"weeks": 2, "effects": {"error-rate": -1}},
@@ -406,8 +406,8 @@ def finish_sim(e, sid, it, gates=GATES):
     e.record_gate(sid, it, "fix", "Errors are still high after the stale data.")
     e.record_gate(sid, it, "widen", "Errors are back under the leader's line.")
     e.record_lessons(sid, it, [
-        {"text": "Out-of-date articles pushed errors up.", "quote": "handle-time 6.2 minutes, error-rate 3.1%", "source": "gate"},
-        {"text": "Fixing worked.", "quote": "error-rate 0.2%", "source": "gate"},
+        {"text": "Out-of-date articles pushed errors up.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"},
+        {"text": "Fixing worked.", "quote": "error-rate 0.2% wrong details", "source": "gate"},
         {"text": "The leader named a clear line.", "quote": FACTS[0]["statement"], "source": "transcript"}])
     return e.export_plan(sid, it)
 
@@ -457,11 +457,11 @@ def test_record_gate_refuses_a_mismatch_with_the_numbers_and_accepts_a_match(sim
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
     with pytest.raises(StepError) as err:
         e.record_gate(sid, it, "widen", "The leader wants to go wider.")
-    assert "give 'fix'" in str(err.value) and "handle-time 6.2 minutes, error-rate 3.1%" in str(err.value)
+    assert "give 'fix'" in str(err.value) and "handle-time 6.2 minutes, error-rate 3.1% wrong details" in str(err.value)
     assert session_file(e, sid)["pilot"]["gate_index"] == 0 and len(events_of(e, sid)) == events_of(e, sid)[-1]["seq"] + 1
     assert not any(x["event"] == "gate_decided" for x in events_of(e, sid))
     result = e.record_gate(sid, it, "fix", "Errors are still high.")
-    assert result["summary"] == "Week 3: handle-time 6.2 minutes, error-rate 3.1%; stale-data happened; decision fix"
+    assert result["summary"] == "Week 3: handle-time 6.2 minutes, error-rate 3.1% wrong details; stale-data happened; decision fix"
     assert session_file(e, sid)["stage"] == "gates"
     with pytest.raises(StepError, match="decision must be"):
         e.record_gate(sid, it, "pause", "Not a choice.")
@@ -521,7 +521,7 @@ def test_a_stop_event_stops_the_pilot_and_goes_straight_to_lessons(tmp_path, mon
     with pytest.raises(StepError, match="record each gate"):
         e.export_plan(sid, it)
     lines = result["gate_summaries"]
-    e.record_lessons(sid, it, [{"text": f"Lesson {n}.", "quote": lines[1][:60], "source": "gate"} for n in range(3)])
+    e.record_lessons(sid, it, [{"text": f"Lesson {n}.", "quote": " ".join(lines[1].split()[:6]), "source": "gate"} for n in range(3)])
     assert e.export_plan(sid, it)["stage"] == "lessons_done"
     gates = run_from(events_of(e, sid))["gates"]
     assert [g["decision"] for g in gates] == ["fix", "stop"] and len(gates) == 2
@@ -532,7 +532,7 @@ def test_lessons_must_be_three_and_each_quote_must_be_real(sim_started):
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
     e.record_gate(sid, it, "fix", "First.")
     e.record_gate(sid, it, "widen", "Second.")
-    good = {"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1%", "source": "gate"}
+    good = {"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"}
     with pytest.raises(StepError, match="exactly 3"):
         e.record_lessons(sid, it, [good, good])
     ungrounded_gate = good | {"quote": "handle-time 2 minutes, error-rate 0%"}
@@ -564,7 +564,7 @@ def test_export_needs_lessons_for_a_simulated_pilot_and_stays_idempotent(sim_sta
     e.record_gate(sid, it, "widen", "Second.")
     with pytest.raises(StepError, match="record each gate"):
         e.export_plan(sid, it)
-    e.record_lessons(sid, it, [{"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1%", "source": "gate"}] * 3)
+    e.record_lessons(sid, it, [{"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"}] * 3)
     first = e.export_plan(sid, it)
     assert first["stage"] == "lessons_done" and e.export_plan(sid, it) == first
     run = json.loads((e.dir / first["run_file"]).read_text())
@@ -712,3 +712,22 @@ def test_scenario_lookup_refuses_duplicates_mismatched_names_and_symlinks(tmp_pa
     (outside / "scenario.json").write_text(json.dumps({"id": "demo-sneaky"}))
     (demos / "link").symlink_to(outside, target_is_directory=True)
     assert find_scenario("demo-sneaky", (cards, demos)) is None
+
+
+def test_incident_is_a_library_stop_event_and_near_miss_is_not():
+    twists = {t["id"]: t for t in json.loads((ROOT / "scenarios/library/pilot_metrics.json").read_text())["twists"]}
+    assert twists["incident"]["default_effects"]["stop_event"] is True
+    assert twists["near-miss"]["default_effects"]["stop_event"] is False
+
+
+def test_gate_lines_use_the_scenarios_own_units(sim_started):
+    e, sid, it, lt = sim_started
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    result = e.record_gate(sid, it, "fix", "Errors are still high after the stale data.")
+    assert "% wrong details" in result["summary"]
+
+
+def test_a_unit_that_could_read_as_a_gate_result_is_ignored():
+    from engine import UNIT
+    assert UNIT.match("% wrong details") and UNIT.match("hours per draft")
+    assert not UNIT.match("% ; decision widen") and not UNIT.match("")

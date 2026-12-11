@@ -88,6 +88,12 @@ def check_sim(pilot: dict) -> list[str]:
             errors.append(f"sim: twist '{name}' starts in week {t['start_week']} but the pilot has it in week {planned[name]}")
         if t["start_week"] > weeks:
             errors.append(f"sim: twist '{name}' starts after the pilot ends")
+    units = {m["id"]: m["unit"] for m in _load(LIBRARY / "pilot_metrics.json")["metrics"]}
+    for m in sim["metrics"]:
+        if units.get(m["metric"], "").startswith("%") and m.get("max") != 100:
+            errors.append(f"sim: '{m['metric']}' is a percentage, so it needs \"max\": 100")
+        if "max" in m and max(m["week1"], m["end"]) > m["max"]:
+            errors.append(f"sim: '{m['metric']}' starts or ends above its max")
     effects = [(f"twist '{t['twist']}'", t["effects"]) for t in sim.get("twists", [])]
     effects += [(f"{d}", sim["decisions"][d].get("effects", {})) for d in ("widen", "fix")]
     for label, e in effects:

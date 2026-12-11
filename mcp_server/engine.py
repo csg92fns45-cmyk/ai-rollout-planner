@@ -42,6 +42,7 @@ LIBRARY = ROOT / "scenarios" / "library"
 RUN_SCHEMA = ROOT / "evals" / "graders" / "run.schema.json"
 PROMPT_VERSION = "rubric-1.0"
 
+UNIT = re.compile(r"^[%A-Za-z0-9/ .-]{1,30}$")   # a plain unit label; nothing that could read as a gate result
 SCENARIO_ID = re.compile(r"^[a-z0-9-]{3,60}$")
 SESSION_ID = re.compile(r"^[a-f0-9]{16}$")
 MAX_TEXT, MAX_SHORT, MAX_TURNS, MAX_CHALLENGES = 4000, 600, 200, 30
@@ -319,13 +320,16 @@ class Engine:
         except ScenarioError as exc:
             raise StepError(str(exc)) from None
 
-    def _sim(self, s: dict) -> dict | None:
-        """The scenario's pilot.sim block, read from the scenario file the session opened with.
-        Refuses if that file is gone or has changed since."""
+    def _scenario(self, s: dict) -> dict:
+        """The scenario file the session opened with. Refuses if it is gone or has changed since."""
         path = self._find(s["scenario_id"])
         if path is None or fingerprint.file_hash(path) != s["scenario_hash"]:
             raise StepError("the scenario file has changed since this session opened; open a new session")
-        return _load_json(path).get("pilot", {}).get("sim")
+        return _load_json(path)
+
+    def _sim(self, s: dict) -> dict | None:
+        """The scenario's pilot.sim block, from the hash-checked scenario file."""
+        return self._scenario(s).get("pilot", {}).get("sim")
 
     @staticmethod
     def _rules(rules, metric_ids: list, label: str, leader_texts: list) -> list:
@@ -444,9 +448,13 @@ class Engine:
                 "next": f"The pilot has simulated results. Read next_gate, apply the leader's rules to it, and record the "
                         f"week {clean_gates[0]['week']} decision with record_gate."}
 
-    @staticmethod
-    def _units() -> dict:
-        return {m["id"]: m["unit"] for m in _load_json(LIBRARY / "pilot_metrics.json")["metrics"]}
+    def _units(self, s: dict | None = None) -> dict:
+        """Each metric's unit: the library's, unless the scenario's pilot names its own (hours, not minutes)."""
+        units = {m["id"]: m["unit"] for m in _load_json(LIBRARY / "pilot_metrics.json")["metrics"]}
+        if s is not None:
+            units.update({m["metric"]: m["unit"] for m in self._scenario(s).get("pilot", {}).get("metrics", [])
+                          if m.get("unit") and UNIT.match(m["unit"])})
+        return units
 
     @staticmethod
     def _finished(pilot: dict) -> bool:
@@ -465,7 +473,7 @@ class Engine:
         ids = [m["metric"] for m in p["metrics"]]
         taken = [(d["week"], d["decision"]) for d in p["decisions"]]
         result = pilot_sim.decide_gate(sim, gate["rules"], ids, p["weeks"], gate["week"], taken)
-        units = self._units()
+        units = self._units(s)
         return {"week": gate["week"], "results_to_date": result["values"],
                 "units": {m: units.get(m, "") for m in ids}, "events_so_far": result["events"],
                 "your_rules": gate["rules"]}
@@ -494,7 +502,8 @@ class Engine:
         result = pilot_sim.decide_gate(sim, gate["rules"], ids, p["weeks"], week, taken)
         data = {"gate": i, "week": week, "values": result["values"], "events": result["events"],
                 "computed": result["decision"], "decision": decision, "reason": reason}
-        line = pilot_sim.summary_line(data | {"decision": result["decision"]}, self._units())
+        units = self._units(s)
+        line = pilot_sim.summary_line(data | {"decision": result["decision"]}, units)
         if decision != result["decision"]:
             note = f" (a stop event happened: {', '.join(result['stop_events'])})" if result["stop_events"] else ""
             raise StepError(f"the pilot results give '{result['decision']}' at the week {week} gate, not '{decision}'{note}. "
@@ -509,7 +518,7 @@ class Engine:
         nxt = ("Record the three lessons with record_lessons." if self._finished(p) else
                f"Record the next gate with record_gate (week {p['gates'][i + 1]['week']}).")
         return {"gate": i, "week": week, "decision": decision, "summary": line,
-                "gate_summaries": [pilot_sim.summary_line(d, self._units()) for d in p["decisions"]],
+                "gate_summaries": [pilot_sim.summary_line(d, units) for d in p["decisions"]],
                 "next_gate": self._gate_brief(s), "next": nxt}
 
     @_locked
@@ -526,7 +535,7 @@ class Engine:
             raise StepError("decide every gate with record_gate before recording the lessons")
         if not isinstance(lessons, list) or len(lessons) != 3:
             raise StepError("give exactly 3 lessons")
-        units = self._units()
+        units = self._units(s)
         gate_lines = [pilot_sim.summary_line(d, units) for d in p["decisions"]]
         leader, clean = self._leader_texts(s), []
         for n, lesson in enumerate(lessons, 1):

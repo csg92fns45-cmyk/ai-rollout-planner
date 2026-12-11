@@ -19,7 +19,8 @@
     {"id": "stale-data", "name": "Answers draw on out-of-date sources", "tests": "Whether data ownership and upkeep were planned.", "default_effects": {"duration_weeks": 2, "effects": {"output-quality": -5, "error-rate": 1}, "stop_event": false}},
     {"id": "edge-case-surge", "name": "A spike in unusual cases", "tests": "Whether escalation paths work.", "default_effects": {"duration_weeks": 2, "effects": {"handle-time": 3, "cycle-time": 1}, "stop_event": false}},
     {"id": "cost-creep", "name": "Usage costs rise faster than expected", "tests": "Whether spend caps and model defaults were set.", "default_effects": {"duration_weeks": 3, "effects": {"cost-per-task": 1.5}, "stop_event": false}},
-    {"id": "near-miss", "name": "A risky output is caught just before reaching a customer", "tests": "Whether the controls worked and the stop rule is applied honestly.", "default_effects": {"duration_weeks": 1, "effects": {"error-rate": 1}, "stop_event": true}},
+    {"id": "near-miss", "name": "A risky output is caught just before reaching a customer", "tests": "Whether the controls worked and the stop rule is applied honestly.", "default_effects": {"duration_weeks": 1, "effects": {"error-rate": 1}, "stop_event": false}},
+    {"id": "incident", "name": "A wrong or unsafe output actually reaches a customer, client or case team", "tests": "Does the plan stop when harm happens, as its stop rule says? A stop event.", "default_effects": {"duration_weeks": 1, "effects": {}, "stop_event": true}},
     {"id": "strong-results", "name": "Results beat the target early", "tests": "Whether the widen rule is followed rather than skipping the gate.", "default_effects": {"duration_weeks": 3, "effects": {"output-quality": 3, "throughput": 3}, "stop_event": false}}
   ]
 }
