@@ -10,7 +10,7 @@
     "description": "A fictional mid-market private equity firm with $6.5 billion under management and 22 portfolio companies, registered with the securities regulator.",
     "company_goals": [
       "Reach an underperforming portfolio company a month sooner",
-      "Give partners the monthly portfolio review in the first half of the month"
+      "Shorten the time from month-end to the partners' monthly portfolio review"
     ]
   },
   "leader": {
@@ -23,7 +23,7 @@
     "name": "Marco Russo",
     "role": "PE operating partner"
   },
-  "mandate": "The partners want one clear monthly read on all 22 companies in the first half of the month, not the second. I told them AI would get us there.",
+  "mandate": "The partners want the monthly read on all 22 companies sooner than they get it now. I told them AI would speed up our end of it.",
   "team": {
     "size": 7,
     "roles": [
@@ -107,7 +107,7 @@
     "facts": [
       {
         "dimension": "use_case_value",
-        "statement": "Every month four associates spend about 3.5 hours on each of our 22 companies, turning its management accounts into our template and a one-page summary. That's 77 hours, and the portfolio review reaches the partners on business day 16. With the extraction and a first draft done for them I'd put it at 1.25 hours a company: about 50 hours back and the review out by day 11.",
+        "statement": "Every month four associates spend about 3.5 hours on each of our 22 companies, turning its management accounts into our template and a one-page summary. That's 77 hours. With the extraction and a first draft done for them I'd put it at 1.25 hours a company: about 50 hours back a month, which is roughly a day and a half of work for each associate.",
         "shared": "volunteered",
         "covers": [
           "outcome",
@@ -116,7 +116,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "It matters because of what the partners set as this year's priority: get to an underperforming company a month sooner. Any company more than 10% behind budget on EBITDA is supposed to have an operating partner on site within 30 days, and five lost days every month eat into that.",
+        "statement": "It matters because of what the partners set as this year's priority: get to an underperforming company a month sooner. Any company more than 10% behind budget on EBITDA is supposed to have an operating partner on site within 30 days of the review, so each day out of our part is a day sooner on site. This is one day of that month, not the whole of it.",
         "shared": "volunteered",
         "covers": [
           "goal"
@@ -181,7 +181,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "Today it's 3.5 hours a company and the review lands on business day 16; the targets are 1.25 hours and day 11. The monitoring system timestamps each page, so we see both every month.",
+        "statement": "Today it's 3.5 hours a company and the review lands on business day 16; the targets are 1.25 hours and day 15. The monitoring system timestamps each page, so we see both every month.",
         "shared": "volunteered",
         "covers": [
           "baseline",
@@ -228,10 +228,19 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "The licence is $6,000 a month in our tenancy and set-up was quoted at $40,000. Fifty associate hours is worth about $7,500 a month to us, so on hours alone it only just covers itself; the case rests on the five days.",
+        "statement": "The licence is $6,000 a month in our tenancy and set-up was quoted at $15,000. Fifty associate hours is worth about $7,500 a month to us, so it clears the licence by about $1,500 a month and earns back the set-up in about ten months. It pays its way on hours; the day off the review comes on top.",
         "shared": "if_asked",
         "covers": [
           "cost"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "On timing: packs are due on business day 10 and most land on days 8 to 10. The review reaches the partners on day 16. After the last pack the associates need three more days of keying and drafting, the deal leads take two, and binding takes one. The tool shortens only those three days, by about a day and a half. So I'm committing to day 15, perhaps 14. The ten days of waiting for packs stay.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
         ]
       }
     ],
@@ -293,7 +302,7 @@
       {
         "metric": "cycle-time",
         "baseline": 16,
-        "target": 11,
+        "target": 15,
         "unit": "business days"
       }
     ],
