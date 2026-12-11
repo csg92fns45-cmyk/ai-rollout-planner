@@ -713,3 +713,11 @@ def test_week_day_and_month_references_cant_pass_as_thresholds():
     assert _numbers_stated("at week-4 and week 8 we widen if under 30 minutes") == {30.0}
     assert _numbers_stated("by day 30 or month 3, if edits are under 20%") == {20.0}
     assert 8.0 in _numbers_stated("at week 4 and 8% drop we stop")
+
+
+def test_the_harness_scripts_accept_held_out_card_ids():
+    """The held-out cards are named heldout-NN-...; leader_brief and fidelity_input refused them (found by the
+    Dec 11 card-writing session)."""
+    import leader_brief
+    assert re.fullmatch(leader_brief.SCENARIO_ID, "heldout-03-some-firm")
+    assert not re.fullmatch(leader_brief.SCENARIO_ID, "heldout-3-x")

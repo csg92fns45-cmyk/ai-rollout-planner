@@ -16,7 +16,7 @@ from branches import BranchError, apply_to_card, parse_choice  # noqa: E402
 from scenarios import ScenarioError, answer_key_for, find_scenario  # noqa: E402
 
 CARDS = ROOT / "evals" / "cards"
-SCENARIO_ID = r"(?:card|demo)-\d{2}-[a-z0-9-]+"
+SCENARIO_ID = r"(?:card|demo|heldout)-\d{2}-[a-z0-9-]+"
 
 
 def brief(card: dict) -> dict:
