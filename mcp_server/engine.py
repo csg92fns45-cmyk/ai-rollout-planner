@@ -42,12 +42,13 @@ LIBRARY = ROOT / "scenarios" / "library"
 RUN_SCHEMA = ROOT / "evals" / "graders" / "run.schema.json"
 PROMPT_VERSION = "rubric-1.0"
 
+CHOICES = re.compile(r"^[a-z0-9-]{1,40}~(revise|accept_risk|push_back)(\+[a-z0-9-]{1,40}~(revise|accept_risk|push_back))*$")
 UNIT = re.compile(r"^[%A-Za-z0-9/ .-]{1,30}$")   # a plain unit label; nothing that could read as a gate result
 SCENARIO_ID = re.compile(r"^[a-z0-9-]{3,60}$")
 SESSION_ID = re.compile(r"^[a-f0-9]{16}$")
 MAX_TEXT, MAX_SHORT, MAX_TURNS, MAX_CHALLENGES = 4000, 600, 200, 30
 CHALLENGERS = ("cfo", "risk lead", "operator")
-RESOLUTIONS = ("fixed", "risk accepted", "cannot fix yet")
+RESOLUTIONS = ("fixed", "risk accepted", "cannot fix yet", "disputed")
 STAGES = ("interview", "scored_initial", "scored_final", "signed_off", "declined", "piloted", "gates", "lessons_done")
 OPS = tuple(pilot_sim.OPS)
 
@@ -584,7 +585,8 @@ class Engine:
         return {"run_file": run_file, "audit_head": event["hash"], "stage": s["stage"]}
 
     @_locked
-    def fork_session(self, parent_id: str, challenge_id: int, expected_head: str | None = None) -> dict:
+    def fork_session(self, parent_id: str, challenge_id: int, expected_head: str | None = None,
+                     choices: str | None = None) -> dict:
         """Harness only: branch a new session off a parent's log, just after the interviewer voices one
         challenge, so the leader can answer it differently. Returns fresh tokens, printed once.
         The parent must be intact, made on the current code, and run on an unchanged scenario."""
@@ -618,6 +620,10 @@ class Engine:
             sid = secrets.token_hex(8)
         forked = {"parent_session_id": parent["id"], "parent_head": events[-1]["hash"], "cut_seq": events[cut]["seq"],
                   "challenge_id": challenge_id}
+        if choices is not None:
+            if not isinstance(choices, str) or not CHOICES.match(choices):
+                raise StepError("choices must look like <branch point>~<option>, joined with +")
+            forked["choices"] = choices   # signed into the log, so a fork's file name can be checked against it
         (self.dir / sid).mkdir()
         try:
             log = AuditLog(self.dir / sid / "audit.jsonl", self.key)

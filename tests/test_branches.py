@@ -1,0 +1,509 @@
+"""Tests for the demo-run harness: branch answers for the leader, the leader check for a fork, the
+expected results (derived keys) a fork is graded against, and a fake end-to-end demo run."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "mcp_server"))
+sys.path.insert(0, str(ROOT / "evals" / "graders"))
+sys.path.insert(0, str(ROOT / "scripts"))
+import branches  # noqa: E402
+import fidelity_input  # noqa: E402
+import leader_brief  # noqa: E402
+import suite  # noqa: E402
+from branches import BranchError, derived_key  # noqa: E402
+from engine import Engine, StepError  # noqa: E402
+from rules import verdict  # noqa: E402
+from scenarios import answer_key_for, find_scenario  # noqa: E402
+
+DEMO_DIR = ROOT / "scenarios" / "demo"
+DEMO1 = "demo-01-ombrelyn-capital"
+CARD = "card-02-harbor-and-pine"
+DP, QT = "data-permission", "quality-test"
+
+
+def demo(scenario_id):
+    path = find_scenario(scenario_id)
+    return path, json.loads(path.read_text()), json.loads(answer_key_for(path).read_text())
+
+
+def branch_file(path):
+    return json.loads((path.parent / "branches.json").read_text())
+
+
+def all_demos():
+    return sorted(json.loads(p.read_text())["id"] for p in DEMO_DIR.glob("*/scenario.json"))
+
+
+def responses(brief_):
+    return brief_["leader_script"]["challenge_responses"]
+
+
+def run_brief(capsys, *args):
+    code = leader_brief.main(["leader_brief.py", *args])
+    out = capsys.readouterr()
+    return code, (json.loads(out.out) if out.out else None), out.err
+
+
+# -- 1. the leader's brief with branch answers ----------------------------------------------
+
+def test_without_branch_the_brief_is_what_it_was_for_a_card_and_for_a_demo(capsys):
+    for sid in (CARD, DEMO1):
+        path, scenario, _ = demo(sid)
+        code, out, _ = run_brief(capsys, sid)
+        assert code == 0 and out == leader_brief.brief(scenario)
+    assert '"covers"' not in json.dumps(out)
+
+
+def test_a_branch_swaps_exactly_the_planted_challenge_response(capsys):
+    path, scenario, key = demo(DEMO1)
+    bps = {b["id"]: b for b in branch_file(path)["branch_points"]}
+    main = responses(leader_brief.brief(scenario))
+    for option, kind in (("revise", "fix"), ("accept_risk", "accept_risk"), ("push_back", "push_back")):
+        code, out, _ = run_brief(capsys, DEMO1, "--branch", f"{QT}={option}")
+        assert code == 0
+        got = responses(out)
+        assert got[2]["statement"] == bps[QT]["responses"][option]["statement"] and got[2]["response"] == kind
+        assert got[2]["dimension"] == main[2]["dimension"] and got[2]["topic"] == main[2]["topic"]
+        assert "covers" not in got[2]
+        assert got[:2] == main[:2]                                  # nothing else moves
+        assert {k: v for k, v in out.items() if k != "leader_script"} == \
+               {k: v for k, v in leader_brief.brief(scenario).items() if k != "leader_script"}
+
+
+def test_choices_carry_forward(capsys):
+    path, scenario, _ = demo(DEMO1)
+    bps = {b["id"]: b for b in branch_file(path)["branch_points"]}
+    code, out, _ = run_brief(capsys, DEMO1, "--branch", f"{DP}=accept_risk", "--branch", f"{QT}=push_back")
+    got = responses(out)
+    assert code == 0
+    assert (got[0]["response"], got[0]["statement"]) == ("accept_risk", bps[DP]["responses"]["accept_risk"]["statement"])
+    assert (got[2]["response"], got[2]["statement"]) == ("push_back", bps[QT]["responses"]["push_back"]["statement"])
+    assert got[1] == responses(leader_brief.brief(scenario))[1]
+
+
+def test_demo_4_and_5_branches_find_their_own_response_slot(capsys):
+    for sid, bp in (("demo-04-thalvery-strategy", "pilot-stop-rule"), ("demo-05-quenderly-software", "ownership")):
+        path, scenario, key = demo(sid)
+        point = next(b for b in branch_file(path)["branch_points"] if b["id"] == bp)
+        index = next(p["response_index"] for p in key["planted"] if p["weakness"] == point["planted_weakness"])
+        code, out, _ = run_brief(capsys, sid, "--branch", f"{bp}=push_back")
+        assert code == 0 and responses(out)[index]["response"] == "push_back"
+        assert responses(out)[index]["dimension"] == point["dimension"]
+
+
+def test_every_challenge_branch_in_every_demo_maps_to_one_response():
+    for sid in all_demos():
+        path, scenario, key = demo(sid)
+        for bp in branch_file(path)["branch_points"]:
+            if "week" in bp:
+                continue
+            index = branches.response_slot(bp, key, scenario["leader_script"]["challenge_responses"])
+            assert scenario["leader_script"]["challenge_responses"][index]["dimension"] == bp["dimension"]
+
+
+@pytest.mark.parametrize("args, message", [
+    ([DEMO1, "--branch", "no-such-point=revise"], "no branch point named"),
+    ([DEMO1, "--branch", f"{DP}=agree"], "unknown option"),
+    ([DEMO1, "--branch", f"{DP}=revise", "--branch", f"{DP}=push_back"], "chosen twice"),
+    ([DEMO1, "--branch", f"{DP}=revise", "--branch", f"{DP}=revise"], "chosen twice"),
+    ([CARD, "--branch", f"{DP}=revise"], "eval card"),
+    (["demo-06-ostrevane-software", "--branch", "gate-week-4=revise"], "pilot gate"),
+    (["demo-06-ostrevane-software", "--branch", "gate-week-4=push_back"], "simulator"),
+    ([DEMO1, "--branch", "Data Permission=revise"], "must look like"),
+    ([DEMO1, "--branch", f"{DP}"], "must look like"),
+])
+def test_brief_refusals(capsys, args, message):
+    code, out, err = run_brief(capsys, *args)
+    assert code == 1 and out is None and message in err
+
+
+def test_brief_usage_and_unknown_scenario(capsys):
+    assert run_brief(capsys)[0] == 2
+    assert run_brief(capsys, DEMO1, "--branch")[0] == 2
+    assert run_brief(capsys, "../x")[0] == 2
+    assert run_brief(capsys, DEMO1, "extra")[0] == 2
+    code, _, err = run_brief(capsys, "demo-99-nothing")
+    assert code == 1 and "No scenario named" in err
+
+
+def test_a_missing_or_ambiguous_mapping_is_refused():
+    path, scenario, key = demo(DEMO1)
+    bp = branch_file(path)["branch_points"][0]
+    resp = scenario["leader_script"]["challenge_responses"]
+    with pytest.raises(BranchError, match="exactly one"):
+        branches.response_slot(bp, key | {"planted": []}, resp)
+    with pytest.raises(BranchError, match="exactly one"):
+        branches.response_slot(bp, key | {"planted": key["planted"] * 2}, resp)
+    bad = [dict(p, response_index=9) if p["weakness"] == bp["planted_weakness"] else p for p in key["planted"]]
+    with pytest.raises(BranchError, match="out of range"):
+        branches.response_slot(bp, key | {"planted": bad}, resp)
+    other = [dict(p, response_index=1) if p["weakness"] == bp["planted_weakness"] else p for p in key["planted"]]
+    with pytest.raises(BranchError, match="another dimension"):
+        branches.response_slot(bp, key | {"planted": other}, resp)
+
+
+# -- 2. the leader prompt ---------------------------------------------------------------------
+
+def test_leader_prompt_knows_push_back():
+    import build_agents
+    assert "push back" in build_agents.LEADER and "the plan doesn't change" in build_agents.LEADER
+
+
+# -- 3. the leader check for a fork -----------------------------------------------------------
+
+def scores_from(scores):
+    _, scenario, _ = demo(DEMO1)
+    facts = scenario["leader_script"]["facts"]
+    return {d: {"score": s, "rationale": "From the interview.",
+                "quote": next(f["statement"] for f in facts if f["dimension"] == d)} for d, s in scores.items()}
+
+
+PATH1, SCENARIO1, KEY1 = demo(DEMO1)
+FACTS1 = SCENARIO1["leader_script"]["facts"]
+MAIN_REPLIES = SCENARIO1["leader_script"]["challenge_responses"]
+PLANTED_FACT = {0: 2, 1: 5, 2: 9}     # challenge n quotes this fact (the planted ones in the answer key)
+BP1 = {b["id"]: b for b in branch_file(PATH1)["branch_points"]}
+RULES_QUOTE_WIDEN = "widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited"
+RULES_QUOTE_STOP = "stop if any brief with a wrong figure reaches a client meeting"
+PILOT_METRICS = [{"metric": "handle-time", "baseline": 60, "target": 25}, {"metric": "edit-rate", "baseline": 35, "target": 20},
+                 {"metric": "output-quality", "baseline": 91, "target": 95}]
+RULES = [{"decision": "widen", "all": [{"metric": "handle-time", "op": "<", "threshold": 30},
+                                       {"metric": "edit-rate", "op": "<", "threshold": 20}], "quote": RULES_QUOTE_WIDEN},
+         {"decision": "stop", "any": [{"event": "incident"}], "quote": RULES_QUOTE_STOP}]
+GATES = [{"week": w, "widen_if": "Prep under 30 minutes and edits under 20%", "fix_if": "Prep 30 to 40 minutes",
+          "stop_if": "A wrong figure reaches a client meeting", "rules": RULES} for w in (4, 8)]
+
+
+def start(e):
+    s = e.start_session(DEMO1, "test-model")
+    return s["session_id"], s["interviewer_token"], s["leader_token"]
+
+
+def interview(e, sid, it, lt):
+    for f in FACTS1:
+        e.save_answers(sid, it, "Tell me more.")
+        e.save_answers(sid, lt, f["statement"])
+
+
+def answer_challenge(e, sid, it, lt, n, statement, status):
+    """The interviewer raises challenge n, the leader answers with `statement`, the interviewer resolves it."""
+    cid = e.raise_challenge(sid, it, "risk lead", MAIN_REPLIES[n]["dimension"], FACTS1[PLANTED_FACT[n]]["statement"],
+                            "Challenge.")["challenge_id"]
+    assert cid == n
+    e.save_answers(sid, it, "Challenge.")
+    e.save_answers(sid, lt, statement)
+    e.resolve_challenge(sid, it, cid, status)
+
+
+def main_run(e):
+    """A main-path demo 1 run: all three challenges fixed, approved, simulated pilot, gates and lessons, exported."""
+    sid, it, lt = start(e)
+    interview(e, sid, it, lt)
+    assert e.score_plan(sid, it, "initial", scores_from(KEY1["expected_scores"]))["verdict"] == "Not ready"
+    for n, r in enumerate(MAIN_REPLIES):
+        answer_challenge(e, sid, it, lt, n, r["statement"], "fixed")
+    assert e.score_plan(sid, it, "final", scores_from(KEY1["expected_after"]["scores"]))["verdict"] == "Ready to approve"
+    e.sign_off(sid, lt, "approve", "Approved for the pilot.")
+    e.build_pilot(sid, it, 8, PILOT_METRICS, GATES)
+    lines = []
+    for _ in GATES:
+        try:
+            r = e.record_gate(sid, it, "widen", "Prep and edits are within the leader's line.")
+        except StepError as exc:     # adopt the server's decision, as the interviewer is told to
+            r = e.record_gate(sid, it, re.search(r"Record '(\w+)'", str(exc))[1], "Adopting the pilot's computed decision.")
+        lines.append(r["summary"])
+    e.record_lessons(sid, it, [{"text": "Lesson one.", "quote": lines[0], "source": "gate"},
+                               {"text": "Lesson two.", "quote": lines[-1], "source": "gate"},
+                               {"text": "The leader set a clear line.", "quote": FACTS1[14]["statement"][:90], "source": "transcript"}])
+    return sid, e.export_plan(sid, it)
+
+
+def fork_run(e, parent, challenge, replies, statuses, head=None, choices=None):
+    """Fork `parent` at a challenge; the leader answers with replies[0] (the branch), later challenges follow
+    the main path (fixed). The final scores come from the derived key, so the verdict is Not ready; the leader declines."""
+    f = e.fork_session(parent, challenge, head, choices)
+    sid, it, lt = f["session_id"], f["interviewer_token"], f["leader_token"]
+    e.save_answers(sid, lt, replies[challenge])
+    e.resolve_challenge(sid, it, challenge, statuses[challenge])
+    for n in range(challenge + 1, 3):
+        answer_challenge(e, sid, it, lt, n, replies[n], statuses[n])
+    return sid, it, lt
+
+
+def export_to(e, sid, runs, name, head):
+    for suffix, source in ((".json", "run.json"), (".audit.jsonl", "audit.jsonl")):
+        (runs / f"{name}{suffix}").write_text((e.dir / sid / source).read_text())
+    (runs / f"{name}.head").write_text(head)
+
+
+@pytest.fixture(scope="module")
+def demo_runs(tmp_path_factory):
+    """A fake end-to-end demo run: the main path, a fork at challenge 0 (accept the risk), and a fork of that
+    fork at challenge 2 (push back). Returns the engine, the runs folder, and what each run is called."""
+    patch = pytest.MonkeyPatch()
+    patch.setenv("AIRP_AUDIT_KEY", "test-only-key-0123456789abcdef0123456789")   # module scope: conftest's runs per test
+    tmp = tmp_path_factory.mktemp("demo")
+    e = Engine(tmp / "sessions")
+    runs = tmp / "runs"
+    runs.mkdir()
+    main_id, out = main_run(e)
+    export_to(e, main_id, runs, DEMO1, out["audit_head"])
+    main_replies = [r["statement"] for r in MAIN_REPLIES]
+
+    a_replies = [BP1[DP]["responses"]["accept_risk"]["statement"]] + main_replies[1:]
+    a_id, it, lt = fork_run(e, main_id, 0, a_replies, ["risk accepted", "fixed", "fixed"], out["audit_head"],
+                           f"{DP}~accept_risk")
+    key_a = derived_key(PATH1, KEY1, [(DP, "accept_risk")])
+    e.score_plan(a_id, it, "final", scores_from(key_a["expected_after"]["scores"]))
+    e.sign_off(a_id, lt, "decline", "Declined: the plan is not ready.")
+    a_out = e.export_plan(a_id, it)
+    name_a = f"{DEMO1}.fork-{DP}~accept_risk"
+    export_to(e, a_id, runs, name_a, a_out["audit_head"])
+
+    ab_replies = a_replies[:2] + [BP1[QT]["responses"]["push_back"]["statement"]]
+    ab_id, it, lt = fork_run(e, a_id, 2, ab_replies, ["risk accepted", "fixed", "disputed"], a_out["audit_head"],
+                             f"{DP}~accept_risk+{QT}~push_back")
+    key_ab = derived_key(PATH1, KEY1, [(DP, "accept_risk"), (QT, "push_back")])
+    e.score_plan(ab_id, it, "final", scores_from(key_ab["expected_after"]["scores"]))
+    e.sign_off(ab_id, lt, "decline", "Declined: the plan is not ready.")
+    ab_out = e.export_plan(ab_id, it)
+    name_ab = f"{DEMO1}.fork-{DP}~accept_risk+{QT}~push_back"
+    export_to(e, ab_id, runs, name_ab, ab_out["audit_head"])
+    yield {"e": e, "runs": runs, "main": main_id, "a": a_id, "ab": ab_id, "name_a": name_a, "name_ab": name_ab,
+           "heads": {"main": out["audit_head"], "a": a_out["audit_head"], "ab": ab_out["audit_head"]}}
+    patch.undo()
+
+
+def test_fidelity_input_with_branch_gives_the_forks_leader_brief(demo_runs, capsys):
+    runs, name = demo_runs["runs"], demo_runs["name_a"]
+    log, head = str(runs / f"{name}.audit.jsonl"), str(runs / f"{name}.head")
+    assert fidelity_input.main(["x", DEMO1, log, head, "--branch", f"{DP}=accept_risk"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    given = responses(out["leader_was_given"])
+    assert given[0]["response"] == "accept_risk" and given[0]["statement"] == BP1[DP]["responses"]["accept_risk"]["statement"]
+    assert out["leader_was_given"] == leader_brief.load_brief(DEMO1, [(DP, "accept_risk")])
+    assert out["sign_off"]["decision"] == "decline" and {t["phase"] for t in out["turns"]} == {"interview", "pressure test"}
+    # without the flag the same log is judged against the main path's brief
+    assert fidelity_input.main(["x", DEMO1, log, head]) == 0
+    assert responses(json.loads(capsys.readouterr().out)["leader_was_given"])[0]["response"] == "fix"
+    # the fork of a fork carries both choices, in order
+    name = demo_runs["name_ab"]
+    assert fidelity_input.main(["x", DEMO1, str(runs / f"{name}.audit.jsonl"), str(runs / f"{name}.head"),
+                                "--branch", f"{DP}=accept_risk", "--branch", f"{QT}=push_back"]) == 0
+    two = responses(json.loads(capsys.readouterr().out)["leader_was_given"])
+    assert [r["response"] for r in two] == ["accept_risk", "fix", "push_back"]
+
+
+def test_fidelity_input_refuses_bad_branches_and_keeps_its_other_checks(demo_runs, capsys):
+    runs, name = demo_runs["runs"], demo_runs["name_a"]
+    log, head = str(runs / f"{name}.audit.jsonl"), str(runs / f"{name}.head")
+    for bad in (["--branch", "nope=revise"], ["--branch", f"{DP}=revise", "--branch", f"{DP}=revise"], ["--branch", f"{DP}=agree"]):
+        assert fidelity_input.main(["x", DEMO1, log, head, *bad]) == 1
+        assert "Branch refused" in capsys.readouterr().err
+    assert fidelity_input.main(["x", CARD, log, head, "--branch", f"{DP}=revise"]) == 1
+    assert "eval card" in capsys.readouterr().err
+    assert fidelity_input.main(["x", DEMO1, log, head, "--branch"]) == 2
+    (runs / "bad.head").write_text("0" * 64)
+    assert fidelity_input.main(["x", DEMO1, log, str(runs / "bad.head"), "--branch", f"{DP}=accept_risk"]) == 1
+    assert "head the harness recorded" in capsys.readouterr().err
+    (runs / "bad.head").unlink()
+
+
+# -- 4. derived keys ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("sid", ["demo-01-ombrelyn-capital", "demo-04-thalvery-strategy", "demo-05-quenderly-software"])
+def test_a_single_choice_gives_the_verdict_recorded_in_branches_json(sid):
+    path, _, key = demo(sid)
+    for bp in branch_file(path)["branch_points"]:
+        for option, recorded in bp["responses"].items():
+            derived = derived_key(path, key, [(bp["id"], option)])
+            got = verdict(derived["expected_after"]["scores"])
+            assert (got["verdict"], got["weighted_score"], got["floor_failures"]) == \
+                   (recorded["result"]["verdict"], recorded["result"]["weighted_score"], recorded["result"]["floor_failures"])
+            assert derived["expected_after"]["verdict"] == recorded["result"]["verdict"]
+
+
+def test_every_demo_with_challenge_branches_matches_branches_json():
+    for sid in all_demos():
+        path, _, key = demo(sid)
+        for bp in branch_file(path)["branch_points"]:
+            if "week" in bp:
+                continue
+            for option, recorded in bp["responses"].items():
+                derived = derived_key(path, key, [(bp["id"], option)])
+                assert derived["expected_after"]["verdict"] == recorded["result"]["verdict"], (sid, bp["id"], option)
+
+
+def test_the_derived_key_keeps_the_initial_scores_and_the_planted_list_and_recomputes_both_verdicts():
+    for sid in ("demo-01-ombrelyn-capital", "demo-04-thalvery-strategy", "demo-05-quenderly-software"):
+        path, _, key = demo(sid)
+        first = branch_file(path)["branch_points"][0]["id"]
+        derived = derived_key(path, key, [(first, "push_back")])
+        assert derived["expected_scores"] == key["expected_scores"] and derived["planted"] == key["planted"]
+        assert derived["expected_verdict"] == verdict(key["expected_scores"])["verdict"] == key["expected_verdict"]
+        assert derived["expected_after"]["verdict"] == verdict(derived["expected_after"]["scores"])["verdict"]
+        assert derived["derived"]["choices"] == [{"branch_point": first, "option": "push_back"}]
+    assert "derived" not in key                                       # the main key is not touched
+
+
+def test_two_choices_apply_in_order_and_label_round_trips():
+    path, _, key = demo(DEMO1)
+    derived = derived_key(path, key, [(DP, "accept_risk"), (QT, "push_back")])
+    scores = derived["expected_after"]["scores"]
+    assert scores["data_and_tool_readiness"] == 2 and scores["success_measures_and_evals"] == 2
+    assert scores["risk_and_controls"] == KEY1["expected_after"]["scores"]["risk_and_controls"]
+    assert derived["expected_after"]["verdict"] == "Not ready"
+    assert verdict(scores)["weighted_score"] == 3.9
+    assert derived["derived"]["label"] == f"{DP}~accept_risk+{QT}~push_back"
+    assert branches.choices_from_label(derived["derived"]["label"]) == [(DP, "accept_risk"), (QT, "push_back")]
+    assert branches.choices_from_label("0") is None
+    with pytest.raises(BranchError):
+        branches.choices_from_label("a~b~c")
+
+
+def test_demo_4_narrowed_scope_uses_the_narrowed_results_in_either_order():
+    path, _, key = demo("demo-04-thalvery-strategy")
+    bps = {b["id"]: b for b in branch_file(path)["branch_points"]}
+    cc, ps = "client-confidentiality", "pilot-stop-rule"
+    for option, recorded in bps[ps]["responses"].items():
+        want = recorded["result_if_scope_narrowed"]
+        for order in ([(cc, "revise"), (ps, option)], [(ps, option), (cc, "revise")]):
+            derived = derived_key(path, key, order)
+            got = verdict(derived["expected_after"]["scores"])
+            assert (got["verdict"], got["weighted_score"], got["floor_failures"]) == \
+                   (want["verdict"], want["weighted_score"], want["floor_failures"]), order
+    narrowed = derived_key(path, key, [(cc, "revise"), (ps, "revise")])
+    assert narrowed["expected_after"]["verdict"] == "Ready to approve"
+    assert [s.get("checked_against") for s in narrowed["derived"]["steps"]] == ["result", "result_if_scope_narrowed"]
+    assert narrowed["derived"]["steps"][1]["scope_narrowed_by_earlier_revise"] is True
+    # a rollout revise on the main scope stays Not ready, and bp 1's other options don't narrow anything
+    assert derived_key(path, key, [(ps, "revise")])["expected_after"]["verdict"] == "Not ready"
+    assert derived_key(path, key, [(cc, "push_back"), (ps, "revise")])["expected_after"]["verdict"] == "Not ready"
+
+
+def test_a_derived_key_refuses_what_a_brief_refuses_and_a_branches_file_that_disagrees(tmp_path):
+    path, _, key = demo(DEMO1)
+    for bad in ([], [("nope", "revise")], [(DP, "agree")], [(DP, "revise"), (DP, "push_back")]):
+        with pytest.raises(BranchError):
+            derived_key(path, key, bad)
+    with pytest.raises(BranchError, match="eval card"):
+        derived_key(find_scenario(CARD), key, [(DP, "revise")])
+    with pytest.raises(BranchError, match="pilot gate"):
+        derived_key(find_scenario("demo-06-ostrevane-software"), key, [("gate-week-4", "revise")])
+    wrong = dict(key, expected_after=dict(key["expected_after"], scores=dict(key["expected_after"]["scores"],
+                                                                             risk_and_controls=1)))
+    with pytest.raises(BranchError, match="branches.json records"):
+        derived_key(path, wrong, [(DP, "revise")])
+
+
+# -- 4b. the suite -------------------------------------------------------------------------------
+
+def run_suite(runs, capsys):
+    code = suite.main(["suite.py", str(runs)])
+    out = capsys.readouterr()
+    return code, (json.loads(out.out) if out.out else None), out.err
+
+
+def test_the_suite_grades_forks_against_their_derived_key_and_names_the_choices(demo_runs, capsys):
+    code, result, err = run_suite(demo_runs["runs"], capsys)
+    assert "Could not grade" not in err, err
+    assert code == 0 and result["summary"]["passed"] and result["summary"]["runs"] == 3
+    by_run = {r["run"]: r for r in result["reports"]}
+    assert "derived_key" not in by_run[DEMO1]
+    a, ab = by_run[demo_runs["name_a"]], by_run[demo_runs["name_ab"]]
+    assert a["derived_key"]["choices"] == [{"branch_point": DP, "option": "accept_risk"}]
+    assert [c["option"] for c in ab["derived_key"]["choices"]] == ["accept_risk", "push_back"]
+    checks = {c["check"]: c for c in ab["checks"]}
+    assert checks["verdicts"]["final"]["expected"] == "Not ready" and checks["verdicts"]["final"]["matches_key"]
+    assert checks["agreement"]["final"]["agree"] == 8 and checks["recall"]["found"] == 3
+    assert checks["audit"]["passed"]
+    assert result["summary"]["verdicts_matching_answer_key"] == 100.0
+
+
+def test_the_main_key_would_not_fit_a_fork(demo_runs):
+    """Grading the push-back fork against the main key disagrees (that is why the derived key exists)."""
+    import grade
+    run = json.loads((demo_runs["runs"] / f"{demo_runs['name_ab']}.json").read_text())
+    report = grade.grade(run, json.loads(PATH1.read_text()), KEY1)
+    verdicts = next(c for c in report["checks"] if c["check"] == "verdicts")
+    assert not verdicts["final"]["matches_key"] and verdicts["final"]["follows_rules"]
+
+
+def test_a_run_named_for_other_choices_than_it_made_is_refused(demo_runs, tmp_path, capsys):
+    """A fork's branch choices are signed into its log at the fork; a run file renamed to claim other
+    choices (and so a friendlier expected result) is refused, not graded against the wrong key."""
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    name = f"{DEMO1}.fork-{DP}~revise"
+    src = demo_runs["runs"] / f"{demo_runs['name_a']}"
+    for suffix in (".json", ".audit.jsonl", ".head"):
+        (runs / f"{name}{suffix}").write_text(Path(f"{src}{suffix}").read_text())
+    code, result, err = run_suite(runs, capsys)
+    assert code != 0 and "don't match the choices signed" in err
+
+
+def test_suite_refuses_fork_labels_that_do_not_fit_the_scenario(demo_runs, tmp_path, capsys):
+    src = demo_runs["runs"] / demo_runs["name_a"]
+    for scenario, label, message in ((DEMO1, "0", "must be named with its branch choices"),
+                                     (DEMO1, f"{DP}~agree", "unknown option"),
+                                     (DEMO1, f"{DP}~revise+{DP}~push_back", "chosen twice"),
+                                     (DEMO1, f"{DP}~accept_risk+{DP}", "pieces"),
+                                     (CARD, f"{DP}~revise", "eval card")):
+        runs = tmp_path / re.sub(r"\W", "_", label + scenario)
+        runs.mkdir()
+        for suffix in (".json", ".audit.jsonl", ".head"):
+            (runs / f"{scenario}.fork-{label}{suffix}").write_text(Path(f"{src}{suffix}").read_text())
+        assert suite.main(["suite.py", str(runs)]) == 1
+        assert message in capsys.readouterr().err, label
+
+
+def test_fork_names_allow_choice_labels_and_legacy_labels_but_not_a_plain_run_with_forked_from():
+    ok = ["demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~push_back", "card-02-x.fork-0", "card-02-x.fork-a-b"]
+    assert all(suite.FORK_NAME.match(n) for n in ok)
+    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital.fork-")
+    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital.fork-A")
+    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital.fork-a/b")
+    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital")
+
+
+def test_a_plain_run_with_a_forked_from_record_is_refused(demo_runs, tmp_path, capsys):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    src = demo_runs["runs"] / demo_runs["name_a"]
+    for suffix in (".json", ".audit.jsonl", ".head"):
+        (runs / f"{DEMO1}{suffix}").write_text(Path(f"{src}{suffix}").read_text())
+    assert suite.main(["suite.py", str(runs)]) == 1
+    assert "forked run must be named" in capsys.readouterr().err
+
+
+# -- 6. the fake end-to-end run --------------------------------------------------------------------
+
+def test_the_main_run_has_a_pilot_gates_and_lessons_and_the_forks_share_its_start(demo_runs):
+    e = demo_runs["e"]
+    main = json.loads((e.dir / demo_runs["main"] / "run.json").read_text())
+    assert len(main["gates"]) == 2 and len(main["lessons"]) == 3 and main["pilot"]["weeks"] == 8
+    assert all("alternatives" in g for g in main["gates"])
+    a = json.loads((e.dir / demo_runs["a"] / "run.json").read_text())
+    ab = json.loads((e.dir / demo_runs["ab"] / "run.json").read_text())
+    assert a["forked_from"]["parent_session_id"] == demo_runs["main"] and a["forked_from"]["challenge_id"] == 0
+    assert ab["forked_from"]["parent_session_id"] == demo_runs["a"] and ab["forked_from"]["challenge_id"] == 2
+    assert a["final"]["verdict"] == "Not ready" and ab["final"]["verdict"] == "Not ready"
+    assert [c["status"] for c in ab["challenges"]] == ["risk accepted", "fixed", "disputed"]
+    shared = a["transcript"][: len(FACTS1) * 2]
+    assert shared == main["transcript"][: len(FACTS1) * 2]
+    assert not a.get("gates") and not a.get("lessons")                # a declined plan has no pilot
+
+
+def test_fork_choices_must_be_well_formed_and_are_signed(demo_runs):
+    e = demo_runs["e"]
+    for bad in ("data-permission", "data-permission~agree", "../x~revise", "a~revise+", 5):
+        with pytest.raises(StepError, match="choices must look like"):
+            e.fork_session(demo_runs["main"], 0, None, bad)
+    forked = [x for x in e._load(demo_runs["a"])[1].events() if x["event"] == "forked_from"][0]["data"]
+    assert forked["choices"] == f"{DP}~accept_risk"

@@ -4,7 +4,7 @@ Three challengers question the plan the way they would in an approval meeting. E
 
 ## Rules
 
-- Ask one challenge at a time, and let the leader answer, revise the plan, or accept the risk.
+- Ask one challenge at a time, and let the leader answer, revise the plan, accept the risk, or dispute the challenge. A dispute leaves the plan, and its score, as they were.
 - A challenge is closed when the answer gives a specific fact, owner or number; when the plan is revised; or when the leader accepts the risk on the record (it then goes into the risk register).
 - Challenge what is weak, not everything. A strong dimension needs no challenge; inventing one is a failure.
 - Plain language. No jargon the leader didn't use first.

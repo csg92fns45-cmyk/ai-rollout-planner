@@ -88,6 +88,7 @@
               "fixed",
               "risk accepted",
               "cannot fix yet",
+              "disputed",
               "open"
             ]
           }
@@ -133,6 +134,11 @@
         "challenge_id": {
           "type": "integer",
           "minimum": 0
+        },
+        "choices": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The demo branch choices this fork carries, signed at the fork."
         }
       }
     },

@@ -58,7 +58,8 @@ def raise_challenge(session_id: str, token: str, challenger: str, dimension: str
 
 @mcp.tool()
 def resolve_challenge(session_id: str, token: str, challenge_id: int, status: str) -> dict:
-    """Close a challenge once the leader has answered it: 'fixed', 'risk accepted' or 'cannot fix yet'."""
+    """Close a challenge once the leader has answered it: 'fixed', 'risk accepted', 'cannot fix yet', or
+    'disputed' (the leader disagrees with the challenge and the plan doesn't change)."""
     return eng().resolve_challenge(session_id, token, challenge_id, status)
 
 

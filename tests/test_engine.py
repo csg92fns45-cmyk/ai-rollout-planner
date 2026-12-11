@@ -491,3 +491,10 @@ def test_findings_input_cuts_each_transcript_at_the_finding(started, tmp_path, c
             assert set(f) == {"id", "kind", "dimension", "quote", "finding"}  # no scores or verdicts
     head.write_text("0" * 64)
     assert findings_input.main(["x", str(log), str(head)]) == 1
+
+
+def test_a_challenge_can_be_closed_as_disputed():
+    from engine import RESOLUTIONS
+    assert "disputed" in RESOLUTIONS
+    schema = json.loads((ROOT / "evals/graders/run.schema.json").read_text())
+    assert "disputed" in json.dumps(schema)

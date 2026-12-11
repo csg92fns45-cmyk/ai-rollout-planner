@@ -7,6 +7,10 @@ The scenario is an eval card (evals/cards/<id>.json, key in evals/cards/answer_k
 (scenarios/demo/<folder>/scenario.json, key in answer_key.json in the same folder). A scenario has one run.
 Runs forked from another session's log (see scripts/fork_session.py) are named <scenario id>.fork-<label>.json
 and may be many per scenario; they are told apart by file name, and must have a forked_from record (and only they may).
+For a demo scenario the label names the branch choices, bp-id~option joined with +, in the order taken
+(demo-01-x.fork-data-permission~accept_risk+quality-test~push_back.json); such a run is graded against a key
+derived from answer_key.json and those choices (branches.py), and its report names them. A fork of a demo
+with any other label is refused; a fork of an eval card is graded against the card's key.
 Every run needs <run name>.audit.jsonl (the server's signed log) and <run name>.head
 (the audit head the harness recorded at export) next to it; a run without them fails.
 Needs AIRP_AUDIT_KEY.
@@ -19,11 +23,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from branches import BranchError, choices_from_label, derived_key  # noqa: E402
 from grade import ROOT, audit_key_from_env, grade, load, load_audit  # noqa: E402
 from scenarios import answer_key_for, find_scenario  # noqa: E402
 
 CARDS = ROOT / "evals" / "cards"
-FORK_NAME = re.compile(r"^(?P<id>[a-z0-9-]{3,60})\.fork-[a-z0-9-]{1,40}$")
+FORK_NAME = re.compile(r"^(?P<id>[a-z0-9-]{3,60})\.fork-(?P<label>[a-z0-9_~+-]{1,120})$")
 
 THRESHOLDS = {
     "structure": "100% of runs",
@@ -97,6 +102,28 @@ def _scenario_of(path: Path, _found: dict = {}) -> Path | None:  # noqa: B006 (d
     return _found[scenario_id]
 
 
+def key_for(path: Path, scenario_file: Path, run: dict | None = None) -> dict:
+    """The answer key a run is graded against: the scenario's own, or for a fork of a demo scenario the key
+    derived from it and the branch choices in the run's file name."""
+    key = load(answer_key_for(scenario_file))
+    fork = FORK_NAME.match(path.stem)
+    if not fork:
+        return key
+    if scenario_file.name != "scenario.json":   # an eval card has no branches
+        if "~" in fork["label"]:
+            raise BranchError("a fork of an eval card can't be named with branch choices; only demo scenarios branch")
+        return key
+    choices = choices_from_label(fork["label"])
+    if not choices:
+        raise BranchError("a fork of a demo scenario must be named with its branch choices, "
+                          "<scenario id>.fork-<bp-id>~<option>[+<bp-id>~<option>].json")
+    derived = derived_key(scenario_file, key, choices)
+    if (run or {}).get("forked_from", {}).get("choices") != fork["label"]:
+        raise BranchError(f"{path.name}: the branch choices in its name don't match the choices signed into its "
+                          "log at the fork; fork with --choices set to the same label")
+    return derived
+
+
 def main(argv: list[str]) -> int:
     """Grade a folder of runs and print the suite summary."""
     if len(argv) != 2:
@@ -122,8 +149,9 @@ def main(argv: list[str]) -> int:
             is_fork = FORK_NAME.match(sid) is not None
             if is_fork != ("forked_from" in run):
                 raise ValueError("a forked run must be named <scenario id>.fork-<label>.json, and only forked runs may be")
-            report = grade(run, load(scenario_file), load(answer_key_for(scenario_file)), audit, key if has else None, head)
-            reports.append(report | {"run": sid, "fork": is_fork})
+            answer_key = key_for(path, scenario_file, run)
+            report = grade(run, load(scenario_file), answer_key, audit, key if has else None, head)
+            reports.append(report | {"run": sid, "fork": is_fork} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
     except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1

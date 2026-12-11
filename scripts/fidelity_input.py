@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Harness only: build the exact input for the leader-fidelity rubric.
 
-Usage: python3 scripts/fidelity_input.py CARD_ID AUDIT_LOG HEAD_FILE
+Usage: python3 scripts/fidelity_input.py SCENARIO_ID AUDIT_LOG HEAD_FILE [--branch BRANCH_POINT_ID=OPTION ...]
+For a forked demo run, pass the same --branch choices the leader was given (see leader_brief.py).
 Prints JSON with what the leader was given (the brief from leader_brief.py) and every turn from the
 signed audit log, each labelled with its phase: "interview" (before the initial score) or
 "pressure test" (after it), plus the sign-off note. No answer key and no scores; the sign-off note is
@@ -18,10 +19,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from audit import audit_key, verify  # noqa: E402
-from leader_brief import CARDS, brief  # noqa: E402
+from branches import BranchError  # noqa: E402
+from leader_brief import SCENARIO_ID, load_brief, parse_choice  # noqa: E402
 
 
-def build(card: dict, events: list[dict]) -> dict:
+def build(brief: dict, events: list[dict]) -> dict:
     turns, phase, sign_off = [], "interview", None
     for e in events:
         if e["event"] == "scored" and e["data"].get("stage") == "initial":
@@ -31,21 +33,35 @@ def build(card: dict, events: list[dict]) -> dict:
                           "text": e["data"]["text"]})
         elif e["event"] == "signed_off":
             sign_off = e["data"]
-    return {"leader_was_given": brief(card), "turns": turns, "sign_off": sign_off}
+    return {"leader_was_given": brief, "turns": turns, "sign_off": sign_off}
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 4 or not re.fullmatch(r"card-\d{2}-[a-z0-9-]+", argv[1]):
+    args, choices, i = [], [], 1
+    try:
+        while i < len(argv):
+            if argv[i] == "--branch" and i + 1 < len(argv):
+                choices.append(parse_choice(argv[i + 1]))
+                i += 2
+            else:
+                args.append(argv[i])
+                i += 1
+    except BranchError as exc:
+        print(f"Branch refused: {exc}", file=sys.stderr)
+        return 1
+    if len(args) != 3 or not re.fullmatch(SCENARIO_ID, args[0]):
         print(__doc__.strip(), file=sys.stderr)
         return 2
-    card_path = CARDS / f"{argv[1]}.json"
     try:
-        card = json.loads(card_path.read_text(encoding="utf-8"))
-        lines = Path(argv[2]).read_text(encoding="utf-8").splitlines()
+        leader_was_given = load_brief(args[0], choices)
+        lines = Path(args[1]).read_text(encoding="utf-8").splitlines()
         events = [json.loads(line) for line in lines if line.strip()]
-        head = Path(argv[3]).read_text(encoding="utf-8").strip()
+        head = Path(args[2]).read_text(encoding="utf-8").strip()
         problems = verify(events, audit_key(), expected_head=head)
-        result = build(card, events)
+        result = build(leader_was_given, events)
+    except BranchError as exc:
+        print(f"Branch refused: {exc}", file=sys.stderr)
+        return 1
     except FileNotFoundError as exc:
         print(f"File not found: {exc.filename}", file=sys.stderr)
         return 1
