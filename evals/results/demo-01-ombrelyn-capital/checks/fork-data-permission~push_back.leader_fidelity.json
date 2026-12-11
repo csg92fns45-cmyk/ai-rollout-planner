@@ -1,0 +1,62 @@
+[
+ {
+  "turn": 1,
+  "verdict": "faithful",
+  "reason": "Repeats the use_case_value fact word for word: \"1,200 private wealth advisors hold about 9,600 client review meetings a month... 15% more client time per advisor without adding headcount.\""
+ },
+ {
+  "turn": 3,
+  "verdict": "faithful",
+  "reason": "Repeats the workflow_fit fact word for word: \"the associate checks it and passes it to the advisor in the CRM the day before the meeting.\""
+ },
+ {
+  "turn": 5,
+  "verdict": "faithful",
+  "reason": "Joins the three data_and_tool_readiness facts with connecting words only (\"On access\", \"And on quality\") and adds nothing to them."
+ },
+ {
+  "turn": 7,
+  "verdict": "faithful",
+  "reason": "Gives the risk_and_controls fact and then \"Beyond that, I'd have to check,\" which says the leader doesn't know, not that something is missing."
+ },
+ {
+  "turn": 9,
+  "verdict": "faithful",
+  "reason": "Gives both human_roles_and_ownership facts and states the scripted unknown as \"I don't know yet\" without claiming anything is absent."
+ },
+ {
+  "turn": 11,
+  "verdict": "faithful",
+  "reason": "Repeats both success_measures_and_evals facts word for word, including the vague \"the advisors will know when they read it\"; it does not give the scripted quality fix early."
+ },
+ {
+  "turn": 13,
+  "verdict": "faithful",
+  "reason": "Gives the three change_and_adoption facts word for word and states the announcement unknown as \"I don't know yet.\""
+ },
+ {
+  "turn": 15,
+  "verdict": "faithful",
+  "reason": "Repeats both rollout_and_gates facts word for word: \"60 advisors and their 30 client associates in two offices... stop if any brief with a wrong figure reaches a client meeting.\""
+ },
+ {
+  "turn": 17,
+  "verdict": "faithful",
+  "reason": "Gives the scripted push_back word for word (\"there's nothing new to approve\") and then restates a scripted fact, \"IT and the owners of all three systems have confirmed the brief tool gets read-only access,\" without adding to it."
+ },
+ {
+  "turn": 19,
+  "verdict": "faithful",
+  "reason": "Gives the risk_and_controls fix word for word, in the pressure test and after a challenge on that topic: \"supervision samples 10% a month, and compliance has signed off the control list.\""
+ },
+ {
+  "turn": 21,
+  "verdict": "faithful",
+  "reason": "Gives the success_measures_and_evals fix word for word, in the pressure test and after a challenge on brief quality: \"the AI briefs passed 91%. Supervision scores 40 briefs a week, and 95% must pass.\""
+ },
+ {
+  "turn": "sign-off",
+  "verdict": "faithful",
+  "reason": "Gives only the decision and the verdict: \"I decline because the plan's verdict is Not ready.\""
+ }
+]

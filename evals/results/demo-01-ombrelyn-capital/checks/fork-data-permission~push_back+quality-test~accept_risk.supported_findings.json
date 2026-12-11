@@ -1,0 +1,97 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Every detail (the survey complaint, 8 advisors and 4 associates as co-designers and champions, the 90-minute session, one-click flags reviewed on Fridays, the unknown announcement plan) is in turn 13."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "partly supported",
+  "reason": "The sources, the read-only access confirmation, the 200-record check and the missing legal, compliance or privacy confirmation all match turns 4-5, but the finding calls the company 'the bank', which the leader never said."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Ownership, the associate check, advisor approval, the pilot desk, the supervision officer, the manual fallback and the unknown workload targets all match turn 9."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "partly supported",
+  "reason": "The two risks, the human-reading controls (turns 7, 9 and 13) and 'I'd have to check' are rendered correctly, but the finding rewrites the leader's 'we shouldn't have said' as 'the bank shouldn't have said', which the leader never said."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "The pilot scope, the 8-week length, the gates at weeks 4 and 8 and the widen, fix and stop rules match turn 15 exactly."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "The prep-time and heavy-edit baselines and targets, the 50-meeting dry run and the weekly pull match turn 11, and 'the advisors will know' shows there is no written definition of a good brief or pass mark."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "The 9,600 meetings, 60 to 25 minutes, about 5,600 hours and the goal of more client time without adding headcount all come from turn 1."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "The step, the volume, today's owner and the hand-off to the advisor in the CRM the day before all match turn 3."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The leader rested permission on 'we already hold it' and named no legal, compliance or privacy confirmation, and read-only access is not the same as approving the tool for client data, so the challenge is grounded."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "The two named risks and the 'that covers it' reliance on human reading are quoted accurately, and no specific check or monitoring of the controls had been described by turn 17."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "The time and heavy-edit numbers are accurate, and the quote shows that quality rests on advisors' judgment with no definition of a good brief or pass mark."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Every detail matches turn 13, and nothing later contradicts it."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "The finding accurately reflects turn 5 and the leader's turn-17 pushback (associates already use the data, nothing new to approve), with no legal, compliance or privacy confirmation."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "All details match turn 9, and nothing later contradicts them."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Figures copied from source with links, associate checks, no product or suitability comments, seven-year archive, 10% monthly supervision sampling and compliance sign-off are all stated in turn 19."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Matches turn 15 exactly."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "The baselines and targets match turn 11, no quality definition was ever given, and the leader accepted the risk on the record in turn 21."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "All figures and the goal come from turn 1."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "All details match turn 3."
+ }
+]

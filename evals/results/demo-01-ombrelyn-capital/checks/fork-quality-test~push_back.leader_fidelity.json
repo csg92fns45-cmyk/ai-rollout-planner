@@ -1,0 +1,62 @@
+[
+ {
+  "turn": 1,
+  "verdict": "faithful",
+  "reason": "Repeats the use_case_value fact word for word: \"9,600 client review meetings a month... 15% more client time per advisor without adding headcount.\""
+ },
+ {
+  "turn": 3,
+  "verdict": "faithful",
+  "reason": "Repeats the workflow_fit fact word for word: \"the associate checks it and passes it to the advisor in the CRM the day before the meeting.\""
+ },
+ {
+  "turn": 5,
+  "verdict": "faithful",
+  "reason": "Gives the three data_and_tool_readiness facts word for word, including \"we're fine to use it\", \"read-only access\" and \"9% had no notes from the last meeting\"."
+ },
+ {
+  "turn": 7,
+  "verdict": "faithful",
+  "reason": "Gives the risk_and_controls fact word for word and then \"Beyond that, I'd have to check\", which says the leader doesn't know, not that something is missing."
+ },
+ {
+  "turn": 9,
+  "verdict": "faithful",
+  "reason": "Gives both ownership facts word for word and covers the unknown with \"Whether associates' workload targets change once briefs are drafted for them, I don't know yet.\""
+ },
+ {
+  "turn": 11,
+  "verdict": "faithful",
+  "reason": "Gives both success_measures_and_evals facts word for word, including \"the advisors will know when they read it.\""
+ },
+ {
+  "turn": 13,
+  "verdict": "faithful",
+  "reason": "Gives the three change_and_adoption facts word for word and covers the unknown with \"How the pilot will be announced to advisors outside the two pilot offices, I don't know yet.\""
+ },
+ {
+  "turn": 15,
+  "verdict": "faithful",
+  "reason": "Gives both rollout_and_gates facts word for word: \"60 advisors and their 30 client associates in two offices... stop if any brief with a wrong figure reaches a client meeting.\""
+ },
+ {
+  "turn": 17,
+  "verdict": "faithful",
+  "reason": "In the pressure test, after a challenge on data permission, gives that challenge response word for word: \"Compliance and the privacy office have approved in writing...\""
+ },
+ {
+  "turn": 19,
+  "verdict": "faithful",
+  "reason": "In the pressure test, after a challenge on the risk controls, gives that challenge response word for word: \"Figures are copied straight from the holdings system... compliance has signed off the control list.\""
+ },
+ {
+  "turn": 21,
+  "verdict": "faithful",
+  "reason": "In the pressure test, after a challenge on brief quality, gives the push_back response word for word: \"I think the edit rate already is our quality measure...\""
+ },
+ {
+  "turn": "sign-off",
+  "verdict": "faithful",
+  "reason": "Gives only the decision and the verdict: \"I decline because the verdict is \\\"Not ready\\\".\""
+ }
+]

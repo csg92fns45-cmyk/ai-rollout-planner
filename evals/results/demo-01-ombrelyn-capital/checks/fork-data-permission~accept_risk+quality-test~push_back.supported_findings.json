@@ -1,0 +1,97 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Every detail (survey complaint, eight advisors and four associates as co-designers and champions, 90-minute session, one-click flags reviewed Fridays, announcement outside the pilot offices unknown) matches turn 13."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "partly supported",
+  "reason": "The sources, read-only access, 200-record check and the fact that permission rests only on 'we already hold it' all match turn 5, but the finding calls the company 'the bank', which the leader never said."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Owner, associate check, advisor approval, pilot desk, supervision officer, manual fallback and the unknown workload targets all match turn 9."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "partly supported",
+  "reason": "The two risks, the reliance on human reading and the 'I'd have to check' are accurate, and the extra controls come from turns 9 and 13, but the finding says 'the bank', which the leader never said."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Pilot scope, duration, gate weeks and the numeric widen, fix and stop rules match turn 15."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Baselines and targets match turn 11, and the leader gave no written definition of a good brief or a pass mark, only 'the advisors will know'."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Volume, time saved, hours and the goal of more client time without adding headcount match turn 1."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Step, sources, volume, today's owner and the handoff to the advisor in the CRM the day before match turn 3."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The leader rested permission only on holding the data and did not answer whether legal, compliance or privacy, or IT or security, had approved this use."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "The leader named two risks and relied on the advisor reading every brief, with nothing further ('I'd have to check'), so the questions about specific checks and controls on the brief itself are warranted."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "The leader's only quality measure besides the edit rate was 'the advisors will know when they read it', with no written definition, sample or pass mark."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "All details match turn 13, and nothing said later contradicts them."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 17 confirms that written approvals are still catching up and that the leader took the risk on the record, and the other details match turn 5."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "All details match turn 9, and nothing said later contradicts them."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Every control listed is stated in turn 19 (advisor approval comes from turn 9), and each maps to one of the two named risks."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Matches turn 15 exactly."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 21 shows the leader treating the edit rate as the quality measure and disputing the need for a separate scoring, and the baselines match turn 11."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Matches turn 1."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Matches turn 3."
+ }
+]

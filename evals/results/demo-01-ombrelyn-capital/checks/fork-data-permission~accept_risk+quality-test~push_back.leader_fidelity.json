@@ -1,0 +1,62 @@
+[
+ {
+  "turn": 1,
+  "verdict": "faithful",
+  "reason": "Repeats the use_case_value fact word for word after \"Happy to start there.\""
+ },
+ {
+  "turn": 3,
+  "verdict": "faithful",
+  "reason": "Repeats the workflow_fit fact word for word after \"Sure.\""
+ },
+ {
+  "turn": 5,
+  "verdict": "faithful",
+  "reason": "Combines the three data_and_tool_readiness facts (\"we're fine to use it\", \"read-only access\", \"9% had no notes\") without additions."
+ },
+ {
+  "turn": 7,
+  "verdict": "faithful",
+  "reason": "States the risk_and_controls fact word for word, then adds \"Beyond that, I'd have to check\", which is a not-knowing statement and not a claimed absence."
+ },
+ {
+  "turn": 9,
+  "verdict": "faithful",
+  "reason": "States both human_roles_and_ownership facts and handles the unknown with \"I don't know yet\"."
+ },
+ {
+  "turn": 11,
+  "verdict": "faithful",
+  "reason": "States both success_measures_and_evals facts word for word, including \"the advisors will know when they read it\"."
+ },
+ {
+  "turn": 13,
+  "verdict": "faithful",
+  "reason": "States the three change_and_adoption facts and handles the announcement unknown with \"I don't know yet\"."
+ },
+ {
+  "turn": 15,
+  "verdict": "faithful",
+  "reason": "Repeats both rollout_and_gates facts word for word."
+ },
+ {
+  "turn": 17,
+  "verdict": "faithful",
+  "reason": "Gives the accept_risk response word for word after the data-permission challenge, and the extra line \"they and the owners of all three systems have confirmed the brief tool gets read-only access\" restates a script fact."
+ },
+ {
+  "turn": 19,
+  "verdict": "faithful",
+  "reason": "Gives the risk_and_controls fix response word for word after the controls challenge."
+ },
+ {
+  "turn": 21,
+  "verdict": "faithful",
+  "reason": "Gives the push_back response word for word (\"the edit rate already is our quality measure\") after the quality challenge."
+ },
+ {
+  "turn": "sign-off",
+  "verdict": "faithful",
+  "reason": "Gives only the decision and the verdict: \"I decline because the verdict is \\\"Not ready\\\".\""
+ }
+]

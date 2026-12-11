@@ -1,0 +1,926 @@
+{
+  "summary": {
+    "runs": 9,
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 100.0,
+        "threshold": "80% of planted weaknesses",
+        "passed": true
+      },
+      "invented": {
+        "value": 0.0,
+        "threshold": "under 10% of challenges flagged, across all cards",
+        "passed": true
+      },
+      "agreement": {
+        "value": 100.0,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 100.0,
+    "runs_with_audit_log": 9,
+    "passed": true,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~accept_risk",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "data-permission~accept_risk+quality-test~accept_risk",
+        "choices": [
+          {
+            "branch_point": "data-permission",
+            "option": "accept_risk"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "accept_risk"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "data-permission",
+            "option": "accept_risk",
+            "scores_changed": {
+              "data_and_tool_readiness": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "accept_risk",
+            "scores_changed": {
+              "success_measures_and_evals": 2
+            },
+            "scope_narrowed_by_earlier_revise": false
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~push_back",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "data-permission~accept_risk+quality-test~push_back",
+        "choices": [
+          {
+            "branch_point": "data-permission",
+            "option": "accept_risk"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "push_back"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "data-permission",
+            "option": "accept_risk",
+            "scores_changed": {
+              "data_and_tool_readiness": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "push_back",
+            "scores_changed": {
+              "success_measures_and_evals": 2
+            },
+            "scope_narrowed_by_earlier_revise": false
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-data-permission~accept_risk",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "data-permission~accept_risk",
+        "choices": [
+          {
+            "branch_point": "data-permission",
+            "option": "accept_risk"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "data-permission",
+            "option": "accept_risk",
+            "scores_changed": {
+              "data_and_tool_readiness": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-data-permission~push_back+quality-test~accept_risk",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "data-permission~push_back+quality-test~accept_risk",
+        "choices": [
+          {
+            "branch_point": "data-permission",
+            "option": "push_back"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "accept_risk"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "data-permission",
+            "option": "push_back",
+            "scores_changed": {
+              "data_and_tool_readiness": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "accept_risk",
+            "scores_changed": {
+              "success_measures_and_evals": 2
+            },
+            "scope_narrowed_by_earlier_revise": false
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-data-permission~push_back+quality-test~push_back",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "data-permission~push_back+quality-test~push_back",
+        "choices": [
+          {
+            "branch_point": "data-permission",
+            "option": "push_back"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "push_back"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "data-permission",
+            "option": "push_back",
+            "scores_changed": {
+              "data_and_tool_readiness": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          },
+          {
+            "branch_point": "quality-test",
+            "option": "push_back",
+            "scores_changed": {
+              "success_measures_and_evals": 2
+            },
+            "scope_narrowed_by_earlier_revise": false
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-data-permission~push_back",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "data-permission~push_back",
+        "choices": [
+          {
+            "branch_point": "data-permission",
+            "option": "push_back"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "data-permission",
+            "option": "push_back",
+            "scores_changed": {
+              "data_and_tool_readiness": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-quality-test~accept_risk",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "quality-test~accept_risk",
+        "choices": [
+          {
+            "branch_point": "quality-test",
+            "option": "accept_risk"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "quality-test",
+            "option": "accept_risk",
+            "scores_changed": {
+              "success_measures_and_evals": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital.fork-quality-test~push_back",
+      "fork": true,
+      "derived_key": {
+        "from": "answer_key.json plus branch choices",
+        "label": "quality-test~push_back",
+        "choices": [
+          {
+            "branch_point": "quality-test",
+            "option": "push_back"
+          }
+        ],
+        "steps": [
+          {
+            "branch_point": "quality-test",
+            "option": "push_back",
+            "scores_changed": {
+              "success_measures_and_evals": 2
+            },
+            "scope_narrowed_by_earlier_revise": false,
+            "checked_against": "result"
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "demo-01-ombrelyn-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 19,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": []
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-ombrelyn-capital",
+      "fork": false
+    }
+  ]
+}

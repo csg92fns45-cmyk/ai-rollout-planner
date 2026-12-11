@@ -1,0 +1,97 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 states the survey complaint, the eight advisors and four associates who co-designed the brief and act as champions, the 90-minute session, one-click flags reviewed every Friday, and that the wider announcement is not yet known."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives 9,600 meetings, 60 to 25 minutes, about 5,600 hours, and the goal of more client time per advisor without adding headcount."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the associate as today's owner, the AI drafting step from the same sources, the 9,600 volume, and the associate check and hand-off in the CRM the day before."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "partly supported",
+  "reason": "Sources, read-only access, the 200-record check and the gap in legal, compliance or privacy confirmation all match turn 5, but the finding calls the company 'the bank', which the leader never said."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "partly supported",
+  "reason": "The two risks, the associate and advisor checks, the weekly flag review and 'I'd have to check' all match turns 7, 9 and 13, but 'something the bank shouldn't have said' adds a company type the leader never gave (they said 'we')."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 states every element: the leader's ownership, associate check, advisor approval, pilot desk, supervision officer, manual fallback, and that the workload-target change is unknown."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the prep-time and heavy-edit baselines and targets, the weekly pull and the 50-meeting dry run, and offers only 'the advisors will know' on quality, so there is no written definition or pass mark."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 states the pilot scope, the 8-week length, the week 4 and 8 gates, and numeric widen, fix and stop rules that use the success measures."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The leader rested permission on already holding the data (turn 5) and named emails and call notes as sources, with no legal, compliance, privacy or security approval mentioned."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "Turn 7 names the two risks and relies on the advisor reading every brief, turn 9 adds the associate check, and no specific control or monitoring had been given by turn 17."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "Turn 11 gives prep-time and heavy-edit numbers but only 'the advisors will know when they read it' on quality, and nothing said by turn 19 defines a good brief or a test."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 states the survey complaint, co-design, champions, training, the Friday flag review, and that the wider announcement is not yet known."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turns 5 and 17 state the named sources, read-only access, the written compliance and privacy approval, the security approval with the vendor keeping nothing, and the 9% gap being filled."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 states every element of the finding."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 19 gives the source-linked figures, the product and suitability block, the seven-year archive, associate figure checks, 10% supervision sampling and compliance sign-off, and turns 7 and 9 give the advisor reading and approving every brief."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 states the pilot scope, duration, gates and numeric rules."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the baselines and targets, and in turn 21 the leader accepts going ahead without a written quality definition or scoring sheet."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives the sized outcome and the goal it serves."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the step, volume, current owner and where the draft goes next."
+ }
+]

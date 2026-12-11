@@ -1,0 +1,97 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 gives the survey complaint (the leader's answer to 'did anyone ask for this'), the 8+4 co-designers as champions, the 90-minute session including when to discard a brief, one-click flags reviewed on Fridays, and the unknown announcement plan."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "partly supported",
+  "reason": "Sources, read-only access, the 200-record check and the reliance on 'we already hold it' all match turn 5, but the finding calls the company 'the bank', which the leader never said."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Every detail matches turn 9: the leader is the owner, associates check, advisors approve, the pilot desk and supervision officer handle problems, there is a manual fallback, and the workload change is still unknown."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "partly supported",
+  "reason": "The two risks, the human-reading controls (from turns 7, 9 and 13) and 'I'd have to check' are accurate, but it restates the risk as something 'the bank' shouldn't have said, a company detail the leader never gave."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 states the pilot size, scope, 8-week length, week 4 and 8 gates and numeric widen, fix and stop rules."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the time and edit-rate baselines and targets, pulled weekly, and treats quality only as 'the advisors will know', so there is no written definition or pass mark."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives 9,600 meetings, 60 to 25 minutes, about 5,600 hours, and the goal of 15% more client time per advisor without adding headcount."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the drafting step, its sources, its volume, the associate as today's owner, and the handoff to the advisor in the CRM the day before."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "The quote is accurate, and by turn 5 the leader had named emails and call notes but no legal, compliance, privacy or security approval of the AI use."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "Turn 7 names exactly those two risks and relies on the advisor reading every brief with no specific checks, so the challenge accurately reflects what was known."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "Turn 11 gives the 60-to-25-minute and 35%-to-under-20% figures and says only that advisors will know whether a brief is good."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 supports every detail, including the unknown plan for announcing the pilot beyond the two offices."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turn 17 shows the leader disputing that any new approval is needed, and turn 5 supports the sources, access and data-quality details, so permission remains unconfirmed."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Every detail matches turn 9, and nothing later contradicts it."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turn 19 gives the source-linked figures, the ban on recommendations and suitability comments, seven-year archiving, associate figure checks, 10% supervision sampling and compliance sign-off; turn 9 gives advisor approval."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 supports the pilot scope, gates and numeric rules."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 supplies the time and edit-rate numbers, and turn 21 shows the leader rejecting a separate quality definition or scoring sheet."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 supplies all the sizing figures and the goal."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the step, volume, owner and handoff."
+ }
+]

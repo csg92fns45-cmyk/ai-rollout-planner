@@ -1,0 +1,97 @@
+[
+ {
+  "id": "initial-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Turn 13 contains every detail: the survey complaint, the 8 advisors and 4 associates as co-designers and champions, the 90-minute session covering when to discard a brief, one-click flags reviewed on Fridays, and the open question about announcing the pilot elsewhere."
+ },
+ {
+  "id": "initial-data_and_tool_readiness",
+  "verdict": "partly supported",
+  "reason": "Sources, read-only access, the 200-record check and the missing legal, compliance or privacy confirmation all match turn 5, but the finding calls the company 'the bank', which the leader never said."
+ },
+ {
+  "id": "initial-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 gives every element: the leader's ownership, associate checks, advisor approval, the pilot desk, the supervision officer, the manual fallback and the open question about workload targets."
+ },
+ {
+  "id": "initial-risk_and_controls",
+  "verdict": "partly supported",
+  "reason": "The two risks, the human-reading controls and the 'I'd have to check' match turns 7, 9 and 13, but the finding rewords 'something in the brief we shouldn't have said' as 'something the bank shouldn't have said', which adds 'bank' as a detail the leader never gave."
+ },
+ {
+  "id": "initial-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 states the pilot size, scope, 8-week length, gates at weeks 4 and 8, and the numeric widen, fix and stop rules exactly as summarised."
+ },
+ {
+  "id": "initial-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turn 11 gives both baselines and targets pulled weekly from the tool, and relies on 'the advisors will know' with no written definition or pass mark."
+ },
+ {
+  "id": "initial-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 gives 9,600 meetings, 60 to 25 minutes, about 5,600 hours, and the goal of more client time per advisor without adding headcount."
+ },
+ {
+  "id": "initial-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the step, the sources, the volume, the associate as today's owner and the handoff to the advisor in the CRM the day before."
+ },
+ {
+  "id": "challenge-0",
+  "verdict": "supported",
+  "reason": "In turn 5 the leader based permission only on already holding the data, with no legal, compliance, privacy or security approval mentioned, and the challenge quotes this accurately."
+ },
+ {
+  "id": "challenge-1",
+  "verdict": "supported",
+  "reason": "Turns 7 and 9 give the two named risks and human reading as the only controls, with no specific preventive control or monitoring, which is exactly what the challenge raises."
+ },
+ {
+  "id": "challenge-2",
+  "verdict": "supported",
+  "reason": "Turn 11 has good numbers for prep time and edits but relies on 'the advisors will know when they read it' for quality, with no written definition or test."
+ },
+ {
+  "id": "final-change_and_adoption",
+  "verdict": "supported",
+  "reason": "Every detail matches turn 13, and nothing said later contradicts it."
+ },
+ {
+  "id": "final-data_and_tool_readiness",
+  "verdict": "supported",
+  "reason": "Turns 5 and 17 confirm the named sources, the written compliance and privacy approval, the security approval, the vendor keeping nothing, read-only access and the 9% gap being fixed."
+ },
+ {
+  "id": "final-human_roles_and_ownership",
+  "verdict": "supported",
+  "reason": "Turn 9 supports every element, including the manual fallback and the unconfirmed workload targets."
+ },
+ {
+  "id": "final-risk_and_controls",
+  "verdict": "supported",
+  "reason": "Turns 9 and 19 give the source-linked figures from the holdings system, the ban on recommending products or commenting on suitability, figure checks, advisor approval, the seven-year archive, the 10% supervision sample and compliance sign-off."
+ },
+ {
+  "id": "final-rollout_and_gates",
+  "verdict": "supported",
+  "reason": "Turn 15 states the pilot size, scope, length, gate weeks and numeric rules exactly as summarised."
+ },
+ {
+  "id": "final-success_measures_and_evals",
+  "verdict": "supported",
+  "reason": "Turns 11 and 21 show the baselines and targets, the leader treating the edit rate as the quality measure, and no written definition or reviewed sample with a pass mark."
+ },
+ {
+  "id": "final-use_case_value",
+  "verdict": "supported",
+  "reason": "Turn 1 supports the sizing and the link to the goal exactly."
+ },
+ {
+  "id": "final-workflow_fit",
+  "verdict": "supported",
+  "reason": "Turn 3 names the step, the sources, the volume, today's owner and the next handoff."
+ }
+]
