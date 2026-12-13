@@ -34,7 +34,7 @@ import pilot_sim
 from audit import AuditLog, audit_key, plan_digest, run_from, state_from, transcript_from, verify
 import fingerprint
 from fingerprint import AT_START as CODE_FINGERPRINT
-from quotes import MIN_QUOTE_WORDS, is_grounded
+from quotes import MIN_QUOTE_WORDS, NEGATIONS, is_grounded, norm
 from rules import CAPS, DIMENSIONS, UNSCORED_AS, verdict
 from scenarios import ScenarioError, SCENARIO_DIRS, find_scenario
 
@@ -129,6 +129,15 @@ _ORDINAL = r"(?:\d+(?:st|nd|rd|th)|" + _ORDINAL_WORD + r")"
 ORDINAL_WEEK = re.compile(r"\b" + _ORDINAL + r"(?:\s*(?:,\s*(?:and|or)|,|and|or|&|/|to|through|thru|until|-|\u2013)\s*" + _ORDINAL + r")*[\s-]+(?:weeks?|wks?|days?|months?)\b",
                           re.I)
 _RATIO = re.compile(_NOT_DIGIT + "(" + _NUM + r")\s+(?:in|of|out of)\s+(" + _NUM + r")(?![\d.]*\d)", re.I)
+# "18 of the 20 sampled notes pass", "9 in every 10 drafts": a ratio with a determiner counts only when the
+# quote also states a rule or a target, so a passing fact ("one of the 3 vendors", "18 of the 20 pilots
+# failed last year") can't be turned into a percentage threshold.
+_RATIO_DET = re.compile(_NOT_DIGIT + "(" + _NUM + r")\s+(?:in|of|out of)\s+(?:the|our|these|those|every|each|all)\s+(" + _NUM + r")(?![\d.]*\d)", re.I)
+_RULE_CUE = re.compile(r"\b(?:if|unless|stop|stops|widen|widens|fix|pause|pass|passes|must|need|needs|target|at least|at most|"
+                       r"or more|or fewer|or less|under|over|below|above)\b", re.I)
+# Phrases that say "no days" ("tagged the day they arrive"), only about something arriving, and never in a
+# quote that negates anything ("same-day delivery is out of scope" states no threshold).
+_SAME_DAY = re.compile(r"\bthe day (?:it|they) (?:arrives?|lands?)\b|\bon the day of arrival\b|\bthe same day (?:it|they) (?:arrives?|lands?)\b", re.I)
 _PERCENT_WORD = re.compile(r"(\d)\s*(?:percent|per cent)\b", re.I)
 _ONES = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                     "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
@@ -162,9 +171,12 @@ def _numbers_stated(quote: str) -> set:
     text = _PERCENT_WORD.sub(r"\1%", text)
     text = WEEK_REF.sub(" ", text)
     found = {float(n) for n in re.findall(_NOT_DIGIT + _NUM, text)}
-    for n, m in _RATIO.findall(text):
+    ratios = _RATIO.findall(text) + (_RATIO_DET.findall(text) if _RULE_CUE.search(text) else [])
+    for n, m in ratios:
         if float(m) != 0:
             found |= {round(100 * float(n) / float(m), 2), round(float(n) / float(m), 4)}
+    if _SAME_DAY.search(text) and not NEGATIONS & set(norm(quote).split()):
+        found.add(0.0)
     return found
 
 

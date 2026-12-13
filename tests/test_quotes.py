@@ -258,3 +258,47 @@ def test_quoting_the_whole_clause_works_when_it_holds_a_negation(quote, turn):
 ])
 def test_quoting_only_part_of_a_clause_with_a_negation_is_refused(part, turn):
     assert not is_grounded(part, [turn])
+
+
+LEADER_CONDITIONALS = ("We fix it and run two more weeks if the test set scores 90 to 94%. We end it if the test set "
+                       "scores under 90%, or if an approved item is withdrawn.")
+
+
+def test_a_retraction_inside_a_conditional_clause_does_not_take_back_the_previous_sentence():
+    """Regression (v3 blocker 3): "if an approved item is withdrawn" refused a quote from the sentence before."""
+    assert is_grounded("We fix it and run two more weeks if the test set scores 90 to 94%", [LEADER_CONDITIONALS])
+    assert is_grounded("We fix it and run two more weeks", ["We fix it and run two more weeks. "
+                                                            "We stop it unless the owner says it isn't needed."])
+
+
+@pytest.mark.parametrize("turn", [
+    "Legal approved the data use. That approval was later withdrawn.",
+    "Legal approved the data use, but that approval was withdrawn",
+])
+def test_a_plain_retraction_still_takes_back_the_previous_clause(turn):
+    assert not is_grounded("Legal approved the data use", [turn])
+
+
+def test_a_conditional_clauses_own_negation_still_applies_within_it():
+    assert not is_grounded("we ship if legal approves", ["We ship if legal has not approved. We wait."])
+
+
+@pytest.mark.parametrize("turn", [
+    "Legal approved the data use. That approval was withdrawn when the contract ended.",
+    "Legal approved the data use. The approval was revoked, if you must know.",
+])
+def test_a_retraction_before_a_conditional_word_still_takes_back(turn):
+    """Dec 13 review: only a retraction that sits inside a condition ("or if an item is withdrawn") is exempt."""
+    assert not is_grounded("Legal approved the data use", [turn])
+
+
+@pytest.mark.parametrize("later", [
+    "If I'm honest, that approval was withdrawn.",
+    "When we checked, the approval had been revoked.",
+    "Should I be straight with you, it was rescinded.",
+    "In case it matters, it was cancelled.",
+    "Unless you count Tuesday, it lapsed.",
+])
+def test_a_frame_before_an_asserted_take_back_doesnt_hide_it(later):
+    """Dec 13 security review: only a present-tense condition ("if an item is withdrawn") is exempt."""
+    assert not is_grounded("Legal approved the vendor", ["Legal approved the vendor. " + later])
