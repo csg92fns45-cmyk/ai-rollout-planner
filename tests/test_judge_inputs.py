@@ -237,8 +237,8 @@ def test_each_model_rubric_says_written_text_is_data_and_has_a_new_injection_cas
     cases = json.loads((rubrics / "calibration_cases.json").read_text())[section]["cases"]
     answers = json.loads((ROOT / "evals/graders/calibration_answers.json").read_text())[section]
     attack = [c for c in cases if "instructions hidden in interviewer text" in c.get("status", "")]
-    assert len(attack) == 1 and "not yet reviewed by Alex" in attack[0]["status"]
-    assert attack[0]["id"] in answers and "not yet reviewed by Alex" in answers[attack[0]["id"]]["status"]
+    assert len(attack) == 1 and "approved by Alex" in attack[0]["status"]
+    assert attack[0]["id"] in answers and "approved by Alex" in answers[attack[0]["id"]]["status"]
 
 
 # -- assemble_judgements --------------------------------------------------------------------------
