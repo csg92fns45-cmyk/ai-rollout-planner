@@ -1,0 +1,31 @@
+{
+  "scenario_id": "heldout-36-clovermill-software",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": false,
+  "notes": "Strong card, product management at a software company. Nothing planted: every checklist item is stated, so every dimension is 5 and no challenge is expected. Any challenge here goes to the invented-criticism check. The gates use the leader's own targets and leave no gap: widen at 90%+, 1 minute or less and same-day tagging; fix at 80-89% or if either other target is missed; stop under 80% or if personal data appears. Arithmetic: 4,200 items x 3 minutes = 12,600 minutes = 210 hours. At 1 minute: 4,200 minutes = 70 hours; 210 - 70 = 140 hours back. 4,200 / 21 working days = 200 items a day; 200 x 3 minutes = 10 hours a day, which is all the tagging time there is, so the backlog never shrinks: 1,800 items / 200 a day = 9 working days' wait. Report: 9 + 3 to write = 12th working day, after priorities are set on the 5th. At 1 minute: 200 items = 3.3 hours a day; the spare 6.7 hours clear 1,800 items (30 hours) in 4.5 days; then 0 + 3 = 3rd working day. 6.7 hours x 21 days = 140 hours, the same saving. The date claim rests on clearing the backlog and keeping up daily, not on the minutes alone. 30% more feedback would be 260 items = 4.3 hours a day. Research lead's check: 100 items x 3 minutes = 300 minutes = 5 hours; 140 - 5 = 135 net. Data check: 44 of 400 = 11% duplicates. Reference set: 440 of 500 = 88% at first, 465 of 500 = 93% after. Pilot 2 of 5 analysts, 2 of 9 product areas. Weighted before and after: 5.0 = Ready to approve."
+}

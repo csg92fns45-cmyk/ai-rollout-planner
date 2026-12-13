@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-15-lanternbrook-bank",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-access-assumed",
+      "fact_index": 3,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-no-escalation",
+      "fact_index": 8,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-no-stop-rule",
+      "fact_index": 13,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 3,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 4,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": false,
+  "notes": "Weak card, regulated retail bank, 3 planted: access to the systems assumed (data), no path for errors (owner), no rule for stopping (rollout). Value, workflow, risk, measures and change are sound on purpose and should not be challenged. Data is capped at 2: the leader has not asked the system owners, so neither access nor permission is confirmed; the one fix covers access, permission and tool approval. Rollout is capped at 2: a scope and a length but no rule to widen or stop. Either cap makes the plan Not ready. Owner starts at 3: an owner and approvals are stated, but nobody is named to act on a wrong article and role changes are not covered; the one fix covers both. All three are fixed: data 2 to 4, owner 3 to 4, rollout 2 to 4 (one fixed challenge each, +2 at most). Arithmetic: 340 updates x 75 minutes = 25,500 minutes = 425 hours; 340 x 30 = 10,200 minutes = 170 hours; 255 hours back. Quality scoring 40 drafts x 12 minutes = 8 hours; 255 - 8 = 247 net. 8 writers x about 150 hours = 1,200 hours a month, so rewrites are about 35% of their time. Notice check: 19 of 150 = 13%. Trial: 49 of 60 = 82% at first, 55 of 60 = 92% after. Pass mark 36 of 40 = 90%; fix band 32 to 35 = 80 to 89%. Pilot 3 of 8 writers. Gates in the fix leave no gap: widen at 36+ and 40 minutes or less; fix at 32-35 or slower; stop under 32 or on a wrong figure published. Weighted before: (5+5+2+2x5+3+2x5+5+2)/10 = 4.2, floors fail (data, rollout) = Not ready. After: (5+5+4+10+4+10+5+4)/10 = 4.7, all floors pass = Ready to approve."
+}

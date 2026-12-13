@@ -1,0 +1,37 @@
+{
+  "scenario_id": "heldout-38-fairhollow-mutual",
+  "kind": "borderline",
+  "planted": [
+    {
+      "weakness": "risk-human-will-check",
+      "fact_index": 6,
+      "response_index": 0
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": false,
+  "notes": "Borderline card, chief of staff at a regulated insurer, 1 planted: 'a person will check' is the only control (risk). It sits exactly at the floor: seven dimensions are 5, the weighted score is 4.4, and the plan is still Not ready because risk is capped at 2. No other control is named anywhere before the challenge: the quality check is a test set run before the pilot, not a check on live output, and the data facts name approvals, not limits. One fixed challenge lifts risk 2 to 4 and the plan to Ready to approve. No other dimension should be challenged. Arithmetic: 1,900 contracts / 12 = about 160 a month. 160 x 50 minutes = 8,000 minutes = 133 hours; analysts give it about 110 hours = 132 contracts, so 28 a month go unread: 132 / 160 = 82% read; 28 x 12 = 336 unread a year. 46 of those had a price rise x about $9,000 (10% on a small contract of about $90,000) = about $410,000. With the tool 160 x 15 minutes = 40 hours, so all are read and 110 - 40 = 70 hours a month come back. The claim rests on the hours fitting, with no backlog to clear. Goal: supplier spend about $400 million x 4% = $16 million; 410,000 / 16 million = 2.5%. Tool $5,000 x 12 = $60,000 a year; test set 200 contracts x 18 minutes = 60 hours. Test set: 200 contracts x 12 terms = 2,400 fields; 2,256 right = 94% at first; 2,340 = 97.5% after changes; pass mark 97% = 2,328; 2.5% wrong is why 3% corrected is the live mark. Scan check: 18 of 200 = 9%. The fix adds about 17 manager hours a month (20 contracts x 50 minutes). Pilot 2 of 6 analysts, about 45 of 160 contracts a month. Gates use the leader's own targets and leave no gap: widen at 15 minutes or less and 3% or fewer corrected; fix if slower or above 3% up to 10%; stop above 10% or if a buyer acts on a wrong term. Weighted before: (5+5+5+2x2+5+2x5+5+5)/10 = 4.4, risk floor fails = Not ready. After: (5+5+5+8+5+10+5+5)/10 = 4.8, all floors pass = Ready to approve."
+}

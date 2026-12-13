@@ -1,0 +1,259 @@
+{
+  "id": "heldout-32-castlewick-asset-management",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Castlewick Asset Management",
+    "industry": "other",
+    "employees": 1100,
+    "regulated": true,
+    "description": "A fictional asset manager running about 180 funds and client mandates. Every day its investment operations team compares the firm's books with the custodian banks' records and explains each difference, called a break.",
+    "company_goals": [
+      "Take on 30 new mandates this year with the same operations headcount",
+      "Clear 95% of cash breaks within one business day"
+    ]
+  },
+  "leader": {
+    "name": "Tomas Herrera",
+    "title": "Head of Investment Operations",
+    "function": "operations",
+    "answer_style": "precise"
+  },
+  "mandate": "Cut the time my team spends explaining reconciliation breaks, without weakening our controls.",
+  "team": {
+    "size": 30,
+    "roles": [
+      "reconciliation analyst",
+      "team lead",
+      "operations controls manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "break-notes",
+      "name": "Working out the likely cause of each cash break and writing the explanation note",
+      "archetype": "ops-exception-review",
+      "steps": [
+        "Overnight matching lists the breaks between our books and the custodian's",
+        "Analyst looks up the transactions behind each break",
+        "Analyst writes the cause and the next action on the break record",
+        "Team lead reviews breaks still open after one day"
+      ],
+      "volume": "about 6,300 cash breaks a month",
+      "time_per_unit": "9 minutes",
+      "current_owner": "reconciliation analysts"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Break records in the matching system",
+      "owner": "Operations systems manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Custodian statement lines",
+      "owner": "Operations systems manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "18 months of resolved breaks with their causes",
+      "owner": "Operations systems manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "500 sampled: 31 had no cause recorded; records like that were removed."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong cause accepted and the break closed."
+    },
+    {
+      "risk": "over-reliance"
+    },
+    {
+      "risk": "security",
+      "notes": "Fund and custodian data stays inside the firm."
+    },
+    {
+      "risk": "compliance",
+      "notes": "A wrongly closed break could feed a fund's price."
+    }
+  ],
+  "constraints": [
+    "Only an analyst can close a break",
+    "Daily fund pricing checks are unchanged"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "Growth without more operations staff"
+    },
+    {
+      "role": "Head of Operational Risk",
+      "cares_about": "Breaks explained correctly and controls that are tested"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 9,
+        "target": 5,
+        "unit": "minutes"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 88,
+        "target": 95,
+        "unit": "%"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 86,
+        "target": 90,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 6,
+        "twist": "edge-case-surge"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We get about 300 cash breaks a day, 6,300 a month, and an analyst spends 9 minutes on each, working out the cause and writing the note. With a drafted cause and note to check, the target is 5 minutes. That gives back 420 analyst hours a month, which is how we take on 30 new mandates this year with the same team.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The tool costs $7,500 a month. The team leads' weekly quality sample adds about 22 hours a month, so the net gain is just under 400 hours.",
+        "shared": "volunteered",
+        "covers": [
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Each morning the matching system lists the new cash breaks. For each one the tool drafts the likely cause and the explanation note. The analyst who covers that fund checks the draft against the transactions, corrects it and saves it to the break record. Breaks still open after one day go to the team lead, as they do now. Today the 26 analysts write every note by hand.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It reads three things: the break record, the custodian's statement lines for that account, and resolved breaks from the past 18 months, with their causes. The operations systems manager controls access and has set it to read-only. We checked 500 of the resolved breaks: 31 had no cause recorded, so every record like that was taken out of what the tool can see.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our data protection officer and the compliance team approved, in writing, using fund and custodian records for this purpose. Information security approved the tool itself: it runs in our own cloud account and the vendor keeps none of our data.",
+        "shared": "volunteered",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Four risks. A wrong cause gets accepted: only an analyst can close a break, and every draft shows the transaction lines it relied on. Analysts stop checking: breaks over $250,000, or more than 3 days old, get no draft at all. Fund data leaving the firm: read-only access, inside our own cloud account. A wrongly closed break feeding a fund's price: the daily pricing checks stay exactly as they are.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The operations controls manager tests these controls every month and reports to the operational risk committee each quarter.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it and answer to the chief operating officer. The analyst approves every note on their funds; a team lead signs off any break over $250,000, as today. If a draft looks off or the tool stops working, analysts write the note by hand and tell their team lead, who logs it for the controls manager. Saved time moves to position breaks and new mandates, and analysts' targets were changed to match.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today: 9 minutes a note, 88% of cash breaks cleared within one business day, and 4% of notes sent back by team leads. Targets: 5 minutes, 95% cleared within a day, and 4% or fewer sent back. All three come from the matching system's own time stamps and are reported weekly.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "For quality, team leads score 60 drafted notes a week on four points: right cause, right amount and currency, right counterparty, and a next action. At least 90% must pass on all four. Before the pilot we ran the tool on 200 past breaks whose causes we knew: 172 were right at first, and 186 after we tightened the instructions.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The analysts raised this themselves: at our planning day they said writing break notes is the most repetitive part of the job. Three of them built the note layout with us and tested it on the 200 past breaks.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "Everyone gets a 90-minute session, with examples of drafts they should reject. I briefed the whole team in person and send a short update every Friday. Analysts mark any poor draft with a reason; the three testers go through those every week and we change the instructions.",
+        "shared": "volunteered",
+        "covers": [
+          "training",
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 6 of the 26 analysts, cash breaks only, 8 weeks, with checks at week 4 and week 8. We widen to all 26 if note time is 6 minutes or less and at least 90% of sampled notes pass. We fix and run 2 more weeks if 80 to 89% pass or note time is above 6 minutes. We stop if fewer than 80% pass, or if a wrong draft that an analyst accepted ever causes an error in a fund's price.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": []
+  }
+}

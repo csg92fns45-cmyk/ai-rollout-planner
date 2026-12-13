@@ -1,0 +1,290 @@
+{
+  "id": "heldout-37-larchway-software",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Larchway Software",
+    "industry": "software",
+    "employees": 650,
+    "regulated": false,
+    "description": "A fictional company selling accounting software to property managers. It ships changes every week, and its nine product marketers write a short release note for each change customers will notice.",
+    "company_goals": [
+      "40% of customer accounts try each new feature within 30 days, up from 28%",
+      "Announce every customer-visible change on the day it ships"
+    ]
+  },
+  "leader": {
+    "name": "Andre Baptiste",
+    "title": "Head of Product Marketing",
+    "function": "marketing",
+    "answer_style": "confident but vague"
+  },
+  "mandate": "The CEO wants every team to show an AI win this year. Mine is release notes.",
+  "team": {
+    "size": 11,
+    "roles": [
+      "product marketer",
+      "content lead",
+      "marketing operations manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "release-notes",
+      "name": "Writing the customer release note for each shipped change",
+      "archetype": "mkt-content-drafts",
+      "steps": [
+        "Engineering closes the ticket for a change",
+        "Product marketer writes the release note from the ticket and the product spec",
+        "Note is published to the in-app feed",
+        "The month's notes are gathered into the customer email"
+      ],
+      "volume": "about 120 release notes a month",
+      "time_per_unit": "50 minutes",
+      "current_owner": "product marketers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Engineering tickets",
+      "owner": "Engineering operations",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "80 recent tickets were checked: 14 did not say who the change was for."
+    },
+    {
+      "name": "Product specs",
+      "owner": "Product management",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A note that promises something that has not shipped."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Price, security or compliance claims the company can't back."
+    },
+    {
+      "risk": "brand"
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Marketers skimming drafts before publishing."
+    }
+  ],
+  "constraints": [
+    "Release notes go straight to customers through the in-app feed and the monthly email"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Marketing Officer",
+      "cares_about": "New features being tried by more customers"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "What the company promises customers in writing"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 50,
+        "target": 20,
+        "unit": "minutes"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 60,
+        "target": 95,
+        "unit": "%"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 87,
+        "target": 90,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 3,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Our CEO wants every team to show an AI win this year, and two competitors already say their release notes are AI-written. Release notes are the most visible place for product marketing to do it.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "It's the company's AI assistant; adding my nine marketers costs $1,800 a month, which is in my budget.",
+        "shared": "volunteered",
+        "covers": [
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "We ship weekly, about 120 customer-visible changes a month, and one of my nine product marketers writes a release note for each from the engineering ticket and the product spec. With this, the tool drafts the note when the ticket closes, the marketer for that feature edits it and publishes it to the in-app feed, and the month's notes are gathered into the customer email.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It reads the engineering ticket and the product spec for each change. Engineering operations runs the ticket system and product management owns the specs; both have confirmed the tool's access. Our legal counsel approved, in writing, using tickets and specs to draft customer notes.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The tool is the company's approved AI assistant, cleared by IT security for internal product documents. We checked 80 recent tickets: 14 didn't say who the change was for, so engineering made that a required field.",
+        "shared": "volunteered",
+        "covers": [
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The marketer for that feature skims the draft and presses publish, and it's in front of customers that day. I don't want to fence in what it writes; the ticket tells it what shipped.",
+        "shared": "volunteered"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Each marketer approves and publishes their own notes. They'll check the drafts on top of their launch work; it's a few minutes each, so nothing else needs to change.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a note goes out wrong, the support lead tells me and the marketer corrects it within the hour. If the tool is down, we write notes by hand as we do today.",
+        "shared": "volunteered",
+        "covers": [
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today a note takes 50 minutes, and 60% go out on the day the change ships; the late ones are mostly notes nobody starts until after the ticket closes. Targets: 20 minutes and 95%, which rests on a draft being ready the moment the ticket closes. Marketing operations pulls both from the publishing system every week.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "For quality we built a test set: 60 past changes with the notes we actually published. Each draft is scored against the published note on five points: accurate to the ticket, says who it's for, says how to turn it on, plain words, right length. 90% of drafts must pass all five. On the first run 52 of the 60 passed, and we re-run the set whenever the instructions change.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I'll announce it at Monday's team meeting and they can start that week. They write for a living; nobody needs training to edit a draft.",
+        "shared": "volunteered",
+        "covers": [
+          "communication"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "For a year the team has complained that release notes crowd out launch work.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 3 of the 9 marketers, notes for the reporting module only, 6 weeks, with a check at week 3. At week 6 we widen to all nine if a note takes 20 minutes or less, 95% go out on the day the change ships and the test set scores 90% or more. We fix and run 2 more weeks if either of those two targets is missed or the test set scores 80 to 89%. We stop if the test set scores under 80%.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what stops a wrong claim in a published note"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "who on the team would help the others with the tool"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "what business result this delivers and how big it is",
+        "response": "fix",
+        "statement": "Fair, here's the business case. 120 notes a month at 50 minutes is 100 hours; at 20 minutes it's 40, so 60 hours a month come back for launch work. And notes out on release day rise from 60% to 95%, which feeds the company goal: 40% of accounts trying each new feature within 30 days, up from 28%.",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what stops a wrong or overpromising note reaching customers",
+        "response": "fix",
+        "statement": "You're right. The risks: promising something unshipped, a wrong price, or a security or compliance claim we can't back. So drafts can't mention prices, dates for unreleased work, security or compliance; the marketer adds those by hand from the approved sheet. The product manager confirms each note matches what shipped before it publishes, and our content lead samples 15 published notes a month.",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "checking drafts on top of current work",
+        "response": "fix",
+        "statement": "Fair. Each marketer writes about 13 notes a month, roughly 11 hours. With drafts that becomes about 4.5 hours of checking, and I've put that in their plans: the 6.5 hours saved go to launch briefs, and their goals now count note accuracy instead of the number of notes written.",
+        "covers": [
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "training and who helps the team use it",
+        "response": "fix",
+        "statement": "OK. Two of the nine marketers trialled it on last month's release, and they will be the go-to people. Everyone gets a 45-minute session with them on what the tool gets wrong and when to bin a draft and write the note themselves.",
+        "covers": [
+          "champions",
+          "training"
+        ]
+      }
+    ]
+  }
+}

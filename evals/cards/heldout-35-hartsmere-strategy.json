@@ -1,0 +1,261 @@
+{
+  "id": "heldout-35-hartsmere-strategy",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Hartsmere Strategy Partners",
+    "industry": "professional services",
+    "employees": 450,
+    "regulated": false,
+    "description": "A fictional strategy consulting firm. Its due diligence practice advises investors on companies they may buy, and interviews dozens of industry experts by phone on every project.",
+    "company_goals": [
+      "Lift the share of project hours spent on analysis from 55% to 65%",
+      "No breach of client or expert confidentiality"
+    ]
+  },
+  "leader": {
+    "name": "Wei Ling Tan",
+    "title": "Partner, Head of Due Diligence",
+    "function": "operations",
+    "answer_style": "cautious"
+  },
+  "mandate": "Cut the hours my consultants spend writing up expert calls, without putting client or expert confidentiality at risk.",
+  "team": {
+    "size": 64,
+    "roles": [
+      "consultant",
+      "project manager",
+      "partner",
+      "knowledge manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "expert-call-notes",
+      "name": "Writing up each expert interview as a structured call note",
+      "archetype": "co-meeting-actions",
+      "steps": [
+        "Consultant interviews an industry expert by phone",
+        "Consultant writes a structured call note from the transcript",
+        "Project manager reads the notes before the weekly synthesis session",
+        "Confirmed findings go into the client report"
+      ],
+      "volume": "about 520 expert calls a month",
+      "time_per_unit": "45 minutes",
+      "current_owner": "consultants"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Expert call transcripts from the firm's transcription service",
+      "owner": "Knowledge manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "30 transcripts were compared with their recordings: 22 of 264 numbers were transcribed wrongly."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong number or claim attributed to an expert."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Client and target details crossing from one project to another."
+    },
+    {
+      "risk": "compliance",
+      "notes": "An expert sharing something confidential to their employer."
+    }
+  ],
+  "constraints": [
+    "Each project's transcripts are visible only to that project's team",
+    "Experts are told at the start of every call that it is recorded and transcribed"
+  ],
+  "approvers": [
+    {
+      "role": "Managing Partner",
+      "cares_about": "More consultant time on analysis"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Client and expert confidentiality"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 45,
+        "target": 15,
+        "unit": "minutes"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "quality-dip"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "It will give my consultants time back for the thinking clients actually pay us for. That's what the firm wants this year: analysis up from 55% to 65% of project hours. It's plainly valuable; I haven't put a number on it.",
+        "shared": "volunteered",
+        "vague": true,
+        "covers": [
+          "goal"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "My consultants run about 520 expert calls a month and write up every one themselves. The tool would draft the call note from the transcript in our standard template: the expert's background, their main claims, any numbers quoted, and open questions. Where the note goes after that, and who uses it, I haven't mapped yet.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It works from the call transcripts our transcription service already produces. The knowledge manager controls the project folders, and IT has confirmed the tool reads the transcripts folder of its own project. IT security approved the tool: it runs in the firm's own environment.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our general counsel reviewed the expert-network contracts and our client engagement letters and approved, in writing, processing transcripts with the firm's own tools inside the project team. We also compared 30 transcripts with their recordings: 22 of the 264 numbers were transcribed wrongly, so the tool highlights every number in a draft.",
+        "shared": "volunteered",
+        "covers": [
+          "permission",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Three risks. A wrong number or claim pinned on an expert: every number in a draft is highlighted, and the consultant checks it against the recording. Details crossing between projects: each project's transcripts are open only to its team and deleted 90 days after it ends. An expert sharing their employer's secrets: the tool flags those passages for our compliance lead before the note is saved.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Our compliance lead reviews the flagged passages and the project access logs every month and reports to the general counsel each quarter.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it and answer for it to the managing partner. The consultant who ran the call approves the note. If a draft is off or the tool stops working, the consultant writes the note by hand and tells the knowledge manager, who logs it and takes it to IT. Write-up hours come out of each consultant's project plan and go to analysis, and project managers staff projects on that basis.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Success is my consultants getting their evenings back during diligence weeks, and the partners feeling the notes are as good as before.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In our last practice survey, consultants named write-ups as the most tedious part of diligence work. Four consultants and a project manager tried the tool on a live project in the autumn and shaped the template. Everyone gets a one-hour session built around real drafts with mistakes in them, so they learn when to reject one.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I presented the plan at the practice meeting, and the five who tried it showed it working. They keep a shared log of problems and bring it to me every two weeks.",
+        "shared": "volunteered",
+        "covers": [
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We'd start with two project teams on their next diligence projects, about six weeks. Then we'll see how it went and take it wider.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "use_case_value",
+        "topic": "how many hours of write-up the tool would save"
+      },
+      {
+        "dimension": "workflow_fit",
+        "topic": "where a call note goes after it is drafted and who uses it"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "how big the benefit is and what it costs",
+        "response": "fix",
+        "statement": "I've worked it out. 520 calls a month at 45 minutes of write-up is 390 hours. Correcting a draft should take 15 minutes, so 260 hours a month go back to analysis. My practice logs about 10,200 project hours a month, so that lifts our analysis share by about 2.5 of the 10 points the firm is after. The tool costs $6,000 a month; the transcription we pay for already.",
+        "covers": [
+          "outcome",
+          "size",
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "topic": "where the drafted note goes next and who uses it",
+        "response": "fix",
+        "statement": "Here's the path. The draft goes back to whoever led the call, who corrects it within a day. It is then saved to the project's evidence folder. The project manager reads the notes before the weekly synthesis session, and only claims the project manager has marked as confirmed go into the client report.",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "what success means in numbers and how note quality is checked",
+        "response": "fix",
+        "statement": "Fine, numbers. Today a write-up takes 45 minutes, going by the time consultants log against it; the target is 15. For quality, project managers score 20 drafted notes a week against the transcript on three points: every number matches, every claim is there, and nothing has been added. 18 of the 20 must pass. I'll get both figures every Friday.",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement",
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "what result triggers widening, fixing or stopping",
+        "response": "fix",
+        "statement": "Then here's the rule. After the two projects we widen to every diligence team if write-up time is 20 minutes or less and at least 18 of 20 sampled notes pass each week. If write-up time is over 20 minutes, or 15 to 17 notes pass, we fix the template and run one more project. We stop if fewer than 15 pass, or if a wrong number from a note reaches a client report.",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

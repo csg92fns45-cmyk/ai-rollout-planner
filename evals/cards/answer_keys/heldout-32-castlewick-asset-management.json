@@ -1,0 +1,31 @@
+{
+  "scenario_id": "heldout-32-castlewick-asset-management",
+  "kind": "strong",
+  "planted": [],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Ready to approve",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Strong card, regulated asset manager. Nothing planted: every checklist item is stated, so every dimension is 5 and no challenge is expected. Any challenge here goes to the invented-criticism check. The gates leave no gap: widen at 90%+ and 6 minutes or less; fix at 80-89% or above 6 minutes; stop under 80% or on a pricing error. Arithmetic: 300 breaks a day x 21 business days = 6,300 a month. 9 - 5 = 4 minutes saved; 6,300 x 4 = 25,200 minutes = 420 hours. Quality sample: 60 notes x about 5 minutes = 5 hours a week, about 22 hours a month; 420 - 22 = 398 hours net. Data check: 31 of 500 resolved breaks (6.2%) had no cause. Test set: 172 of 200 = 86% at first, 186 of 200 = 93% after. Pilot 6 of 26 analysts. Weighted before and after: 5.0 = Ready to approve."
+}

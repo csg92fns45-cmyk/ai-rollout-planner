@@ -1,0 +1,283 @@
+{
+  "id": "heldout-33-gantry-hill-capital",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Gantry Hill Capital",
+    "industry": "other",
+    "employees": 70,
+    "regulated": true,
+    "description": "A fictional private equity firm that buys mid-sized business-services and industrial companies. Its 22-person deal team screens every sale document that sellers' bankers send in.",
+    "company_goals": [
+      "Review 20% more deals this year without hiring more associates",
+      "Give bankers a first answer within 4 working days, down from 6"
+    ]
+  },
+  "leader": {
+    "name": "Nkechi Adeyemi",
+    "title": "Partner, Head of Origination",
+    "function": "sales",
+    "answer_style": "confident but vague"
+  },
+  "mandate": "Get our associates out of first-pass screening so we can look at more deals with the team we have.",
+  "team": {
+    "size": 22,
+    "roles": [
+      "associate",
+      "vice president",
+      "principal",
+      "partner"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "first-screen",
+      "name": "Writing the first screening memo on each information memorandum",
+      "archetype": "sales-account-research",
+      "steps": [
+        "Banker sends the information memorandum under a confidentiality agreement",
+        "Associate reads it and writes a two-page screening memo",
+        "Vice president reviews the memo",
+        "Deal team decides to pursue or pass at the Monday pipeline meeting"
+      ],
+      "volume": "about 25 information memorandums a month",
+      "time_per_unit": "about 5 hours",
+      "current_owner": "associates"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Information memorandums from sellers' bankers",
+      "owner": "IT manager (deal folders)",
+      "access": "confirmed",
+      "permission": "unknown",
+      "quality_notes": "Received under confidentiality agreements; the general counsel has not yet said whether those allow use in an outside AI tool. 20 past memorandums were tried: 3 were scanned images the tool could not read."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong revenue or profit figure in a screening memo."
+    },
+    {
+      "risk": "security",
+      "notes": "A confidential sale document leaving the firm's systems."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Confidentiality agreements limit who may see the documents."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Passing on a good deal because a summary missed something."
+    }
+  ],
+  "constraints": [
+    "Pursue-or-pass decisions are made by people at the Monday meeting",
+    "Information memorandums are covered by confidentiality agreements"
+  ],
+  "approvers": [
+    {
+      "role": "Managing Partner",
+      "cares_about": "Seeing more deals without growing the team"
+    },
+    {
+      "role": "General Counsel",
+      "cares_about": "Staying within the confidentiality agreements the firm signs"
+    }
+  ],
+  "pilot": {
+    "weeks": 10,
+    "metrics": [
+      {
+        "metric": "cycle-time",
+        "baseline": 6,
+        "target": 4,
+        "unit": "days"
+      },
+      {
+        "metric": "handle-time",
+        "baseline": 5,
+        "target": 2,
+        "unit": "hours"
+      }
+    ],
+    "twists": [
+      {
+        "week": 7,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "About 25 information memorandums a month reach us, and a first screen takes an associate around 5 hours: 125 hours a month. With a draft to correct, I expect about 2 hours each, so roughly 75 hours a month back. I haven't tied it to the firm's plan for the year or costed it; it just looks obviously worth doing.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Bankers send us the memorandums. Today an associate reads each one and writes a two-page screening memo. With this, the tool drafts that memo, the associate corrects it, a vice president reviews it, and it goes to the Monday pipeline meeting, where we decide to pursue or pass. It's about 25 a month, shared among our eight associates.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The bankers send us these documents so we can evaluate the deal, and that's all we're doing with them. I haven't asked our general counsel about it; I don't see why we'd need to.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The memorandums sit in our deal folders, which our IT manager controls; he has given the tool read access to the screening folder. He also vetted the tool: it runs in our own cloud account, and the vendor's contract says our documents are kept out of its model training.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "We tried it on 20 past memorandums first: 3 were scanned images the tool could not read, so scanned files are now converted to text before the tool sees them.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Three risks. A wrong revenue or profit figure: every figure carries the page it came from, and the associate checks each against the source. A confidential document getting out: the tool works only inside our cloud account, with sharing switched off. Passing on a good deal because the summary missed something: the tool gives facts only; the pursue-or-pass view stays with the Monday meeting.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Our compliance officer tests the sharing settings and reviews the tool's access log every month, and reports to the partners each quarter.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "The deal team owns it between them. Whoever picks up the memorandum runs with it.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "A vice president signs off every screening memo before it goes to the Monday meeting.",
+        "shared": "volunteered",
+        "covers": [
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today it takes 6 working days from receiving a memorandum to giving the banker a first answer: about 3.5 for the associate to find a free half-day and write the memo, then 2.5 waiting for the Monday meeting. A 2-hour correction fits into the day it arrives or the next, so the target is 4; the Monday wait stays. Our pipeline system records both dates, and I look at the average every month.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "As for whether a drafted memo is any good, our partners have read thousands of these. They'll know.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "At the autumn offsite the associates named first-pass screening as the work they'd most like to hand off. Two of them built the memo template with the vendor and are the people the others go to.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "All eight associates get a two-hour session, including when to drop a draft and screen by hand. I took the whole deal team through the plan at a Monday meeting. Associates log every draft they had to rewrite, and the two template builders go through that log every other week.",
+        "shared": "volunteered",
+        "covers": [
+          "training",
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 3 of our 8 associates, business-services deals only, 10 weeks, with a check at week 5. At week 10 we widen to all 8 if the first answer takes 4 working days or less. We fix and run 4 more weeks if it takes more than 4 and up to 6. We stop if it takes more than 6, or if any memo reaches the Monday meeting with a wrong revenue or profit figure.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "whether the confidentiality agreements allow the memorandums to go through an outside AI tool"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "use_case_value",
+        "topic": "which firm goal this serves and what it costs",
+        "response": "fix",
+        "statement": "It serves the managing partner's target for this year: review 20% more deals without hiring associates. That means 30 memorandums a month instead of 25. With drafts they would take about 60 associate hours against today's 125, so we hit the target with room to spare. The tool costs $3,000 a month, and the vice presidents' review time stays the same.",
+        "covers": [
+          "goal",
+          "cost"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "whether the confidentiality agreements allow this use",
+        "response": "cannot_fix_yet",
+        "statement": "I've asked our general counsel to go through the confidentiality agreements. Some limit the documents to our own staff and advisers, and she hasn't yet said whether an outside AI tool counts. I don't have an answer today."
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who is accountable for the tool and its mistakes",
+        "response": "fix",
+        "statement": "Then put my name on it: I'm accountable for the tool and for the quality of screening. The associate owns each memo and the vice president still signs it off. If a figure turns out wrong, or the tool stops working, the associate tells our deal operations manager, who logs it, tells me that day, and decides whether that memo is screened by hand.",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "how a drafted memo is judged good or not",
+        "response": "fix",
+        "statement": "We'll write it down. A good memo has revenue, profit and growth matching the source pages, the 3 biggest risks, and the questions we'd put to management. Before the pilot a principal scores drafts of 40 memorandums we screened last year against that list; 36 of the 40 must pass. In the pilot the same check runs on 10 drafts a month, and we widen only if 9 of every 10 pass.",
+        "covers": [
+          "quality_test",
+          "measurement"
+        ]
+      }
+    ]
+  }
+}

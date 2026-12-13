@@ -1,0 +1,291 @@
+{
+  "id": "card-15-lanternbrook-bank",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Lanternbrook Bank",
+    "industry": "bank",
+    "employees": 7400,
+    "regulated": true,
+    "description": "A fictional retail bank with 190 branches and a contact centre of 900 agents. Its customer contact team keeps the 1,600 procedure articles that agents and branch staff follow when they help customers.",
+    "company_goals": [
+      "Every product, fee or rule change is in staff guidance before it takes effect",
+      "Cut complaints caused by wrong information from staff by a third"
+    ]
+  },
+  "leader": {
+    "name": "Callum Drummond",
+    "title": "Director of Customer Contact",
+    "function": "customer service",
+    "answer_style": "optimistic"
+  },
+  "mandate": "Our staff guidance falls behind every time a product or fee changes. I want AI to draft the article updates so guidance is ready before a change goes live.",
+  "team": {
+    "size": 10,
+    "roles": [
+      "knowledge writer",
+      "knowledge manager",
+      "quality lead"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "article-updates",
+      "name": "Rewriting staff procedure articles when a product, fee or rule changes",
+      "archetype": "cs-knowledge-upkeep",
+      "steps": [
+        "Product team files a change notice",
+        "Knowledge writer finds the affected articles and rewrites each one",
+        "Product owner approves the wording",
+        "Article is published to the knowledge base that agents and branch staff follow"
+      ],
+      "volume": "about 340 article updates a month",
+      "time_per_unit": "75 minutes",
+      "current_owner": "knowledge writers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Product change log (change notices)",
+      "owner": "Product governance lead",
+      "access": "assumed",
+      "permission": "unknown",
+      "quality_notes": "150 past notices were read by hand: 19 left out the date the change takes effect."
+    },
+    {
+      "name": "Staff knowledge base (current articles)",
+      "owner": "Knowledge manager",
+      "access": "assumed",
+      "permission": "unknown"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A wrong fee, rate or deadline in an article that staff then repeat to customers."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Guidance that drifts into lending decisions or complaint handling."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Writers skimming drafts."
+    }
+  ],
+  "constraints": [
+    "A product owner approves every article before it is published",
+    "Articles on lending decisions and complaints stay hand-written"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Operating Officer",
+      "cares_about": "Guidance ready before each change goes live"
+    },
+    {
+      "role": "Head of Conduct Risk",
+      "cares_about": "Staff giving customers correct information"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 75,
+        "target": 30,
+        "unit": "minutes"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 62,
+        "target": 95,
+        "unit": "%"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 82,
+        "target": 90,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "edge-case-surge"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Product teams send us about 340 changes a month that mean rewriting a staff article, and each rewrite takes a knowledge writer 75 minutes: 425 hours. Only 62% are published before the change takes effect. With a draft to edit I expect 30 minutes each, so 255 hours a month back and guidance out on time. That is one of the bank's goals this year: every change in staff guidance before it goes live.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The assistant costs $4,200 a month. The quality lead's monthly scoring adds about 8 hours, so the net gain is roughly 247 hours.",
+        "shared": "volunteered",
+        "covers": [
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "A product team files a change notice. Today one of my eight knowledge writers finds the articles it affects and rewrites each one. With this, the assistant drafts the rewrite from the notice and the current article, the writer edits it, the product owner approves the wording, and it's published to the knowledge base contact-centre agents and branch staff follow. About 340 updates a month.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It needs two things: the product change log, where the notices are filed, and the knowledge base itself. Both are ordinary bank systems, so the assistant will simply plug into them. I haven't raised it with the people who run them; that part is a formality.",
+        "shared": "volunteered",
+        "vague": true,
+        "covers": [
+          "sources"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "On the source material, my team read 150 past change notices by hand: 19 left out the date the change takes effect, so product teams now have to fill that in before a notice can be filed.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Three risks. A wrong fee, rate or deadline that staff then repeat to customers: the assistant may only use figures that appear in the change notice, and each figure in a draft is highlighted for the writer. Guidance drifting into judgement calls: articles on lending decisions and complaints stay hand-written. Writers skimming: a product owner approves every article before it's published.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Our conduct risk team reviews 30 published updates a month against their change notices and reports the results to the customer outcomes committee.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it and answer for it to the chief operating officer. The writer signs off the draft and the product owner approves every article before it goes live.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "And if a wrong article does slip through, someone on the phones will spot it soon enough. These things get sorted out.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today: 75 minutes an update, from the writers' time sheets, and 62% published before the change takes effect. Targets: 30 minutes and 95%. The knowledge manager reports both each month from the knowledge base's publishing log.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "For quality, the quality lead scores 40 drafts a month on four points: every figure matches the notice, the steps are in the right order, nothing the change removed is left in, and plain words. 36 of the 40 must pass. Before starting we ran the assistant on 60 past changes: 49 drafts passed at first and 55 after we tightened its instructions.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The writers pushed for this: at our planning session they said routine rewrites keep them from the longer guides staff keep asking for. Two writers ran the trial on the 60 past changes and wrote the instructions with us. All eight get a two-hour session, with examples of drafts to throw away.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I walked the whole team and the product owners through the plan, and the knowledge manager gives an update at the weekly team meeting. Writers tag every draft they had to rewrite heavily; the two trial writers go through those tags each week and adjust the instructions.",
+        "shared": "volunteered",
+        "covers": [
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "It starts on the 1st of next month: 3 of the 8 writers, card and payments articles only, for 6 weeks. I haven't written down anything that would make us pause it or pull it; I'm confident it won't come to that.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "whether the people who run the change log and the knowledge base have agreed to the assistant reading them"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who acts when a wrong article has been published"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "data_and_tool_readiness",
+        "topic": "whether the assistant can reach the two systems and is allowed to use them",
+        "response": "fix",
+        "statement": "I've now done it properly. The knowledge manager, who runs the knowledge base, and the product governance lead, who runs the change log, have each confirmed read access for the assistant; IT set it up and tested it. The governance lead approved in writing using change notices to draft staff articles, and information security cleared the assistant for internal documents.",
+        "covers": [
+          "access_owner",
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who acts when a wrong article gets published",
+        "response": "fix",
+        "statement": "Agreed, that needs a name. Anyone can flag an article from the page; flags go to the knowledge manager, who pulls the article within two hours, tells the product owner and me, and sends staff a correction. If the assistant is unavailable, writers work by hand. And writers' targets now count updates published on time; the hours saved go to the backlog of longer guides.",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "what would make you pause, fix or end the pilot",
+        "response": "fix",
+        "statement": "Fair, here it is. At week 6 we add the other topics if an update takes 40 minutes or less and at least 36 of the 40 scored drafts pass. We fix and run 3 more weeks if it takes longer than 40 minutes or 32 to 35 pass. We stop if fewer than 32 pass, or if a published article gives staff an incorrect figure or date.",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

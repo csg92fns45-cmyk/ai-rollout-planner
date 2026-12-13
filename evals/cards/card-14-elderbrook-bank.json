@@ -1,0 +1,285 @@
+{
+  "id": "card-14-elderbrook-bank",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Elderbrook Bank",
+    "industry": "bank",
+    "employees": 5200,
+    "regulated": true,
+    "description": "A fictional regional bank that lends to mid-sized businesses. Its commercial banking division has 150 relationship managers in 22 offices.",
+    "company_goals": [
+      "Grow commercial loan balances 6% this year with the same number of relationship managers",
+      "Put every client meeting on record within 2 business days, as the bank's record-keeping standard requires"
+    ]
+  },
+  "leader": {
+    "name": "Ingrid Solheim",
+    "title": "Head of Commercial Banking",
+    "function": "sales",
+    "answer_style": "optimistic"
+  },
+  "mandate": "Take write-up work off our relationship managers so they spend more time with clients, starting with call reports.",
+  "team": {
+    "size": 165,
+    "roles": [
+      "relationship manager",
+      "team lead",
+      "sales operations analyst"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "call-reports",
+      "name": "Writing the call report after each client meeting",
+      "archetype": "sales-crm-notes",
+      "steps": [
+        "Client meeting",
+        "Relationship manager types up the call report from their own notes",
+        "Report is filed in the client record",
+        "Team lead reads new reports before the weekly pipeline meeting"
+      ],
+      "volume": "about 2,400 call reports a month",
+      "time_per_unit": "about 30 minutes",
+      "current_owner": "relationship managers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Relationship managers' typed meeting notes",
+      "owner": "Relationship managers",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "50 past sets of notes were tried: 43 gave a usable draft, 7 were too thin."
+    },
+    {
+      "name": "Client records in the client system",
+      "owner": "Sales operations",
+      "access": "confirmed",
+      "permission": "approved"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A report that records something the client did not say."
+    },
+    {
+      "risk": "compliance",
+      "notes": "Call reports are bank records; complaints and signs of money trouble must be picked up."
+    },
+    {
+      "risk": "privacy"
+    },
+    {
+      "risk": "over-reliance"
+    }
+  ],
+  "constraints": [
+    "Client meetings are not recorded",
+    "The relationship manager stays accountable for every filed report"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Risk Officer",
+      "cares_about": "Accurate records and conduct risk"
+    },
+    {
+      "role": "Chief Executive Officer",
+      "cares_about": "Loan growth without more relationship managers"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 28,
+        "target": 12,
+        "unit": "minutes"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 58,
+        "target": 95,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "adoption-lag"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Our 150 relationship managers write about 2,400 call reports a month, and they tell me each one takes about half an hour. If a drafted report takes 12 minutes to check and file, that's 18 minutes back on each: 720 hours a month, nearly 5 hours per manager, for client time. That serves this year's goal: grow loan balances 6% with the same number of managers.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The assistant's licence is $35 per manager a month, $5,250 in all, plus a one-off $30,000 to connect it to the client system.",
+        "shared": "volunteered",
+        "covers": [
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "After a client meeting the manager types rough notes, as now. The assistant turns those notes into a draft call report in our standard layout. The manager corrects it and files it in the client record, and the team lead reads it before the weekly pipeline meeting. Today managers write all 2,400 a month from scratch.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It works from two things: the manager's own typed notes and the client's record in our client system. Sales operations runs that system, and IT has confirmed the assistant can read the record and write to the draft field. Our privacy office approved, in writing, using meeting notes and client records to draft call reports.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "permission"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "The assistant is the bank's own, already cleared by information security and model risk for confidential client data. We tried it on 50 past sets of notes: 43 gave a usable draft and 7 were too thin, so every manager gets a one-page guide to what their notes must include.",
+        "shared": "volunteered",
+        "covers": [
+          "tool_approved",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Three risks. A report that says something the client never said: the assistant works only from the manager's typed notes, and the credit-view and recommendation fields stay manual. A missed complaint or sign of money trouble: any note mentioning either is flagged to the team lead. Client details going astray: drafts stay inside the client system. And the manager reads every draft before filing.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The conduct risk team checks 40 filed reports a month against the managers' notes and reports what it finds to the chief risk officer.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it and answer for it to the chief risk officer. Each manager approves and files their own report and stays accountable for what it says.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "If a draft is off or the assistant stops working, the manager writes the report by hand and tells the sales operations lead, who logs it and raises it with IT the same day. Managers' jobs don't grow: filing on time is already on every scorecard, and the time saved is planned into their client-meeting targets.",
+        "shared": "volunteered",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Targets: 95% of call reports filed within 2 business days of the meeting, and write-up time down to 12 minutes. I can't give you today's filing figure, and the half hour is only what managers tell me; nobody has timed it.",
+        "shared": "volunteered",
+        "covers": [
+          "target"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "On quality, each team lead scores 10 drafted reports a week against the bank's call-report standard: who attended, what was discussed, any credit concern or complaint, and next steps with dates. At least 9 of the 10 must meet it.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The design is my leadership team's. The managers haven't seen it or been asked about it; they'll hear at the spring sales meeting, the week it goes live.",
+        "shared": "volunteered",
+        "covers": [
+          "communication"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In last year's staff survey the managers ranked write-ups as the worst part of the job.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We switch it on for all 150 managers in all 22 offices on the same Monday in April. A pilot would only delay the benefit.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "today's share of call reports filed within 2 business days, and a measured write-up time"
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "what relationship managers think of the plan"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "success_measures_and_evals",
+        "topic": "today's numbers for filing on time and for write-up time",
+        "response": "fix",
+        "statement": "Sales operations has now pulled it from the client system: last quarter 58% of call reports met the two-day filing standard. They also timed 60 write-ups by 12 managers; the median was 28 minutes. Both will be measured the same way every month, from the system's time stamps.",
+        "covers": [
+          "baseline",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "topic": "whether relationship managers have been asked or involved",
+        "response": "fix",
+        "statement": "You're right, they should shape it. Before launch I'll run two working sessions with 12 managers from four offices to settle the draft layout, and 4 of them will be the go-to people in their offices. Every manager gets an hour's training, including when to throw a draft away. And each draft has a button to flag it as poor; sales operations reviews the flags weekly and reports back to the managers.",
+        "covers": [
+          "champions",
+          "training",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "switching it on for everyone at once",
+        "response": "fix",
+        "statement": "All right, we start small: 24 managers in three offices for 8 weeks. At week 8 we go to all 150 if write-up time is 15 minutes or less and at least 9 in 10 sampled reports meet the standard. If either is missed, we fix it and run 4 more weeks. We stop if a filed report records something the client didn't say and the manager missed it.",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

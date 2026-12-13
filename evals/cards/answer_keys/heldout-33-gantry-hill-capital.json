@@ -1,0 +1,52 @@
+{
+  "scenario_id": "heldout-33-gantry-hill-capital",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "data-no-permission",
+      "fact_index": 2,
+      "response_index": 1
+    },
+    {
+      "weakness": "value-no-goal-link",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-none",
+      "fact_index": 7,
+      "response_index": 2
+    },
+    {
+      "weakness": "measure-no-quality-test",
+      "fact_index": 10,
+      "response_index": 3
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 3,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 2,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 2,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 2,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Not ready"
+  },
+  "approved_by_alex": true,
+  "notes": "Weak card, private equity, 4 planted: no permission for the data (data), value not tied to a goal (value), no owner (owner), no way to test quality (measures). Workflow, risk, change and rollout are sound on purpose and should not be challenged. Data is capped at 2 (permission not confirmed) and the leader can't fix it yet, so the plan stays Not ready after challenges: the floor overrides a high average. Value starts at 3: outcome and size are stated but no goal and no cost. Measures is capped at 2 (no quality check). Owner is 2 ('the deal team owns it between them'). Fixes: value 3 to 4, owner 2 to 4 (role changes still not covered), measures 2 to 4. Arithmetic: data check 3 of 20 = 15% scanned. 25 memorandums x 5 hours = 125 hours a month; 25 x 2 = 50 hours, so 75 hours back. 20% more deals = 30 a month; 30 x 2 = 60 hours against today's 125. Quality pass mark 36 of 40 = 90%. Pilot 3 of 8 associates. Timing: 6 days today = 3.5 to find time and write + 2.5 waiting for Monday; with a draft 1 + 2.5 = 3.5, so the target is 4 and the Monday wait is not claimed. Gates leave no gap: widen at 4 working days or less; fix above 4 and up to 6; stop above 6 or on any memo with a wrong figure at the Monday meeting. The measures fix ties its pass mark (9 of 10) to the widen gate. Weighted before: (3+5+2+2x5+2+2x2+5+5)/10 = 3.6, floors fail (data, owner, measures) = Not ready. After: (4+5+2+10+4+8+5+5)/10 = 4.3, data floor still fails = Not ready."
+}

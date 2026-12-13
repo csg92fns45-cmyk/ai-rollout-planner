@@ -1,0 +1,52 @@
+{
+  "scenario_id": "heldout-35-hartsmere-strategy",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-unsized",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "workflow-no-handoff",
+      "fact_index": 1,
+      "response_index": 1
+    },
+    {
+      "weakness": "measure-saves-time",
+      "fact_index": 7,
+      "response_index": 2
+    },
+    {
+      "weakness": "rollout-no-widen-rule",
+      "fact_index": 10,
+      "response_index": 3
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 3,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 4,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Weak card, strategy consulting, 4 planted: value not sized (value), no handoff (workflow), success is 'saves time' (measures), no rule for widening (rollout). Data, risk, owner and change are sound on purpose and should not be challenged. Measures is capped at 2 (no quality check) and rollout at 2 (no rule to widen or stop), so the plan starts Not ready. Value starts at 2: the firm goal is named, but the benefit has no number (the leader says so) and no cost is given. That is the one value flaw, sizing; the fix gives the hours and the cost. Workflow starts at 3: the step, the volume and who does it are stated, but the leader says the next step isn't mapped. All four are fixed: value 2 to 4, workflow 3 to 4, measures 2 to 4, rollout 2 to 4. Arithmetic: 13 projects x 40 calls = 520 calls a month. 520 x 45 minutes = 23,400 minutes = 390 hours; 520 x 15 = 7,800 minutes = 130 hours; 390 - 130 = 260 hours back. Practice of 64 people x about 160 hours = 10,240 project hours a month; 260 / 10,240 = 2.5%, so the practice's analysis share would go from 55% to about 57.5%. The weekly quality sample (20 notes at about 10 minutes) adds about 14 project-manager hours a month, small against 260. Transcript check: 22 of 264 numbers wrong = 1 in 12. Quality pass mark 18 of 20 = 90%. Gates leave no gap: widen at 18+ and 20 minutes or less; fix at 15-17 or over 20 minutes; stop under 15 or on a wrong number in a client report. Weighted before: (2+3+5+2x5+5+2x2+5+2)/10 = 3.6, floors fail (measures, rollout) = Not ready. After: (4+4+5+10+5+8+5+4)/10 = 4.5, all floors pass = Ready to approve."
+}

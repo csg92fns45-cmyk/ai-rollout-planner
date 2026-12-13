@@ -1,0 +1,47 @@
+{
+  "scenario_id": "heldout-31-pellbrook-wealth",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "risk-unnamed",
+      "fact_index": 8,
+      "response_index": 0
+    },
+    {
+      "weakness": "owner-no-escalation",
+      "fact_index": 10,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-big-bang",
+      "fact_index": 15,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 5,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 3,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 5,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 5,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 5,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": true,
+  "notes": "Weak card, regulated wealth management firm, 3 planted: risks not named (risk), no path for errors (owner), big-bang rollout (rollout). Value, workflow, data, measures and change are sound on purpose and should not be challenged. Risk is 2: the leader says there is little risk and names none, and nothing but the reviewer's own decision is named as a control before the challenge (the quality check is a test set run before launch and after changes, not a check on live work). Rollout is capped at 2: everyone at once, no pilot and no rule to widen or stop. Owner starts at 3: an owner and approvals are stated, but nobody is named to act on a wrongly approved item and role changes are not covered; the one fix covers both. All three are fixed: risk 2 to 4, owner 3 to 4, rollout 2 to 4 (one fixed challenge each, +2 at most). Arithmetic: 1,900 submissions x 14 minutes = 26,600 minutes = 443 hours; 1,900 x 8 = 15,200 minutes = 253 hours; 190 hours back. Short items are 60% = 1,140 a month, 54 a working day; long items 760. Today 1,140 x 6 + 760 x 26 = 26,600 minutes; with the tool 1,140 x 4 + 760 x 14 = 15,200. Daily batch 54 x 4 = 216 minutes = 3.6 hours (today 54 x 6 = 5.4 hours). The one-day claim covers short items only and rests on the duty slot, not on reading time; longer pieces stay at about 3 days. 11 reviewers x about 150 hours = 1,650 hours a month, so reading is about 27% of their time. Data sample: 52 of 400 = 13%. Test set 120 + 180 = 300: first run 104 of 120 = 87% and 41 of 180 = 23%; after tuning 116 of 120 = 97% and 25 of 180 = 14%; pass marks 95% (114) and 15% (27). Pilot in the fix: 3 of 11 reviewers. Its gates leave no gap: widen at 4 minutes or less on short items, 90% within a day and 95%+; adjust if either target is missed or 90-94%; end if the set scores under 90% or on a withdrawn item. Weighted before: (5+5+5+2x2+3+2x5+5+2)/10 = 3.9, floors fail (risk, rollout) = Not ready. After: (5+5+5+8+4+10+5+4)/10 = 4.6, all floors pass = Ready to approve."
+}

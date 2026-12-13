@@ -1,0 +1,312 @@
+{
+  "id": "heldout-31-pellbrook-wealth",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Pellbrook Wealth",
+    "industry": "other",
+    "employees": 1300,
+    "regulated": true,
+    "description": "A fictional wealth management firm with 420 financial advisers in 38 offices. Before an adviser may send out a newsletter, a group email, a social media post or seminar slides, the firm's compliance team has to read and approve it.",
+    "company_goals": [
+      "Give advisers an answer on routine communications within one working day",
+      "No communication reaches clients with a misleading claim in it"
+    ]
+  },
+  "leader": {
+    "name": "Gabriela Montes",
+    "title": "Director of Compliance Advisory",
+    "function": "operations",
+    "answer_style": "optimistic"
+  },
+  "mandate": "Advisers wait three days for compliance to approve a simple post. I want AI to do the first read so my reviewers can clear the simple ones the same day.",
+  "team": {
+    "size": 13,
+    "roles": [
+      "compliance reviewer",
+      "senior reviewer",
+      "compliance testing manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "communications-review",
+      "name": "First read of advisers' draft communications against the firm's rulebook",
+      "archetype": "ops-exception-review",
+      "steps": [
+        "Adviser submits a draft communication through the review system",
+        "Compliance reviewer reads it against the communications rulebook and writes comments",
+        "Reviewer approves it or sends it back",
+        "Adviser gets the answer in the review system"
+      ],
+      "volume": "about 1,900 submissions a month",
+      "time_per_unit": "14 minutes",
+      "current_owner": "compliance reviewers"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Advisers' submissions in the review system",
+      "owner": "Compliance systems manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Communications rulebook (86 rules)",
+      "owner": "Director of Compliance Advisory",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Two years of past review decisions",
+      "owner": "Compliance systems manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "400 past decisions sampled: 52 had no reason recorded and were removed."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "A misleading claim the tool does not mark and the reviewer then misses."
+    },
+    {
+      "risk": "over-reliance",
+      "notes": "Reviewers trusting the marks, or ignoring them because there are too many."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Client names in draft testimonials and case studies."
+    },
+    {
+      "risk": "compliance",
+      "notes": "The firm answers to its regulator for every approved communication."
+    }
+  ],
+  "constraints": [
+    "Only a compliance reviewer can approve a communication",
+    "Advisers may not send anything to clients before it is approved"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Compliance Officer",
+      "cares_about": "Nothing misleading reaching clients"
+    },
+    {
+      "role": "Head of Advice",
+      "cares_about": "Advisers getting quick answers on routine items"
+    }
+  ],
+  "pilot": {
+    "weeks": 8,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 14,
+        "target": 8,
+        "unit": "minutes"
+      },
+      {
+        "metric": "completion-rate",
+        "baseline": 10,
+        "target": 90,
+        "unit": "%"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 87,
+        "target": 95,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 5,
+        "twist": "near-miss"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "Advisers send us about 1,900 communications a month to approve, and reading one takes a reviewer 14 minutes on average: 443 hours. With the tool doing the first read I expect 8 minutes, so 190 hours a month back for the complicated cases.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The wait is a separate problem. Items sit about 3 working days in one queue, worked in arrival order; the reading is minutes of that. So we add a fast lane: short posts and emails are 60% of items, and with the first read they need about 3.6 hours of reading a day, down from 5.4, which one duty reviewer can clear each afternoon.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "That meets the firm's goal for routine items this year: an answer within one working day. Longer pieces stay in the main queue at about 3 days; I'm not claiming a faster answer on those.",
+        "shared": "volunteered",
+        "covers": [
+          "goal"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The tool costs $3,500 a month, and building the test set took my two senior reviewers about 50 hours, once.",
+        "shared": "volunteered",
+        "covers": [
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "An adviser submits a draft newsletter, group email, social post or seminar deck in our review system, about 1,900 a month. Today one of my 11 reviewers reads it against our rulebook, writes comments, and approves it or sends it back. With this, the tool reads it first and marks each passage that may break a rule.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "After the first read, short posts and emails go to that day's duty reviewer and everything else joins the main queue. Either way the reviewer still writes the comments and decides, and the adviser sees the answer in the review system.",
+        "shared": "volunteered",
+        "covers": [
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "It reads three things: the submission, our rulebook of 86 rules, and two years of past review decisions. The compliance systems manager controls the review system and has confirmed the tool's read access. We sampled 400 past decisions: 52 had no reason recorded, so those were taken out of what the tool sees.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our general counsel approved in writing using submissions and past decisions for this purpose. Information security approved the tool itself; it runs inside the firm's own environment.",
+        "shared": "volunteered",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "I really don't see much risk in this one. It's a second pair of eyes for my reviewers, that's all. If anything, it makes us safer.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it and answer for it to the chief compliance officer. The reviewer assigned to a submission approves it or sends it back, exactly as now.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "And if something it missed ever did go out, we'd deal with it then, as we always have.",
+        "shared": "volunteered",
+        "vague": true
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today: 14 minutes a submission on average (6 for a short post or email, 26 for a newsletter or deck), and 10% of short items answered within one working day. Targets: 8 minutes on average (4 and 14) and 90% of short items within one working day, with longer pieces no slower than today's 3 days. All of it comes from the review system's time stamps, and I get it every week.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "For quality we built a test set of 300 past submissions: 120 that reviewers sent back and 180 they approved. The tool must mark at least 95% of the 120 and at most 15% of the 180. First run: 104 and 41. After we tuned its instructions: 116 and 25, so it passes. We re-run the set whenever the rulebook or the instructions change.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "The reviewers asked for this: in our team survey they said first reads of routine posts crowd out the complicated cases. My two senior reviewers built the test set and tuned the instructions. Every reviewer gets a two-hour session, with examples of problems the tool missed.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I briefed the reviewers and the advisers' council in person, and I send a short note each month. Reviewers mark each of the tool's flags right or wrong with one click; the two seniors go through those marks every week.",
+        "shared": "volunteered",
+        "covers": [
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "All 11 reviewers start using it on the 1st of next month, for every kind of communication. A trial with a few of them would only mean running two processes side by side.",
+        "shared": "volunteered"
+      }
+    ],
+    "unknowns": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what could go wrong when reviewers work from the tool's first read"
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who deals with a communication that was approved and should not have been"
+      }
+    ],
+    "challenge_responses": [
+      {
+        "dimension": "risk_and_controls",
+        "topic": "what could go wrong with a first-read tool and what guards against it",
+        "response": "fix",
+        "statement": "Put like that, three. It misses a misleading claim and the reviewer, trusting it, misses it too: so anything with performance figures, a guarantee or a testimonial gets a full manual read regardless. It over-flags and reviewers tune it out: we track that share monthly. Client names in drafts: masked before the tool reads them. Our compliance testing manager re-reviews 40 approved items a month.",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review",
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "topic": "who deals with a communication that was approved and should not have been",
+        "response": "fix",
+        "statement": "Fair. Anyone who spots a problem in an approved communication reports it to the compliance testing manager, who has it withdrawn that day, logs it, and tells me and the adviser's office head. If the tool is unavailable, reviewers read unaided as they do today. The duty slot is on a rota, and reviewers' targets now count same-day answers on short items.",
+        "covers": [
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "topic": "starting with every reviewer and every kind of communication at once",
+        "response": "fix",
+        "statement": "All right, smaller first: 3 of the 11 reviewers, short posts and emails, 8 weeks. Then everyone and every type if a short item takes 4 minutes or less, 90% are answered within a working day and the test set still scores 95%+. We adjust and run 4 more weeks if either target is missed or the set scores 90 to 94%. We end it if the test set scores under 90%, or if an approved item is withdrawn.",
+        "covers": [
+          "pilot_scope",
+          "duration",
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ]
+  }
+}

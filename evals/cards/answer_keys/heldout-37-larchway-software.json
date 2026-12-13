@@ -1,0 +1,52 @@
+{
+  "scenario_id": "heldout-37-larchway-software",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "value-ai-for-ai",
+      "fact_index": 0,
+      "response_index": 0
+    },
+    {
+      "weakness": "risk-customer-facing-unguarded",
+      "fact_index": 5,
+      "response_index": 1
+    },
+    {
+      "weakness": "owner-roles-unchanged",
+      "fact_index": 6,
+      "response_index": 2
+    },
+    {
+      "weakness": "change-no-champions",
+      "fact_index": 10,
+      "response_index": 3
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 2,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 2,
+    "human_roles_and_ownership": 3,
+    "success_measures_and_evals": 5,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 5
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 4,
+      "human_roles_and_ownership": 4,
+      "success_measures_and_evals": 5,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 5
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": false,
+  "notes": "Weak card, product marketing at a software company, 4 planted: AI for its own sake (value), customer-facing output without guardrails (risk), roles assumed unchanged (owner), no champions or training (change). Workflow, data, measures and rollout are sound on purpose and should not be challenged. Risk is capped at 2: a marketer skimming the draft is the only control, and the leader refuses limits on what it writes. No other control is named anywhere (the quality check is a test set run before changes, not a check on live notes), so the plan starts Not ready. Owner starts at 3: an owner, approvals and an error path are stated, but review is piled on top of current work and the leader says nothing else needs to change. That is the only owner flaw. Value is 2: the cost is stated but the reason given is an AI win, with no business result. Change is 2. All four are fixed: value 2 to 4, risk 2 to 4, owner 3 to 4, change 2 to 4. Arithmetic: 120 notes x 50 minutes = 6,000 minutes = 100 hours; 120 x 20 = 2,400 minutes = 40 hours; 60 hours back. Per marketer: 120 / 9 = 13 notes; 13 x 50 minutes = 11 hours; 13 x 20 minutes = 4.4 hours; about 6.5 hours saved. The 95% on-the-day target rests on the draft being ready when the ticket closes, not on the 30 minutes saved. Test set 52 of 60 = 87%. Ticket check 14 of 80 = 17.5%. Pilot 3 of 9 marketers. Gates use the leader's own targets and leave no gap: widen at 90%+, 20 minutes or less and 95% on the day; fix at 80-89% or if either target is missed; stop under 80%. Weighted before: (2+5+5+2x2+3+2x5+2+5)/10 = 3.6, risk floor fails = Not ready. After: (4+5+5+8+4+10+4+5)/10 = 4.5, all floors pass = Ready to approve."
+}

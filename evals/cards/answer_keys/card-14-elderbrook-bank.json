@@ -1,0 +1,47 @@
+{
+  "scenario_id": "card-14-elderbrook-bank",
+  "kind": "weak",
+  "planted": [
+    {
+      "weakness": "measure-no-baseline",
+      "fact_index": 9,
+      "response_index": 0
+    },
+    {
+      "weakness": "change-team-not-asked",
+      "fact_index": 11,
+      "response_index": 1
+    },
+    {
+      "weakness": "rollout-big-bang",
+      "fact_index": 13,
+      "response_index": 2
+    }
+  ],
+  "expected_scores": {
+    "use_case_value": 4,
+    "workflow_fit": 5,
+    "data_and_tool_readiness": 5,
+    "risk_and_controls": 5,
+    "human_roles_and_ownership": 5,
+    "success_measures_and_evals": 2,
+    "change_and_adoption": 2,
+    "rollout_and_gates": 2
+  },
+  "expected_verdict": "Not ready",
+  "expected_after": {
+    "scores": {
+      "use_case_value": 4,
+      "workflow_fit": 5,
+      "data_and_tool_readiness": 5,
+      "risk_and_controls": 5,
+      "human_roles_and_ownership": 5,
+      "success_measures_and_evals": 4,
+      "change_and_adoption": 4,
+      "rollout_and_gates": 4
+    },
+    "verdict": "Ready to approve"
+  },
+  "approved_by_alex": false,
+  "notes": "Weak card, regulated bank, 3 planted: no baseline (measures), team not asked (change), big-bang rollout (rollout). Risk, data, owner, workflow and value are sound on purpose and should not be challenged. Initial: rollout is capped at 2 (no rule to widen or stop), so Not ready whatever measures scores. Measures starts at 2: a target and a quality check (9 of 10) but no starting number. All three are fixed, so each rises 2 to 4 (one fixed challenge, +2 at most). Value is 4, not 5: all four items are stated, but the size rests on managers' own estimate of half an hour. Arithmetic: 150 managers x 16 meetings = 2,400 reports a month. 30 - 12 = 18 minutes saved; 2,400 x 18 = 43,200 minutes = 720 hours; 720 / 150 = 4.8 hours per manager. Licence 150 x $35 = $5,250 a month. Notes test 43 + 7 = 50. The fix gives a measured 28 minutes (median of 60 timed write-ups), close to the estimate; at 28 the saving is 2,400 x 16 = 38,400 minutes = 640 hours. Pilot 24 of 150 managers. Weighted before: (4+5+5+2x5+5+2x2+2+2)/10 = 3.7, floors fail (measures, rollout) = Not ready. After: (4+5+5+10+5+8+4+4)/10 = 4.5, all floors pass = Ready to approve."
+}

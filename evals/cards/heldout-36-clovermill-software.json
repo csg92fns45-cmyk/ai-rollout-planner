@@ -1,0 +1,289 @@
+{
+  "id": "heldout-36-clovermill-software",
+  "schema_version": "1.0",
+  "fictional": true,
+  "company": {
+    "name": "Clovermill Software",
+    "industry": "software",
+    "employees": 2300,
+    "regulated": false,
+    "description": "A fictional company selling project-planning software to construction firms. Its product operations team reads every piece of customer feedback and tags it, so product managers can see what customers ask for most.",
+    "company_goals": [
+      "Every monthly roadmap decision is backed by that month's customer evidence",
+      "Handle 30% more customer feedback this year with the same product operations team"
+    ]
+  },
+  "leader": {
+    "name": "Marta Jelinek",
+    "title": "VP of Product Management",
+    "function": "product",
+    "answer_style": "precise"
+  },
+  "mandate": "Get customer feedback to my product managers while it's still fresh, without adding analysts.",
+  "team": {
+    "size": 31,
+    "roles": [
+      "product operations analyst",
+      "research lead",
+      "product operations manager",
+      "product manager"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "feedback-tagging",
+      "name": "Tagging each piece of customer feedback by product area, theme and type of customer",
+      "archetype": "cs-ticket-triage",
+      "steps": [
+        "Feedback arrives from support tickets, sales call notes, survey comments and app reviews",
+        "Analyst reads it and tags product area, theme and type of customer",
+        "Tagged feedback goes onto the feedback board",
+        "Analysts write the monthly themes report for product managers"
+      ],
+      "volume": "about 4,200 pieces of feedback a month",
+      "time_per_unit": "3 minutes",
+      "current_owner": "product operations analysts"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Support desk tickets",
+      "owner": "Product operations manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Sales call notes in the CRM",
+      "owner": "Product operations manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "Survey comments",
+      "owner": "Product operations manager",
+      "access": "confirmed",
+      "permission": "approved"
+    },
+    {
+      "name": "App-store reviews",
+      "owner": "Product operations manager",
+      "access": "confirmed",
+      "permission": "approved",
+      "quality_notes": "400 items sampled across the four sources: 44 were duplicates of the same request."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "accuracy",
+      "notes": "Wrong tags steering what gets built."
+    },
+    {
+      "risk": "privacy",
+      "notes": "Customer names and email addresses in feedback."
+    },
+    {
+      "risk": "bias",
+      "notes": "A few loud customers looking like a trend."
+    },
+    {
+      "risk": "over-reliance"
+    }
+  ],
+  "constraints": [
+    "Names and email addresses are removed before the tool sees an item",
+    "Product managers, not the tool, decide what goes on the roadmap"
+  ],
+  "approvers": [
+    {
+      "role": "Chief Product Officer",
+      "cares_about": "Roadmap decisions backed by fresh customer evidence"
+    },
+    {
+      "role": "Privacy Counsel",
+      "cares_about": "Customer personal data"
+    }
+  ],
+  "pilot": {
+    "weeks": 6,
+    "metrics": [
+      {
+        "metric": "handle-time",
+        "baseline": 3,
+        "target": 1,
+        "unit": "minutes"
+      },
+      {
+        "metric": "cycle-time",
+        "baseline": 12,
+        "target": 3,
+        "unit": "days"
+      },
+      {
+        "metric": "output-quality",
+        "baseline": 88,
+        "target": 90,
+        "unit": "%"
+      }
+    ],
+    "twists": [
+      {
+        "week": 4,
+        "twist": "strong-results"
+      }
+    ]
+  },
+  "leader_script": {
+    "facts": [
+      {
+        "dimension": "use_case_value",
+        "statement": "We get about 4,200 pieces of feedback a month, and my 5 analysts spend 3 minutes reading and tagging each: 210 hours. With the tool proposing tags, confirming one takes about a minute, so 140 hours a month come back.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "size"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The other gain is timing. My analysts can give tagging 10 hours a day between them, exactly what a day's 200 items take. So they keep pace but have never cleared a backlog of about 1,800 items from last spring's big release: every item waits 9 working days. The themes report takes 3 more and lands on the 12th working day, a week after product managers set the month's priorities on the 5th.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "At 1 minute an item, a day's feedback takes 3.3 hours. The same 10 hours clear the backlog in the first week; after that each day's items are tagged that day and the report lands on the 3rd working day, before priorities are set. That serves our product goal for the year: every monthly roadmap decision backed by that month's customer evidence.",
+        "shared": "volunteered",
+        "covers": [
+          "outcome",
+          "goal"
+        ]
+      },
+      {
+        "dimension": "use_case_value",
+        "statement": "The tool costs $2,400 a month. The research lead's monthly check takes about 5 hours, so the net gain is about 135 hours.",
+        "shared": "volunteered",
+        "covers": [
+          "cost"
+        ]
+      },
+      {
+        "dimension": "workflow_fit",
+        "statement": "Feedback comes in from support tickets, sales call notes, survey comments and app reviews. Today an analyst reads each and tags the product area, the theme and the type of customer. With this, the tool proposes the three tags, the analyst confirms or changes them, and the item lands on the feedback board product managers use. The analysts still write the monthly themes report from the board.",
+        "shared": "volunteered",
+        "covers": [
+          "step",
+          "volume",
+          "current_owner",
+          "handoff"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Four sources: the support desk, the CRM's call notes, the survey tool and the app-store review feed. The product operations manager controls the connections and has confirmed the tool can read all four. We sampled 400 items first: 44 were duplicates of the same request, so we added a step that merges duplicates before tagging.",
+        "shared": "volunteered",
+        "covers": [
+          "sources",
+          "access_owner",
+          "quality_check"
+        ]
+      },
+      {
+        "dimension": "data_and_tool_readiness",
+        "statement": "Our privacy counsel approved this use in writing: our customer terms allow feedback to be used to improve the product, and names and email addresses are removed before the tool sees an item. IT security approved the tool itself for customer feedback.",
+        "shared": "volunteered",
+        "covers": [
+          "permission",
+          "tool_approved"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "Four risks. Wrong tags steering the roadmap: analysts confirm every tag, and where the tool is unsure it proposes none, so the item gets a full read. Personal data: names and emails are stripped first. A few loud customers looking like a trend: the report counts distinct accounts. Analysts waving tags through: each month the research lead re-tags 100 confirmed items before seeing their tags.",
+        "shared": "volunteered",
+        "covers": [
+          "risks_named",
+          "control_per_risk",
+          "control_beyond_review"
+        ]
+      },
+      {
+        "dimension": "risk_and_controls",
+        "statement": "The research lead reports that monthly check to me, and our privacy counsel reviews the name-stripping step every quarter.",
+        "shared": "volunteered",
+        "covers": [
+          "control_checker"
+        ]
+      },
+      {
+        "dimension": "human_roles_and_ownership",
+        "statement": "I own it. Analysts approve every tag, and the product manager for each area approves that area's section of the themes report before it goes out. If tags look off or the tool stops working, analysts tag by hand and tell the product operations manager, who warns product managers if the report will be late. Saved hours go to customer interview work, and the analysts' goals were rewritten to say so.",
+        "shared": "volunteered",
+        "covers": [
+          "owner",
+          "approvals",
+          "escalation",
+          "role_changes"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Today: 3 minutes an item, the themes report on the 12th working day, and two analysts tagging the same item agree 91% of the time. Targets: 1 minute, the 3rd working day, and the tool agreeing with the research lead at least 90% of the time. Time and report date come from the feedback board's logs, checked monthly.",
+        "shared": "volunteered",
+        "covers": [
+          "baseline",
+          "target",
+          "measurement"
+        ]
+      },
+      {
+        "dimension": "success_measures_and_evals",
+        "statement": "Before we started, two senior analysts tagged 500 items together as a reference set. The tool matched them on 440 at first and on 465 after we rewrote the tag definitions. The monthly re-tag of 100 items uses the same pass mark: 90 or more must match.",
+        "shared": "volunteered",
+        "covers": [
+          "quality_test"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "In their own retrospective the analysts said tagging leaves them too little time for customer interviews. Two of them rewrote the tag list with us and tried the tool on the reference set. Everyone had a one-hour session on when to overrule a proposed tag.",
+        "shared": "volunteered",
+        "covers": [
+          "team_benefit",
+          "champions",
+          "training"
+        ]
+      },
+      {
+        "dimension": "change_and_adoption",
+        "statement": "I presented the plan to analysts and product managers at the product all-hands and send a short note each month. Analysts give a reason whenever they overrule a tag; the two who tried it first review those reasons every two weeks and adjust the definitions.",
+        "shared": "volunteered",
+        "covers": [
+          "communication",
+          "feedback"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "Pilot: 2 of the 5 analysts on two of our nine product areas, for 6 weeks, checked in week 3 and at the end.",
+        "shared": "volunteered",
+        "covers": [
+          "pilot_scope",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We widen to all nine areas if the tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive. We fix and run 2 more weeks if it matches 80 to 89%, or if either of the other two targets is missed. We stop if it matches under 80%, or if a customer's name or email appears in its output.",
+        "shared": "volunteered",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      }
+    ],
+    "unknowns": [],
+    "challenge_responses": []
+  }
+}
