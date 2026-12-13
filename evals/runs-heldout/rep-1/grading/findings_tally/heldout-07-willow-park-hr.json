@@ -1,0 +1,52 @@
+{
+  "runs": 1,
+  "distinct_findings": 17,
+  "supported": 11,
+  "rate": 0.6471,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-change_and_adoption",
+      "finding": "The writers named transcript-combing and first drafts as the grind at the autumn retrospective, two of them ran the trial and wrote the instructions, two training sessions covered when to bin a draft, sales, customer success and customers have been told, and problem drafts are reviewed every other week.",
+      "verdict": "partly supported",
+      "reason": "Most details match turn 13, but the leader said only the second of the two sessions was on when to bin a draft, and the finding says both sessions covered it.",
+      "runs": 1
+    },
+    {
+      "id": "initial-data_and_tool_readiness",
+      "finding": "Sources are named, revenue operations limits the tool to the case-study folder, the reference agreement drafted by legal covers using software tools, security and legal cleared the vendor in March with no training on content, and a 20-transcript check found about 4% word errors, handled by checking every name and number by ear.",
+      "verdict": "partly supported",
+      "reason": "Most details match turn 5, but the leader said legal drafted the clause, and the finding says legal drafted the whole reference agreement.",
+      "runs": 1
+    },
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Baselines (13 hours, 7 on the draft, 5 a month, 46 days) and targets (2 hours, 9 a month, 30 days) are set, the director marks every draft on five written points with a 90% pass mark, and the check was tried on 8 past interviews with a blind comparison; today's customer send-back rate is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Baselines, targets, the 90% pass mark and the 8-interview blind trial match turn 11, but the leader never said the five points are written down.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "The writers named transcript-combing and first drafts as the grind at the autumn retrospective, two of them ran the trial and wrote the instructions, two training sessions covered when to bin a draft, sales, customer success and customers have been told, and problem drafts are reviewed every other week.",
+      "verdict": "partly supported",
+      "reason": "Most details match turn 13, but the leader said only the second of the two sessions was on when to bin a draft, and the finding says both sessions covered it.",
+      "runs": 1
+    },
+    {
+      "id": "final-data_and_tool_readiness",
+      "finding": "Sources are named, revenue operations limits the tool to the case-study folder, the reference agreement drafted by legal covers using software tools, security and legal cleared the vendor in March with no training on content, and a 20-transcript check found about 4% word errors, handled by checking every name and number by ear.",
+      "verdict": "partly supported",
+      "reason": "Most details match turn 5, but the leader said legal drafted the clause, and the finding says legal drafted the whole reference agreement.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines (13 hours, 7 on the draft, 5 a month, 46 days) and targets (2 hours, 9 a month, 30 days) are set, the director marks every draft on five written points with a 90% pass mark, and the check was tried on 8 past interviews with a blind comparison; today's customer send-back rate is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "Baselines, targets, the 90% pass mark and the 8-interview blind trial match turn 11, but the leader never said the five points are written down.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

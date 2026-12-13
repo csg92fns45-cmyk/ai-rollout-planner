@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 19,
+  "rate": 0.95,
+  "meets_95": true,
+  "not_supported": [
+    {
+      "id": "challenge-2",
+      "finding": "Operator: The mandate is to fix how feedback reaches planning, yet you said \"Who picks it up, and where it sits in quarterly planning, we haven't decided.\" and \"I assumed the product managers would pull from it.\" Once a group product manager signs off their area's part, where exactly does the list go next, and at what point in quarterly planning is it used?",
+      "verdict": "not supported",
+      "reason": "The leader never said the mandate is to fix how feedback reaches planning (only the interviewer's example mentioned it, and the leader called it 'better hygiene'), so the challenge states a fact never said, though the quoted gap itself is accurate.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 18,
+  "rate": 0.9474,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-risk_and_controls",
+      "finding": "Four specific risks are named and covered by the engagement partner's read of every proposal, the partner writing the commercial section personally, the tool reading only approved items, old proposals being excluded and credentials re-confirmed for permission to cite; who checks month to month that these controls work is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The four risks and the unknown monthly checker were stated, but the leader said the partner's read is the single control for all four; the finding turns the partner's commercial section, the approved-items rule, the excluded old proposals and the credential re-confirmation into controls the leader never applied to these risks.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

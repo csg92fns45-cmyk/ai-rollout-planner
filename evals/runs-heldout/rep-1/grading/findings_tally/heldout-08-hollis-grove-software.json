@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 18,
+  "rate": 0.9474,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "final-human_roles_and_ownership",
+      "finding": "The leader is accountable for the pack and the tool, approval points are named from function heads to the finance chief, general counsel and the leader, and post-upload errors have a same-day correction path; whether the two analysts' roles change is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "In turn 19 the leader said the tool writes the first rewrite and the analysts check it, so the analysts move from writing to checking, but the finding still calls their role change unconfirmed.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

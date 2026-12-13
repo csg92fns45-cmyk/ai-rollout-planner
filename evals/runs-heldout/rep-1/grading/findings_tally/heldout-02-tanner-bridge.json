@@ -1,0 +1,31 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 16,
+  "rate": 0.8421,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Baselines (5.5 hours, day 15, 2 of 232 reissued) and targets (2.5 hours, day 10, none reissued) are logged by reporting operations, and a four-criterion rubric was tested on 40 past commentaries (36 passed) with a live pass mark of nine in ten.",
+      "verdict": "partly supported",
+      "reason": "The baselines, targets and the 40-commentary test with its nine-in-ten pass mark match turn 11, but the leader said only that reporting operations logs timestamps, while the finding says it logs every baseline and target, including the reissue count.",
+      "runs": 1
+    },
+    {
+      "id": "final-rollout_and_gates",
+      "finding": "Launch is all 58 funds this quarter-end with no pilot and no widen, fix or stop rule; the leader would have started with one desk's funds and has accepted the risk of the single launch on the record.",
+      "verdict": "partly supported",
+      "reason": "The single launch, the leader's preference for starting with one desk and the recorded acceptance of the risk match turns 15 and 17, but the leader said 'I'd have to check' on the rule, while the finding says there is none.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines (5.5 hours, day 15, 2 of 232 reissued) and targets (2.5 hours, day 10, none reissued) are logged by reporting operations, and a four-criterion rubric was tested on 40 past commentaries (36 passed) with a live pass mark of nine in ten.",
+      "verdict": "partly supported",
+      "reason": "The baselines, targets and test set match turn 11, but the finding stretches 'reporting operations logs each commentary's timestamps' to cover every baseline and target, including reissues.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
