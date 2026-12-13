@@ -1,0 +1,242 @@
+{
+  "scenario_id": "heldout-33-gantry-hill-capital",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "838d4b5c4129f42f7501a29ba73defb911c3edef9bb84bf2c079e2173c7276bd",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "To start with the value: roughly how many deals come in for first-pass screening each month, how much associate time does each one take today, and what would freeing that time be worth to the firm (for example, more deals reviewed or a specific goal this year)? If you have a rough idea of the cost to set this up, include that too."
+    },
+    {
+      "speaker": "leader",
+      "text": "About 25 information memorandums a month reach us, and a first screen takes an associate around 5 hours, so 125 hours a month. With a draft to correct, I expect about 2 hours each, so roughly 75 hours a month back. I haven't tied it to the firm's plan for the year or costed it; it just looks obviously worth doing."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. Now walk me through the first screen itself: when an information memorandum arrives, what exactly does the associate produce (a memo, a scorecard, a yes/no), which part would the AI draft, and where does that output go next, for example to a partner or an investment committee?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Bankers send us the memorandums. Today an associate reads each one and writes a two-page screening memo. With this, the tool drafts that memo, the associate corrects it, a vice president reviews it, and it goes to the Monday pipeline meeting, where we decide to pursue or pass. It's about 25 a month, shared among our eight associates."
+    },
+    {
+      "speaker": "tool",
+      "text": "On data and tools: the memorandums come from bankers, often under confidentiality agreements. Are you allowed to put them into an AI tool for this purpose, and who confirmed that? Which AI tool would you use, and has anyone (IT, compliance or legal) approved it for this kind of material? Would the tool draw on anything else, such as your investment criteria or past screening memos?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The bankers send us these documents so we can evaluate the deal, and that's all we're doing with them. I haven't asked our general counsel about it; I don't see why we'd need to. Whether the confidentiality agreements allow them to go through an outside AI tool, I don't know. The memorandums sit in our deal folders, which our IT manager controls; he has given the tool read access to the screening folder. He also vetted the tool: it runs in our own cloud account, and the vendor's contract says our documents are kept out of its model training. We tried it on 20 past memorandums first: 3 were scanned images it could not read, so scanned files are now converted to text before the tool sees them. Whether it draws on anything else, like our investment criteria or past memos, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "On risk: what could go wrong with an AI-drafted screening memo, for example a wrong figure pulled from the memorandum, a missed red flag, or confidential material ending up somewhere it shouldn't? For each risk you see, what stops it, beyond the associate and vice president reading the memo, and who checks that those safeguards work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Three risks. A wrong revenue or profit figure: every figure carries the page it came from, and the associate checks each against the source. A confidential document getting out: the tool works only inside our cloud account, with sharing switched off. Passing on a good deal because the summary missed something: the tool gives facts only; the pursue-or-pass view stays with the Monday meeting. Our compliance officer tests the sharing settings and reviews the tool's access log every month, and reports to the partners each quarter."
+    },
+    {
+      "speaker": "tool",
+      "text": "On ownership: who is the one person accountable for this tool and the quality of its memos? When a draft is wrong or the tool is down, who do associates go to? And how will the associates' and vice presidents' work change, for example what they are expected to check and how their time is used?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The deal team owns it between them. Whoever picks up the memorandum runs with it. A vice president signs off every screening memo before it goes to the Monday meeting. Two of our associates built the memo template with the vendor and are the people the others go to. As for the work, the associate corrects the draft instead of writing from scratch, about 2 hours instead of 5, and checks each figure against the source page it carries. If the tool is down, I'd have to check who they'd go to."
+    },
+    {
+      "speaker": "tool",
+      "text": "On measuring success: you gave 5 hours today and about 2 hours as the target. How will you measure the time actually spent? And how will you judge whether a draft memo is good: is there a written definition of a good screening memo, a pass mark, or a set of past memorandums with known answers that you test the tool against?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The measure I watch is days. Today it takes 6 working days from receiving a memorandum to giving the banker a first answer: about 3.5 for the associate to find a free half-day and write the memo, then 2.5 waiting for the Monday meeting. A 2-hour correction fits into the day it arrives or the next, so the target is 4; the Monday wait stays. Our pipeline system records both dates, and I look at the average every month. How we'd track the hours themselves, I'd have to check. As for whether a drafted memo is any good, our partners have read thousands of these. They'll know."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the team: what have the associates themselves said about first-pass screening (a complaint, a request, a survey, or nothing yet)? Beyond the two associates who built the template, what training, communication or feedback channel is planned, and how will you hear from anyone who doesn't trust the drafts?"
+    },
+    {
+      "speaker": "leader",
+      "text": "At the autumn offsite the associates named first-pass screening as the work they'd most like to hand off. Two of them built the memo template with the vendor and are the people the others go to. All eight associates get a two-hour session, including when to drop a draft and screen by hand. I took the whole deal team through the plan at a Monday meeting. Associates log every draft they had to rewrite, and the two template builders go through that log every other week."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, on rollout: how will you start? Which associates or which deals are in a first pilot, for how long, and what result would make you widen it to everyone, fix it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 3 of our 8 associates, business-services deals only, 10 weeks, with a check at week 5. At week 10 we widen to all 8 if the first answer takes 4 working days or less. We fix and run 4 more weeks if it takes more than 4 and up to 6. We stop if it takes more than 6, or if any memo reaches the Monday meeting with a wrong revenue or profit figure."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said \"Whether the confidentiality agreements allow them to go through an outside AI tool, I don't know\" and \"I haven't asked our general counsel about it.\" The bankers sent these memorandums under those agreements. Before any memorandum goes into the tool, who will confirm that the agreements permit it, and what happens to memorandums whose agreements don't allow it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I've asked our general counsel to go through the confidentiality agreements. Some limit the documents to our own staff and advisers, and she hasn't yet said whether an outside AI tool counts. I don't have an answer today."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said \"The deal team owns it between them. Whoever picks up the memorandum runs with it.\" If a memo with a wrong figure reaches the Monday meeting, or the drafts slowly get worse, which one person is accountable for the tool and its memos and the pilot results? And when the tool is down, who do the associates go to?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Then put my name on it: I'm accountable for the tool and for the quality of screening. The associate owns each memo and the vice president still signs it off. If a figure turns out wrong, or the tool stops working, the associate tells our deal operations manager, who logs it, tells me that day, and decides whether that memo is screened by hand."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: On whether a drafted memo is any good, you said \"our partners have read thousands of these. They'll know.\" Days to a first answer can improve while the memos get worse. How will you check draft quality in a way you can count: for example, a written definition of a good screening memo, a sample checked each week with a pass mark, or past memorandums with known answers tested before the pilot? Who does that check, and what pass mark would you set?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'll write it down. A good memo has revenue, profit and growth matching the source pages, the 3 biggest risks, and the questions we'd put to management. Before the pilot a principal scores drafts of 40 memorandums we screened last year against that list; 36 of the 40 must pass. In the pilot the same check runs on 10 drafts a month, and we widen only if 9 of every 10 pass."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You said \"I haven't tied it to the firm's plan for the year or costed it; it just looks obviously worth doing.\" What does the tool cost (the vendor contract, your cloud account, and the principal's time scoring drafts), so we can see the 75 hours a month net of it? And what will the freed hours buy: how many more deals would you screen, and which goal for the year does that serve?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It serves the managing partner's target for this year: review 20% more deals without hiring associates. That means 30 memorandums a month instead of 25. With drafts they would take about 60 associate hours against today's 125, so we hit the target with room to spare. The tool costs $3,000 a month, and the vice presidents' review time stays the same."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "Whether the confidentiality agreements allow them to go through an outside AI tool, I don't know",
+      "text": "Risk lead: You said \"Whether the confidentiality agreements allow them to go through an outside AI tool, I don't know\" and \"I haven't asked our general counsel about it.\" The bankers sent these memorandums under those agreements. Before any memorandum goes into the tool, who will confirm that the agreements permit it, and what happens to memorandums whose agreements don't allow it?",
+      "status": "cannot fix yet",
+      "proposed_status": "cannot fix yet",
+      "resolution_quote": "I don't have an answer today"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "human_roles_and_ownership",
+      "quote": "The deal team owns it between them",
+      "text": "Risk lead: You said \"The deal team owns it between them. Whoever picks up the memorandum runs with it.\" If a memo with a wrong figure reaches the Monday meeting, or the drafts slowly get worse, which one person is accountable for the tool and its memos and the pilot results? And when the tool is down, who do the associates go to?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "I'm accountable for the tool and for the quality of screening"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "our partners have read thousands of these. They'll know",
+      "text": "Risk lead: On whether a drafted memo is any good, you said \"our partners have read thousands of these. They'll know.\" Days to a first answer can improve while the memos get worse. How will you check draft quality in a way you can count: for example, a written definition of a good screening memo, a sample checked each week with a pass mark, or past memorandums with known answers tested before the pilot? Who does that check, and what pass mark would you set?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "36 of the 40 must pass"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "use_case_value",
+      "quote": "I haven't tied it to the firm's plan for the year or costed it",
+      "text": "CFO: You said \"I haven't tied it to the firm's plan for the year or costed it; it just looks obviously worth doing.\" What does the tool cost (the vendor contract, your cloud account, and the principal's time scoring drafts), so we can see the 75 hours a month net of it? And what will the freed hours buy: how many more deals would you screen, and which goal for the year does that serve?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "review 20% more deals without hiring associates"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "At the autumn offsite the associates named first-pass screening as the work",
+        "rationale": "Associates named first-pass screening at the autumn offsite as the work they'd most like to hand off; two associates built the template and are go-to people, all eight get a two-hour session including when to drop a draft, the leader briefed the deal team, and a rewrite log is reviewed every other week.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "Whether the confidentiality agreements allow them to go through an outside AI tool, I don't know",
+        "rationale": "The deal folders are controlled by the IT manager, who gave read access, vetted the tool (own cloud account, documents kept out of vendor training) and a 20-memorandum trial led to converting scans to text, but whether the confidentiality agreements allow use of an outside AI tool is unconfirmed, general counsel has not been asked, and whether the tool draws on other sources is unconfirmed.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "The deal team owns it between them",
+        "rationale": "Approval points (a vice president signs off every memo), two go-to associates and the change in associates' work are described, but ownership is shared across the deal team with no single accountable owner, and who associates go to when the tool is down is unconfirmed.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "cap_quote": "the tool works only inside our cloud account, with sharing switched off",
+        "quote": "Our compliance officer tests the sharing settings",
+        "rationale": "Three named risks each have a control (figures carry their source page and are checked, the tool runs only in the firm's cloud account with sharing off, the tool gives facts only while the pursue-or-pass view stays with the Monday meeting), and the compliance officer tests sharing settings and reviews the access log monthly, reporting to the partners quarterly.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We stop if it takes more than 6, or if any memo reaches the Monday meeting with a wrong revenue or profit figure",
+        "quote": "At week 10 we widen to all 8 if the first answer takes 4 working days or less",
+        "rationale": "A narrow pilot (3 of 8 associates, business-services deals, 10 weeks) has widen, fix and stop rules on days to first answer plus a stop on any wrong revenue or profit figure, though the week-5 check has no stated criteria.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "quote": "Today it takes 6 working days from receiving a memorandum to giving the banker a first answer",
+        "rationale": "There is a baseline of 6 working days to a first answer, a target of 4, and the pipeline system records both dates with a monthly average, but there is no way to check memo quality beyond partners' judgement, and how hours would be tracked is unconfirmed.",
+        "score": 2
+      },
+      "use_case_value": {
+        "quote": "so roughly 75 hours a month back",
+        "rationale": "Volume, time today and a target are given (25 memorandums a month, 5 hours down to about 2, roughly 75 hours a month back), but the leader has not tied it to the firm's plan for the year or costed it.",
+        "score": 3
+      },
+      "workflow_fit": {
+        "quote": "the tool drafts that memo, the associate corrects it, a vice president reviews it, and it goes to the Monday pipeline meeting",
+        "rationale": "The exact step (the two-page screening memo), its volume (about 25 a month across eight associates) and the path after it (associate corrects, a vice president reviews, Monday pipeline meeting decides) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "At the autumn offsite the associates named first-pass screening as the work",
+        "rationale": "Associates named first-pass screening at the autumn offsite as the work they'd most like to hand off; two associates built the template and are go-to people, all eight get a two-hour session including when to drop a draft, the leader briefed the deal team, and a rewrite log is reviewed every other week.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "quote": "I don't have an answer today",
+        "rationale": "Access, tool vetting by the IT manager, data kept out of vendor training and a 20-memorandum trial are in place, but whether the confidentiality agreements allow an outside AI tool is still unconfirmed while the general counsel reviews them, and whether the tool draws on other sources is unconfirmed.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "I'm accountable for the tool and for the quality of screening",
+        "rationale": "The leader is now the single accountable owner, the associate owns each memo and a vice president signs it off, and wrong figures or outages go to the deal operations manager, who logs them, tells the leader that day and decides whether to screen by hand.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "cap_quote": "the tool works only inside our cloud account, with sharing switched off",
+        "quote": "Our compliance officer tests the sharing settings",
+        "rationale": "Three named risks each have a control (figures carry their source page and are checked, the tool runs only in the firm's cloud account with sharing off, the tool gives facts only while the pursue-or-pass view stays with the Monday meeting), and the compliance officer tests sharing settings and reviews the access log monthly, reporting to the partners quarterly.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We stop if it takes more than 6, or if any memo reaches the Monday meeting with a wrong revenue or profit figure",
+        "quote": "At week 10 we widen to all 8 if the first answer takes 4 working days or less",
+        "rationale": "A narrow pilot (3 of 8 associates, business-services deals, 10 weeks) has widen, fix and stop rules on days to first answer plus a stop on any wrong revenue or profit figure, though the week-5 check has no stated criteria.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "Before the pilot a principal scores drafts of 40 memorandums we screened last year against that list; 36 of the 40 must pass.",
+        "quote": "36 of the 40 must pass",
+        "rationale": "Baseline of 6 working days to first answer and a target of 4 from the pipeline system, plus a written definition of a good memo, a pre-pilot test where a principal scores 40 past memorandums with 36 needing to pass, and 10 drafts a month checked in the pilot with 9 of 10 needed to widen.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "The tool costs $3,000 a month",
+        "quote": "review 20% more deals without hiring associates",
+        "rationale": "The plan now serves the managing partner's target of reviewing 20% more deals without hiring (30 memorandums a month taking about 60 associate hours against today's 125), with the tool at $3,000 a month and vice presidents' review time unchanged; the principal's scoring time is not costed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "the tool drafts that memo, the associate corrects it, a vice president reviews it, and it goes to the Monday pipeline meeting",
+        "rationale": "The exact step (the two-page screening memo), its volume (about 25 a month across eight associates) and the path after it (associate corrects, a vice president reviews, Monday pipeline meeting decides) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "Declined: the verdict is Not ready."
+  }
+}
