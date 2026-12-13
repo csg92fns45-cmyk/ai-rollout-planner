@@ -1,0 +1,321 @@
+{
+  "scenario_id": "heldout-32-castlewick-asset-management",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "838d4b5c4129f42f7501a29ba73defb911c3edef9bb84bf2c079e2173c7276bd",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. How much time does your team spend today explaining reconciliation breaks (for example, how many breaks a month and how long each takes), what would you aim to save, which company goal does that serve, and what rough cost or effort would the AI add?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We get about 300 cash breaks a day, 6,300 a month, and an analyst spends 9 minutes on each, working out the cause and writing the note. With a drafted cause and note to check, the target is 5 minutes. That gives back 420 analyst hours a month, which is how we take on 30 new mandates this year with the same team. On cost: the tool costs $7,500 a month. The team leads' weekly quality sample adds about 22 hours a month, so the net gain is just under 400 hours."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you. Now walk me through the task itself: who works a cash break today, step by step, and once the AI drafts the cause and note, where does that draft go next and what happens to it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today the 26 analysts write every note by hand. Each morning the matching system lists the new cash breaks. For each one the tool drafts the likely cause and the explanation note. The analyst who covers that fund checks the draft against the transactions, corrects it and saves it to the break record. Breaks still open after one day go to the team lead, as they do now."
+    },
+    {
+      "speaker": "tool",
+      "text": "What data would the tool read to draft the cause and note (which systems or records), who controls access to them, has anyone confirmed you're allowed to use that data with this AI tool, and is the tool itself approved by IT, security or legal for it? How good is that data today?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It reads three things: the break record, the custodian's statement lines for that account, and resolved breaks from the past 18 months, with their causes. The operations systems manager controls access and has set it to read-only. Our data protection officer and the compliance team approved, in writing, using fund and custodian records for this purpose. Information security approved the tool itself: it runs in our own cloud account and the vendor keeps none of our data. On quality, we checked 500 of the resolved breaks: 31 had no cause recorded, so every record like that was taken out of what the tool can see."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong here (for example a wrong cause, a misleading note, an audit or compliance problem), and for each risk, what stops it or catches it, and who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Four risks. A wrong cause gets accepted: only an analyst can close a break, and every draft shows the transaction lines it relied on. Analysts stop checking: breaks over $250,000, or more than 3 days old, get no draft at all. Fund data leaving the firm: read-only access, inside our own cloud account. A wrongly closed break feeding a fund's price: the daily pricing checks stay exactly as they are. The operations controls manager tests these controls every month and reports to the operational risk committee each quarter."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the AI's work and the pilot results? Who approves what, who handles escalations when a draft is wrong or the tool is down, and how do the analysts' and team leads' roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it and answer to the chief operating officer. The analyst approves every note on their funds; a team lead signs off any break over $250,000, as today. If a draft looks off or the tool stops working, analysts write the note by hand and tell their team lead, who logs it for the controls manager. Saved time moves to position breaks and new mandates, and analysts' targets were changed to match."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? Beyond the 9-to-5-minute target, how will you measure it, and how will you judge whether a drafted cause and note is good: is there a written definition, a pass mark for the team leads' weekly sample, or a test set you'll check the tool against before analysts use it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today: 9 minutes a note, 88% of cash breaks cleared within one business day, and 4% of notes sent back by team leads. Targets: 5 minutes, 95% cleared within a day, and 4% or fewer sent back. All three come from the matching system's own time stamps and are reported weekly. For quality, team leads score 60 drafted notes a week on four points: right cause, right amount and currency, right counterparty, and a next action. At least 90% must pass on all four. Before the pilot we ran the tool on 200 past breaks whose causes we knew: 172 were right at first, and 186 after we tightened the instructions."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the 26 analysts want to work this way? What have they said about explaining breaks today (a request, a complaint or a survey result), and what training, champions, communication and way of hearing pushback are planned?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The analysts raised this themselves: at our planning day they said writing break notes is the most repetitive part of the job. Three of them built the note layout with us and tested it on the 200 past breaks. Everyone gets a 90-minute session, with examples of drafts they should reject. I briefed the whole team in person and send a short update every Friday. Analysts mark any poor draft with a reason; the three testers go through those every week and we change the instructions."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last one: how will you roll it out? Who is in the pilot and on what scope, for how long, when are the checkpoints, and what results would make you widen it, fix and rerun, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 6 of the 26 analysts, cash breaks only, 8 weeks, with checks at week 4 and week 8. We widen to all 26 if note time is 6 minutes or less and at least 90% of sampled notes pass. We fix and run 2 more weeks if 80 to 89% pass or note time is above 6 minutes. We stop if fewer than 80% pass, or if a wrong draft that an analyst accepted ever causes an error in a fund's price."
+    }
+  ],
+  "challenges": [],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "at our planning day they said writing break notes is the most repetitive part of the job",
+        "rationale": "The analysts raised the problem themselves at the planning day, three helped build and test it, everyone gets 90-minute training, there is an in-person briefing and Friday updates, and flagged drafts are reviewed weekly.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Our data protection officer and the compliance team approved, in writing, using fund and custodian records for this purpose.",
+        "quote": "we checked 500 of the resolved breaks: 31 had no cause recorded, so every record like that was taken out of what the tool can see",
+        "rationale": "Three named sources, read-only access controlled by the operations systems manager, written approval from the data protection officer and compliance, the tool approved by information security, and a 500-record quality check with records lacking a cause removed.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and answer to the chief operating officer.",
+        "rationale": "The leader owns it and answers to the chief operating officer; analysts approve every note, team leads sign off breaks over $250,000, a fallback and escalation path is set, and analysts' targets were changed.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "breaks over $250,000, or more than 3 days old, get no draft at all",
+        "quote": "The operations controls manager tests these controls every month and reports to the operational risk committee each quarter.",
+        "rationale": "Four named risks each with a control (analyst-only closing with cited transaction lines, no drafts for large or old breaks, read-only access in the firm's own cloud, unchanged daily pricing checks), tested monthly by the operations controls manager and reported quarterly.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We stop if fewer than 80% pass, or if a wrong draft that an analyst accepted ever causes an error in a fund's price.",
+        "quote": "We widen to all 26 if note time is 6 minutes or less and at least 90% of sampled notes pass.",
+        "rationale": "A pilot of 6 of 26 analysts on cash breaks only for 8 weeks, with checks at weeks 4 and 8 and numeric rules to widen, fix and rerun, or stop.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "At least 90% must pass on all four.",
+        "quote": "Before the pilot we ran the tool on 200 past breaks whose causes we knew: 172 were right at first, and 186 after we tightened the instructions.",
+        "rationale": "Baselines and targets for note time, same-day clearance and send-backs from system time stamps weekly, a four-point rubric on 60 notes a week with a 90% pass mark, and a 200-break test set run before the pilot.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $7,500 a month",
+        "quote": "That gives back 420 analyst hours a month, which is how we take on 30 new mandates this year with the same team.",
+        "rationale": "Sized from 6,300 breaks a month at 9 minutes, targeting 5 minutes for 420 hours, tied to taking on 30 new mandates with the same team, and netted against $7,500 a month and 22 hours of sampling.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The analyst who covers that fund checks the draft against the transactions, corrects it and saves it to the break record.",
+        "rationale": "Names the step (cause and note for each cash break), the volume, the current owners (26 analysts by hand), and where the draft goes next (fund analyst checks, corrects, saves; open breaks go to the team lead as now).",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "at our planning day they said writing break notes is the most repetitive part of the job",
+        "rationale": "The analysts raised the problem themselves at the planning day, three helped build and test it, everyone gets 90-minute training, there is an in-person briefing and Friday updates, and flagged drafts are reviewed weekly.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Our data protection officer and the compliance team approved, in writing, using fund and custodian records for this purpose.",
+        "quote": "we checked 500 of the resolved breaks: 31 had no cause recorded, so every record like that was taken out of what the tool can see",
+        "rationale": "Three named sources, read-only access controlled by the operations systems manager, written approval from the data protection officer and compliance, the tool approved by information security, and a 500-record quality check with records lacking a cause removed.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and answer to the chief operating officer.",
+        "rationale": "The leader owns it and answers to the chief operating officer; analysts approve every note, team leads sign off breaks over $250,000, a fallback and escalation path is set, and analysts' targets were changed.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "breaks over $250,000, or more than 3 days old, get no draft at all",
+        "quote": "The operations controls manager tests these controls every month and reports to the operational risk committee each quarter.",
+        "rationale": "Four named risks each with a control (analyst-only closing with cited transaction lines, no drafts for large or old breaks, read-only access in the firm's own cloud, unchanged daily pricing checks), tested monthly by the operations controls manager and reported quarterly.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We stop if fewer than 80% pass, or if a wrong draft that an analyst accepted ever causes an error in a fund's price.",
+        "quote": "We widen to all 26 if note time is 6 minutes or less and at least 90% of sampled notes pass.",
+        "rationale": "A pilot of 6 of 26 analysts on cash breaks only for 8 weeks, with checks at weeks 4 and 8 and numeric rules to widen, fix and rerun, or stop.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "At least 90% must pass on all four.",
+        "quote": "Before the pilot we ran the tool on 200 past breaks whose causes we knew: 172 were right at first, and 186 after we tightened the instructions.",
+        "rationale": "Baselines and targets for note time, same-day clearance and send-backs from system time stamps weekly, a four-point rubric on 60 notes a week with a 90% pass mark, and a 200-break test set run before the pilot.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $7,500 a month",
+        "quote": "That gives back 420 analyst hours a month, which is how we take on 30 new mandates this year with the same team.",
+        "rationale": "Sized from 6,300 breaks a month at 9 minutes, targeting 5 minutes for 420 hours, tied to taking on 30 new mandates with the same team, and netted against $7,500 a month and 22 hours of sampling.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The analyst who covers that fund checks the draft against the transactions, corrects it and saves it to the break record.",
+        "rationale": "Names the step (cause and note for each cash break), the volume, the current owners (26 analysts by hand), and where the draft goes next (fund analyst checks, corrects, saves; open breaks go to the team lead as now).",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "Approved; the plan is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "80 to 89% of sampled notes pass, or note time is above 6 minutes: fix and run 2 more weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 80
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if fewer than 80% pass, or if a wrong draft that an analyst accepted ever causes an error in a fund's price."
+          },
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 6
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "We fix and run 2 more weeks if 80 to 89% pass or note time is above 6 minutes.",
+              "at least 90% of sampled notes pass"
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 6
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 90
+              }
+            ],
+            "decision": "widen",
+            "quote": "We widen to all 26 if note time is 6 minutes or less and at least 90% of sampled notes pass."
+          }
+        ],
+        "stop_if": "Fewer than 80% of sampled notes pass, or a wrong draft an analyst accepted causes an error in a fund's price.",
+        "week": 4,
+        "widen_if": "Note time is 6 minutes or less and at least 90% of sampled notes pass."
+      },
+      {
+        "fix_if": "80 to 89% of sampled notes pass, or note time is above 6 minutes: fix and run 2 more weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 80
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if fewer than 80% pass, or if a wrong draft that an analyst accepted ever causes an error in a fund's price."
+          },
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 6
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "We fix and run 2 more weeks if 80 to 89% pass or note time is above 6 minutes.",
+              "at least 90% of sampled notes pass"
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 6
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 90
+              }
+            ],
+            "decision": "widen",
+            "quote": "We widen to all 26 if note time is 6 minutes or less and at least 90% of sampled notes pass."
+          }
+        ],
+        "stop_if": "Fewer than 80% of sampled notes pass, or a wrong draft an analyst accepted causes an error in a fund's price.",
+        "week": 8,
+        "widen_if": "Note time is 6 minutes or less and at least 90% of sampled notes pass: widen to all 26 analysts."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 9,
+        "metric": "handle-time",
+        "target": 5
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "output-quality",
+        "target": 90
+      },
+      {
+        "baseline": 88,
+        "metric": "completion-rate",
+        "target": 95
+      },
+      {
+        "baseline": 4,
+        "metric": "error-rate",
+        "target": 4
+      }
+    ],
+    "plan_digest": "a3980487698742705368cfc5833c90e59f3ce55fa751c0b57f12999dea9e2480",
+    "weeks": 8,
+    "confirmed_by_leader": true
+  }
+}
