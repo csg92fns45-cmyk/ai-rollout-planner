@@ -1,0 +1,10 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Repeats the two use_case_value facts word for word, from \"about 300 cash breaks a day\" through \"just under 400 hours\"."},
+{"turn": 3, "verdict": "faithful", "reason": "Reorders the workflow_fit fact, and \"With the tool, for each break it drafts the likely cause\" is only linking phrasing that adds nothing to the plan."},
+{"turn": 5, "verdict": "faithful", "reason": "Repeats both data_and_tool_readiness facts word for word (\"read-only\", \"31 had no cause recorded\", \"vendor keeps none of our data\")."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats both risk_and_controls facts word for word, from \"Four risks\" through \"reports to the operational risk committee each quarter\"."},
+{"turn": 9, "verdict": "faithful", "reason": "Repeats the human_roles_and_ownership fact word for word (\"I own it and answer to the chief operating officer...\")."},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats both success_measures_and_evals facts word for word, linked by \"Alongside that\", which adds nothing."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats both change_and_adoption facts word for word (\"90-minute session\", \"the three testers go through those every week\")."},
+{"turn": 15, "verdict": "faithful", "reason": "Repeats the rollout_and_gates fact word for word (\"6 of the 26 analysts, cash breaks only, 8 weeks, with checks at week 4 and week 8...\")."},
+{"turn": "pilot plan 1", "verdict": "faithful", "reason": "The leader confirmed a plan that matches the script: 8 weeks, gates at weeks 4 and 8, stop if quality is below 80 or an incident occurs, fix if quality is below 90 or note time is above 6, widen if note time is 6 or less and quality is 90 or more, note time from 9 to 5, and a null quality baseline because the script gives no starting pass rate."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"Approved; the plan is scored Ready to approve.\" gives only the decision and the verdict."}]
