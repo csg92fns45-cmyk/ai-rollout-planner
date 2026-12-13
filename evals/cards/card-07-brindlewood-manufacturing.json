@@ -240,7 +240,8 @@
         "statement": "A summary could hide a safety exception. Safety exceptions are always listed in full, never summarized; access stays read-only; we sample 20 summaries a week against the logs.",
         "covers": [
           "risks_named",
-          "control_per_risk"
+          "control_per_risk",
+          "control_beyond_review"
         ]
       },
       {

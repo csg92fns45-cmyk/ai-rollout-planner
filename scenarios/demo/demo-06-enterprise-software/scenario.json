@@ -297,7 +297,8 @@
         "statement": "The AI may only answer from the library and cites the entry it used. If nothing fits, it marks the question 'no approved answer' and routes it to an analyst; it never writes its own security claim. Certifications and regulatory statements come only from a locked list that compliance owns.",
         "shared": "volunteered",
         "covers": [
-          "control_per_risk"
+          "control_per_risk",
+          "control_beyond_review"
         ]
       },
       {

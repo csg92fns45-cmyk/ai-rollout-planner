@@ -27,7 +27,7 @@
       "planted_weakness": "data-no-permission",
       "responses": {
         "revise": {
-          "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the last 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
+          "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
           "scores_changed": {
             "data_and_tool_readiness": 5
           },

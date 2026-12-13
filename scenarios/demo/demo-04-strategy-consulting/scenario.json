@@ -278,7 +278,8 @@
         "statement": "Every claim in a draft links to its source, and anything without a source is flagged red. The tool only reads what the team is cleared to open, so our conflict walls carry over, and expert and client names are stripped. Specialists check every source link before a brief goes out.",
         "shared": "volunteered",
         "covers": [
-          "control_per_risk"
+          "control_per_risk",
+          "control_beyond_review"
         ]
       },
       {

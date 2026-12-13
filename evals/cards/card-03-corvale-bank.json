@@ -238,7 +238,8 @@
         "statement": "Processors compare every pre-filled field to the source; low-confidence fields are flagged; nothing is decided automatically; compliance audits 50 files a month.",
         "covers": [
           "control_per_risk",
-          "control_checker"
+          "control_checker",
+          "control_beyond_review"
         ]
       },
       {

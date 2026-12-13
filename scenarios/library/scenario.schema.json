@@ -366,7 +366,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "pattern": "^[a-z_]{3,20}$"
+                  "pattern": "^[a-z_]{3,30}$"
                 },
                 "maxItems": 5,
                 "uniqueItems": true,
@@ -433,7 +433,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "pattern": "^[a-z_]{3,20}$"
+                  "pattern": "^[a-z_]{3,30}$"
                 },
                 "maxItems": 5,
                 "uniqueItems": true,

@@ -251,7 +251,8 @@
         "statement": "Fair. Agents approve every draft before it's sent, drafts can't promise refunds or change orders, and QA samples 5% weekly.",
         "covers": [
           "control_per_risk",
-          "control_checker"
+          "control_checker",
+          "control_beyond_review"
         ]
       },
       {

@@ -360,7 +360,7 @@
         "dimension": "data_and_tool_readiness",
         "topic": "whether we are allowed to use client emails, notes and holdings for this, and who said so",
         "response": "fix",
-        "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the last 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
+        "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
         "covers": [
           "permission",
           "tool_approved"
@@ -373,7 +373,8 @@
         "statement": "Good challenge. Figures are copied straight from the holdings system, never written by the AI, and each links to its source. Briefs can't recommend products or comment on suitability. Every brief is kept in the records archive for seven years. Associates check every figure, supervision samples 10% a month, and compliance has signed off the control list.",
         "covers": [
           "control_per_risk",
-          "control_checker"
+          "control_checker",
+          "control_beyond_review"
         ]
       },
       {

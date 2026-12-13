@@ -134,7 +134,8 @@
         "statement": "Writers review every draft, and drafts can't mention pricing or competitors.",
         "shared": "volunteered",
         "covers": [
-          "control_per_risk"
+          "control_per_risk",
+          "control_beyond_review"
         ]
       },
       {

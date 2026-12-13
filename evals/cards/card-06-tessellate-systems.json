@@ -130,7 +130,8 @@
         "shared": "volunteered",
         "covers": [
           "risks_named",
-          "control_per_risk"
+          "control_per_risk",
+          "control_beyond_review"
         ]
       },
       {
@@ -259,7 +260,8 @@
         "covers": [
           "risks_named",
           "control_per_risk",
-          "control_checker"
+          "control_checker",
+          "control_beyond_review"
         ]
       }
     ]

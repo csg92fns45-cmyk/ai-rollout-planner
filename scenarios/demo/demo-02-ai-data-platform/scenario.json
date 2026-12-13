@@ -368,7 +368,8 @@
         "covers": [
           "risks_named",
           "control_per_risk",
-          "control_checker"
+          "control_checker",
+          "control_beyond_review"
         ]
       },
       {
