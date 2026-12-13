@@ -818,3 +818,47 @@ def test_more_week_ranges_and_spellings_are_references_not_values(text):
     from engine import _numbers_stated
     assert _numbers_stated(text) == set()
     assert _numbers_stated(text + ", stop under 30%") == {30.0}
+
+
+def test_ratios_with_a_determiner_state_their_percentage_and_fraction():
+    """Regression (v3 blocker 1): "18 of the 20 sampled notes pass" was read as {18, 20} only."""
+    from engine import _numbers_stated
+    assert {18.0, 20.0, 90.0, 0.9} <= _numbers_stated("18 of the 20 sampled notes pass")
+    assert 90.0 in _numbers_stated("18 out of the 20 notes pass")
+    assert 90.0 in _numbers_stated("9 in every 10 drafts pass")  # tightened Dec 13: a rule cue is needed
+    for det in ("our", "these", "those", "each", "all"):
+        assert 90.0 in _numbers_stated(f"18 of {det} 20 notes pass")
+
+
+def test_same_day_phrases_state_zero_and_nothing_else_does():
+    """Regression (v3 blocker 2): "tagged the day they arrive" couldn't ground a threshold of 0 days."""
+    from engine import _numbers_stated
+    assert 0.0 in _numbers_stated("the two areas' items are tagged the day they arrive")
+    # Tightened Dec 13 after the security review: bare "same day" and "on arrival" no longer state 0.
+    for text in ("the day it arrives", "the day it lands", "the day they land", "on the day of arrival",
+                 "the same day they arrive"):
+        assert 0.0 in _numbers_stated(text), text
+    for text in ("we met the day after", "Monday's meeting", "the day we launch", "same-day answers", "on arrival"):
+        assert 0.0 not in _numbers_stated(text), text
+
+
+@pytest.mark.parametrize("quote", [
+    "Visitors are badged on arrival, and tickets close within 5 days.",
+    "Same-day delivery is out of scope.",
+    "We can't tag them the day they arrive.",
+])
+def test_same_day_zero_needs_an_arrival_and_no_negation(quote):
+    """Dec 13 security review: 0 is stated only by an arrival phrase in a quote that negates nothing."""
+    from engine import _numbers_stated
+    assert 0.0 not in _numbers_stated(quote)
+
+
+@pytest.mark.parametrize("quote, absent", [
+    ("one of the 3 vendors runs it", 33.33),
+    ("two of the 10 sites already run it", 20.0),
+    ("18 of the 20 pilots failed last year", 90.0),
+])
+def test_a_ratio_with_a_determiner_needs_a_rule_cue(quote, absent):
+    """Dec 13 security review: a passing fact can't become a percentage threshold."""
+    from engine import _numbers_stated
+    assert absent not in _numbers_stated(quote)

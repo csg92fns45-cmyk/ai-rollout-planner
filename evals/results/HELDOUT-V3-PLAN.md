@@ -1,5 +1,15 @@
 # Held-out v3: plan and pass bar (fixed before any run)
 
+## Amendment, Dec 13, before any grading (approved by Alex)
+
+The first attempt at all three replicates was stopped and voided before anything was graded. Each replicate was blocked by the system, not by the interviewer:
+
+- The server couldn't read some ordinary leader rules as numbers: "18 of **the** 20 sampled notes pass" (the extra "the" stopped the ratio), and "tagged **the day they arrive**" (no number for same-day).
+- The quote check treated "withdrawn" inside a leader's stop condition ("or if an approved item is withdrawn") as the leader taking back the sentence before it, so the fix rule was refused.
+- The leader's instruction told it to confirm the status matching its script's response type, so on one card it tried to confirm "fixed" after answering "I'd have to check", and auto mode blocked the call.
+
+The voided attempts are kept as a record on branches `eval/heldout-v3-rep-1`, `-rep-2` and `-rep-3`. All three were fixed with regression tests and reviewed: the server reads ratios with a determiner and a short list of same-day phrases, a retraction word inside a condition no longer counts as a take-back, and the leader confirms the status that matches the answer it actually gave. Nothing about the cards, answer keys, rubric, interviewer instructions or this pass bar changed. The builder saw only which cards had reached a verdict and whether the leader approved, not any scores against the key. The replicates are rerun from scratch on the fixed code, and the freeze below starts again from the commit that adds this amendment.
+
 ## What is tested
 
 The planner on main at the commit that adds this file (the code after the Dec 13 fixes: f7a5fe2 plus this plan): the interviewer agent, the rubric skill, the MCP server and the graders. **Freeze:** nothing the interviewer reads (agent files, rubric skill, server and engine code, scenario library) changes from this commit until the three replicates are graded. If a harness bug blocks a run, only the harness is fixed (never the interviewer, the rubric, an answer key, a grader or this bar), the fix gets a regression test, and the affected runs are redone and reported.

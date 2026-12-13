@@ -4,7 +4,7 @@ A quote counts only if its words appear, whole and in order, inside a single
 thing the leader said. Case, curly quotes, spacing and most punctuation are ignored.
 A quote that drops a negation in its clause doesn't count: "approved using client data"
 is not in "Legal has not approved using client data" or "We have not, as of today, approved using client data".
-Nor does one the leader took back ("Legal approved it, but that approval was withdrawn"), in the same answer
+A retraction word inside an "if ..." clause doesn't take back the clause before it. Nor does one the leader took back ("Legal approved it, but that approval was withdrawn"), in the same answer
 or in a later one ("I need to correct that, legal never approved it"). A quote from a question isn't grounded.
 """
 
@@ -30,6 +30,10 @@ RETRACTION_PHRASES = (("no", "longer"),)
 # at least two neighbouring content words of the quote.
 TAKE_BACK_PHRASES = ("correct that", "correction", "i was wrong", "that's not right", "that is not right",
                      "scratch that")
+# A clause that sets a condition ("if an approved item is withdrawn") says what happens then, not that the
+# earlier clause or sentence is taken back.
+CONDITIONALS = {"if", "unless", "should"}
+CONDITIONAL_PHRASES = (("in", "case"),)
 _STOP = {"the", "a", "an", "of", "to", "and", "or", "in", "on", "for", "with", "by", "is", "are", "was", "were",
          "be", "been", "it", "its", "that", "this", "we", "our", "i", "you", "has", "have", "had", "do", "does",
          "did", "at", "as", "from", "they", "their", "he", "she", "them", "my", "your"}
@@ -112,6 +116,26 @@ def _retracts(words: list[str]) -> bool:
         words[p:p + len(ph)] == list(ph) for ph in RETRACTION_PHRASES for p in range(len(words)))
 
 
+def _conditional(words: list[str]) -> bool:
+    """True if every retraction in the clause is a present-tense condition after if, unless, should or in
+    case: "or if an approved item is withdrawn" is a condition, not a take-back; "If I'm honest, that approval
+    was withdrawn" and "the approval was withdrawn when the contract ended" are take-backs."""
+    def cond_at(p: int) -> bool:
+        return words[p] in CONDITIONALS or any(words[p:p + len(ph)] == list(ph) for ph in CONDITIONAL_PHRASES)
+
+    def retract_at(p: int) -> bool:
+        return words[p] in RETRACTIONS or any(words[p:p + len(ph)] == list(ph) for ph in RETRACTION_PHRASES)
+
+    # Only a present or hypothetical retraction under the condition counts ("if an item is withdrawn", "should
+    # it get cancelled"); "was", "were", "had been", "has been" or a bare past form ("it lapsed") assert it, so
+    # "If I'm honest, that approval was withdrawn" stays a take-back. When unsure, it is a take-back.
+    hypothetical = {"is", "are", "be", "gets", "get", "becomes", "become"}
+    first_cond = next((p for p in range(len(words)) if cond_at(p)), None)
+    retractions = [p for p in range(len(words)) if retract_at(p)]
+    return (first_cond is not None and bool(retractions)
+            and all(p > first_cond and p > 0 and words[p - 1] in hypothetical for p in retractions))
+
+
 def _negated(turn: list[str], spans: list[tuple[int, int, int, bool]], i: int, n: int) -> bool:
     """True if the quote at words i..i+n is turned around: a negation anywhere else in its clause, before or
     after it ("we don't have a rollback plan", "a rollback plan" is negated), unless the negation is part of
@@ -127,7 +151,7 @@ def _negated(turn: list[str], spans: list[tuple[int, int, int, bool]], i: int, n
         last = hit[-1]
         sentence = spans[last][2]
         later = [(a, b) for a, b, s, q in spans[last + 1:] if s in (sentence, sentence + 1) and not q]
-        return any(_retracts(turn[a:b]) for a, b in later)
+        return any(_retracts(turn[a:b]) and not _conditional(turn[a:b]) for a, b in later)
     return False
 
 
