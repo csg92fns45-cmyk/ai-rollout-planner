@@ -1,6 +1,8 @@
 {
   "permissions": {
-    "allow": ["mcp__ai-rollout-planner__sign_off"]
+    "allow": ["mcp__ai-rollout-planner__sign_off",
+              "mcp__ai-rollout-planner__confirm_resolution",
+              "mcp__ai-rollout-planner__sign_gate"]
   },
   "hooks": {
     "PreToolUse": [

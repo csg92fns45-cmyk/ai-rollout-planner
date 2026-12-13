@@ -24,9 +24,9 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **Typical weakness:** AI for its own sake; value claimed but not sized.
 
-- **Weak (2):** "AI will make the support team more efficient and modern."
-- **Adequate (3):** "Drafting first replies should cut handle time on billing tickets, which are about a third of our volume."
-- **Strong (5):** "Billing tickets are 34% of 12,000 monthly tickets at 9 minutes each. Drafting first replies targets 6 minutes, about 600 agent hours a month, which serves this year's goal of holding support cost flat while volume grows 20%. Licences run $4,000 monthly; reviewing drafts takes another 80 hours, leaving roughly 520 hours saved."
+- **Weak (2):** "AI will make the support team more efficient and modern." Also 2: "Billing tickets are about a third of our 12,000 monthly tickets and take 9 minutes each," with volume and handle time but no target saving.
+- **Adequate (3):** "Billing tickets are about a third of our 12,000 monthly tickets, at 9 minutes each. Drafting first replies targets 6 minutes, which saves about 200 agent hours a month."
+- **Strong (5):** "Billing tickets are 34% of 36,000 monthly tickets at 9 minutes each. Drafting first replies targets 6 minutes, about 600 agent hours a month, which serves this year's goal of holding support cost flat while volume grows 20%. Licences run $4,000 monthly; reviewing drafts takes another 80 hours, leaving roughly 520 hours saved."
 
 ## 2. Workflow fit
 
@@ -61,6 +61,8 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 **Look for:** specific risks, a specific control for each, and who checks that the control works.
 
 **Typical weakness:** risks unnamed, or a single control of "a human will check".
+
+**Cap:** if a person reviewing the output is the only control named for the material risks, this dimension scores 2 at most. Review is one control, not a set of them: a reviewer can miss things or tire, so a plan needs at least one more control (a limit on what the AI can say or do, content it is blocked from using, or a sample check by someone other than the reviewer) before it can pass the floor.
 
 - **Weak (2):** "A person will review everything, so the risk is low."
 - **Adequate (3):** "Risks are wrong account information and tone. Agents approve every draft before it's sent, and no draft can include account balances."
