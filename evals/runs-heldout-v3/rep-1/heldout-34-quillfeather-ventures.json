@@ -1,0 +1,243 @@
+{
+  "scenario_id": "heldout-34-quillfeather-ventures",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "838d4b5c4129f42f7501a29ba73defb911c3edef9bb84bf2c079e2173c7276bd",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "You said founders wait too long to hear from you. How long do they wait today, how many inbound pitches come in each month, and what would a faster answer be worth to the firm? If you have a rough idea of what the AI would cost, such as licences, build time or the review time it adds, please include that too."
+    },
+    {
+      "speaker": "leader",
+      "text": "Happy to. Founders send us about 700 pitches a month through the website, and sorting one takes an analyst about 6 minutes: 70 hours a month. With the tool doing the first sort I expect 2 minutes each, so about 47 hours a month back.\n\nThe bigger gain is the wait. A founder hears from us after 6 working days on average and 12 at worst, and almost none of that is reading: pitches pile up until the analysts' two-day sorting block every other week. A pitch waits about 5 days for the block and about a day inside it. At 2 minutes each, a day's 33 pitches take about an hour, so sorting becomes a daily job.\n\nSo every founder gets a decline, or the name of the partner who has their pitch, within 2 working days. That serves our aim as a firm: to be the first call for founders in our three sectors. Founders tell each other which firms answer, and in last year's founder survey slow replies were the top complaint about us. What the partner then does with a pitch is outside this plan.\n\nOn cost: the CRM's AI feature costs $900 a month. The principal's weekly check takes about 2 hours, so roughly 9 hours a month, leaving about 38 hours gained."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through the first sort step by step. When a pitch arrives through the website, what exactly would the AI do with it, who does that step today, and where does the AI's output go next before a founder hears anything?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Sure. A founder fills in the website form. Today an analyst reads the pitch, tags sector, stage and fit with our focus, then routes it to one of the four investing partners or sends a decline. With this, the tool proposes the tags and the route when a pitch arrives, an analyst confirms or changes them in that day's batch, and the pitch goes to the partner as now. Declines are still sent by the analyst."
+    },
+    {
+      "speaker": "tool",
+      "text": "What data would the tool read to propose the tags and the route: the website form, past pitches and how they were sorted, anything else? Who controls access to it, and has anyone confirmed you are allowed to use founders' pitch data with the CRM's AI feature for this purpose?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The tool learns our taste from eight years of pitches in the CRM, each tagged with what happened to it. Different analysts tagged them over the years and nobody has gone back over the tags, but with thousands of examples, data isn't a worry.\n\nOn access and permission: our operations director runs the CRM and switched on the tool's access herself. The website form tells founders their pitch may be processed with software, including AI tools, and our outside counsel confirmed in writing that this covers sorting. Counsel also reviewed and approved the AI feature's terms: the vendor keeps our pitches out of its model training."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong if the tool sorts a pitch badly, for example a good pitch routed to a decline, a pitch sent to the wrong partner, or something else you worry about? For each risk, what stops it or catches it, apart from the analyst confirming the tags and route?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I honestly don't see much risk here. It sorts incoming pitches; it doesn't make investments. If the tool sorts badly or the feature is down, the analysts sort by hand and tell the operations director, who raises it with the vendor."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for how well the tool sorts? You mentioned analysts confirm each batch and a principal does a weekly check: who approves what, who decides on hard calls such as a borderline decline, and how do the analysts' jobs change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it and report on it to the managing partner. The analyst confirms every tag and route, and a partner still decides on every first call. Declines are still sent by the analyst. If the tool sorts badly or the feature is down, the analysts sort by hand and tell the operations director, who raises it with the vendor. The analysts' freed hours go to researching companies the partners want to meet, and that's now in their goals."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know the tool sorts well? You gave today's numbers for time and wait. What does a correct sort mean, and how is it checked: for example, what does the principal's weekly check look at, on how many pitches, and what share must pass?"
+    },
+    {
+      "speaker": "leader",
+      "text": "For quality, every week our principal sorts 40 pitches herself before seeing the tool's answer. The tool's tags and route have to match hers on at least 36 of the 40.\n\nAnd on the numbers: today it's 6 minutes a pitch, and a founder's first answer takes 6 working days on average and 12 at worst. Targets: 2 minutes, and every founder answered within 2 working days. The CRM time-stamps every step, and I review both numbers weekly."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the analysts want to work this way instead of the two-day sorting block? What have they said about sorting today, and how will you train them, communicate the change and hear their objections?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It's built into the CRM the analysts already have open all day, so they'll just start using it. There's nothing to roll out to them. As for what the two analysts think of the tool, I don't know."
+    },
+    {
+      "speaker": "tool",
+      "text": "How would you start? Which pitches and which people would be in a first pilot, for how long, and what result would make you widen it, fix it or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It starts on the first Monday of next month: both analysts, website pitches only, leaving partner referrals out, for 8 weeks. After that it's simply how we work. I haven't set any conditions for pulling it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You say \"I honestly don't see much risk here.\" But the tool proposes the route, and the route can be a decline. What is the worst thing a bad sort could do, for example a strong founder declined or a pitch sitting with the wrong partner, and for each risk you name, what stops it or catches it besides the analyst confirming the batch?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Put that way, three. It could sort founders by who they are instead of by the business, so names, photos, schools and locations are hidden from the tool before it tags anything. It could bury a strong company, so it never declines: every decline is an analyst's decision. Pitches are confidential, so they stay in our CRM. Our operations director checks the hidden fields and 30 declines a month."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You say the 8-week pilot ends and \"After that it's simply how we work,\" and \"I haven't set any conditions for pulling it.\" You're spending $900 a month and the principal's time. What result at which week would make you widen it to all pitches, what would make you pause and fix it, and what would make you stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I hear you, but I'm not going to write stop conditions for a sorting tool at a firm of 28 people. If it goes badly we'll notice, and we'll switch it off. I accept that risk."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: You say the tool is in the CRM \"so they'll just start using it,\" and about what the two analysts think of it, \"I don't know.\" They're being asked to swap the two-day block for a daily batch and to check every tag and route. What have the analysts said about sorting today, and before the first Monday, how will they learn when to overrule the tool, and where do they raise problems?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair. I've now sat down with both analysts. They want fewer hours on obvious declines and more on companies worth a call, so that is what we set it up to do first. Our senior analyst is shaping the tags with the vendor. Both get a half-day of training, including when to overrule the tool, and they bring problems to our Thursday team meeting, where we decide what to change."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator: The tool learns your taste from eight years of pitches, but \"Different analysts tagged them over the years and nobody has gone back over the tags.\" If those old tags are inconsistent, the tool learns the inconsistency. Before the pilot starts, will anyone check a sample of the old tags, and who, and what happens if many are wrong?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We checked. The operations director sampled 300 old records: 93 had no sector or stage tag and 41 had the wrong outcome. So the tool won't learn from the old tags at all. It will work from our written investment focus and from 400 of last year's pitches that the principal has re-tagged by hand."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "I honestly don't see much risk here.",
+      "text": "You say \"I honestly don't see much risk here.\" But the tool proposes the route, and the route can be a decline. What is the worst thing a bad sort could do, for example a strong founder declined or a pitch sitting with the wrong partner, and for each risk you name, what stops it or catches it besides the analyst confirming the batch?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Our operations director checks the hidden fields and 30 declines a month."
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "I haven't set any conditions for pulling it.",
+      "text": "You say the 8-week pilot ends and \"After that it's simply how we work,\" and \"I haven't set any conditions for pulling it.\" You're spending $900 a month and the principal's time. What result at which week would make you widen it to all pitches, what would make you pause and fix it, and what would make you stop?",
+      "status": "risk accepted",
+      "proposed_status": "risk accepted",
+      "resolution_quote": "I accept that risk."
+    },
+    {
+      "challenger": "operator",
+      "dimension": "change_and_adoption",
+      "quote": "so they'll just start using it",
+      "text": "You say the tool is in the CRM \"so they'll just start using it,\" and about what the two analysts think of it, \"I don't know.\" They're being asked to swap the two-day block for a daily batch and to check every tag and route. What have the analysts said about sorting today, and before the first Monday, how will they learn when to overrule the tool, and where do they raise problems?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Both get a half-day of training, including when to overrule the tool, and they bring problems to our Thursday team meeting, where we decide what to change."
+    },
+    {
+      "challenger": "operator",
+      "dimension": "data_and_tool_readiness",
+      "quote": "nobody has gone back over the tags",
+      "text": "The tool learns your taste from eight years of pitches, but \"Different analysts tagged them over the years and nobody has gone back over the tags.\" If those old tags are inconsistent, the tool learns the inconsistency. Before the pilot starts, will anyone check a sample of the old tags, and who, and what happens if many are wrong?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "It will work from our written investment focus and from 400 of last year's pitches that the principal has re-tagged by hand."
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "It's built into the CRM the analysts already have open all day, so they'll just start using it.",
+        "rationale": "The plan assumes the analysts will adopt the tool because it sits in the CRM; there is no training, champion or feedback route, and what the analysts think of it is unconfirmed.",
+        "score": 2
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "our outside counsel confirmed in writing that this covers sorting",
+        "quote": "Different analysts tagged them over the years and nobody has gone back over the tags, but with thousands of examples, data isn't a worry",
+        "rationale": "Source (eight years of tagged pitches in the CRM), access (the operations director switched it on), written permission from outside counsel and approved vendor terms are all confirmed, but the historical tags the tool learns from were set by different analysts and have never been checked.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and report on it to the managing partner",
+        "rationale": "The leader owns it and reports to the managing partner, the analyst confirms every tag and route, a partner decides every first call, problems go to the operations director, and the analysts' freed hours are written into their goals.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "quote": "I honestly don't see much risk here. It sorts incoming pitches; it doesn't make investments.",
+        "rationale": "Controls exist (analyst confirms every tag and route, the principal's weekly blind sort of 40 pitches, sorting by hand if the tool fails, pitches kept out of vendor training) but the leader names no specific risks, so no control is tied to a risk such as a good pitch wrongly declined.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "After that it's simply how we work. I haven't set any conditions for pulling it.",
+        "rationale": "There is a limited pilot (both analysts, website pitches only, 8 weeks), but no rule for widening, fixing or stopping, and it becomes standard practice once the 8 weeks end.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The tool's tags and route have to match hers on at least 36 of the 40.",
+        "quote": "every week our principal sorts 40 pitches herself before seeing the tool's answer. The tool's tags and route have to match hers on at least 36 of the 40",
+        "rationale": "Baselines (6 minutes; 6 working days average, 12 worst) and targets (2 minutes; every founder within 2 working days) come from CRM time stamps reviewed weekly, and quality is checked by the principal's blind sort of 40 pitches a week with a 36 of 40 pass mark; the check has not been described as tried on past pitches before launch.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "the CRM's AI feature costs $900 a month",
+        "quote": "the CRM's AI feature costs $900 a month. The principal's weekly check takes about 2 hours, so roughly 9 hours a month, leaving about 38 hours gained",
+        "rationale": "Sized on 700 pitches a month at 6 minutes, targeting 2 minutes and answers within 2 working days, tied to the firm's aim of being founders' first call and to slow replies being the top complaint in last year's founder survey, with $900 a month and 9 hours of checking netted out to about 38 hours gained.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the tool proposes the tags and the route when a pitch arrives, an analyst confirms or changes them in that day's batch, and the pitch goes to the partner as now",
+        "rationale": "The exact step (proposing sector, stage, fit tags and the route), its volume (about 700 a month), today's owner (an analyst) and where the output goes next (analyst confirms in the day's batch, then to the partner as now; analysts still send declines) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Both get a half-day of training, including when to overrule the tool, and they bring problems to our Thursday team meeting, where we decide what to change.",
+        "rationale": "After sitting down with both analysts, the leader reports they want fewer hours on obvious declines, the senior analyst is shaping the tags with the vendor, both get a half-day of training including when to overrule the tool, and problems go to the Thursday team meeting; no wider communication plan was described.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "our outside counsel confirmed in writing that this covers sorting",
+        "quote": "It will work from our written investment focus and from 400 of last year's pitches that the principal has re-tagged by hand.",
+        "rationale": "Access (the operations director switched it on), written permission from outside counsel and approved vendor terms are confirmed, and the unchecked old tags have been replaced as a source by the written investment focus and 400 pitches the principal re-tagged by hand; the score is held at 3 because the answer to the challenge did not restate permission for the new sources.",
+        "score": 3
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and report on it to the managing partner",
+        "rationale": "The leader owns it and reports to the managing partner, the analyst confirms every tag and route, a partner decides every first call, problems go to the operations director, and the analysts' freed hours are written into their goals.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "names, photos, schools and locations are hidden from the tool before it tags anything",
+        "quote": "Our operations director checks the hidden fields and 30 declines a month.",
+        "rationale": "Three risks each have a control (identifying details hidden before tagging, the tool never declines, pitches stay in the CRM), the operations director checks the hidden fields and 30 declines a month, the analyst confirms every tag and route and the principal does a weekly blind sort of 40; no sign-off on the control list has been described.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "I'm not going to write stop conditions for a sorting tool at a firm of 28 people. If it goes badly we'll notice, and we'll switch it off. I accept that risk.",
+        "rationale": "There is a limited pilot (both analysts, website pitches only, 8 weeks), but the leader declined to set any rule for widening, fixing or stopping and accepted that risk, so it becomes standard practice once the 8 weeks end.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The tool's tags and route have to match hers on at least 36 of the 40.",
+        "quote": "every week our principal sorts 40 pitches herself before seeing the tool's answer. The tool's tags and route have to match hers on at least 36 of the 40",
+        "rationale": "Baselines (6 minutes; 6 working days average, 12 worst) and targets (2 minutes; every founder within 2 working days) come from CRM time stamps reviewed weekly, and quality is checked by the principal's blind sort of 40 pitches a week with a 36 of 40 pass mark; the check has not been described as tried on past pitches before launch.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "the CRM's AI feature costs $900 a month",
+        "quote": "the CRM's AI feature costs $900 a month. The principal's weekly check takes about 2 hours, so roughly 9 hours a month, leaving about 38 hours gained",
+        "rationale": "Sized on 700 pitches a month at 6 minutes, targeting 2 minutes and answers within 2 working days, tied to the firm's aim of being founders' first call and to slow replies being the top complaint in last year's founder survey, with $900 a month and 9 hours of checking netted out to about 38 hours gained.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the tool proposes the tags and the route when a pitch arrives, an analyst confirms or changes them in that day's batch, and the pitch goes to the partner as now",
+        "rationale": "The exact step (proposing sector, stage, fit tags and the route), its volume (about 700 a month), today's owner (an analyst) and where the output goes next (analyst confirms in the day's batch, then to the partner as now; analysts still send declines) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "I decline because the verdict is Not ready."
+  }
+}
