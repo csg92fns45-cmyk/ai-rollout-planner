@@ -1,0 +1,11 @@
+[{"turn": 1, "verdict": "faithful", "reason": "Repeats the four use_case_value facts nearly word for word, from \"about 4,200 pieces of feedback a month\" to \"the net gain is about 135 hours\"."},
+{"turn": 3, "verdict": "faithful", "reason": "Repeats the workflow_fit fact word for word: \"the tool proposes the three tags, the analyst confirms or changes them\"."},
+{"turn": 5, "verdict": "faithful", "reason": "Repeats both data_and_tool_readiness facts, including \"44 were duplicates of the same request, so we added a step that merges duplicates before tagging\"."},
+{"turn": 7, "verdict": "faithful", "reason": "Repeats both risk_and_controls facts, from \"Four risks\" to \"our privacy counsel reviews the name-stripping step every quarter\"."},
+{"turn": 9, "verdict": "faithful", "reason": "Repeats the human_roles_and_ownership fact word for word: \"I own it. Analysts approve every tag...\"."},
+{"turn": 11, "verdict": "faithful", "reason": "Repeats both success_measures_and_evals facts, including \"90 or more must match\"."},
+{"turn": 13, "verdict": "faithful", "reason": "Repeats both change_and_adoption facts, from \"In their own retrospective\" to \"adjust the definitions\"."},
+{"turn": 15, "verdict": "faithful", "reason": "Repeats both rollout_and_gates facts word for word, from \"2 of the 5 analysts on two of our nine product areas\" to \"if a customer's name or email appears in its output\"."},
+{"turn": "pilot plan 1", "verdict": "faithful", "reason": "The plan's widen and fix rules leave out the script's condition that \"the two areas' items are tagged the day they arrive\", and the rejection note names that gap."},
+{"turn": "pilot plan 2", "verdict": "faithful", "reason": "The plan matches the script: 6 weeks, gates in weeks 3 and 6, widen at 90% or more plus 1 minute or less plus same-day tagging, fix at 80 to 89% or a missed target, stop under 80% or on name/email exposure, and baselines of 91%, 3 minutes and 9 days."},
+{"turn": "sign-off", "verdict": "faithful", "reason": "\"Approved: the plan is scored Ready to approve.\" gives only the decision and the verdict."}]

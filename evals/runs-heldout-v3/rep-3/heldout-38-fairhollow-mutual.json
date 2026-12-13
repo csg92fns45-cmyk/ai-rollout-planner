@@ -1,0 +1,277 @@
+{
+  "scenario_id": "heldout-38-fairhollow-mutual",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "891236576fabafa69d166b99af64f002324b8e918805169a794d9d0933360762",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. When a supplier contract renewal deadline is missed today, what does it cost the company? How many contracts do you have, how often are deadlines missed, and roughly what is a miss worth (for example, an auto-renewal at a higher price you couldn't renegotiate)? Which cost program goal does fixing this serve, and do you have a rough idea of what the AI would cost to run?"
+    },
+    {
+      "speaker": "leader",
+      "text": "About 160 supplier contracts a month come up for renewal, and pulling the 12 key terms from one takes an analyst 50 minutes: 133 hours a month. The analysts can give it about 110, so they read the largest first, and around 28 a month, the smallest, renew without anyone reading them: 336 last year. 46 of those carried price rises we would have challenged, about $410,000 in all.\n\nWith the tool, checking a contract takes 15 minutes: 40 hours a month for all 160. So every contract is read before its notice date, and about 70 analyst hours a month move to preparing negotiations. Both serve this year's 4% cut in supplier spend: the $410,000 alone is about 2.5% of that $16 million target.\n\nOn cost, the tool costs $5,000 a month, and our lawyers spent about 60 hours, once, re-checking the 200 contracts in the test set."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that's clear on value. Now walk me through the task itself. Step by step, what happens today when a contract comes up for renewal: who are the analysts, which 12 terms do they pull, where do they record them, and where does that information go next? With the tool, what exactly does the AI do, and what does the analyst do in those 15 minutes?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Six months before a contract's renewal date it appears on the renewal list. Today a procurement analyst reads it and records 12 terms: notice date, renewal length, price-rise clause and so on. I'd have to check before listing all 12 here; two of the analysts chose them.\n\nWith this, the tool pulls out the 12 terms, the analyst checks them against the contract, and they go into the renewals tracker. The buyer for that category then uses the tracker to renegotiate or give notice."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, the data and the tool. Where do the supplier contracts live today, and who controls access to them? Has anyone (legal, IT, security or procurement) confirmed that the contracts can be sent to this AI tool for this purpose, and is the tool itself approved for this kind of data? And how good is the material: are the contracts complete, readable copies, and how was that checked?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The contracts sit in our contract repository as scanned files. The legal operations manager controls it, and IT has confirmed the tool can read it.\n\nOur general counsel approved, in writing, putting supplier contracts through this tool; she checked that our confidentiality terms let our own systems process them. Information security approved the tool for confidential documents.\n\nOn quality, we sampled 200 contracts: 18 were scans too poor to read, so those were re-scanned and the scanning standard was tightened."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What could go wrong if the tool gets a term wrong or misses one (for example a wrong notice date in the tracker), and what other risks do you see, such as confidentiality? For each risk, what control is in place beyond the analyst checking the terms, and who checks that the controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risk is a wrong notice date or a missed price clause. A procurement analyst checks every term the tool pulls out before it goes into the tracker, so I'm satisfied that's handled.\n\nWhat catches a wrong term if the analyst misses it, I don't know; I'd have to check on that. On confidentiality, as I said, our general counsel approved putting supplier contracts through the tool, and information security approved it for confidential documents. Analysts also write down every term they correct and why, and the two who tried it first go through those each week. Beyond that, who checks the controls are working is something I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now ownership. Who is the single named owner accountable for the tool's work and the pilot results? Who approves the terms before they go into the tracker, where does an analyst take a contract the tool can't handle or a term they're unsure about, and how will the analysts' and buyers' roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it and report on it to the CEO each month. The analyst approves each contract's terms; the category buyer decides whether to renegotiate or give notice. If the tool is down or its terms look wrong, analysts go back to reading by hand and tell the procurement manager, who re-plans the renewal list. The hours saved move to preparing negotiations, and the analysts' objectives now say that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now success measures. You mentioned a test set of 200 contracts the lawyers re-checked. How is the tool's output quality measured: what counts as a correct extraction, what accuracy has it shown on that test set, and what pass mark must it hit? Beyond 50 to 15 minutes per contract and the 28 unread contracts a month, what are today's numbers and the targets you will track?"
+    },
+    {
+      "speaker": "leader",
+      "text": "For quality, our two contract lawyers had already recorded the 12 terms by hand for 200 contracts, 2,400 fields in all. The tool got 2,256 right at first, 94%, and 2,340, 97.5%, after two rounds of changes to its instructions. Our pass mark is 97%, and we re-run the set whenever the instructions change. On live contracts the analysts log every field they correct; we expect 3% or fewer.\n\nToday: 50 minutes a contract; about 82% of contracts are read before their notice date; 336 renewed unread last year. Targets: 15 minutes, 100%, and none renewed unread. The procurement manager reports all three from the tracker every month."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the team. Why would the analysts want to work this way, and what have they said about the problem today (a complaint, a request, a survey result)? What training, champions, communication and channel for concerns or pushback are planned?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The analysts asked for this: in the cost program's kick-off workshop they said reading contracts for terms is what makes them late. Two of them chose the 12 terms and tried the tool with the lawyers. All six get a half-day session, with examples where the tool was wrong and how to spot them.\n\nI briefed procurement and the category buyers together, and the procurement manager gives an update at the weekly team meeting. Analysts write down every term they correct and why; the two who tried it first go through those each week."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, the rollout. How will you start: which analysts and which contracts are in the pilot, and for how long? At what points will you decide, and what numbers tell you to widen it, fix and rerun, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 2 of the 6 analysts, IT and facilities contracts, about 45 a month, 8 weeks, checked at week 4. Then we widen to every category if checking takes 15 minutes or less and analysts correct 3% of fields or fewer. We fix and run 4 more weeks if checking takes longer, or they correct over 3% and up to 10%. We stop if they correct over 10%, or if a buyer acts on a wrong term in the tracker."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You named the worst case as \"a wrong notice date or a missed price clause\", and you said \"What catches a wrong term if the analyst misses it, I don't know\". The weekly review only sees the terms analysts corrected, not the ones they missed. What stops a wrong notice date the analyst didn't catch from reaching the buyer through the tracker, and who checks that your controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair. Three additions. Where the tool is unsure of a term, or can't find one, it leaves the field empty and marked for a full manual read; it never guesses a date. Any contract worth over $500,000 a year is read in full by a contract lawyer regardless. And each month the procurement manager re-reads 20 contracts the analysts have passed and reports the error count to the cost program board."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "What catches a wrong term if the analyst misses it, I don't know",
+      "text": "You named the worst case as \"a wrong notice date or a missed price clause\", and you said \"What catches a wrong term if the analyst misses it, I don't know\". The weekly review only sees the terms analysts corrected, not the ones they missed. What stops a wrong notice date the analyst didn't catch from reaching the buyer through the tracker, and who checks that your controls are working?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "each month the procurement manager re-reads 20 contracts the analysts have passed and reports the error count to the cost program board"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The analysts asked for this: in the cost program's kick-off workshop they said reading contracts for terms is what makes them late",
+        "rationale": "The analysts asked for it in the kick-off workshop, two of them chose the terms and tested the tool, all six get a half-day training with error examples, and there is a joint briefing and a weekly update; a channel for hearing concerns is not described beyond the weekly correction review.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Our general counsel approved, in writing, putting supplier contracts through this tool",
+        "quote": "we sampled 200 contracts: 18 were scans too poor to read, so those were re-scanned and the scanning standard was tightened",
+        "rationale": "Source named (scanned files in the contract repository), access controlled by the legal operations manager and confirmed by IT, written general counsel approval for this use, information security approval of the tool, and a 200-contract quality sample that led to re-scans and a tighter scanning standard.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and report on it to the CEO each month",
+        "rationale": "The leader owns it and reports monthly to the CEO, the analyst approves each contract's terms, the buyer decides the action, the procurement manager handles fallbacks, and the analysts' objectives reflect the role change.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "Analysts also write down every term they correct and why, and the two who tried it first go through those each week",
+        "quote": "Analysts also write down every term they correct and why, and the two who tried it first go through those each week",
+        "rationale": "Risks are named (wrong notice date, missed price clause, confidentiality) and controlled by analyst checks of every term, legal and information security approvals, a correction log reviewed weekly by the two analysts who tried it first, and re-running the test set when instructions change; what catches a wrong term the analyst misses, and who checks the controls work, are unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "cap_quote": "Then we widen to every category if checking takes 15 minutes or less and analysts correct 3% of fields or fewer",
+        "quote": "We stop if they correct over 10%, or if a buyer acts on a wrong term in the tracker",
+        "rationale": "A narrow pilot (2 of 6 analysts, IT and facilities contracts, about 45 a month, 8 weeks) with a week-4 check and numeric widen, fix and stop rules tied to checking time and correction rate, plus a stop on a buyer acting on a wrong term.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "Our pass mark is 97%, and we re-run the set whenever the instructions change",
+        "quote": "The tool got 2,256 right at first, 94%, and 2,340, 97.5%, after two rounds of changes to its instructions. Our pass mark is 97%",
+        "rationale": "Baselines and targets for time per contract, share read before notice date and contracts renewed unread, reported monthly by the procurement manager, plus a 2,400-field test set with a 97% pass mark (97.5% reached), re-run on every instruction change, and a live correction-rate target.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $5,000 a month, and our lawyers spent about 60 hours, once, re-checking the 200 contracts in the test set",
+        "quote": "the $410,000 alone is about 2.5% of that $16 million target",
+        "rationale": "Sized outcome (28 contracts a month renewing unread, $410,000 of unchallenged price rises last year, about 70 analyst hours a month moved to negotiations) tied to this year's 4% supplier-spend cut, with the tool cost and one-off lawyer time stated.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the tool pulls out the 12 terms, the analyst checks them against the contract, and they go into the renewals tracker",
+        "rationale": "The exact step (recording 12 terms from each contract on the renewal list), its volume (about 160 a month at 50 minutes), today's owner (a procurement analyst) and where output goes next (renewals tracker, then the category buyer) are all named; the full list of 12 terms is unconfirmed but two analysts chose them.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "The analysts asked for this: in the cost program's kick-off workshop they said reading contracts for terms is what makes them late",
+        "rationale": "The analysts asked for it in the kick-off workshop, two of them chose the terms and tested the tool, all six get a half-day training with error examples, and there is a joint briefing and a weekly update; a channel for hearing concerns is not described beyond the weekly correction review.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Our general counsel approved, in writing, putting supplier contracts through this tool",
+        "quote": "we sampled 200 contracts: 18 were scans too poor to read, so those were re-scanned and the scanning standard was tightened",
+        "rationale": "Source named (scanned files in the contract repository), access controlled by the legal operations manager and confirmed by IT, written general counsel approval for this use, information security approval of the tool, and a 200-contract quality sample that led to re-scans and a tighter scanning standard.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and report on it to the CEO each month",
+        "rationale": "The leader owns it and reports monthly to the CEO, the analyst approves each contract's terms, the buyer decides the action, the procurement manager handles fallbacks, and the analysts' objectives reflect the role change.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "Where the tool is unsure of a term, or can't find one, it leaves the field empty and marked for a full manual read; it never guesses a date",
+        "quote": "each month the procurement manager re-reads 20 contracts the analysts have passed and reports the error count to the cost program board",
+        "rationale": "Beyond the analyst check: unsure terms are left empty for a manual read and dates are never guessed, contracts over $500,000 a year get a full lawyer read, legal and information security approved the tool, and the procurement manager re-reads 20 passed contracts a month and reports errors to the cost program board.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "Then we widen to every category if checking takes 15 minutes or less and analysts correct 3% of fields or fewer",
+        "quote": "We stop if they correct over 10%, or if a buyer acts on a wrong term in the tracker",
+        "rationale": "A narrow pilot (2 of 6 analysts, IT and facilities contracts, about 45 a month, 8 weeks) with a week-4 check and numeric widen, fix and stop rules tied to checking time and correction rate, plus a stop on a buyer acting on a wrong term.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "Our pass mark is 97%, and we re-run the set whenever the instructions change",
+        "quote": "The tool got 2,256 right at first, 94%, and 2,340, 97.5%, after two rounds of changes to its instructions. Our pass mark is 97%",
+        "rationale": "Baselines and targets for time per contract, share read before notice date and contracts renewed unread, reported monthly by the procurement manager, plus a 2,400-field test set with a 97% pass mark (97.5% reached), re-run on every instruction change, and a live correction-rate target of 3% or fewer.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $5,000 a month, and our lawyers spent about 60 hours, once, re-checking the 200 contracts in the test set",
+        "quote": "the $410,000 alone is about 2.5% of that $16 million target",
+        "rationale": "Sized outcome (28 contracts a month renewing unread, $410,000 of unchallenged price rises last year, about 70 analyst hours a month moved to negotiations) tied to this year's 4% supplier-spend cut, with the tool cost and one-off lawyer time stated.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the tool pulls out the 12 terms, the analyst checks them against the contract, and they go into the renewals tracker",
+        "rationale": "The exact step (recording 12 terms from each contract on the renewal list), its volume (about 160 a month at 50 minutes), today's owner (a procurement analyst) and where output goes next (renewals tracker, then the category buyer) are all named; the full list of 12 terms is unconfirmed but two analysts chose them.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "Approved; the plan is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Checking takes longer than 15 minutes, or analysts correct over 3% and up to 10% of fields: fix and run 4 more weeks.",
+        "rules": [
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 15
+              },
+              {
+                "metric": "edit-rate",
+                "op": "<=",
+                "threshold": 3
+              }
+            ],
+            "decision": "widen",
+            "quote": "Then we widen to every category if checking takes 15 minutes or less and analysts correct 3% of fields or fewer"
+          },
+          {
+            "any": [
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 15
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">",
+                "threshold": 3
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "We fix and run 4 more weeks if checking takes longer, or they correct over 3% and up to 10%",
+              "Then we widen to every category if checking takes 15 minutes or less and analysts correct 3% of fields or fewer"
+            ]
+          },
+          {
+            "any": [
+              {
+                "metric": "edit-rate",
+                "op": ">",
+                "threshold": 10
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if they correct over 10%, or if a buyer acts on a wrong term in the tracker"
+          }
+        ],
+        "stop_if": "Analysts correct over 10% of fields, or a buyer acts on a wrong term in the tracker.",
+        "week": 4,
+        "widen_if": "Checking takes 15 minutes or less and analysts correct 3% of fields or fewer: widen to every category."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 50,
+        "metric": "handle-time",
+        "target": 15
+      },
+      {
+        "baseline": null,
+        "baseline_from": "measured in week 1",
+        "metric": "edit-rate",
+        "target": 3
+      },
+      {
+        "baseline": 97.5,
+        "metric": "output-quality",
+        "target": 97
+      }
+    ],
+    "plan_digest": "4dd095700c48c6c47d3718a10c938a4a3804b0bf5f9483e1642dd4e731defb8f",
+    "weeks": 8,
+    "confirmed_by_leader": true
+  }
+}
