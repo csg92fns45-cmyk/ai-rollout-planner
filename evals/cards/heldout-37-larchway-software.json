@@ -198,7 +198,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "For quality we built a test set: 60 past changes with the notes we actually published. Each draft is scored against the published note on five points: accurate to the ticket, says who it's for, says how to turn it on, plain words, right length. 90% of drafts must pass all five. On the first run 52 of the 60 passed, and we re-run the set whenever the instructions change.",
+        "statement": "For quality we built a test set: 60 past changes with the notes we actually published. Each draft is scored against the published note on five points: accurate to the ticket, says who it's for, says how to turn it on, plain words, right length. 90% must pass all five. 52 of 60 passed at first and 55 after we tightened the instructions; we re-run the set whenever they change.",
         "shared": "volunteered",
         "covers": [
           "quality_test"
@@ -222,11 +222,27 @@
       },
       {
         "dimension": "rollout_and_gates",
-        "statement": "Pilot: 3 of the 9 marketers, notes for the reporting module only, 6 weeks, with a check at week 3. At week 6 we widen to all nine if a note takes 20 minutes or less, 95% go out on the day the change ships and the test set scores 90% or more. We fix and run 2 more weeks if either of those two targets is missed or the test set scores 80 to 89%. We stop if the test set scores under 80%.",
+        "statement": "Pilot: 3 of the 9 marketers, notes for the reporting module only, 6 weeks, with a check at week 3.",
         "shared": "volunteered",
         "covers": [
           "pilot_scope",
-          "duration",
+          "duration"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "At week 6 we widen to all nine if a note takes 20 minutes or less, 95% go out on the day the change ships and the test set scores 90% or more. We fix and run 2 more weeks if either of those two targets is missed or the test set scores 80 to 89%.",
+        "shared": "volunteered",
+        "covers": [
+          "gate_criteria",
+          "outcomes"
+        ]
+      },
+      {
+        "dimension": "rollout_and_gates",
+        "statement": "We stop if the test set scores under 80%, or if 1 or more published notes announce a feature that hasn't shipped, give a wrong price, or make a security or compliance claim we can't support.",
+        "shared": "volunteered",
+        "covers": [
           "gate_criteria",
           "outcomes"
         ]
@@ -258,7 +274,7 @@
         "dimension": "risk_and_controls",
         "topic": "what stops a wrong or overpromising note reaching customers",
         "response": "fix",
-        "statement": "You're right. The risks: promising something unshipped, a wrong price, or a security or compliance claim we can't back. So drafts can't mention prices, dates for unreleased work, security or compliance; the marketer adds those by hand from the approved sheet. The product manager confirms each note matches what shipped before it publishes, and our content lead samples 15 published notes a month.",
+        "statement": "You're right. The risks: promising something unshipped, a wrong price, or an unbacked claim about security or compliance. So drafts can't mention prices, dates for unreleased work, security or compliance; the marketer adds those by hand from the approved sheet. The product manager confirms each note matches what shipped before it publishes, and our content lead samples 15 published notes a month.",
         "covers": [
           "risks_named",
           "control_per_risk",
