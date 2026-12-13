@@ -28,3 +28,15 @@ def test_leader_keeps_the_yes_or_no_rule():
     assert "Don't answer a yes-or-no question your script doesn't answer." in text
     assert "leave the conclusion to the interviewer" in text
     assert "never hold back a fact the question targets" in text
+
+
+def test_leader_confirms_the_status_of_the_answer_it_gave():
+    """Regression (v3 blocker 4): the leader confirmed "fixed" from its script's response type even after
+    saying "I'd have to check". The confirmation must record what it actually answered."""
+    text = (ROOT / ".claude" / "agents" / "rollout-leader.md").read_text(encoding="utf-8")
+    assert "the status that matches the answer you actually gave to that challenge" in text
+    assert '"fixed" only if your answer gave the whole fix' in text
+    assert "would have to check, or can't do it yet" in text
+    assert "choose the status that does; if your answer was mixed, choose the less favourable status." in text
+    assert "the confirmation records what you answered" in text
+    assert "matches your script's response type" not in text
