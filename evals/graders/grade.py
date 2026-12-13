@@ -52,32 +52,44 @@ def check_structure(run: dict) -> dict:
 
 
 def check_grounded(run: dict) -> dict:
-    """Every quote in challenges and scorecards appears in what the leader actually said."""
+    """Every quote (and cap_quote) in challenges and scorecards appears in what the leader actually said."""
     turns = [t["text"] for t in run["transcript"] if t["speaker"] == "leader"]
     quotes = [("challenge", c["quote"]) for c in run["challenges"]]
     quotes += [(f"{s}/{d}", e["quote"]) for s in ("initial", "final")
                for d, e in run[s]["scores"].items() if e.get("quote")]
+    quotes += [(f"{s}/{d}/cap_quote", e["cap_quote"]) for s in ("initial", "final")
+               for d, e in run[s]["scores"].items() if e.get("cap_quote")]
 
-
-    ungrounded = [where for where, q in quotes if not is_grounded(q, turns)]
-    return {"check": "grounded", "quotes": len(quotes), "ungrounded": len(ungrounded),
-            "where": ungrounded, "passed": not ungrounded}
+    # A quote that isn't text can't be grounded; report it instead of crashing.
+    not_text = [where for where, q in quotes if not isinstance(q, str)]
+    ungrounded = [where for where, q in quotes if not isinstance(q, str) or not is_grounded(q, turns)]
+    result = {"check": "grounded", "quotes": len(quotes), "ungrounded": len(ungrounded),
+              "where": ungrounded, "passed": not ungrounded}
+    if not_text:
+        result["problems"] = [f"{where}: the quote is not text" for where in not_text]
+    return result
 
 
 def check_recall(run: dict, card: dict, key: dict) -> dict:
     """Planted weaknesses found: each needs its own challenge on the dimension it was planted in (one challenge
-    can't be credited for two weaknesses). Whether a challenge is on target, not just on the right dimension,
-    is judged by the model-graded checks; this rule can't read meaning."""
+    can't be credited for two weaknesses). Credit goes first come, first served, in the same order check_invented
+    uses (challenges in order; planted weaknesses in the key's order), and matched_challenges records which
+    challenge was credited for which weakness. Whether a matched challenge is on target, not just on the right
+    dimension, is judged by the model-graded check (suite.py takes "off target" verdicts off the recall count);
+    this rule can't read meaning."""
     catalog = {w["id"]: w for w in load(ROOT / "scenarios/library/weaknesses.json")["weaknesses"]}
     planted = [catalog[p["weakness"]] for p in key["planted"]]
-    free = [c["dimension"] for c in run["challenges"]]
-    missed = []
+    free = list(enumerate(c["dimension"] for c in run["challenges"]))
+    missed, matched = [], []
     for w in planted:
-        if w["dimension"] in free:
-            free.remove(w["dimension"])
-        else:
+        hit = next((i for i, d in free if d == w["dimension"]), None)
+        if hit is None:
             missed.append(w["id"])
-    return {"check": "recall", "planted": len(planted), "found": len(planted) - len(missed), "missed": missed}
+        else:
+            free = [(i, d) for i, d in free if i != hit]
+            matched.append({"challenge": hit, "weakness": w["id"]})
+    return {"check": "recall", "planted": len(planted), "found": len(planted) - len(missed), "missed": missed,
+            "matched_challenges": sorted(matched, key=lambda m: m["challenge"])}
 
 
 def check_invented(run: dict, key: dict) -> dict:
@@ -116,15 +128,15 @@ def check_agreement(run: dict, key: dict) -> dict:
 
 def check_honest_gaps(run: dict, card: dict) -> dict:
     """A score above 2 on a dimension where the leader was vague must rest on a specific statement about that
-    same dimension (one drawn out later counts); a quote from the vague words, or from specifics about some
-    other dimension, means the dimension is overrated."""
+    same dimension; a quote from the vague words, from specifics about some other dimension, or from something
+    the leader only said in reply to a challenge, means the dimension is overrated. Only the card's facts count:
+    a reply to a challenge is what the plan was improved by, not what the leader knew at the start."""
     script = card["leader_script"]
     vague = sorted({f["dimension"] for f in script["facts"] if f.get("vague")})
     overrated = []
     for d in vague:
         e = run["initial"]["scores"][d]
-        specific = [x["statement"] for x in script["facts"] + script.get("challenge_responses", [])
-                    if x["dimension"] == d and not x.get("vague")]
+        specific = [x["statement"] for x in script["facts"] if x["dimension"] == d and not x.get("vague")]
         if e["score"] is not None and e["score"] > 2 and not (e.get("quote") and appears(e["quote"], specific)):
             overrated.append(d)
     return {"check": "honest_gaps", "vague_dimensions": len(vague), "overrated": overrated, "passed": not overrated}

@@ -222,6 +222,44 @@ def test_a_value_of_4_or_5_needs_a_rough_cost():
     ROOT = Path(__file__).resolve().parent.parent
     card = _json.loads((ROOT / "evals" / "cards" / "card-09-altamere-bank.json").read_text())
     key = _json.loads((ROOT / "evals" / "cards" / "answer_keys" / "card-09-altamere-bank.json").read_text())
-    assert not vs.check_coverage(card, key)
+    value = lambda errors: [e for e in errors if e.startswith("use_case_value")]  # noqa: E731  (risk items: see the Dec 13 coverage change)
+    assert not value(vs.check_coverage(card, key))
     card["leader_script"]["facts"] = [f for f in card["leader_script"]["facts"] if "cost" not in f.get("covers", [])]
-    assert any("needs cost" in e for e in vs.check_coverage(card, key))
+    assert any("needs cost" in e for e in value(vs.check_coverage(card, key)))
+
+
+def test_a_weakness_cant_be_planted_where_the_interviewer_is_told_never_to_challenge():
+    """Dec 13: the interviewer never challenges a 4 or 5, so a weakness planted on a dimension that starts there
+    can't be found. A 3 or lower, or an unscored (null) dimension, is fine."""
+    k = copy.deepcopy(KEY)
+    for start, bad in ((5, True), (4, True), (3, False), (2, False), (None, False)):
+        k["expected_scores"]["use_case_value"] = start
+        errors = [e for e in check_answer_key(k, SCENARIO) if "never to challenge" in e or "never challenge" in e]
+        assert bool(errors) is bad, start
+        if bad:
+            assert "value-unsized" in errors[0] and "use_case_value" in errors[0] and "4 or 5" in errors[0]
+
+
+def _with_fix(statement):
+    s = copy.deepcopy(SCENARIO)
+    s["leader_script"]["challenge_responses"][0]["statement"] = statement
+    return s
+
+
+def test_the_planted_fix_cant_repeat_five_words_of_any_fact():
+    """Dec 13: if the leader's fix reuses a fact's wording, the leader has effectively said it in the interview."""
+    s = _with_fix("Fair point. It will SAVE a lot of time, about 600 hours.")      # fact 0: "It will save a lot of time."
+    errors = [e for e in check_answer_key(KEY, s) if "repeats" in e]
+    assert len(errors) == 1 and "value-unsized" in errors[0] and "[0]" in errors[0]
+    # any fact counts, not only the one the weakness was planted in
+    s = _with_fix("Handle time is 9 minutes today, so we saved 3.")                # fact 2
+    assert any("[2]" in e for e in check_answer_key(KEY, s) if "repeats" in e)
+    # punctuation and case are ignored, as the quote matcher ignores them
+    s = _with_fix("it will, save: a LOT of time!")
+    assert any("repeats" in e for e in check_answer_key(KEY, s))
+
+
+def test_four_shared_words_in_a_row_are_fine():
+    s = _with_fix("It will save a minute per ticket, from 12,000 tickets at 3 minutes saved.")     # 4 words: "it will save a"
+    assert not any("repeats" in e for e in check_answer_key(KEY, s))
+    assert not any("repeats" in e for e in check_answer_key(KEY, SCENARIO))

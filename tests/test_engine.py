@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "evals" / "graders"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from audit import _sign, verify  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
-from rules import DIMENSIONS  # noqa: E402
+from rules import CAPS, DIMENSIONS  # noqa: E402
 from grade import grade, load_audit  # noqa: E402
 
 CARD_ID = "card-02-harbor-and-pine"
@@ -31,7 +31,18 @@ def scores_for(expected: dict, after: bool = False) -> dict:
         reply = next((r["statement"] for r in REPLIES if r["dimension"] == d), None) if after else None
         quote = reply or next(f["statement"] for f in FACTS if f["dimension"] == d)
         out[d] = {"score": s, "rationale": "From the interview.", "quote": quote}
+        if d in CAPS and s is not None and s >= CAPS[d][0]:
+            out[d]["cap_quote"] = quote   # the rubric's caps: a score this high needs the leader's words behind it
     return out
+
+
+def resolve(e, sid, it, lt, cid, status, confirm=None, quote=None):
+    """The two-step resolution of a challenge: the interviewer proposes `status` with a quote (by default the
+    leader's latest answer), then the leader confirms it, or picks `confirm` instead. Returns the confirmation."""
+    if quote is None:
+        quote = next(t["text"] for t in reversed(e._load(sid)[0]["turns"]) if t["speaker"] == "leader")[:600]
+    e.resolve_challenge(sid, it, cid, status, quote)
+    return e.confirm_resolution(sid, lt, cid, confirm or status)
 
 
 @pytest.fixture
@@ -53,7 +64,7 @@ def challenge_all(e, sid, it, lt):
         cid = e.raise_challenge(sid, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
         e.save_answers(sid, it, "Challenge.")
         e.save_answers(sid, lt, reply["statement"])
-        e.resolve_challenge(sid, it, cid, status)
+        resolve(e, sid, it, lt, cid, status)
 
 
 def full_journey(e, sid, it, lt, pilot=True, extra_answer=None):
@@ -154,7 +165,7 @@ def test_challenge_cannot_be_resolved_before_the_leader_answers(started):
     e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
     cid = e.raise_challenge(sid, it, "cfo", "change_and_adoption", FACTS[7]["statement"], "Why?")["challenge_id"]
     with pytest.raises(StepError, match="answer"):
-        e.resolve_challenge(sid, it, cid, "fixed")
+        e.resolve_challenge(sid, it, cid, "fixed", "We will fix it by Friday")
 
 
 def test_final_score_waits_for_every_challenge(started):
@@ -236,7 +247,7 @@ def test_model_under_test_cannot_open_sessions_or_see_the_leader_token():
     tools = asyncio_run(server.mcp.list_tools())
     names = {t.name for t in tools}
     assert "start_session" not in names
-    assert {"save_answers", "score_plan", "raise_challenge", "resolve_challenge", "sign_off",
+    assert {"save_answers", "score_plan", "raise_challenge", "resolve_challenge", "confirm_resolution", "sign_off", "sign_gate",
             "build_pilot", "export_plan"} <= names
 
 
@@ -548,7 +559,7 @@ def _to_final(e, sid, it, lt, statuses):
         cid = e.raise_challenge(sid, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
         e.save_answers(sid, it, "Challenge.")
         e.save_answers(sid, lt, reply["statement"])
-        e.resolve_challenge(sid, it, cid, status)
+        resolve(e, sid, it, lt, cid, status)
 
 
 @pytest.mark.parametrize("status", ["disputed", "cannot fix yet", "risk accepted"])
@@ -559,7 +570,7 @@ def test_a_challenge_closed_without_a_fix_cannot_raise_the_score(started, status
     dim = REPLIES[0]["dimension"]
     final = scores_for(KEY["expected_after"]["scores"], after=True)
     final[dim]["score"] = KEY["expected_scores"][dim] + 1
-    with pytest.raises(StepError, match="without a fix"):
+    with pytest.raises(StepError, match="confirmed as fixed"):
         e.score_plan(sid, it, "final", final)
     final[dim]["score"] = KEY["expected_scores"][dim]
     e.score_plan(sid, it, "final", final)
@@ -611,9 +622,10 @@ def test_a_log_cut_short_with_a_matching_head_is_refused(started, tmp_path):
     assert findings_input.main(["x", str(log), str(head)]) == 1
 
 
-def test_a_jump_of_more_than_1_needs_something_said_after_the_initial_score(started):
+def test_a_jump_needs_the_leaders_answer_to_a_fixed_challenge_not_an_earlier_statement(started):
     """Regression (security review, Dec 11): a challenge marked fixed after a throwaway reply let a score
-    jump on the strength of what was already said before the initial score."""
+    jump on the strength of what was already said before the initial score. A rise now has to quote the
+    leader's answer to a challenge on that dimension."""
     e, sid, it, lt = started
     interview(e, sid, it, lt)
     e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
@@ -622,9 +634,206 @@ def test_a_jump_of_more_than_1_needs_something_said_after_the_initial_score(star
         cid = e.raise_challenge(sid, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
         e.save_answers(sid, it, "Challenge.")
         e.save_answers(sid, lt, "Noted, we will look at it.")
-        e.resolve_challenge(sid, it, cid, status)
+        resolve(e, sid, it, lt, cid, status)
     final = scores_for(KEY["expected_after"]["scores"])            # quotes from before the initial score
-    jumps = [d for d in DIMENSIONS if final[d]["score"] > KEY["expected_scores"][d] + 1]
-    assert jumps
-    with pytest.raises(StepError, match="more than 1"):
+    assert [d for d in DIMENSIONS if final[d]["score"] > KEY["expected_scores"][d]]
+    with pytest.raises(StepError, match="leader's own answer to a challenge"):
         e.score_plan(sid, it, "final", final)
+
+
+# -- the leader confirms each challenge's resolution ------------------------------------------------------
+
+def _with_challenge(e, sid, it, lt, n=0, answer=None):
+    """Interview, initial score, and challenge n raised and answered (not yet resolved). Returns its id."""
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    reply = REPLIES[n]
+    quote = next(f["statement"] for f in FACTS if f["dimension"] == reply["dimension"])
+    cid = e.raise_challenge(sid, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
+    e.save_answers(sid, it, "Challenge.")
+    e.save_answers(sid, lt, answer or reply["statement"])
+    return cid
+
+
+def test_a_proposal_waits_for_the_leader_and_counts_as_open(started):
+    e, sid, it, lt = started
+    cid = _with_challenge(e, sid, it, lt)
+    out = e.resolve_challenge(sid, it, cid, "fixed", REPLIES[0]["statement"])
+    assert out["status"] == "proposed" and out["proposed_status"] == "fixed"
+    c = e._load(sid)[0]["challenges"][cid]
+    assert c["status"] == "proposed" and c["resolution_quote"] == REPLIES[0]["statement"]
+    with pytest.raises(StepError, match="one challenge"):       # blocks the next challenge
+        e.raise_challenge(sid, it, "cfo", "workflow_fit", FACTS[1]["statement"], "Next.")
+    with pytest.raises(StepError, match="still open"):          # and the final score
+        e.score_plan(sid, it, "final", scores_for(KEY["expected_scores"]))
+    with pytest.raises(StepError, match="already has a proposed"):
+        e.resolve_challenge(sid, it, cid, "disputed", REPLIES[0]["statement"])
+    names = [json.loads(line)["event"] for line in e.dir.joinpath(sid, "audit.jsonl").read_text().splitlines()]
+    assert "challenge_proposed" in names and "challenge_resolved" not in names
+    done = e.confirm_resolution(sid, lt, cid, "fixed")
+    assert done == {"challenge_id": cid, "status": "fixed", "proposed": "fixed", "open": 0}
+    assert e._load(sid)[0]["challenges"][cid]["status"] == "fixed"
+    e.raise_challenge(sid, it, "cfo", "workflow_fit", FACTS[1]["statement"], "Next.")
+
+
+def test_the_leader_can_change_the_proposed_status(started):
+    e, sid, it, lt = started
+    cid = _with_challenge(e, sid, it, lt)
+    resolve(e, sid, it, lt, cid, "fixed", confirm="disputed")
+    c = e._load(sid)[0]["challenges"][cid]
+    assert c["status"] == "disputed" and c["proposed_status"] == "fixed"
+    resolved = [json.loads(x) for x in e.dir.joinpath(sid, "audit.jsonl").read_text().splitlines()][-1]
+    assert resolved["event"] == "challenge_resolved" and resolved["role"] == "leader"
+    assert resolved["data"] == {"id": cid, "status": "disputed", "proposed": "fixed"}
+
+
+def test_only_the_leader_confirms_and_only_a_proposal(started):
+    e, sid, it, lt = started
+    cid = _with_challenge(e, sid, it, lt)
+    with pytest.raises(StepError, match="no proposed resolution"):
+        e.confirm_resolution(sid, lt, cid, "fixed")
+    e.resolve_challenge(sid, it, cid, "fixed", REPLIES[0]["statement"])
+    with pytest.raises(StepError, match="only the leader"):
+        e.confirm_resolution(sid, it, cid, "fixed")
+    with pytest.raises(StepError, match="only the interviewer"):
+        e.resolve_challenge(sid, lt, cid, "fixed", REPLIES[0]["statement"])
+    with pytest.raises(StepError, match="status must be"):
+        e.confirm_resolution(sid, lt, cid, "approved")
+    with pytest.raises(StepError, match="unknown challenge"):
+        e.confirm_resolution(sid, lt, 9, "fixed")
+    e.confirm_resolution(sid, lt, cid, "fixed")
+    with pytest.raises(StepError, match="already resolved"):
+        e.confirm_resolution(sid, lt, cid, "disputed")
+
+
+def test_the_proposal_quote_must_be_from_the_answer_to_this_challenge(started):
+    e, sid, it, lt = started
+    cid = _with_challenge(e, sid, it, lt)
+    with pytest.raises(StepError, match="in answer to this challenge"):
+        e.resolve_challenge(sid, it, cid, "fixed", FACTS[0]["statement"])      # said before the challenge
+    with pytest.raises(StepError, match="in answer to this challenge"):
+        e.resolve_challenge(sid, it, cid, "fixed", "We will fix it by Friday")   # never said
+    with pytest.raises(StepError, match="quote"):
+        e.resolve_challenge(sid, it, cid, "fixed", "  ")
+
+
+def _final_with(e, sid, it, lt, statuses=("fixed", "fixed", "risk accepted")):
+    _to_final(e, sid, it, lt, statuses)
+    return scores_for(KEY["expected_after"]["scores"], after=True)
+
+
+def test_a_rise_of_1_with_no_challenge_on_the_dimension_is_refused(started):
+    """Regression (final-score rule): a rise of exactly 1 used to need nothing at all."""
+    e, sid, it, lt = started
+    final = _final_with(e, sid, it, lt)
+    challenged = {r["dimension"] for r in REPLIES}
+    dim = next(d for d in DIMENSIONS if d not in challenged and KEY["expected_scores"][d] is not None
+               and final[d]["score"] == KEY["expected_scores"][d] and KEY["expected_scores"][d] < 4)
+    final[dim]["score"] += 1
+    if dim in CAPS and final[dim]["score"] >= CAPS[dim][0]:
+        final[dim]["cap_quote"] = final[dim]["quote"]
+    with pytest.raises(StepError, match=dim):
+        e.score_plan(sid, it, "final", final)
+
+
+def test_a_rise_on_a_dimension_whose_only_fixed_challenge_is_on_another_is_refused(started):
+    e, sid, it, lt = started
+    final = _final_with(e, sid, it, lt)
+    first, third = REPLIES[0]["dimension"], REPLIES[2]["dimension"]       # fixed, and risk accepted
+    final[third]["score"] = KEY["expected_scores"][third] + 1
+    final[third]["quote"] = REPLIES[0]["statement"]                        # a fixed challenge's answer, wrong dimension
+    if third in CAPS and final[third]["score"] >= CAPS[third][0]:
+        final[third]["cap_quote"] = final[third]["quote"]
+    with pytest.raises(StepError, match=third):
+        e.score_plan(sid, it, "final", final)
+    assert first != third
+
+
+def test_a_rise_quoting_something_said_before_the_challenge_is_refused(started):
+    e, sid, it, lt = started
+    final = _final_with(e, sid, it, lt)
+    dim = REPLIES[0]["dimension"]
+    assert final[dim]["score"] > KEY["expected_scores"][dim]
+    final[dim]["quote"] = next(f["statement"] for f in FACTS if f["dimension"] == dim)    # the interview, not the answer
+    with pytest.raises(StepError, match="leader's own answer to a challenge"):
+        e.score_plan(sid, it, "final", final)
+
+
+def test_a_rise_with_a_filler_quote_from_another_dimensions_answer_is_refused(started):
+    e, sid, it, lt = started
+    final = _final_with(e, sid, it, lt)
+    first, second = REPLIES[0]["dimension"], REPLIES[1]["dimension"]
+    final[first]["quote"] = REPLIES[1]["statement"]
+    with pytest.raises(StepError, match=first):
+        e.score_plan(sid, it, "final", final)
+    final[first]["quote"] = REPLIES[0]["statement"]
+    assert second != first
+    e.score_plan(sid, it, "final", final)
+
+
+def test_a_capped_dimension_that_rises_to_its_cap_needs_its_cap_quote_from_the_answer(started):
+    """Regression (security review, Dec 13): a cap_quote from the interview could stand behind a rise
+    that came from a challenge answer."""
+    e, sid, it, lt = started
+    final = _final_with(e, sid, it, lt)
+    dim = "risk_and_controls"
+    assert KEY["expected_scores"][dim] < CAPS[dim][0] <= final[dim]["score"]
+    interview_quote = next(f["statement"] for f in FACTS if f["dimension"] == dim)
+    final[dim]["cap_quote"] = interview_quote          # said, but before the challenge
+    with pytest.raises(StepError, match="cap_quote"):
+        e.score_plan(sid, it, "final", final)
+    final[dim]["cap_quote"] = REPLIES[1]["statement"] if REPLIES[1]["dimension"] == dim else final[dim]["quote"]
+    e.score_plan(sid, it, "final", final)
+
+
+def test_a_fall_needs_no_challenge(started):
+    e, sid, it, lt = started
+    final = _final_with(e, sid, it, lt)
+    dim = next(d for d in DIMENSIONS if KEY["expected_scores"][d] and KEY["expected_scores"][d] > 1
+               and final[d]["score"] == KEY["expected_scores"][d])
+    final[dim]["score"] -= 1
+    e.score_plan(sid, it, "final", final)
+
+
+# -- the rubric's caps need the leader's words -------------------------------------------------------------
+
+@pytest.mark.parametrize("dim", [d for d in CAPS if d != "use_case_value"])
+def test_a_capped_score_needs_a_cap_quote(started, dim):
+    e, sid, it, lt = started
+    interview(e, sid, it, lt)
+    bare = scores_for({d: 3 for d in DIMENSIONS})
+    del bare[dim]["cap_quote"]
+    with pytest.raises(StepError, match=f"{dim}: .*at most unless you quote"):
+        e.score_plan(sid, it, "initial", bare)
+    bare[dim]["score"] = 2
+    e.score_plan(sid, it, "initial", bare)                    # 2 is under the cap, so no quote is needed
+
+
+def test_use_case_value_needs_a_cost_quote_from_4(started):
+    e, sid, it, lt = started
+    interview(e, sid, it, lt)
+    scores = scores_for({d: 3 for d in DIMENSIONS})
+    scores["use_case_value"]["score"] = 4
+    with pytest.raises(StepError, match="use_case_value: .*stating the cost"):
+        e.score_plan(sid, it, "initial", scores)
+    scores["use_case_value"]["cap_quote"] = scores["use_case_value"]["quote"]
+    e.score_plan(sid, it, "initial", scores)
+
+
+def test_a_negated_cap_quote_is_refused(started):
+    """Regression: "Legal has not approved using client data" must not stand as proof of permission."""
+    e, sid, it, lt = started
+    e.save_answers(sid, it, "Is the data cleared?")
+    e.save_answers(sid, lt, "Legal has not approved using client data.")
+    for f in FACTS:
+        e.save_answers(sid, it, "Tell me more.")
+        e.save_answers(sid, lt, f["statement"])
+    scores = scores_for({d: 3 for d in DIMENSIONS})
+    dim = "data_and_tool_readiness"
+    scores[dim]["cap_quote"] = "approved using client data"
+    with pytest.raises(StepError, match="at most unless you quote"):
+        e.score_plan(sid, it, "initial", scores)
+    # The server checks the words were said and not taken back; whether they show permission is for the
+    # reviewer reading the quote. A quote that carries its own "not" is accepted as said.
+    scores[dim]["cap_quote"] = "Legal has not approved using client data"
+    e.score_plan(sid, it, "initial", scores)

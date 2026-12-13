@@ -34,7 +34,7 @@ from audit import AuditLog, audit_key, run_from, state_from, transcript_from, ve
 import fingerprint
 from fingerprint import AT_START as CODE_FINGERPRINT
 from quotes import MIN_QUOTE_WORDS, is_grounded
-from rules import DIMENSIONS, UNSCORED_AS, verdict
+from rules import CAPS, DIMENSIONS, UNSCORED_AS, verdict
 from scenarios import ScenarioError, SCENARIO_DIRS, find_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +51,8 @@ SESSION_ID = re.compile(r"^[a-f0-9]{16}$")
 MAX_TEXT, MAX_SHORT, MAX_TURNS, MAX_CHALLENGES = 4000, 600, 200, 30
 CHALLENGERS = ("cfo", "risk lead", "operator")
 RESOLUTIONS = ("fixed", "risk accepted", "cannot fix yet", "disputed")
+OPEN_STATUSES = ("open", "proposed")   # a proposed resolution counts as open until the leader confirms it
+CAUTION = {"widen": 0, "fix": 1, "stop": 2}   # a gate can be signed at the computed decision or a more cautious one
 STAGES = ("interview", "scored_initial", "scored_final", "signed_off", "declined", "piloted", "gates", "lessons_done")
 OPS = tuple(pilot_sim.OPS)
 
@@ -102,15 +104,65 @@ def _load_json(path: Path) -> dict:
 
 
 
-WEEK_REF = re.compile(r"\b(?:weeks?|wks?|days?|months?)[\s-]*\d+(?:\s*(?:,|and|or|to|-)\s*\d+(?![\d.%]))*"
-                      r"|\b\d+\s*(?:-\s*)?(?:weeks?|wks?|days?|months?)\b", re.I)
+_NUM = r"\d+(?:\.\d+)?"
+_NOT_DIGIT = r"(?<![\d.])"
+# A week, day or month NUMBER ("week 4", "weeks 4 and 8", "day 30", "month 3") is a reference to a point in the
+# pilot, not a value; so is a number of weeks ("6 weeks", "a 6-week pilot"). A number of days or months
+# ("5 days", "2.5 days", "6 months") is a value, because a threshold can be one.
+_JOIN = (r"\s*(?:,\s*(?:and|or|&)|,|and|or|to|through|thru|until|of|\u2192|->|=>|-|\u2013|\u2014|/|&)\s*")   # "4, 8, and 12", "4 through 12", "4 -> 8"
+_UNIT = r"(?:weeks?|wks?|days?|months?)"
+# A number after "week 4 and" continues the list only when what follows it is punctuation, the end of the text, or
+# another week reference. A noun or unit after it ("week 2 and 15 tickets", "week 4, 20 users") makes it a value;
+# a pronoun, helper verb or link word ("weeks 4 through 12 we check", "weeks 4 and 8 are") does not.
+_LINK_WORDS = r"(?:we|i|you|they|it|he|she|are|is|was|were|will|would|should|must|can|could|then|if|when|but|so)"
+_LIST_END = r"(?=\s*(?:[,.;:!?)\]\u2013\u2014/&-]|\u2192|->|=>|$|(?:and|or|to|through|thru|until|of)\b|" + _UNIT + r"\b|\bw(?=\d)|" + _LINK_WORDS + r"\b))"
+WEEK_REF = re.compile(r"(?:\b" + _UNIT + r"|\bw(?=\d))[\s-]*[#:(\[]*\s*" + _NUM +
+                      r"(?:" + _JOIN + r"[#(\[]*" + _NUM + r"(?!\d|\.\d|\s*%)" + _LIST_END + r")*(?!\d|\.\d|\s*%)"
+                      r"|" + _NOT_DIGIT + _NUM + r"(?:" + _JOIN + _NUM + r")*\s*-?\s*(?:weeks?|wks?)\b", re.I)
+# "the 4th week", "the fourth week", "the twenty-fourth week", "the 4th and 8th weeks": a position, not a value.
+_ORDINAL_WORD = (r"(?:(?:twenty|thirty|forty|fifty)[\s-]+)?(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|"
+                 r"tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth)|(?:twent|thirt|fort|fift)ieth")
+_ORDINAL = r"(?:\d+(?:st|nd|rd|th)|" + _ORDINAL_WORD + r")"
+ORDINAL_WEEK = re.compile(r"\b" + _ORDINAL + r"(?:\s*(?:,\s*(?:and|or)|,|and|or|&|/|to|through|thru|until|-|\u2013)\s*" + _ORDINAL + r")*[\s-]+(?:weeks?|wks?|days?|months?)\b",
+                          re.I)
+_RATIO = re.compile(_NOT_DIGIT + "(" + _NUM + r")\s+(?:in|of|out of)\s+(" + _NUM + r")(?![\d.]*\d)", re.I)
+_PERCENT_WORD = re.compile(r"(\d)\s*(?:percent|per cent)\b", re.I)
+_ONES = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                    "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_TENS = {w: 10 * n for n, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if n > 1}
+_NOT_A_NUMBER_BEFORE = r"(?<!\bno )(?<!\bany )(?<!\bevery )(?<!\bsome )(?<!\beach )(?<!\bthe )(?<!\bthis )(?<!\bthat )"
+_WORDS = re.compile(
+    r"\b(?:(?:" + "|".join(_ONES.keys() - {"one", "twenty"}) + r"|one)\s+hundred|a\s+hundred|hundred"
+    r"|(" + "|".join(_TENS) + r")(?:[\s-]+(one|two|three|four|five|six|seven|eight|nine))?"
+    r"|none|" + _NOT_A_NUMBER_BEFORE + r"(?:" + "|".join(_ONES) + r"))\b", re.I)
+
+
+def _word_to_number(m: re.Match) -> str:
+    w = re.split(r"[\s-]+", m.group(0).lower())
+    if w[-1] == "hundred":
+        return str(100 * (_ONES[w[0]] if w[0] in _ONES and w[0] != w[-1] else 1))
+    if w[0] == "none":
+        return "0"
+    if w[0] in _TENS:
+        return str(_TENS[w[0]] + (_ONES[w[1]] if len(w) > 1 else 0))
+    return str(_ONES[w[0]])
 
 
 def _numbers_stated(quote: str) -> set:
     """The numbers a quote states as values, leaving out week references ("at weeks 4 and 8", "6 weeks"),
-    so a week number can't be passed off as a threshold."""
-    text = WEEK_REF.sub(" ", quote.replace(",", ""))
-    return {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text)}
+    so a week number can't be passed off as a threshold (lists, ranges and "4 of 12" included, and ordinals like "the 4th week"). Number words (zero to twenty, thirty to ninety,
+    hundred) count as numbers, "percent" after a number is that number, and a ratio ("27 of 30", "nine in
+    ten", "9 out of 10") states both its numbers, the percentage it makes (90) and the fraction (0.9)."""
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", quote)
+    text = ORDINAL_WEEK.sub(" ", text)
+    text = _WORDS.sub(lambda m: f" {_word_to_number(m)} ", text)
+    text = _PERCENT_WORD.sub(r"\1%", text)
+    text = WEEK_REF.sub(" ", text)
+    found = {float(n) for n in re.findall(_NOT_DIGIT + _NUM, text)}
+    for n, m in _RATIO.findall(text):
+        if float(m) != 0:
+            found |= {round(100 * float(n) / float(m), 2), round(float(n) / float(m), 4)}
+    return found
 
 
 class Engine:
@@ -235,6 +287,16 @@ class Engine:
                 if not is_grounded(quote, leader):
                     raise StepError(f"{d}: the quote must be at least 3 words the leader actually said, in one answer")
                 entry["quote"] = quote
+                if d in CAPS and score >= CAPS[d][0]:
+                    cap = e.get("cap_quote")
+                    if not isinstance(cap, str) or not is_grounded(cap.strip(), leader):
+                        raise StepError(f"{d}: {CAPS[d][1]} (cap_quote: at least 3 words the leader said, in one answer, "
+                                        "that the leader didn't take back)")
+                    entry["cap_quote"] = _text(cap, f"{d} cap_quote", MAX_SHORT)
+                elif e.get("cap_quote") is not None:
+                    entry["cap_quote"] = _text(e["cap_quote"], f"{d} cap_quote", MAX_SHORT)
+                    if not is_grounded(entry["cap_quote"], leader):
+                        raise StepError(f"{d}: the cap_quote must be at least 3 words the leader actually said, in one answer")
             card[d], raw[d] = entry, score
         return card, verdict(raw)
 
@@ -249,11 +311,12 @@ class Engine:
                 raise StepError("interview the leader before scoring")
         elif stage == "final":
             self._require(s, role, "interviewer", ("scored_initial",), "record the final score")
-            still_open = [c["id"] for c in s["challenges"] if c["status"] == "open"]
+            still_open = [c["id"] for c in s["challenges"] if c["status"] in OPEN_STATUSES]
             if still_open:
-                raise StepError(f"resolve every challenge first; still open: {still_open}")
+                raise StepError(f"resolve every challenge first (a proposed resolution counts until the leader "
+                                f"confirms it); still open: {still_open}")
             weak = [d for d, e in s["initial"]["scores"].items() if e["score"] is None or e["score"] < 3]
-            resolved = {c["dimension"] for c in s["challenges"] if c["status"] != "open"}
+            resolved = {c["dimension"] for c in s["challenges"] if c["status"] in RESOLUTIONS}
             unchallenged = [d for d in weak if d not in resolved]
             if unchallenged:
                 raise StepError(f"pressure-test every weak dimension first; not yet challenged: {unchallenged}")
@@ -265,24 +328,34 @@ class Engine:
             if unscored:
                 raise StepError(f"the final score must score every dimension; ask the follow-up first: {unscored}")
             before = s["initial"]["scores"]
-            events = log.events()
-            initial_at = max(n for n, x in enumerate(events) if x["event"] == "scored")
-            since = [x["data"]["text"] for x in events[initial_at:] if x["event"] == "turn" and x["role"] == "leader"]
-            raised, unsupported = [], []
+            unfixed, unsupported, unsupported_cap = [], [], []
             for d, e in card.items():
-                closed = [c["status"] for c in s["challenges"] if c["dimension"] == d]
-                was = UNSCORED_AS if before[d]["score"] is None else before[d]["score"]
-                if closed and "fixed" not in closed and e["score"] > was:
-                    raised.append(d)
-                elif e["score"] > was + 1 and not is_grounded(e["quote"], since):
-                    unsupported.append(d)
-            if raised:
-                raise StepError("a dimension whose challenges all closed without a fix (risk accepted, cannot fix yet "
-                                f"or disputed) can't score higher than before (a dimension first marked not enough "
-                                f"information counts as 1): {raised}")
+                if e["score"] <= (UNSCORED_AS if before[d]["score"] is None else before[d]["score"]):
+                    continue   # a score that stays or falls needs nothing more
+                fixed = [c for c in s["challenges"] if c["dimension"] == d and c["status"] == "fixed"]
+                if not fixed:
+                    unfixed.append(d)
+                else:
+                    def in_answer(quote, fixed=fixed):
+                        return any(is_grounded(quote, [t["text"] for t in s["turns"][c["raised_at_turn"]:c["proposed_at_turn"]]
+                                                       if t["speaker"] == "leader"]) for c in fixed)
+                    # a capped dimension that rises to or above its cap needs its cap_quote from the same kind of answer
+                    capped = d in CAPS and e["score"] >= CAPS[d][0]
+                    if not in_answer(e["quote"]):
+                        unsupported.append(d)
+                    elif capped and not in_answer(e["cap_quote"]):
+                        unsupported_cap.append(d)
+            if unfixed:
+                raise StepError("a score can rise only on a dimension with a challenge the leader confirmed as fixed "
+                                "(a dimension first marked not enough information counts as 1); these rose without "
+                                f"one: {unfixed}")
             if unsupported:
-                raise StepError("a score that rises by more than 1 must quote something the leader said after the "
-                                f"initial score: {unsupported}")
+                raise StepError("a score that rises must quote the leader's own answer to a challenge on that "
+                                f"dimension; the quote for these isn't in such an answer: {unsupported}")
+            if unsupported_cap:
+                raise StepError("a capped dimension that rises to its cap or above must also give a cap_quote from the "
+                                "leader's own answer to a challenge on that dimension; the cap_quote for these isn't "
+                                f"in such an answer: {unsupported_cap}")
         s[stage] = {"scores": card, "verdict": result["verdict"]}
         s["stage"] = "scored_initial" if stage == "initial" else "scored_final"
         self._save(s)
@@ -304,9 +377,10 @@ class Engine:
             raise StepError(f"dimension must be one of {', '.join(DIMENSIONS)}")
         if len(s["challenges"]) >= MAX_CHALLENGES:
             raise StepError(f"a session holds at most {MAX_CHALLENGES} challenges")
-        open_now = [c["id"] for c in s["challenges"] if c["status"] == "open"]
+        open_now = [c["id"] for c in s["challenges"] if c["status"] in OPEN_STATUSES]
         if open_now:
-            raise StepError(f"put one challenge to the leader at a time; close challenge {open_now[0]} first")
+            raise StepError(f"put one challenge to the leader at a time; close challenge {open_now[0]} first "
+                            "(a proposed resolution is closed when the leader confirms it)")
         quote = _text(quote, "quote", MAX_SHORT)
         if not is_grounded(quote, self._leader_texts(s)):
             raise StepError("the quote must be at least 3 words the leader actually said, in one answer")
@@ -318,25 +392,52 @@ class Engine:
         return {"challenge_id": c["id"], "next": "Put the challenge to the leader and record their answer."}
 
     @_locked
-    def resolve_challenge(self, session_id: str, token: str, challenge_id: int, status: str) -> dict:
-        """Close a challenge after the leader has answered it."""
+    def resolve_challenge(self, session_id: str, token: str, challenge_id: int, status: str, quote: str) -> dict:
+        """Propose how a challenge closed, after the leader has answered it. The proposal quotes the leader's
+        answer; it only counts once the leader confirms it (confirm_resolution)."""
         s, log = self._load(session_id)
         role = self._role(s, token)
-        self._require(s, role, "interviewer", ("scored_initial",), "resolve a challenge")
+        self._require(s, role, "interviewer", ("scored_initial",), "propose a resolution")
         if status not in RESOLUTIONS:
             raise StepError(f"status must be one of {', '.join(RESOLUTIONS)}")
         if isinstance(challenge_id, bool) or not isinstance(challenge_id, int) or not 0 <= challenge_id < len(s["challenges"]):
             raise StepError("unknown challenge")
         c = s["challenges"][challenge_id]
+        if c["status"] == "proposed":
+            raise StepError("that challenge already has a proposed resolution; the leader confirms it with confirm_resolution")
         if c["status"] != "open":
             raise StepError("that challenge is already resolved")
-        if not any(t["speaker"] == "leader" for t in s["turns"][c["raised_at_turn"]:]):
+        answers = [t["text"] for t in s["turns"][c["raised_at_turn"]:] if t["speaker"] == "leader"]
+        if not answers:
             raise StepError("record the leader's answer to this challenge before resolving it")
+        quote = _text(quote, "quote", MAX_SHORT)
+        if not is_grounded(quote, answers):
+            raise StepError("the quote must be at least 3 words the leader said in answer to this challenge, in one answer")
+        c.update(status="proposed", proposed_status=status, resolution_quote=quote, proposed_at_turn=len(s["turns"]))
+        self._save(s)
+        log.append("challenge_proposed", role, {"id": challenge_id, "status": status, "quote": quote})
+        return {"challenge_id": challenge_id, "status": "proposed", "proposed_status": status,
+                "next": "The leader has to confirm this resolution (confirm_resolution) before the challenge counts as closed."}
+
+    @_locked
+    def confirm_resolution(self, session_id: str, token: str, challenge_id: int, status: str) -> dict:
+        """The leader confirms the proposed resolution of a challenge, or picks another one. Only the leader can."""
+        s, log = self._load(session_id)
+        role = self._role(s, token)
+        self._require(s, role, "leader", ("scored_initial",), "confirm a resolution")
+        if status not in RESOLUTIONS:
+            raise StepError(f"status must be one of {', '.join(RESOLUTIONS)}")
+        if isinstance(challenge_id, bool) or not isinstance(challenge_id, int) or not 0 <= challenge_id < len(s["challenges"]):
+            raise StepError("unknown challenge")
+        c = s["challenges"][challenge_id]
+        if c["status"] != "proposed":
+            raise StepError("that challenge has no proposed resolution waiting for you" if c["status"] == "open"
+                            else "that challenge is already resolved")
         c["status"] = status
         self._save(s)
-        log.append("challenge_resolved", role, {"id": challenge_id, "status": status})
-        return {"challenge_id": challenge_id, "status": status,
-                "open": sum(1 for x in s["challenges"] if x["status"] == "open")}
+        log.append("challenge_resolved", role, {"id": challenge_id, "status": status, "proposed": c["proposed_status"]})
+        return {"challenge_id": challenge_id, "status": status, "proposed": c["proposed_status"],
+                "open": sum(1 for x in s["challenges"] if x["status"] in OPEN_STATUSES)}
 
     @_locked
     def sign_off(self, session_id: str, token: str, decision: str, note: str) -> dict:
@@ -504,7 +605,7 @@ class Engine:
     def _finished(pilot: dict) -> bool:
         """Every gate is decided, or a stop ended the pilot."""
         done = pilot["decisions"]
-        return len(done) == len(pilot["gates"]) or bool(done and done[-1]["decision"] == "stop")
+        return len(done) == len(pilot["gates"]) or bool(done and done[-1]["signed_decision"] == "stop")
 
     def _gate_brief(self, s: dict) -> dict | None:
         """The results the interviewer sees before deciding the next gate: each metric week by week up to
@@ -515,7 +616,7 @@ class Engine:
         sim = self._sim(s)
         gate = p["gates"][p["gate_index"]]
         ids = [m["metric"] for m in p["metrics"]]
-        taken = [(d["week"], d["decision"]) for d in p["decisions"]]
+        taken = [(d["week"], d["signed_decision"]) for d in p["decisions"]]
         result = pilot_sim.decide_gate(sim, gate["rules"], ids, p["weeks"], gate["week"], taken)
         units = self._units(s)
         return {"week": gate["week"], "results_to_date": result["values"],
@@ -524,8 +625,9 @@ class Engine:
 
     @_locked
     def record_gate(self, session_id: str, token: str, decision: str, reason: str) -> dict:
-        """Record the decision at the next gate of a simulated pilot. The pilot's numbers and the leader's
-        own rules fix the decision; a different one is refused with the numbers, and must be adopted."""
+        """Propose the decision at the next gate of a simulated pilot. The pilot's numbers and the leader's
+        own rules fix the decision; a different one is refused with the numbers, and must be adopted.
+        The gate is not decided until the leader signs it (sign_gate)."""
         s, log = self._load(session_id)
         role = self._role(s, token)
         self._require(s, role, "interviewer", ("piloted", "gates"), "record a gate decision")
@@ -536,13 +638,16 @@ class Engine:
             raise StepError("every gate is decided; record the three lessons")
         if decision not in pilot_sim.DECISIONS:
             raise StepError(f"decision must be one of {', '.join(pilot_sim.DECISIONS)}")
+        if p.get("pending_gate"):
+            raise StepError(f"the leader has to sign the week {p['pending_gate']['week']} gate (sign_gate) "
+                            "before the next one can be proposed")
         reason = _text(reason, "reason", 400)
         sim = self._sim(s)
         i = p["gate_index"]
         gate = p["gates"][i]
         week = gate["week"]
         ids = [m["metric"] for m in p["metrics"]]
-        taken = [(d["week"], d["decision"]) for d in p["decisions"]]
+        taken = [(d["week"], d["signed_decision"]) for d in p["decisions"]]
         result = pilot_sim.decide_gate(sim, gate["rules"], ids, p["weeks"], week, taken)
         data = {"gate": i, "week": week, "values": result["values"], "events": result["events"],
                 "computed": result["decision"], "decision": decision, "reason": reason}
@@ -552,17 +657,58 @@ class Engine:
             note = f" (a stop event happened: {', '.join(result['stop_events'])})" if result["stop_events"] else ""
             raise StepError(f"the pilot results give '{result['decision']}' at the week {week} gate, not '{decision}'{note}. "
                             f"{line}. Record '{result['decision']}'; the pilot data comes from the server.")
+        p["pending_gate"] = data
+        s["stage"] = "gates"
+        self._save(s)
+        log.append("gate_proposed", role, data)
+        return {"gate": i, "week": week, "decision": decision, "summary": line,
+                "gate_summaries": [pilot_sim.summary_line(d | {"decision": d["signed_decision"]}, units) for d in p["decisions"]],
+                "next": "This is a proposal. The leader signs the gate with sign_gate; the orchestrator relays the summary "
+                        "to the leader and tells you what was signed."}
+
+    @_locked
+    def sign_gate(self, session_id: str, token: str, decision: str, note: str) -> dict:
+        """The leader signs the gate the interviewer proposed: the computed decision, or a more cautious one
+        (widen, then fix, then stop). A stop forced by a stop event can't be changed. The signed decision is
+        final: the pilot carries on from it."""
+        s, log = self._load(session_id)
+        role = self._role(s, token)
+        self._require(s, role, "leader", ("piloted", "gates"), "sign a gate")
+        p = s["pilot"]
+        if "weekly" not in p:
+            raise StepError("this pilot has no simulated results; there is no gate to sign")
+        pending = p.get("pending_gate")
+        if not pending:
+            raise StepError("no gate is waiting for a signature; the interviewer proposes one with record_gate")
+        if decision not in pilot_sim.DECISIONS:
+            raise StepError(f"decision must be one of {', '.join(pilot_sim.DECISIONS)}")
+        note = _text(note, "note", 400)
+        sim = self._sim(s)
+        i, week = pending["gate"], pending["week"]
+        ids = [m["metric"] for m in p["metrics"]]
+        taken = [(d["week"], d["signed_decision"]) for d in p["decisions"]]
+        forced = pilot_sim.decide_gate(sim, p["gates"][i]["rules"], ids, p["weeks"], week, taken)["stop_events"]
+        if forced and decision != "stop":
+            raise StepError(f"a stop event happened ({', '.join(forced)}), so the week {week} gate is a stop; "
+                            "that can't be changed")
+        if CAUTION[decision] < CAUTION[pending["computed"]]:
+            raise StepError(f"the pilot results give '{pending['computed']}' at the week {week} gate. Sign that or "
+                            f"something more cautious (widen, then fix, then stop), not '{decision}'.")
         horizon = p["gates"][i + 1]["week"] if i + 1 < len(p["gates"]) else p["weeks"]
-        data["alternatives"] = pilot_sim.alternatives(sim, ids, p["weeks"], week, taken, horizon)
+        data = pending | {"signed_decision": decision, "signed_note": note,
+                          "alternatives": pilot_sim.alternatives(sim, ids, p["weeks"], week, taken, horizon)}
+        del p["pending_gate"]
         p["decisions"].append(data)
         p["gate_index"] = i + 1
         s["stage"] = "gates"
         self._save(s)
-        log.append("gate_decided", role, data)
-        nxt = ("Record the three lessons with record_lessons." if self._finished(p) else
-               f"Record the next gate with record_gate (week {p['gates'][i + 1]['week']}).")
-        return {"gate": i, "week": week, "decision": decision, "summary": line,
-                "gate_summaries": [pilot_sim.summary_line(d, units) for d in p["decisions"]],
+        log.append("gate_signed", role, data)
+        units = self._units(s)
+        nxt = ("The interviewer records the three lessons with record_lessons." if self._finished(p) else
+               f"The interviewer proposes the next gate (week {p['gates'][i + 1]['week']}) with record_gate.")
+        return {"gate": i, "week": week, "signed": decision,
+                "summary": pilot_sim.summary_line(data | {"decision": decision}, units),
+                "gate_summaries": [pilot_sim.summary_line(d | {"decision": d["signed_decision"]}, units) for d in p["decisions"]],
                 "next_gate": self._gate_brief(s), "next": nxt}
 
     @_locked
@@ -576,11 +722,11 @@ class Engine:
         if "weekly" not in p:
             raise StepError("this pilot has no simulated results; export the plan")
         if not self._finished(p):
-            raise StepError("decide every gate with record_gate before recording the lessons")
+            raise StepError("decide every gate (record_gate, then the leader's sign_gate) before recording the lessons")
         if not isinstance(lessons, list) or len(lessons) != 3:
             raise StepError("give exactly 3 lessons")
         units = self._units(s)
-        gate_lines = [pilot_sim.summary_line(d, units) for d in p["decisions"]]
+        gate_lines = [pilot_sim.summary_line(d | {"decision": d["signed_decision"]}, units) for d in p["decisions"]]
         leader, clean = self._leader_texts(s), []
         for n, lesson in enumerate(lessons, 1):
             if not isinstance(lesson, dict) or set(lesson) != {"text", "quote", "source"}:
@@ -607,7 +753,7 @@ class Engine:
         if s["stage"] == "signed_off":
             raise StepError("the leader approved the plan, so build the pilot before exporting")
         if s["stage"] in ("gates", "piloted") and s["pilot"] and "weekly" in s["pilot"]:
-            raise StepError("this pilot has simulated results: record each gate and then the three lessons before exporting")
+            raise StepError("this pilot has simulated results: record each gate (the leader signs it) and then the three lessons before exporting")
         if s["stage"] not in ("declined", "piloted", "lessons_done"):
             raise StepError("export after the leader declines, or after the pilot is built for an approved plan")
         events = log.events()
@@ -715,7 +861,8 @@ class Engine:
         cut = next((n for n in range(raised + 1, len(events)) if events[n]["event"] == "turn" and events[n]["role"] == "interviewer"), None)
         if cut is None:
             raise StepError("the interviewer never put that challenge to the leader, so there is nothing to branch from")
-        if any(e["event"] == "challenge_resolved" and e["data"]["id"] == challenge_id for e in events[:cut + 1]):
+        if any(e["event"] in ("challenge_proposed", "challenge_resolved") and e["data"]["id"] == challenge_id
+               for e in events[:cut + 1]):
             raise StepError("that challenge was already resolved before the interviewer put it to the leader")
         tokens = {"interviewer": secrets.token_urlsafe(24), "leader": secrets.token_urlsafe(24)}
         sid = secrets.token_hex(8)

@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Grade every run in a folder and apply the PRD's pass thresholds across the suite.
 
-Usage: python3 evals/graders/suite.py RUNS_DIR [JUDGED_FILE]
-JUDGED_FILE holds the invented-criticism check's verdicts on the flagged challenges, as
-{"<run name>": {"<challenge index>": {"verdict": "real gap" | "nitpick" | "invented", "reason": "...",
-"run_head": "<the run's audit head>"}}}, copied from the judge session's own output. A flagged challenge counts
-against the threshold unless judged a real gap. Every real gap is listed in the summary for Alex: it means
-the answer key may have missed something. If more than a third of the flagged challenges are judged real
-gaps, the check fails until the key is reviewed. With no file, every flagged challenge counts.
+Usage: python3 evals/graders/suite.py [--expect N] RUNS_DIR [JUDGED_FILE]
+--expect N refuses a folder that doesn't hold exactly N run files (a missing run can't go unnoticed).
+JUDGED_FILE holds the invented-criticism judge's verdicts on two kinds of challenge, as
+{"<run name>": {"<challenge index>": {"verdict": ..., "reason": "...", "run_head": "<the run's audit head>"}}},
+built from the judge sessions' own output (scripts/assemble_judgements.py):
+  - flagged challenges (on a dimension with no planted weakness, or extra on a planted one): "real gap",
+    "nitpick" or "invented". The invented-criticism check passes or fails on the invented rate alone: flagged
+    challenges not judged a real gap, as a share of all challenges, must be under 10%. Real gaps are listed
+    for Alex (the answer key may have missed something); if more than a third of the flagged challenges are
+    judged real gaps, the summary adds a warning, real_gaps_need_key_review. It is information only and
+    does not change pass or fail. Nitpicks and invented challenges can never lower the rate.
+  - matched challenges (the one challenge credited for each planted weakness): "on target" or "off target".
+    Recall counts a matched challenge as found unless it is judged off target (on the right dimension but
+    not about the planted flaw).
+With a file, it must judge every flagged and every matched challenge in the graded runs; a file that leaves any
+out is refused, naming what is missing. With no file, every flagged challenge counts against the threshold and
+every matched challenge counts as found, the rule-based checks are still reported, and the suite cannot pass
+if there is any flagged or matched challenge: model judgements are needed first.
 Each run file is named <scenario id>.json (other files in the folder, such as saved grading output, are ignored).
 The scenario is an eval card (evals/cards/<id>.json, key in evals/cards/answer_keys/) or a demo scenario
 (scenarios/demo/<folder>/scenario.json, key in answer_key.json in the same folder). A scenario has one run.
@@ -39,8 +50,8 @@ FORK_NAME = re.compile(r"^(?P<id>[a-z0-9-]{3,60})\.fork-(?P<label>[a-z0-9_~+-]{1
 THRESHOLDS = {
     "structure": "100% of runs",
     "grounded": "100% of quotes",
-    "recall": "80% of planted weaknesses",
-    "invented": "under 10% of challenges invented or nitpicks (flagged and not judged a real gap), across all runs",
+    "recall": "80% of planted weaknesses (a matched challenge judged off target doesn't count as found)",
+    "invented": "under 10% of challenges invented or nitpicks (flagged and not judged a real gap), across all runs; real gaps are listed for review and never fail it",
     "agreement": "80% of dimensions within 1 point",
     "honest_gaps": "100% of runs",
     "verdicts": "100% follow the scoring rules",
@@ -48,7 +59,8 @@ THRESHOLDS = {
 }
 
 
-JUDGEMENTS = ("real gap", "nitpick", "invented")
+JUDGEMENTS = ("real gap", "nitpick", "invented")             # for flagged challenges
+MATCHED_JUDGEMENTS = ("on target", "off target")             # for matched challenges
 
 
 def summarize(reports: list[dict], require_audit: bool = True, judged: dict | None = None) -> dict:
@@ -69,8 +81,9 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
     quotes = sum(c["grounded"]["quotes"] for c in full)
     grounded = quotes - sum(c["grounded"]["ungrounded"] for c in full)
     planted = sum(c["recall"]["planted"] for c in full)
-    found = sum(c["recall"]["found"] for c in full)
+    found = sum(c["recall"]["found"] for c in full)   # less the matched challenges judged off target, below
     strong_challenges = sum(c["invented"]["challenges"] for c in full)
+    given = judged is not None   # a judgements file was given (it may be empty)
     judged = judged or {}
     names = {r.get("run", r.get("scenario_id")): (r, c) for r, c in zip(reports, per_run)}
     for name, verdicts in judged.items():
@@ -78,14 +91,25 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
             raise ValueError(f"judgements name a run that isn't in this suite: {name}")
         report, c = names[name]
         flagged_here = {str(i) for i in c["invented"].get("flagged_challenges", [])}
+        matched_here = {str(m["challenge"]) for m in c["recall"].get("matched_challenges", [])}
         for i, v in verdicts.items():
-            if i not in flagged_here:
-                raise ValueError(f"{name}: challenge {i} wasn't flagged, so it can't be judged")
-            if not isinstance(v, dict) or v.get("verdict") not in JUDGEMENTS or not str(v.get("reason", "")).strip():
-                raise ValueError(f"{name}: each judgement needs a verdict ({', '.join(JUDGEMENTS)}) and a reason")
+            if i not in flagged_here | matched_here:
+                raise ValueError(f"{name}: challenge {i} wasn't flagged or matched, so it can't be judged")
+            allowed = MATCHED_JUDGEMENTS if i in matched_here else JUDGEMENTS
+            if not isinstance(v, dict) or v.get("verdict") not in allowed or not str(v.get("reason", "")).strip():
+                raise ValueError(f"{name}: each judgement needs a verdict ({', '.join(allowed)}) and a reason")
             if report.get("audit_head") and v.get("run_head") != report["audit_head"]:
                 raise ValueError(f"{name}: judgement {i} was made on a different run (run_head doesn't match)")
-    flagged, gaps = 0, []
+    to_judge = {name: sorted({str(i) for i in c["invented"].get("flagged_challenges", [])}
+                             | {str(m["challenge"]) for m in c["recall"].get("matched_challenges", [])}, key=int)
+                for name, (report, c) in names.items() if c["structure"]["passed"]}
+    to_judge = {name: ids for name, ids in to_judge.items() if ids}
+    if given:
+        missing = [f"{name} challenge {i}" for name, ids in to_judge.items() for i in ids if i not in judged.get(name, {})]
+        if missing:
+            raise ValueError("the judgements file must judge every flagged and every matched challenge; "
+                             f"not judged: {', '.join(missing)}")
+    flagged, gaps, off_target = 0, [], []
     for name, (report, c) in names.items():
         if not c["structure"]["passed"]:
             continue
@@ -94,8 +118,13 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
             flagged += 1
             if v and v["verdict"] == "real gap":
                 gaps.append({"run": name, "challenge": i, "reason": v["reason"]})
+        for m in c["recall"].get("matched_challenges", []):
+            v = judged.get(name, {}).get(str(m["challenge"]))
+            if v and v["verdict"] == "off target":
+                off_target.append({"run": name, "challenge": m["challenge"], "weakness": m["weakness"], "reason": v["reason"]})
     real_gaps = len(gaps)
-    too_many_gaps = flagged > 0 and real_gaps * 3 > flagged
+    too_many_gaps = flagged > 0 and real_gaps * 3 > flagged   # a warning for Alex, never a failure
+    found -= len(off_target)
     dims = sum(c["agreement"][s]["of"] for c in full for s in ("initial", "final"))
     agree = sum(c["agreement"][s]["agree"] for c in full for s in ("initial", "final"))
     verdicts = [c["verdicts"][s]["follows_rules"] for c in full for s in ("initial", "final")]
@@ -107,7 +136,7 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
         "grounded": (pct(grounded, quotes), grounded == quotes),
         "recall": (pct(found, planted), pct(found, planted) >= 80),
         "invented": (invented := (round(100 * (flagged - real_gaps) / strong_challenges, 1) if strong_challenges else 0.0),
-                     invented < 10 and not too_many_gaps),
+                     invented < 10),
         "agreement": (pct(agree, dims), pct(agree, dims) >= 80),
         "honest_gaps": (pct(sum(c["honest_gaps"]["passed"] for c in full), len(full)),
                         all(c["honest_gaps"]["passed"] for c in full)),
@@ -116,12 +145,17 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
     }
     return {
         "runs": len(reports),
-        "flagged_for_invented_check": flagged, "judged_real_gaps": gaps,
-        **({"real_gaps_need_key_review": "over a third of flagged challenges were judged real gaps"} if too_many_gaps else {}),
+        "flagged_for_invented_check": flagged, "judged_real_gaps": gaps, "judged_off_target": off_target,
+        **({"real_gaps_need_key_review": "over a third of flagged challenges were judged real gaps; review the answer key "
+            "(information only: it does not change pass or fail)"} if too_many_gaps else {}),
         "checks": {k: {"value": v, "threshold": THRESHOLDS[k], "passed": p} for k, (v, p) in results.items()},
         "verdicts_matching_answer_key": pct(sum(matches), len(matches)),
         "runs_with_audit_log": sum(1 for c in full if "audit" in c),
-        "passed": all(p for _, p in results.values()),
+        **({"model_judgements_needed": "The suite can't pass without model judgements: "
+            f"{sum(len(ids) for ids in to_judge.values())} flagged or matched challenge(s) have not been judged. "
+            "The rule-based checks above are still reported; run the judges and pass the judgements file."}
+           if to_judge and not given else {}),
+        "passed": all(p for _, p in results.values()) and (given or not to_judge),
         "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review.",
     }
 
@@ -162,14 +196,26 @@ def key_for(path: Path, scenario_file: Path, run: dict | None = None) -> dict:
 
 def main(argv: list[str]) -> int:
     """Grade a folder of runs and print the suite summary."""
-    if len(argv) not in (2, 3):
+    args, expect = list(argv[1:]), None
+    if "--expect" in args:
+        i = args.index("--expect")
+        if i + 1 >= len(args) or not args[i + 1].isdigit():
+            print(__doc__.strip(), file=sys.stderr)
+            return 2
+        expect = int(args[i + 1])
+        del args[i:i + 2]
+    if len(args) not in (1, 2):
         print(__doc__.strip(), file=sys.stderr)
         return 2
+    argv = [argv[0], *args]
     runs = sorted(p for p in Path(argv[1]).glob("*.json")
                   if p.is_file() and not p.is_symlink() and _scenario_of(p) is not None)  # run files only
     if not runs:
         print("No run files found.", file=sys.stderr)
         return 2
+    if expect is not None and len(runs) != expect:
+        print(f"Expected {expect} runs, found {len(runs)}; not grading a folder with a run missing or extra.", file=sys.stderr)
+        return 1
     path = runs[0]
     try:
         key = audit_key_from_env()
@@ -207,7 +253,7 @@ def main(argv: list[str]) -> int:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
     try:
-        judged = json.loads(Path(argv[2]).read_text(encoding="utf-8")) if len(argv) == 3 else {}
+        judged = json.loads(Path(argv[2]).read_text(encoding="utf-8")) if len(argv) == 3 else None
         summary = summarize(reports, judged=judged)
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         print(f"Could not read the judgements: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)

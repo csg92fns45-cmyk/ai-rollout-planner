@@ -43,6 +43,13 @@ def score_plan(session_id: str, token: str, stage: str, scores: dict) -> dict:
     """Score the plan on all eight dimensions. stage is 'initial' (after the interview, before any
     challenge) or 'final' (after every challenge is resolved). Each dimension needs
     {score 1-5, rationale, quote of the leader's own words} or {score null, rationale, follow_up}.
+    Some scores also need a cap_quote, the leader's own words showing the cap condition is met (a quote the
+    leader took back, such as "has not approved", doesn't count): data_and_tool_readiness 3 or more needs the
+    leader confirming permission to use the data for this purpose; success_measures_and_evals 3 or more, a way
+    to check the quality of the output; risk_and_controls 3 or more, a control beyond a person reviewing the
+    output; rollout_and_gates 3 or more, a rule for widening or stopping; use_case_value 4 or more, the cost.
+    In the final score a dimension may rise only if it has a challenge the leader confirmed as fixed, and its
+    quote is the leader's answer to that challenge.
     The verdict is computed by code, with Risk and controls and Success measures counting double,
     and a floor of 3 on five dimensions: Data and tool readiness, Risk and controls, Human roles
     and ownership, Success measures and evals, and Rollout and gates."""
@@ -57,10 +64,19 @@ def raise_challenge(session_id: str, token: str, challenger: str, dimension: str
 
 
 @mcp.tool()
-def resolve_challenge(session_id: str, token: str, challenge_id: int, status: str) -> dict:
-    """Close a challenge once the leader has answered it: 'fixed', 'risk accepted', 'cannot fix yet', or
-    'disputed' (the leader disagrees with the challenge and the plan doesn't change)."""
-    return eng().resolve_challenge(session_id, token, challenge_id, status)
+def resolve_challenge(session_id: str, token: str, challenge_id: int, status: str, quote: str) -> dict:
+    """Interviewer: PROPOSE how a challenge closed, once the leader has answered it: 'fixed', 'risk accepted',
+    'cannot fix yet', or 'disputed' (the leader disagrees with the challenge and the plan doesn't change).
+    quote is at least 3 words from the leader's answer to this challenge. The challenge stays open until the
+    leader confirms or changes the status with confirm_resolution."""
+    return eng().resolve_challenge(session_id, token, challenge_id, status, quote)
+
+
+@mcp.tool()
+def confirm_resolution(session_id: str, token: str, challenge_id: int, status: str) -> dict:
+    """Leader only: confirm the interviewer's proposed resolution of a challenge, or pick another one: 'fixed',
+    'risk accepted', 'cannot fix yet' or 'disputed'. The challenge is closed with the status you give."""
+    return eng().confirm_resolution(session_id, token, challenge_id, status)
 
 
 @mcp.tool()
@@ -85,10 +101,19 @@ def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], ga
 
 @mcp.tool()
 def record_gate(session_id: str, token: str, decision: str, reason: str) -> dict:
-    """Record the decision at the next gate of a pilot with simulated results: 'widen', 'fix' or 'stop',
+    """Propose the decision at the next gate of a pilot with simulated results: 'widen', 'fix' or 'stop',
     with a short reason. The server works the decision out from the pilot's numbers and the leader's rules;
-    if yours differs it refuses and tells you the right one, which you must adopt."""
+    if yours differs it refuses and tells you the right one, which you must adopt. The gate is decided only
+    when the leader signs it with sign_gate; you can't propose the next gate before then."""
     return eng().record_gate(session_id, token, decision, reason)
+
+
+@mcp.tool()
+def sign_gate(session_id: str, token: str, decision: str, note: str) -> dict:
+    """Leader only: sign the gate the interviewer proposed. decision is 'widen', 'fix' or 'stop': the one the
+    pilot's numbers give, or a more cautious one (widen, then fix, then stop). A stop forced by a stop event
+    can't be changed. note is one short sentence. The signed decision is final and the pilot carries on from it."""
+    return eng().sign_gate(session_id, token, decision, note)
 
 
 @mcp.tool()
@@ -121,7 +146,8 @@ def interview(company: str, leader: str) -> str:
     return (f"You are interviewing {_plain(leader)} at {_plain(company)} about their plan to use AI.\n"
             "Ask one plain-language question at a time, covering all eight dimensions of the rubric below. "
             "Record every question and answer with save_answers. Don't suggest answers or invent facts. "
-            "When every dimension is covered, score the plan with score_plan (stage 'initial'), quoting the leader.\n\n"
+            "When every dimension is covered, score the plan with score_plan (stage 'initial'), quoting the leader "
+            "(and a cap_quote for a capped dimension scored at or above its cap).\n\n"
             + _read("rubric.md"))
 
 
@@ -130,8 +156,12 @@ def pressure_test(session_id: str) -> str:
     """Pressure-test a scored plan the way a CFO, a risk lead and an operator would."""
     return (f"Pressure-test the plan in session {_plain(session_id, 16)}.\n"
             "Challenge only the weak dimensions, one at a time, with raise_challenge, quoting the leader. "
-            "Record the leader's answer with save_answers, then resolve_challenge. "
-            "When none are open, score again with score_plan (stage 'final').\n\n"
+            "Record the leader's answer with save_answers, then propose how it closed with resolve_challenge "
+            "(a status and a quote of the leader's answer). The leader confirms it with confirm_resolution, "
+            "or picks another status; until then the challenge counts as open. "
+            "When none are open, score again with score_plan (stage 'final'): a score may rise only on a "
+            "dimension with a confirmed fixed challenge, quoting the leader's answer to it, and capped "
+            "dimensions need a cap_quote.\n\n"
             + _read("challenges.md") + "\n\n" + _read("scoring.md"))
 
 

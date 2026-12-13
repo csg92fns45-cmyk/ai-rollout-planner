@@ -76,6 +76,11 @@
         "text": "A specific control for each named risk"
       },
       {
+        "id": "control_beyond_review",
+        "text": "A control beyond a person reviewing the output",
+        "required_for_3": true
+      },
+      {
         "id": "control_checker",
         "text": "Who checks that the controls work"
       }

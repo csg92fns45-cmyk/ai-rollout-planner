@@ -18,7 +18,8 @@ import leader_brief  # noqa: E402
 import suite  # noqa: E402
 from branches import BranchError, derived_key  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
-from rules import verdict  # noqa: E402
+from test_engine import resolve  # noqa: E402
+from rules import CAPS, verdict  # noqa: E402
 from scenarios import answer_key_for, find_scenario  # noqa: E402
 
 DEMO_DIR = ROOT / "scenarios" / "demo"
@@ -165,9 +166,13 @@ def scores_from(scores, replies=None):
     answered = {}
     for r, text in zip(scenario["leader_script"]["challenge_responses"], replies or []):
         answered[r["dimension"]] = text
-    return {d: {"score": s, "rationale": "From the interview.",
-                "quote": answered.get(d) or next(f["statement"] for f in facts if f["dimension"] == d)}
-            for d, s in scores.items()}
+    out = {d: {"score": s, "rationale": "From the interview.",
+               "quote": answered.get(d) or next(f["statement"] for f in facts if f["dimension"] == d)}
+           for d, s in scores.items()}
+    for d, e in out.items():
+        if d in CAPS and e["score"] is not None and e["score"] >= CAPS[d][0]:
+            e["cap_quote"] = e["quote"]    # the rubric's caps need the leader's words behind a score this high
+    return out
 
 
 PATH1, SCENARIO1, KEY1 = demo(DEMO1)
@@ -204,7 +209,7 @@ def answer_challenge(e, sid, it, lt, n, statement, status):
     assert cid == n
     e.save_answers(sid, it, "Challenge.")
     e.save_answers(sid, lt, statement)
-    e.resolve_challenge(sid, it, cid, status)
+    resolve(e, sid, it, lt, cid, status)
 
 
 def main_run(e):
@@ -223,6 +228,7 @@ def main_run(e):
             r = e.record_gate(sid, it, "widen", "Prep and edits are within the leader's line.")
         except StepError as exc:     # adopt the server's decision, as the interviewer is told to
             r = e.record_gate(sid, it, re.search(r"Record '(\w+)'", str(exc))[1], "Adopting the pilot's computed decision.")
+        r = e.sign_gate(sid, lt, r["decision"], "Signed as the numbers give it.")   # the leader signs each gate
         lines.append(r["summary"])
     e.record_lessons(sid, it, [{"text": "Lesson one.", "quote": lines[0], "source": "gate"},
                                {"text": "Lesson two.", "quote": lines[-1], "source": "gate"},
@@ -239,7 +245,7 @@ def fork_run(e, parent, challenge, replies, statuses, head=None, choices=None):
         f = e.fork_session(parent, challenge, head, choices)
     sid, it, lt = f["session_id"], f["interviewer_token"], f["leader_token"]
     e.save_answers(sid, lt, replies[challenge])
-    e.resolve_challenge(sid, it, challenge, statuses[challenge])
+    resolve(e, sid, it, lt, challenge, statuses[challenge])
     for n in range(challenge + 1, 3):
         answer_challenge(e, sid, it, lt, n, replies[n], statuses[n])
     return sid, it, lt
@@ -413,9 +419,26 @@ def test_a_derived_key_refuses_what_a_brief_refuses_and_a_branches_file_that_dis
 
 # -- 4b. the suite -------------------------------------------------------------------------------
 
-def run_suite(runs, capsys):
+def run_suite(runs, capsys, judge=True):
+    """Run the suite. The suite can't pass while any flagged or matched challenge is unjudged, so (unless
+    judge=False) a first pass finds them and a second pass is given a judgements file that judges each one
+    ("on target" for a matched challenge, "nitpick" for a flagged one)."""
     code = suite.main(["suite.py", str(runs)])
     out = capsys.readouterr()
+    result = json.loads(out.out) if out.out else None
+    if judge and result:
+        judged = {}
+        for r in result["reports"]:
+            c = {x["check"]: x for x in r["checks"]}
+            for i in c.get("invented", {}).get("flagged_challenges", []):
+                judged.setdefault(r["run"], {})[str(i)] = {"verdict": "nitpick", "reason": "test", "run_head": r["audit_head"]}
+            for m in c.get("recall", {}).get("matched_challenges", []):
+                judged.setdefault(r["run"], {})[str(m["challenge"])] = {"verdict": "on target", "reason": "test",
+                                                                        "run_head": r["audit_head"]}
+        path = Path(runs).parent / f"{Path(runs).name}-judged.json"
+        path.write_text(json.dumps(judged))
+        code = suite.main(["suite.py", str(runs), str(path)])
+        out = capsys.readouterr()
     return code, (json.loads(out.out) if out.out else None), out.err
 
 
@@ -572,7 +595,7 @@ def test_a_committed_run_forks_in_a_new_workspace_and_grades_like_a_live_fork(de
     sid, it, lt = f["session_id"], f["interviewer_token"], f["leader_token"]
     replies = [BP1[DP]["responses"]["accept_risk"]["statement"]] + [r["statement"] for r in MAIN_REPLIES][1:]
     e.save_answers(sid, lt, replies[0])
-    e.resolve_challenge(sid, it, 0, "risk accepted")
+    resolve(e, sid, it, lt, 0, "risk accepted")
     for n in (1, 2):
         answer_challenge(e, sid, it, lt, n, replies[n], "fixed")
     e.score_plan(sid, it, "final", scores_from(derived_key(PATH1, KEY1, [(DP, "accept_risk")])["expected_after"]["scores"],
@@ -715,9 +738,80 @@ def test_week_day_and_month_references_cant_pass_as_thresholds():
     assert 8.0 in _numbers_stated("at week 4 and 8% drop we stop")
 
 
+def test_day_and_month_amounts_are_values_and_week_counts_are_not():
+    """Regression (external review, Dec 12): "5 days or less" lost its 5, and "under 2.5 days" was read as 2."""
+    from engine import _numbers_stated
+    assert {5.0, 2.0} <= _numbers_stated("5 days or less and error rate under 2%")
+    assert 2.5 in _numbers_stated("under 2.5 days") and 2.0 not in _numbers_stated("under 2.5 days")
+    assert 6.0 in _numbers_stated("a pilot of 6 months") and 6.0 not in _numbers_stated("a 6-week pilot, or 6 weeks")
+    assert _numbers_stated("by weeks 4, 8. We widen at 30 minutes.") == {30.0}
+    assert _numbers_stated("week 4 and 8. Then 12 percent") == {12.0}
+
+
+def test_number_words_percent_words_and_ratios_state_their_numbers():
+    from engine import _numbers_stated
+    assert {10.0, 9.0, 90.0} <= _numbers_stated("ten minutes or less and nine in ten pass")
+    assert 90.0 in _numbers_stated("27 of 30 pass") and 90.0 in _numbers_stated("9 out of 10 pass")
+    assert {2.0, 3.0} <= _numbers_stated("under two percent, over three per cent")
+    assert {0.0, 100.0, 25.0} <= _numbers_stated("none, a hundred, twenty-five")
+    assert 1.0 not in _numbers_stated("no one signed it")
+
+
 def test_the_harness_scripts_accept_held_out_card_ids():
     """The held-out cards are named heldout-NN-...; leader_brief and fidelity_input refused them (found by the
     Dec 11 card-writing session)."""
     import leader_brief
     assert re.fullmatch(leader_brief.SCENARIO_ID, "heldout-03-some-firm")
     assert not re.fullmatch(leader_brief.SCENARIO_ID, "heldout-3-x")
+
+
+@pytest.mark.parametrize("text", [
+    "weeks 4, 8, and 12 we check, and we stop if under 30%",
+    "weeks 4 through 12 we check, and we stop if under 30%",
+    "weeks 4 thru 12 we check, and we stop if under 30%",
+    "weeks 4 until 12 we check, and we stop if under 30%",
+    "weeks 4/8/12 we check, and we stop if under 30%",
+    "weeks 4 & 8 we check, and we stop if under 30%",
+    "week 4 of 12 we check, and we stop if under 30%",
+    "in the 4th week we check, and we stop if under 30%",
+    "in the fourth week we check, and we stop if under 30%",
+    "in the twenty-fourth week we check, and we stop if under 30%",
+    "in the 4th and 8th weeks we check, and we stop if under 30%",
+])
+def test_more_ways_to_write_week_references_still_leave_only_the_threshold(text):
+    """Regression (security review, Dec 13): these week numbers could pass as thresholds."""
+    from engine import _numbers_stated
+    assert _numbers_stated(text) == {30.0}
+
+
+def test_the_suite_cannot_pass_without_judgements_when_there_are_challenges_to_judge(demo_runs, capsys):
+    """Regression (security review, Dec 13): with no judgements file the suite could pass on rule checks alone."""
+    code, result, err = run_suite(demo_runs["runs"], capsys, judge=False)
+    summary = result["summary"]
+    assert code == 1 and not summary["passed"] and "model judgements" in summary["model_judgements_needed"].lower()
+    assert all(c["passed"] for c in summary["checks"].values())     # the rule-based checks are still reported, and pass
+
+
+@pytest.mark.parametrize("text, kept", [
+    ("At week 4, 20 users must be active", {20.0}),
+    ("by week 2 and 15 tickets", {15.0}),
+    ("week 4 and 20 users", {20.0}),
+    ("weeks 4, 8, and 12", set()),
+    ("weeks 4, 8, and 12.", set()),
+    ("week 4 and 8 and week 12", set()),
+])
+def test_a_number_after_a_week_list_that_is_followed_by_a_word_is_a_value(text, kept):
+    """Regression (security review 2, Dec 13): "week 2 and 15 tickets" lost its 15."""
+    from engine import _numbers_stated
+    assert _numbers_stated(text) == kept
+
+
+@pytest.mark.parametrize("text", [
+    "4-8 weeks", "4 to 8 weeks", "4 or 8 weeks", "4 and 8 weeks", "a 4-8 week pilot", "a 4\u20138 week pilot",
+    "week #4", "week (4)", "week: 4", "W4", "wk4", "wk 4", "week 4 \u2192 8", "week 4 -> 8", "the 4th to 8th weeks",
+    "the 4th-8th weeks", "week 4 to 8",
+])
+def test_more_week_ranges_and_spellings_are_references_not_values(text):
+    from engine import _numbers_stated
+    assert _numbers_stated(text) == set()
+    assert _numbers_stated(text + ", stop under 30%") == {30.0}

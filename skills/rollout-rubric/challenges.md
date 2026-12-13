@@ -6,9 +6,10 @@ Three challengers question the plan the way they would in an approval meeting. E
 
 - Ask one challenge at a time, and let the leader answer, revise the plan, accept the risk, or dispute the challenge. A dispute leaves the plan, and its score, as they were.
 - A challenge is closed when the answer gives a specific fact, owner or number; when the plan is revised; or when the leader accepts the risk on the record (it then goes into the risk register).
+- The leader closes each challenge, not the tool. After the answer, the tool proposes how it closed (fixed, risk accepted, cannot fix yet, or disputed) with a quote of the leader's answer. The leader confirms that status or picks another. Until then the challenge counts as open: the next challenge and the final score wait for it.
 - Challenge what is weak, not everything. A strong dimension needs no challenge; inventing one is a failure.
 - Plain language. No jargon the leader didn't use first.
-- The loop ends when every open challenge is closed. Then the plan is scored.
+- The loop ends when every challenge is confirmed by the leader. Then the plan is scored. A score may rise only on a dimension with a challenge the leader confirmed as fixed, quoting the leader's answer to it.
 
 ## CFO: value and cost
 

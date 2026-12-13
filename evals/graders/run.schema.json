@@ -90,8 +90,23 @@
               "risk accepted",
               "cannot fix yet",
               "disputed",
+              "proposed",
               "open"
             ]
+          },
+          "proposed_status": {
+            "enum": [
+              "fixed",
+              "risk accepted",
+              "cannot fix yet",
+              "disputed"
+            ],
+            "description": "What the interviewer proposed; the leader's confirmed answer is in status."
+          },
+          "resolution_quote": {
+            "type": "string",
+            "maxLength": 600,
+            "description": "The leader's words the proposed resolution rests on."
           }
         }
       }
@@ -438,6 +453,18 @@
                 }
               }
             }
+          },
+          "signed_decision": {
+            "enum": [
+              "widen",
+              "fix",
+              "stop"
+            ],
+            "description": "What the leader signed: the computed decision or a more cautious one. Later weeks follow this, not decision."
+          },
+          "signed_note": {
+            "type": "string",
+            "maxLength": 400
           }
         }
       }
@@ -534,6 +561,11 @@
         "follow_up": {
           "type": "string",
           "maxLength": 300
+        },
+        "cap_quote": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "The leader's words showing a rubric cap's condition is met."
         }
       }
     },

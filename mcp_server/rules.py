@@ -35,6 +35,21 @@ LOW_FLOOR_MIN = 2
 # can never do better than an honest low score.
 UNSCORED_AS = 1
 
+# Scores the rubric caps unless the leader's own words show the cap condition is met. The code can't judge
+# meaning, so it asks for a quote (cap_quote) that is grounded in what the leader said and not negated.
+# dimension -> (lowest score that needs the quote, what the quote must show)
+CAPS = {
+    "data_and_tool_readiness": (3, "data scores 2 at most unless you quote the leader confirming permission "
+                                   "to use the data for this purpose"),
+    "success_measures_and_evals": (3, "success measures score 2 at most unless you quote the leader describing "
+                                      "a way to check the quality of the output"),
+    "risk_and_controls": (3, "risk and controls score 2 at most unless you quote the leader describing a control "
+                             "beyond a person reviewing the output"),
+    "rollout_and_gates": (3, "rollout and gates score 2 at most unless you quote the leader giving a rule for "
+                             "widening or stopping"),
+    "use_case_value": (4, "use case value scores 3 at most unless you quote the leader stating the cost"),
+}
+
 READY, NEEDS_WORK, NOT_READY = "Ready to approve", "Needs work", "Not ready"
 VERDICTS = (READY, NEEDS_WORK, NOT_READY)
 

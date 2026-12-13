@@ -13,6 +13,7 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
+from quotes import norm  # noqa: E402
 from rules import DIMENSIONS, verdict  # noqa: E402
 
 LIBRARY = ROOT / "scenarios" / "library"
@@ -146,6 +147,12 @@ def check_coverage(scenario: dict, key: dict) -> list[str]:
     return errors
 
 
+def _word_runs(text: str, n: int) -> set[tuple]:
+    """Every run of n words in a row, after the quote matcher's own normalising (case and punctuation ignored)."""
+    words = norm(text).split()
+    return {tuple(words[i:i + n]) for i in range(len(words) - n + 1)}
+
+
 def check_answer_key(key: dict, scenario: dict) -> list[str]:
     """Return problems with an answer key and how it matches its scenario."""
     schema = _load(ROOT / "evals" / "cards" / "answer_key.schema.json")
@@ -179,6 +186,18 @@ def check_answer_key(key: dict, scenario: dict) -> list[str]:
             elif items[i]["dimension"] != weakness["dimension"]:
                 errors.append(f"{p['weakness']}: {label} {i} is tagged {items[i]['dimension']}, "
                               f"not {weakness['dimension']}")
+        start = key["expected_scores"].get(weakness["dimension"])
+        if start is not None and start > 3:
+            errors.append(f"{p['weakness']}: planted on {weakness['dimension']}, which starts at {start}. The interviewer "
+                          "is told never to challenge a 4 or 5, so a weakness planted there can't be found; "
+                          "plant it where the starting score is 3 or lower")
+        if p["response_index"] < len(responses):
+            fix = _word_runs(responses[p["response_index"]]["statement"], 5)
+            shared = [i for i, f in enumerate(facts) if fix & _word_runs(f["statement"], 5)]
+            if shared:
+                errors.append(f"{p['weakness']}: the leader's fix (challenge response {p['response_index']}) repeats "
+                              f"5 or more words in a row from fact(s) {shared}, so the leader would already have said "
+                              "the fix in the interview; reword the fix or the fact")
     if kind != "strong" and not any(r["response"] == "fix" for r in responses):
         errors.append("weak and borderline cards need at least one challenge the leader can fix")
 

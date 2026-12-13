@@ -10,6 +10,19 @@ Each dimension gets:
 - `rationale`: one sentence
 - `quote`: the leader's own words the score rests on (required whenever there is a score)
 - `follow_up`: the question that would settle it (required when the status is not enough information)
+- `cap_quote`: the leader's own words that show a cap's condition is met (required for a score at or above the cap, see below). Like every quote, it must be words the leader said and did not take back: "Legal has not approved it" can't back "Legal approved it"
+
+## Caps
+
+Some scores are capped unless the leader's own words show why a higher score is earned. The server refuses a score at or above the cap without a `cap_quote`.
+
+| Dimension | Scores 2 at most (3 for value) unless `cap_quote` shows |
+| --- | --- |
+| Data and tool readiness (3 or more) | The leader confirming permission to use the data for this purpose |
+| Success measures and evals (3 or more) | A way to check the quality of the output |
+| Risk and controls (3 or more) | A control beyond a person reviewing the output |
+| Rollout and gates (3 or more) | A rule for when to widen or stop |
+| Use-case value (4 or more) | The cost |
 
 ## Weights
 
@@ -48,7 +61,15 @@ Weighting says how good a plan is; the floor says whether it can go forward. An 
 | Needs work | Every floor passes and weighted score of 2.5 to 3.4 |
 | Not ready | A floor fails, or weighted score below 2.5 |
 
-Not enough information is for the initial score only: ask the follow-up before the final score. The final score must score every dimension, and a dimension whose challenges all closed without a fix (risk accepted, cannot fix yet or disputed) can't score higher than it did before.
+Not enough information is for the initial score only: ask the follow-up before the final score. The final score must score every dimension.
+
+## How the final score can change
+
+Each challenge is closed by the leader, not by the tool: the tool proposes how it closed (fixed, risk accepted, cannot fix yet or disputed) with a quote of the leader's answer, and the leader confirms that or picks another. A proposal the leader hasn't confirmed counts as open, so it blocks the next challenge and the final score.
+
+In the final score, a score may stay or fall. It may rise only on a dimension that has a challenge the leader confirmed as fixed, and its quote must be the leader's own answer to a challenge on that dimension (not something said earlier, and not an answer to a different dimension's challenge). A dimension first marked not enough information counts as 1. A dimension whose challenges all closed without a fix can't rise. A capped dimension still needs its `cap_quote`.
+
+Before the final score, re-read every leader answer since the initial score and remove any gap they have since answered. Never attach one metric's data source or frequency to another. Write "unconfirmed" only for something the leader said they don't know or would have to check.
 
 ## Verdict summary
 

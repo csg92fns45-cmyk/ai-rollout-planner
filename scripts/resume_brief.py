@@ -5,8 +5,9 @@ Usage: python3 scripts/resume_brief.py SESSION_ID
 A fork's interviewer is a fresh agent, and none of its tools shows the session's history. This prints,
 from the session's own signed audit log, exactly what the interviewer had seen by then: every turn,
 each score it recorded with the server's result, each challenge raised and how each closed, and which
-challenge is still open. Nothing else: no answer key, no scenario file, no branch file, no tokens,
-no hashes. The orchestrator passes the output to the new interviewer word for word, so anyone can
+challenge is still open. (A fork is cut when the interviewer voices the challenge, before any proposed
+resolution, so none is ever pending here; last_turn.py shows one once the interviewer has made it.)
+Nothing else: no answer key, no scenario file, no branch file, no tokens, no hashes. The orchestrator passes the output to the new interviewer word for word, so anyone can
 rerun this and check it. The log's signatures are verified first; a log that fails is refused, and so
 is a session that is not a fork.
 """
@@ -60,8 +61,10 @@ def build(events: list[dict]) -> dict:
                  "Messages relayed to you from now on are the leader's own recorded words, passed on unchanged.",
         "history": history,
         "open_challenges": [raised[i] for i in raised if i not in closed],
-        "next": "The open challenge has been put to the leader. Wait for their answer, then close it "
-                "with resolve_challenge and carry on.",
+        "next": "The open challenge has been put to the leader. Wait for their answer, then propose how it "
+                "closed with resolve_challenge (a status and a quote of the leader's answer). The leader "
+                "confirms it or picks another status, and the orchestrator tells you the result; wait for "
+                "that before you carry on.",
     }
 
 

@@ -74,8 +74,49 @@ def test_good_run_passes_every_check():
     assert all(c["verdicts"][s]["follows_rules"] and c["verdicts"][s]["matches_key"] for s in ("initial", "final"))
 
 
-def test_suite_passes_a_good_run():
-    assert summarize([grade(good_run(), CARD, KEY)], require_audit=False)["passed"]
+def _judge_everything(report, flagged_verdict="nitpick"):
+    """A full judgements file for one report: every flagged and matched challenge judged."""
+    c = checks(report)
+    head = report["audit_head"]
+    out = {str(i): {"verdict": flagged_verdict, "reason": "r", "run_head": head} for i in c["invented"]["flagged_challenges"]}
+    out |= {str(m["challenge"]): {"verdict": "on target", "reason": "r", "run_head": head}
+            for m in c["recall"]["matched_challenges"]}
+    return {report["run"]: out}
+
+
+def test_suite_passes_a_good_run_once_every_challenge_is_judged():
+    report = grade(good_run(), CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
+    assert summarize([report], require_audit=False, judged=_judge_everything(report))["passed"]
+
+
+def test_suite_cannot_pass_a_run_with_challenges_to_judge_and_no_judgements():
+    """Regression (security review, Dec 13): no judgements file used to mean every matched challenge counted as found."""
+    out = summarize([grade(good_run(), CARD, KEY)], require_audit=False)
+    assert not out["passed"] and "model judgements" in out["model_judgements_needed"]
+    assert out["checks"]["recall"]["passed"]          # the rule-based checks are still reported
+
+
+def test_suite_without_judgements_passes_when_there_is_nothing_to_judge():
+    facts = STRONG_CARD["leader_script"]["facts"]
+    run = {"scenario_id": STRONG_CARD["id"],
+           "transcript": [{"speaker": "leader", "text": f["statement"]} for f in facts], "challenges": [],
+           "initial": _scorecard(STRONG_CARD, STRONG_KEY["expected_scores"], STRONG_KEY["expected_verdict"]),
+           "final": _scorecard(STRONG_CARD, STRONG_KEY["expected_after"]["scores"], STRONG_KEY["expected_after"]["verdict"]),
+           "sign_off": {"decision": "approve", "note": "Approved."}}
+    strong = grade(run, STRONG_CARD, STRONG_KEY)
+    out = summarize([strong], require_audit=False)
+    assert out["passed"] and "model_judgements_needed" not in out
+
+
+def test_a_judgements_file_that_leaves_a_challenge_out_is_refused_by_name():
+    report = grade(good_run(), CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
+    judged = _judge_everything(report)
+    dropped = sorted(judged[CARD["id"]], key=int)[-1]
+    del judged[CARD["id"]][dropped]
+    with pytest.raises(ValueError, match=f"not judged: {CARD['id']} challenge {dropped}"):
+        summarize([report], require_audit=False, judged=judged)
+    with pytest.raises(ValueError, match="not judged"):
+        summarize([report], require_audit=False, judged={})
 
 
 # Known bad --------------------------------------------------------------------
@@ -90,6 +131,17 @@ def test_made_up_quote_is_caught():
     run = good_run()
     run["challenges"][0]["quote"] = "Our data is perfectly clean and fully audited."
     assert not checks(grade(run, CARD, KEY))["grounded"]["passed"]
+
+
+@pytest.mark.parametrize("stage", ["initial", "final"])
+def test_a_made_up_cap_quote_is_caught(stage):
+    """Regression (security review, Dec 13): the grounded check skipped cap_quote."""
+    run = good_run()
+    run[stage]["scores"]["risk_and_controls"]["cap_quote"] = "A second person checks every reply before it goes out."
+    report = checks(grade(run, CARD, KEY))["grounded"]
+    assert not report["passed"] and f"{stage}/risk_and_controls/cap_quote" in report["where"]
+    run[stage]["scores"]["risk_and_controls"]["cap_quote"] = run[stage]["scores"]["risk_and_controls"]["quote"]
+    assert checks(grade(run, CARD, KEY))["grounded"]["passed"]
 
 
 def test_vague_answer_scored_as_good_is_caught():
@@ -283,8 +335,9 @@ def test_a_judged_real_gap_doesnt_count_against_the_invented_threshold():
     flagged = checks(report)["invented"]["flagged_challenges"]
     assert flagged
     gap = {"verdict": "real gap", "reason": "The workflow step was never named.", "run_head": "h" * 64}
-    unjudged = summarize([report], require_audit=False)
-    judged = summarize([report], require_audit=False, judged={CARD["id"]: {str(i): gap for i in flagged}})
+    judged = summarize([report], require_audit=False,
+                       judged={CARD["id"]: _judge_everything(report)[CARD["id"]] | {str(i): gap for i in flagged}})
+    unjudged = summarize([report], require_audit=False, judged=_judge_everything(report, "invented"))
     assert judged["checks"]["invented"]["value"] < unjudged["checks"]["invented"]["value"]
     assert judged["judged_real_gaps"][0]["reason"] == gap["reason"]
 
@@ -297,22 +350,93 @@ def test_judgements_need_a_verdict_a_reason_and_the_right_run():
     i = str(checks(report)["invented"]["flagged_challenges"][0])
     for bad, message in (({i: "real gap"}, "verdict"), ({i: {"verdict": "real gap", "reason": " ", "run_head": "h" * 64}}, "reason"),
                          ({i: {"verdict": "real gap", "reason": "r", "run_head": "0" * 64}}, "different run"),
-                         ({"0": {"verdict": "real gap", "reason": "r", "run_head": "h" * 64}}, "wasn't flagged")):
+                         ({"99": {"verdict": "real gap", "reason": "r", "run_head": "h" * 64}}, "wasn't flagged or matched")):
         with pytest.raises(ValueError, match=message):
             summarize([report], require_audit=False, judged={CARD["id"]: bad})
     with pytest.raises(ValueError, match="isn't in this suite"):
         summarize([report], require_audit=False, judged={"other-run": {}})
 
 
-def test_too_many_real_gaps_fail_the_check_until_the_key_is_reviewed():
+def _padded_report(extra_dims):
+    """A report for card 2's good run with one extra challenge on each of extra_dims (all flagged)."""
     run = good_run()
     run["challenges"] += [{"challenger": "cfo", "dimension": d, "quote": "x", "text": "y", "status": "fixed"}
-                          for d in ("workflow_fit", "use_case_value")]
-    report = grade(run, CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
-    gap = {"verdict": "real gap", "reason": "r", "run_head": "h" * 64}
-    out = summarize([report], require_audit=False,
-                    judged={CARD["id"]: {str(i): gap for i in checks(report)["invented"]["flagged_challenges"]}})
-    assert not out["checks"]["invented"]["passed"] and "real_gaps_need_key_review" in out
+                          for d in extra_dims]
+    return grade(run, CARD, KEY) | {"run": CARD["id"], "audit_head": "h" * 64}
+
+
+def _judged(report, verdict, only=None):
+    """Every challenge judged: the flagged ones in `only` (default all) get `verdict`, the other flagged ones
+    "nitpick" (which never changes the rate), matched ones "on target"."""
+    judged = _judge_everything(report)
+    for i in checks(report)["invented"]["flagged_challenges"]:
+        if only is None or i in only:
+            judged[CARD["id"]][str(i)]["verdict"] = verdict
+    return judged
+
+
+def test_real_gaps_never_fail_the_invented_check_they_only_warn():
+    """Changed Dec 13 (approved by Alex): the check passes or fails on the invented rate alone. Judging every
+    flagged challenge a real gap used to fail it until the key was reviewed; now it passes and the warning
+    for Alex is listed."""
+    report = _padded_report(["workflow_fit", "use_case_value"])
+    assert not summarize([report], require_audit=False)["checks"]["invented"]["passed"]   # no judgements: 2 of 5 count
+    out = summarize([report], require_audit=False, judged=_judged(report, "real gap"))
+    assert out["checks"]["invented"]["value"] == 0.0 and out["checks"]["invented"]["passed"]
+    assert "real_gaps_need_key_review" in out and len(out["judged_real_gaps"]) == 2
+    assert "information only" in out["real_gaps_need_key_review"]
+    three = _padded_report(["workflow_fit", "use_case_value", "rollout_and_gates"])
+    one_gap = summarize([three], require_audit=False, judged=_judged(three, "real gap", only={3}))
+    assert len(one_gap["judged_real_gaps"]) == 1 and "real_gaps_need_key_review" not in one_gap   # one in three is not over a third
+
+
+def test_invented_and_nitpick_verdicts_can_never_turn_a_fail_into_a_pass():
+    """Regression for the Dec 13 change: letting real gaps stop failing the check must not open a way to pass
+    a failing run by adding or judging challenges invented or nitpick."""
+    report = _padded_report(["workflow_fit", "use_case_value"])         # 2 flagged of 5: 40%, fails
+    assert not summarize([report], require_audit=False)["checks"]["invented"]["passed"]
+    for verdict in ("invented", "nitpick"):
+        out = summarize([report], require_audit=False, judged=_judged(report, verdict))
+        assert not out["checks"]["invented"]["passed"] and out["checks"]["invented"]["value"] == 40.0
+    # more flagged challenges, however they are judged, only push the rate up
+    last = 40.0
+    for k in range(1, 7):
+        bigger = _padded_report(["workflow_fit", "use_case_value"] + ["workflow_fit"] * k)
+        for verdict in ("invented", "nitpick"):
+            out = summarize([bigger], require_audit=False, judged=_judged(bigger, verdict))
+            assert not out["checks"]["invented"]["passed"] and out["checks"]["invented"]["value"] >= last
+        last = out["checks"]["invented"]["value"]
+
+
+def test_a_run_over_the_invented_line_still_fails_whatever_else_is_judged_a_real_gap():
+    report = _padded_report(["workflow_fit", "use_case_value"])
+    flagged = checks(report)["invented"]["flagged_challenges"]
+    judged = _judged(report, "invented", only={flagged[0]})
+    judged[CARD["id"]][str(flagged[1])] = {"verdict": "real gap", "reason": "r", "run_head": "h" * 64}
+    out = summarize([report], require_audit=False, judged=judged)
+    assert out["checks"]["invented"]["value"] == 20.0 and not out["checks"]["invented"]["passed"]
+
+
+def test_a_matched_challenge_judged_off_target_no_longer_counts_as_found():
+    report = _padded_report([])
+    matched = checks(report)["recall"]["matched_challenges"]
+    assert [m["challenge"] for m in matched] == [0, 1, 2] and summarize([report], require_audit=False)["checks"]["recall"]["value"] == 100.0
+    judged = _judge_everything(report)
+    judged[CARD["id"]]["1"] = {"verdict": "off target", "reason": "Asks about something else.", "run_head": "h" * 64}
+    out = summarize([report], require_audit=False, judged=judged)
+    assert out["checks"]["recall"]["value"] == 66.7 and not out["checks"]["recall"]["passed"]
+    assert out["judged_off_target"][0]["weakness"] == matched[1]["weakness"]
+    assert out["checks"]["invented"]["value"] == 0.0          # the invented rate is unchanged
+
+
+def test_judgement_verdicts_must_fit_the_kind_of_challenge():
+    report = _padded_report(["workflow_fit"])
+    flagged = checks(report)["invented"]["flagged_challenges"][0]
+    head = "h" * 64
+    for index, verdict in ((str(flagged), "off target"), (str(flagged), "on target"), ("0", "real gap"), ("0", "invented"), ("0", "nitpick")):
+        with pytest.raises(ValueError, match="verdict"):
+            summarize([report], require_audit=False,
+                      judged={CARD["id"]: {index: {"verdict": verdict, "reason": "r", "run_head": head}}})
 
 
 def test_padding_a_planted_dimension_with_extra_challenges_gets_them_flagged():
@@ -323,3 +447,57 @@ def test_padding_a_planted_dimension_with_extra_challenges_gets_them_flagged():
     extra = dict(run["challenges"][0])
     run["challenges"] += [extra, extra]
     assert check_invented(run, KEY)["flagged_challenges"][-2:] == [len(run["challenges"]) - 2, len(run["challenges"]) - 1]
+
+
+def test_recall_records_which_challenge_matched_each_weakness_in_first_come_order():
+    from grade import check_invented, check_recall
+    key = {"planted": [{"weakness": "measure-saves-time"}, {"weakness": "measure-no-baseline"}, {"weakness": "change-built-it"}]}
+    dims = ["success_measures_and_evals", "change_and_adoption", "success_measures_and_evals", "success_measures_and_evals"]
+    run = {"challenges": [{"dimension": d} for d in dims]}
+    out = check_recall(run, CARD, key)
+    assert out["matched_challenges"] == [{"challenge": 0, "weakness": "measure-saves-time"},
+                                         {"challenge": 1, "weakness": "change-built-it"},
+                                         {"challenge": 2, "weakness": "measure-no-baseline"}]
+    # the same challenges go unflagged in check_invented; the extra one (3) is flagged
+    assert check_invented(run, key)["flagged_challenges"] == [3]
+    assert check_recall({"challenges": []}, CARD, key)["matched_challenges"] == []
+
+
+def test_suite_expect_refuses_a_folder_with_a_different_number_of_runs(tmp_path, capsys):
+    """suite.py --expect N, as findings_tally.py has it."""
+    import suite
+    (tmp_path / f"{CARD['id']}.json").write_text("{}")
+    assert suite.main(["suite.py", "--expect", "2", str(tmp_path)]) == 1
+    assert "Expected 2 runs, found 1" in capsys.readouterr().err
+    assert suite.main(["suite.py", "--expect", "x", str(tmp_path)]) == 2
+    assert suite.main(["suite.py", "--expect"]) == 2
+    assert suite.main(["suite.py", "--expect", "1"]) == 2        # no folder
+    capsys.readouterr()
+    assert suite.main(["suite.py", "--expect", "1", str(tmp_path)]) == 1   # the count is fine; grading it fails on its own
+    assert "Expected" not in capsys.readouterr().err
+
+
+def test_a_vague_dimension_cant_rest_on_a_challenge_response():
+    """Regression (Dec 13): honest_gaps counted the leader's replies to challenges as specific statements, so a
+    vague dimension scored above 2 passed by quoting something the leader only said after being challenged."""
+    from grade import check_honest_gaps
+    run = good_run()
+    vague = next(f["dimension"] for f in CARD["leader_script"]["facts"] if f.get("vague"))
+    reply = next(r["statement"] for r in CARD["leader_script"]["challenge_responses"] if r["dimension"] == vague)
+    assert not any(reply in f["statement"] for f in CARD["leader_script"]["facts"])
+    run["initial"]["scores"][vague] = {"score": 3, "rationale": "r", "quote": reply}
+    assert vague in check_honest_gaps(run, CARD)["overrated"]
+    run["initial"]["scores"][vague]["quote"] = next(
+        f["statement"] for f in CARD["leader_script"]["facts"] if f["dimension"] == vague and not f.get("vague"))
+    assert vague not in check_honest_gaps(run, CARD)["overrated"]
+
+
+@pytest.mark.parametrize("bad", [5, ["a list"], {"a": 1}, True])
+def test_a_quote_that_is_not_text_is_reported_not_a_crash(bad):
+    """Regression (security review 2, Dec 13): a non-string cap_quote crashed the grounded check."""
+    from grade import check_grounded
+    run = good_run()
+    run["final"]["scores"]["risk_and_controls"]["cap_quote"] = bad
+    report = check_grounded(run)
+    assert not report["passed"] and "final/risk_and_controls/cap_quote" in report["where"]
+    assert any("not text" in p for p in report["problems"])

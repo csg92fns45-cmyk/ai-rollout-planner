@@ -21,7 +21,7 @@ from audit import run_from, state_from, verify  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
 from grade import grade, load_audit  # noqa: E402
 from test_engine import (CARD, CARD_ID, FACTS, KEY, REPLIES, SIGNING_KEY, challenge_all, full_journey,  # noqa: E402
-                         interview, scores_for, started)  # noqa: E402,F401
+                         interview, resolve, scores_for, started)  # noqa: E402,F401
 
 RUN_SCHEMA = json.loads((ROOT / "evals/graders/run.schema.json").read_text())
 
@@ -98,7 +98,7 @@ def test_replaying_a_full_log_equals_the_saved_session(started):
 
 def test_replaying_a_simulated_pilot_equals_the_saved_session(sim_started):
     e, sid, it, lt = sim_started
-    finish_sim(e, sid, it)
+    finish_sim(e, sid, it, lt)
     saved = session_file(e, sid)
     assert saved["stage"] == "lessons_done" and saved["pilot"]["gate_index"] == 2
     assert state_from(events_of(e, sid)) == {k: v for k, v in saved.items() if k not in ("id", "tokens")}
@@ -116,14 +116,14 @@ def finish_fork(e, child, tokens, from_challenge=0, status="fixed"):
     """Continue a fork from its open challenge to an exported run: the leader answers each challenge."""
     it, lt = tokens
     e.save_answers(child, lt, REPLIES[from_challenge]["statement"])
-    e.resolve_challenge(child, it, from_challenge, status)
+    resolve(e, child, it, lt, from_challenge, status)
     for n in range(from_challenge + 1, len(REPLIES)):
         reply = REPLIES[n]
         quote = next(f["statement"] for f in FACTS if f["dimension"] == reply["dimension"])
         cid = e.raise_challenge(child, it, "risk lead", reply["dimension"], quote, "Challenge.")["challenge_id"]
         e.save_answers(child, it, "Challenge.")
         e.save_answers(child, lt, reply["statement"])
-        e.resolve_challenge(child, it, cid, "fixed")
+        resolve(e, child, it, lt, cid, "fixed")
     e.score_plan(child, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
     e.sign_off(child, lt, "approve", "Approved for the pilot.")
     e.build_pilot(child, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
@@ -262,8 +262,11 @@ def test_fork_needs_a_challenge_that_was_put_to_the_leader_and_not_yet_resolved(
     with pytest.raises(StepError, match="never put"):
         e.fork_session(sid, 0)
     e.save_answers(sid, lt, REPLIES[0]["statement"])
-    e.resolve_challenge(sid, it, 0, "fixed")
+    e.resolve_challenge(sid, it, 0, "fixed", REPLIES[0]["statement"])
     e.save_answers(sid, it, "Challenge, said late.")
+    with pytest.raises(StepError, match="already resolved"):      # a proposal is past the cut, too
+        e.fork_session(sid, 0)
+    e.confirm_resolution(sid, lt, 0, "fixed")
     with pytest.raises(StepError, match="already resolved"):
         e.fork_session(sid, 0)
 
@@ -290,7 +293,7 @@ def test_fork_and_start_session_are_not_mcp_tools():
     import server
     names = {t.name for t in asyncio.run(server.mcp.list_tools())}
     assert "fork_session" not in names and "start_session" not in names
-    assert {"record_gate", "record_lessons"} <= names
+    assert {"record_gate", "record_lessons", "confirm_resolution", "sign_gate"} <= names
     for tool in asyncio.run(server.mcp.list_tools()):
         assert "fork" not in tool.name
 
@@ -376,7 +379,7 @@ def test_suite_refuses_a_fork_without_the_fork_name(started, tmp_path, monkeypat
 
 def test_run_from_and_schema_include_fork_pilot_gates_and_lessons(sim_started):
     e, sid, it, lt = sim_started
-    finish_sim(e, sid, it)
+    finish_sim(e, sid, it, lt)
     events = events_of(e, sid)
     run = run_from(events)
     assert set(run) >= {"pilot", "gates", "lessons"} and "forked_from" not in run
@@ -396,7 +399,7 @@ def test_run_from_and_schema_include_fork_pilot_gates_and_lessons(sim_started):
 def test_graders_catch_a_run_whose_gates_or_lessons_were_edited(sim_started, monkeypatch):
     import grade as grade_module
     e, sid, it, lt = sim_started
-    out = finish_sim(e, sid, it)
+    out = finish_sim(e, sid, it, lt)
     run = json.loads((e.dir / out["run_file"]).read_text())
     events = events_of(e, sid)
     sim_file = e.dir.parent / "cards" / f"{CARD_ID}.json"
@@ -412,10 +415,17 @@ def test_graders_catch_a_run_whose_gates_or_lessons_were_edited(sim_started, mon
 
 # -- simulated pilot ----------------------------------------------------------------------
 
-def finish_sim(e, sid, it, gates=GATES):
+def gate(e, sid, it, lt, decision, reason, sign=None, note="Signed."):
+    """One gate in two steps: the interviewer proposes `decision`, the leader signs it (or `sign`, a more
+    cautious one). Returns the leader's signature reply."""
+    e.record_gate(sid, it, decision, reason)
+    return e.sign_gate(sid, lt, sign or decision, note)
+
+
+def finish_sim(e, sid, it, lt, gates=GATES):
     e.build_pilot(sid, it, 6, PILOT_METRICS, gates)
-    e.record_gate(sid, it, "fix", "Errors are still high after the stale data.")
-    e.record_gate(sid, it, "widen", "Errors are back under the leader's line.")
+    gate(e, sid, it, lt, "fix", "Errors are still high after the stale data.")
+    gate(e, sid, it, lt, "widen", "Errors are back under the leader's line.")
     e.record_lessons(sid, it, [
         {"text": "Out-of-date articles pushed errors up.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"},
         {"text": "Fixing worked.", "quote": "error-rate 0.2% wrong details", "source": "gate"},
@@ -470,10 +480,11 @@ def test_record_gate_refuses_a_mismatch_with_the_numbers_and_accepts_a_match(sim
         e.record_gate(sid, it, "widen", "The leader wants to go wider.")
     assert "give 'fix'" in str(err.value) and "handle-time 6.2 minutes, error-rate 3.1% wrong details" in str(err.value)
     assert session_file(e, sid)["pilot"]["gate_index"] == 0 and len(events_of(e, sid)) == events_of(e, sid)[-1]["seq"] + 1
-    assert not any(x["event"] == "gate_decided" for x in events_of(e, sid))
+    assert not any(x["event"] in ("gate_proposed", "gate_signed") for x in events_of(e, sid))
     result = e.record_gate(sid, it, "fix", "Errors are still high.")
     assert result["summary"] == "Week 3: handle-time 6.2 minutes, error-rate 3.1% wrong details; stale-data happened; decision fix"
     assert session_file(e, sid)["stage"] == "gates"
+    assert session_file(e, sid)["pilot"]["gate_index"] == 0      # a proposal doesn't decide the gate
     with pytest.raises(StepError, match="decision must be"):
         e.record_gate(sid, it, "pause", "Not a choice.")
 
@@ -490,7 +501,12 @@ def test_record_gate_is_interviewer_only_and_in_order(sim_started):
     with pytest.raises(StepError, match="decide every gate"):
         e.record_lessons(sid, it, [])
     e.record_gate(sid, it, "fix", "First.")
-    e.record_gate(sid, it, "widen", "Second.")
+    with pytest.raises(StepError, match="leader has to sign the week 3 gate"):
+        e.record_gate(sid, it, "widen", "Too soon.")
+    with pytest.raises(StepError, match="decide every gate"):
+        e.record_lessons(sid, it, [])
+    e.sign_gate(sid, lt, "fix", "Signed.")
+    gate(e, sid, it, lt, "widen", "Second.")
     with pytest.raises(StepError, match="every gate is decided"):
         e.record_gate(sid, it, "widen", "Third.")
 
@@ -498,10 +514,10 @@ def test_record_gate_is_interviewer_only_and_in_order(sim_started):
 def test_gate_event_has_the_numbers_and_alternatives_for_all_three_choices(sim_started):
     e, sid, it, lt = sim_started
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
-    e.record_gate(sid, it, "fix", "Errors are still high.")
-    e.record_gate(sid, it, "widen", "Errors are back under the line.")
-    first, last = [x["data"] for x in events_of(e, sid) if x["event"] == "gate_decided"]
-    assert first["gate"] == 0 and first["week"] == 3 and first["computed"] == first["decision"] == "fix"
+    gate(e, sid, it, lt, "fix", "Errors are still high.")
+    gate(e, sid, it, lt, "widen", "Errors are back under the line.")
+    first, last = [x["data"] for x in events_of(e, sid) if x["event"] == "gate_signed"]
+    assert first["gate"] == 0 and first["week"] == 3 and first["computed"] == first["decision"] == first["signed_decision"] == "fix"
     assert first["values"] == {"handle-time": [7.0, 6.6, 6.2], "error-rate": [2.0, 3.3, 3.1]}
     alts = {a["decision"]: a for a in first["alternatives"]}
     assert set(alts) == {"widen", "fix", "stop"}
@@ -522,10 +538,10 @@ def test_a_stop_event_stops_the_pilot_and_goes_straight_to_lessons(tmp_path, mon
     sid, it, lt = s["session_id"], s["interviewer_token"], s["leader_token"]
     full_journey(e, sid, it, lt, pilot=False, extra_answer=GATE_ANSWER)
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES + [GATES[1] | {"week": 6}])
-    e.record_gate(sid, it, "fix", "Errors high.")
+    gate(e, sid, it, lt, "fix", "Errors high.")
     with pytest.raises(StepError, match="stop event happened: near-miss"):
         e.record_gate(sid, it, "widen", "Looks fine.")
-    result = e.record_gate(sid, it, "stop", "A near-miss means we stop.")
+    result = gate(e, sid, it, lt, "stop", "A near-miss means we stop.")
     assert "record_lessons" in result["next"] and "near-miss happened" in result["summary"].replace("stale-data happened, ", "")
     with pytest.raises(StepError, match="every gate is decided"):
         e.record_gate(sid, it, "fix", "A third gate after a stop.")
@@ -541,8 +557,8 @@ def test_a_stop_event_stops_the_pilot_and_goes_straight_to_lessons(tmp_path, mon
 def test_lessons_must_be_three_and_each_quote_must_be_real(sim_started):
     e, sid, it, lt = sim_started
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
-    e.record_gate(sid, it, "fix", "First.")
-    e.record_gate(sid, it, "widen", "Second.")
+    gate(e, sid, it, lt, "fix", "First.")
+    gate(e, sid, it, lt, "widen", "Second.")
     good = {"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"}
     with pytest.raises(StepError, match="exactly 3"):
         e.record_lessons(sid, it, [good, good])
@@ -569,10 +585,10 @@ def test_export_needs_lessons_for_a_simulated_pilot_and_stays_idempotent(sim_sta
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
     with pytest.raises(StepError, match="record each gate"):
         e.export_plan(sid, it)
-    e.record_gate(sid, it, "fix", "First.")
+    gate(e, sid, it, lt, "fix", "First.")
     with pytest.raises(StepError, match="record each gate"):
         e.export_plan(sid, it)
-    e.record_gate(sid, it, "widen", "Second.")
+    gate(e, sid, it, lt, "widen", "Second.")
     with pytest.raises(StepError, match="record each gate"):
         e.export_plan(sid, it)
     e.record_lessons(sid, it, [{"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"}] * 3)
@@ -693,7 +709,9 @@ def test_interviewer_sees_gate_numbers_before_deciding(sim_started):
     from pilot_sim import evaluate
     decision = evaluate(first["rules"], {m: v[-1] for m, v in brief["results_to_date"].items()}, brief["events_so_far"])
     reply = e.record_gate(sid, it, decision, "applying the leader's rules to the week's numbers")
-    assert reply["decision"] == decision and ("next_gate" in reply)
+    assert reply["decision"] == decision and "next_gate" not in reply     # the next gate comes once the leader signs
+    signed = e.sign_gate(sid, lt, decision, "Signed.")
+    assert signed["signed"] == decision and signed["next_gate"]["week"] == e._load(sid)[0]["pilot"]["gates"][1]["week"]
 
 
 def test_every_scenario_id_in_the_repo_is_unique():
@@ -734,7 +752,7 @@ def test_incident_is_a_library_stop_event_and_near_miss_is_not():
 def test_gate_lines_use_the_scenarios_own_units(sim_started):
     e, sid, it, lt = sim_started
     e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
-    result = e.record_gate(sid, it, "fix", "Errors are still high after the stale data.")
+    result = gate(e, sid, it, lt, "fix", "Errors are still high after the stale data.")
     assert "% wrong details" in result["summary"]
 
 
@@ -793,3 +811,200 @@ def test_the_run_schema_allows_the_longest_projection():
     walk(scen)
     longest = max(m for k, m in found if k == "weeks") + max(m for k, m in found if k == "follow_weeks")
     assert through >= longest
+
+
+# -- the leader signs each gate ----------------------------------------------------------------------------
+
+def test_a_gate_is_decided_only_when_the_leader_signs_it(sim_started):
+    e, sid, it, lt = sim_started
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    with pytest.raises(StepError, match="no gate is waiting"):
+        e.sign_gate(sid, lt, "fix", "Nothing proposed yet.")
+    proposed = e.record_gate(sid, it, "fix", "Errors are still high.")
+    assert "sign_gate" in proposed["next"]
+    pilot = session_file(e, sid)["pilot"]
+    assert pilot["gate_index"] == 0 and pilot["decisions"] == [] and pilot["pending_gate"]["decision"] == "fix"
+    with pytest.raises(StepError, match="only the leader"):
+        e.sign_gate(sid, it, "fix", "The interviewer can't sign.")
+    with pytest.raises(StepError, match="decision must be"):
+        e.sign_gate(sid, lt, "pause", "Not a choice.")
+    with pytest.raises(StepError, match="note"):
+        e.sign_gate(sid, lt, "fix", " ")
+    signed = e.sign_gate(sid, lt, "fix", "Fix it first.")
+    assert signed["signed"] == "fix" and signed["summary"] == proposed["summary"]
+    pilot = session_file(e, sid)["pilot"]
+    assert pilot["gate_index"] == 1 and "pending_gate" not in pilot
+    assert pilot["decisions"][0]["signed_decision"] == "fix" and pilot["decisions"][0]["signed_note"] == "Fix it first."
+    assert [x["event"] for x in events_of(e, sid)][-2:] == ["gate_proposed", "gate_signed"]
+
+
+def test_a_leader_cannot_sign_a_less_cautious_gate_than_the_numbers_give(sim_started):
+    e, sid, it, lt = sim_started
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    e.record_gate(sid, it, "fix", "Errors are still high.")
+    with pytest.raises(StepError, match="more cautious"):
+        e.sign_gate(sid, lt, "widen", "Let's go wider anyway.")
+    pilot = session_file(e, sid)["pilot"]
+    assert pilot["gate_index"] == 0 and "pending_gate" in pilot
+    assert not any(x["event"] == "gate_signed" for x in events_of(e, sid))
+
+
+def test_a_more_cautious_signature_is_final_and_later_numbers_and_lessons_follow_it(sim_started):
+    from pilot_sim import weekly_values
+    e, sid, it, lt = sim_started
+    widen_first = [GATES[0] | {"rules": [{"decision": "widen", "any": [{"metric": "error-rate", "op": "<=", "threshold": 4}],
+                                          "quote": STOP_QUOTE}]}, GATES[1]]
+    built = e.build_pilot(sid, it, 6, PILOT_METRICS, widen_first)
+    assert built["next_gate"]["week"] == 3
+    e.record_gate(sid, it, "widen", "Errors are under the line.")
+    signed = e.sign_gate(sid, lt, "fix", "Fix before we widen.")      # more cautious than widen
+    assert signed["signed"] == "fix" and signed["summary"].endswith("decision fix")
+    first = session_file(e, sid)["pilot"]["decisions"][0]
+    assert first["computed"] == first["decision"] == "widen" and first["signed_decision"] == "fix"
+    sim = session_file(e, sid)["pilot"]
+    ids = [m["metric"] for m in sim["metrics"]]
+    by_signature = weekly_values(SIM, ids, 6, [(3, "fix")])
+    by_proposal = weekly_values(SIM, ids, 6, [(3, "widen")])
+    assert by_signature != by_proposal
+    assert signed["next_gate"]["results_to_date"]["error-rate"] == by_signature["error-rate"][:5]
+    gate(e, sid, it, lt, "widen", "Errors are back under the line.")
+    assert run_from(events_of(e, sid))["gates"][0]["signed_decision"] == "fix"
+    lines = signed["gate_summaries"]
+    assert lines[0].endswith("decision fix")
+    with pytest.raises(StepError, match="gate summary"):                    # the proposal's wording is no longer a line
+        e.record_lessons(sid, it, [{"text": "L.", "quote": lines[0].replace("decision fix", "decision widen"),
+                                    "source": "gate"}] * 3)
+    e.record_lessons(sid, it, [{"text": "L.", "quote": lines[0], "source": "gate"}] * 3)
+    jsonschema.validate(run_from(events_of(e, sid)), RUN_SCHEMA)
+
+
+def test_signing_stop_ends_the_pilot(sim_started):
+    e, sid, it, lt = sim_started
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    e.record_gate(sid, it, "fix", "Errors are still high.")
+    out = e.sign_gate(sid, lt, "stop", "Too risky; stop here.")
+    assert out["next_gate"] is None and "record_lessons" in out["next"]
+    with pytest.raises(StepError, match="every gate is decided"):
+        e.record_gate(sid, it, "fix", "A second gate after a stop.")
+    e.record_lessons(sid, it, [{"text": "L.", "quote": out["summary"], "source": "gate"}] * 3)
+    run = run_from(events_of(e, sid))
+    assert [(g["decision"], g["signed_decision"]) for g in run["gates"]] == [("fix", "stop")]
+    jsonschema.validate(run, RUN_SCHEMA)
+
+
+def test_a_stop_forced_by_a_stop_event_cannot_be_changed(tmp_path, monkeypatch):
+    cards = tmp_path / "cards"
+    cards.mkdir()
+    (cards / f"{CARD_ID}.json").write_text(json.dumps(sim_card(near_miss=True)))
+    monkeypatch.setattr(engine_module, "SCENARIO_DIRS", (cards,))
+    e = Engine(tmp_path / "sessions")
+    s = e.start_session(CARD_ID)
+    sid, it, lt = s["session_id"], s["interviewer_token"], s["leader_token"]
+    full_journey(e, sid, it, lt, pilot=False, extra_answer=GATE_ANSWER)
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES + [GATES[1] | {"week": 6}])
+    gate(e, sid, it, lt, "fix", "Errors high.")
+    e.record_gate(sid, it, "stop", "A near-miss means we stop.")
+    for other in ("widen", "fix"):
+        with pytest.raises(StepError, match="stop event happened.*can't be changed"):
+            e.sign_gate(sid, lt, other, "Carry on anyway.")
+    assert e.sign_gate(sid, lt, "stop", "Stopping.")["signed"] == "stop"
+
+
+def test_replaying_the_log_equals_the_session_with_a_proposal_waiting(sim_started):
+    """The three mirrors (engine state, state_from, run_from) agree after each new event, not only at the end."""
+    e, sid, it, lt = sim_started
+    saved = lambda: {k: v for k, v in session_file(e, sid).items() if k not in ("id", "tokens")}   # noqa: E731
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    e.record_gate(sid, it, "fix", "Errors are still high.")
+    assert "pending_gate" in saved()["pilot"] and state_from(events_of(e, sid)) == saved()
+    e.sign_gate(sid, lt, "stop", "Stop.")
+    assert state_from(events_of(e, sid)) == saved()
+
+
+def test_replaying_the_log_equals_the_session_with_a_challenge_proposal_waiting(started):
+    e, sid, it, lt = started
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    quote = next(f["statement"] for f in FACTS if f["dimension"] == REPLIES[0]["dimension"])
+    e.raise_challenge(sid, it, "cfo", REPLIES[0]["dimension"], quote, "Challenge.")
+    e.save_answers(sid, it, "Challenge.")
+    e.save_answers(sid, lt, REPLIES[0]["statement"])
+    saved = lambda: {k: v for k, v in session_file(e, sid).items() if k not in ("id", "tokens")}   # noqa: E731
+    e.resolve_challenge(sid, it, 0, "fixed", REPLIES[0]["statement"])
+    assert saved()["challenges"][0]["status"] == "proposed" and state_from(events_of(e, sid)) == saved()
+    run = run_from(events_of(e, sid))
+    assert run["challenges"][0] | {} == {"challenger": "cfo", "dimension": REPLIES[0]["dimension"], "quote": quote,
+                                         "text": "Challenge.", "status": "proposed", "proposed_status": "fixed",
+                                         "resolution_quote": REPLIES[0]["statement"]}
+    e.confirm_resolution(sid, lt, 0, "disputed")
+    assert state_from(events_of(e, sid)) == saved()
+    final = run_from(events_of(e, sid))["challenges"][0]
+    assert final["status"] == "disputed" and final["proposed_status"] == "fixed"
+
+
+def test_the_run_schema_accepts_the_new_fields_and_still_refuses_unknown_ones(sim_started):
+    e, sid, it, lt = sim_started
+    finish_sim(e, sid, it, lt)
+    run = run_from(events_of(e, sid))
+    jsonschema.validate(run, RUN_SCHEMA)
+    assert all("signed_decision" in g for g in run["gates"]) and "cap_quote" in json.dumps(run["final"])
+    bad = copy.deepcopy(run)
+    bad["gates"][0]["signed_decision"] = "pause"
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, RUN_SCHEMA)
+    bad = copy.deepcopy(run)
+    bad["challenges"][0]["surprise"] = 1
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, RUN_SCHEMA)
+
+
+def test_last_turn_shows_what_waits_for_the_leader(sim_started, monkeypatch, capsys):
+    import last_turn
+    e, sid, it, lt = sim_started
+    monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
+    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    assert last_turn.main(["last_turn.py", sid]) == 0
+    assert set(json.loads(capsys.readouterr().out)) == {"turn", "speaker", "text"}          # nothing waiting
+    proposed = e.record_gate(sid, it, "fix", "Errors are still high.")
+    assert last_turn.main(["last_turn.py", sid]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["pending_gate"] == {"gate": 0, "week": 3, "proposed_decision": "fix", "summary": proposed["summary"]}
+    e.sign_gate(sid, lt, "fix", "Signed.")
+    assert last_turn.main(["last_turn.py", sid]) == 0
+    assert "pending_gate" not in json.loads(capsys.readouterr().out)
+
+
+def test_last_turn_shows_a_challenge_proposal_with_its_quote(started, monkeypatch, capsys):
+    import last_turn
+    e, sid, it, lt = started
+    monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
+    interview(e, sid, it, lt)
+    e.score_plan(sid, it, "initial", scores_for(KEY["expected_scores"]))
+    quote = next(f["statement"] for f in FACTS if f["dimension"] == REPLIES[0]["dimension"])
+    e.raise_challenge(sid, it, "cfo", REPLIES[0]["dimension"], quote, "Challenge.")
+    e.save_answers(sid, it, "Challenge.")
+    e.save_answers(sid, lt, REPLIES[0]["statement"])
+    e.resolve_challenge(sid, it, 0, "fixed", REPLIES[0]["statement"])
+    assert last_turn.main(["last_turn.py", sid]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["pending_proposal"] == {"challenge_id": 0, "challenger": "cfo", "dimension": REPLIES[0]["dimension"],
+                                       "challenge": "Challenge.", "proposed_status": "fixed",
+                                       "quote": REPLIES[0]["statement"]}
+    e.confirm_resolution(sid, lt, 0, "fixed")
+    assert last_turn.main(["last_turn.py", sid]) == 0
+    assert "pending_proposal" not in json.loads(capsys.readouterr().out)
+
+
+def test_a_fork_cuts_before_any_proposal_and_a_forked_log_replays(started):
+    """The fork's cut is the interviewer voicing the challenge; the leader's answer, the proposal and the
+    confirmation all come after it, so a fork never carries the parent's resolution."""
+    e, sid, head = parent_run(started)
+    fork = e.fork_session(sid, 0, head)
+    events = e._load(fork["session_id"])[1].events()
+    assert not any(x["event"] in ("challenge_proposed", "challenge_resolved") for x in events)
+    saved = {k: v for k, v in session_file(e, fork["session_id"]).items() if k not in ("id", "tokens")}
+    assert saved["challenges"][0]["status"] == "open" and "proposed_status" not in saved["challenges"][0]
+    out = finish_fork(e, fork["session_id"], (fork["interviewer_token"], fork["leader_token"]))
+    assert out["stage"] == "piloted"
+    kinds = [x["event"] for x in e._load(fork["session_id"])[1].events()]
+    assert kinds.count("challenge_proposed") == kinds.count("challenge_resolved") == 3

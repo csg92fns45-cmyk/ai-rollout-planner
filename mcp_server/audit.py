@@ -126,6 +126,8 @@ def run_from(events: list[dict]) -> dict:
         d = e["data"]
         if e["event"] == "challenge_raised":
             challenges[d["id"]] = {k: d[k] for k in ("challenger", "dimension", "quote", "text")} | {"status": "open"}
+        elif e["event"] == "challenge_proposed":
+            challenges[d["id"]] |= {"status": "proposed", "proposed_status": d["status"], "resolution_quote": d["quote"]}
         elif e["event"] == "challenge_resolved":
             challenges[d["id"]]["status"] = d["status"]
         elif e["event"] == "scored":
@@ -134,7 +136,7 @@ def run_from(events: list[dict]) -> dict:
            "code_fingerprint": start.get("code_fingerprint", ""),
            "transcript": transcript_from(events), "challenges": [challenges[i] for i in sorted(challenges)],
            "initial": cards.get("initial"), "final": cards.get("final")}
-    gates = [e["data"] for e in events if e["event"] == "gate_decided"]
+    gates = [e["data"] for e in events if e["event"] == "gate_signed"]
     lessons = _first(events, "lessons_recorded")
     signed = _first(events, "signed_off")
     for name, value in (("sign_off", signed), ("forked_from", _first(events, "forked_from")),
@@ -166,6 +168,9 @@ def state_from(events: list[dict]) -> dict:
         elif kind == "challenge_raised":
             s["challenges"].append({k: d[k] for k in ("id", "challenger", "dimension", "quote", "text")}
                                    | {"status": "open", "raised_at_turn": len(s["turns"])})
+        elif kind == "challenge_proposed":
+            s["challenges"][d["id"]].update(status="proposed", proposed_status=d["status"], resolution_quote=d["quote"],
+                                            proposed_at_turn=len(s["turns"]))
         elif kind == "challenge_resolved":
             s["challenges"][d["id"]]["status"] = d["status"]
         elif kind == "signed_off":
@@ -174,7 +179,11 @@ def state_from(events: list[dict]) -> dict:
         elif kind == "pilot_built":
             s["pilot"] = dict(d) | ({"gate_index": 0, "decisions": [], "lessons": None} if "weekly" in d else {})
             s["stage"] = "piloted"
-        elif kind == "gate_decided":
+        elif kind == "gate_proposed":
+            s["pilot"]["pending_gate"] = d
+            s["stage"] = "gates"
+        elif kind == "gate_signed":
+            s["pilot"].pop("pending_gate", None)
             s["pilot"]["decisions"].append(d)
             s["pilot"]["gate_index"] = len(s["pilot"]["decisions"])
             s["stage"] = "gates"

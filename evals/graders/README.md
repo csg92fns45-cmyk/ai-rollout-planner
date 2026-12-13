@@ -2,9 +2,9 @@ Graders for eval runs.
 
 - `run.schema.json`: what a test run produces (transcript, challenges, scorecards before and after challenges)
 - `grade.py`: rule-based checks for one run (structure, grounded quotes, weakness recall, flagged criticism, score agreement, honest gaps, verdicts)
-- `suite.py`: grades a folder of runs and applies the PRD thresholds. Scenarios come from the eval cards or the demo folders; forked runs (`<id>.fork-<label>.json`) may repeat a scenario
+- `suite.py`: grades a folder of runs and applies the PRD thresholds (`--expect N` refuses a folder without exactly N runs; the invented-criticism check passes or fails on the invented rate alone, and a matched challenge judged off target no longer counts towards recall; a judgements file must judge every flagged and matched challenge or it is refused, and with no file the suite cannot pass while any such challenge exists, though the rule-based checks are still reported). Scenarios come from the eval cards or the demo folders; forked runs (`<id>.fork-<label>.json`) may repeat a scenario
 - `branches.py`: branch choices for forked demo runs, and `derived_key`, the expected results a fork is graded against (the main key with each chosen option's score changes applied). A fork's choices are in its file name: `<id>.fork-<bp id>~<option>[+<bp id>~<option>].json`
-- `model_rubrics/`: model-graded checks for supported findings and invented criticism, with calibration examples
+- `model_rubrics/`: model-graded checks for leader fidelity, supported findings and invented criticism, with calibration examples. `scripts/judge_inputs.py` builds each judge's input from a run's signed log; `scripts/assemble_judgements.py` turns the saved invented-criticism replies into the file `suite.py` reads
 
 The rule-based graders are calibrated in `tests/test_graders.py` on known good, bad and borderline runs. The model-graded rubrics are calibrated on known examples at the start of step 8, before scaling.
 
@@ -14,4 +14,4 @@ The grounded check compares quotes to the run's own transcript. If the model und
 
 ## Calibration of the model-graded rubrics
 
-`model_rubrics/calibration_cases.json` holds known cases; their expected verdicts are in `calibration_answers.json`, which a grader never sees. Each rubric grades its cases in a fresh session; `calibration_results.json` records the outcome (supported findings 17/17 on Dec 11, round 4; invented criticism 5/5 on Dec 10).
+`model_rubrics/calibration_cases.json` holds known cases; their expected verdicts are in `calibration_answers.json`, which a grader never sees. Each rubric grades its cases in a fresh session; `calibration_results.json` records the outcome (supported findings 17/17 on Dec 11, round 4; invented criticism 5/5 on Dec 10). Cases ic6-ic8 (matched challenges, on target or off target) were added on Dec 13 and have not been run or reviewed by Alex yet.

@@ -90,7 +90,7 @@ def check_choices(branches: dict, choices) -> list[tuple[dict, str]]:
         bp = by_id[bp_id]
         if "week" in bp:
             raise BranchError(f"{bp_id!r} is a pilot gate, not a challenge branch. Gate alternatives are computed "
-                              "by the simulator inside the main run (see `alternatives` in each gate_decided event), not forked")
+                              "by the simulator inside the main run (see `alternatives` in each gate_signed event), not forked")
         if option not in OPTIONS:
             raise BranchError(f"unknown option {option!r} for {bp_id!r}; use one of: {', '.join(OPTIONS)}")
         if bp_id in seen:
