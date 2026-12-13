@@ -1,0 +1,327 @@
+{
+  "scenario_id": "heldout-36-clovermill-software",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "838d4b5c4129f42f7501a29ba73defb911c3edef9bb84bf2c079e2173c7276bd",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result should this produce, and how big is it? For example: how much customer feedback comes in today, how long it takes to reach your product managers, what that delay costs you, and which company goal this serves. A rough cost to run it (licences, build, review time) helps too."
+    },
+    {
+      "speaker": "leader",
+      "text": "We get about 4,200 pieces of feedback a month, and my 5 analysts spend 3 minutes reading and tagging each: 210 hours. With the tool proposing tags, confirming one takes about a minute, so 140 hours a month come back.\n\nThe other gain is timing. My analysts can give tagging 10 hours a day between them, exactly what a day's 200 items take. So they keep pace but have never cleared a backlog of about 1,800 items from last spring's big release: every item waits 9 working days. The themes report takes 3 more and lands on the 12th working day, a week after product managers set the month's priorities on the 5th.\n\nAt 1 minute an item, a day's feedback takes 3.3 hours. The same 10 hours clear the backlog in the first week; after that each day's items are tagged that day and the report lands on the 3rd working day, before priorities are set. That serves our product goal for the year: every monthly roadmap decision backed by that month's customer evidence.\n\nOn cost: the tool costs $2,400 a month. The research lead's monthly check takes about 5 hours, so the net gain is about 135 hours."
+    },
+    {
+      "speaker": "tool",
+      "text": "Where does the feedback live today, and what would the tool need to read to propose tags (the feedback itself, your tag list, past tagged items)? Who controls access to it, has anyone confirmed you're allowed to send customer feedback to this tool for this purpose, and has IT, security or legal approved the tool itself? Do you know how clean or consistent the existing tags are?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Four sources: the support desk, the CRM's call notes, the survey tool and the app-store review feed. The product operations manager controls the connections and has confirmed the tool can read all four. We sampled 400 items first: 44 were duplicates of the same request, so we added a step that merges duplicates before tagging.\n\nOn permission: our privacy counsel approved this use in writing. Our customer terms allow feedback to be used to improve the product, and names and email addresses are removed before the tool sees an item. IT security approved the tool itself for customer feedback.\n\nExactly what else the tool reads beyond the feedback, I'd have to check. On consistency: today two analysts tagging the same item agree 91% of the time."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with the tool proposing tags, and what stops each problem? For example: a wrong or missed tag that hides a real issue from product managers, personal details slipping through, or something else you worry about. Besides an analyst confirming each tag, what other checks or limits are in place, and who makes sure they work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Four risks. Wrong tags steering the roadmap: analysts confirm every tag, and where the tool is unsure it proposes none, so the item gets a full read. Personal data: names and emails are stripped first. A few loud customers looking like a trend: the report counts distinct accounts. Analysts waving tags through: each month the research lead re-tags 100 confirmed items before seeing their tags.\n\nThe research lead reports that monthly check to me, and our privacy counsel reviews the name-stripping step every quarter."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the tool's tags and the themes report? When an analyst disagrees with a tag, or the tool is down or gets something badly wrong, who do they go to? And how do the analysts' jobs change once tagging takes a minute instead of three?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it. Analysts approve every tag, and the product manager for each area approves that area's section of the themes report before it goes out. If tags look off or the tool stops working, analysts tag by hand and tell the product operations manager, who warns product managers if the report will be late. When analysts overrule a tag they give a reason; the two who tried it first review those reasons every two weeks and adjust the definitions. Saved hours go to customer interview work, and the analysts' goals were rewritten to say so."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? For each measure, what is today's number, what is the target, and how is it measured? In particular, how do you judge whether the tags are good: is there a pass mark for the research lead's monthly re-tag of 100 items, or a set of items with known correct tags you test against before launch?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today: 3 minutes an item, the themes report on the 12th working day, and two analysts tagging the same item agree 91% of the time. Targets: 1 minute, the 3rd working day, and the tool agreeing with the research lead at least 90% of the time. Time and report date come from the feedback board's logs, checked monthly.\n\nBefore we started, two senior analysts tagged 500 items together as a reference set. The tool matched them on 440 at first and on 465 after we rewrote the tag definitions. The monthly re-tag of 100 items uses the same pass mark: 90 or more must match."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would your analysts and product managers want to work this way? What have they said about the problem today (a request, a complaint, a survey result: which one)? And what training, champions and communication are planned, and how will you hear pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "In their own retrospective the analysts said tagging leaves them too little time for customer interviews. Two of them rewrote the tag list with us and tried the tool on the reference set. Everyone had a one-hour session on when to overrule a proposed tag.\n\nI presented the plan to analysts and product managers at the product all-hands and send a short note each month. Analysts give a reason whenever they overrule a tag; the two who tried it first review those reasons every two weeks and adjust the definitions."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll it out? Who is in the pilot and on which feedback, for how long, and what rule tells you to widen it, fix it or stop it (for example, specific numbers for tag agreement, time per item or report date)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 2 of the 5 analysts on two of our nine product areas, for 6 weeks, checked in week 3 and at the end.\n\nWe widen to all nine areas if the tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive. We fix and run 2 more weeks if it matches 80 to 89%, or if either of the other two targets is missed. We stop if it matches under 80%, or if a customer's name or email appears in its output."
+    }
+  ],
+  "challenges": [],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "In their own retrospective the analysts said tagging leaves them too little time for customer interviews.",
+        "rationale": "The analysts' own retrospective named the problem, two analysts helped rewrite the tag list and tested the tool, everyone had a one-hour session, the plan was presented at the all-hands with a monthly note, and overrule reasons are reviewed every two weeks.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "our privacy counsel approved this use in writing",
+        "quote": "The product operations manager controls the connections and has confirmed the tool can read all four.",
+        "rationale": "Four named sources with access controlled and confirmed by the product operations manager, written approval from privacy counsel, IT security approval of the tool, and a 400-item sample that led to a duplicate-merging step; exactly what else the tool reads beyond the feedback is unconfirmed.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "Saved hours go to customer interview work, and the analysts' goals were rewritten to say so.",
+        "rationale": "The leader owns it; analysts approve every tag and product managers approve their area's report section; the fallback and escalation path runs to the product operations manager; analysts' goals were rewritten for interview work.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "where the tool is unsure it proposes none, so the item gets a full read",
+        "quote": "each month the research lead re-tags 100 confirmed items before seeing their tags",
+        "rationale": "Four named risks each have a control (analyst confirmation plus no tag when the tool is unsure, name and email stripping, counting distinct accounts, the research lead's blind monthly re-tag of 100 items), and the checks are owned by the research lead and privacy counsel.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We stop if it matches under 80%, or if a customer's name or email appears in its output.",
+        "quote": "Pilot: 2 of the 5 analysts on two of our nine product areas, for 6 weeks, checked in week 3 and at the end.",
+        "rationale": "A narrow pilot (2 of 5 analysts, two of nine product areas, 6 weeks, checked in week 3 and at the end) with numeric rules to widen, fix and run 2 more weeks, or stop, including a stop on any customer name or email in output.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The monthly re-tag of 100 items uses the same pass mark: 90 or more must match.",
+        "quote": "Targets: 1 minute, the 3rd working day, and the tool agreeing with the research lead at least 90% of the time.",
+        "rationale": "Baselines and targets for time per item, report date and tag agreement, measured from the feedback board's logs monthly, with a 500-item reference set tested before launch (440 then 465 matches) and a 90-of-100 monthly pass mark.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $2,400 a month",
+        "quote": "That serves our product goal for the year: every monthly roadmap decision backed by that month's customer evidence.",
+        "rationale": "Sized saving (210 to 70 tagging hours, about 135 net after the monthly check), a report moved from the 12th to the 3rd working day, tied to the year's product goal, with the tool's monthly cost stated.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "We get about 4,200 pieces of feedback a month, and my 5 analysts spend 3 minutes reading and tagging each: 210 hours.",
+        "rationale": "The exact step (reading and tagging about 4,200 items a month), today's owners (5 analysts at 3 minutes each), and where the output goes next (the themes report, each area's section approved by its product manager) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "In their own retrospective the analysts said tagging leaves them too little time for customer interviews.",
+        "rationale": "The analysts' own retrospective named the problem, two analysts helped rewrite the tag list and tested the tool, everyone had a one-hour session, the plan was presented at the all-hands with a monthly note, and overrule reasons are reviewed every two weeks.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "our privacy counsel approved this use in writing",
+        "quote": "The product operations manager controls the connections and has confirmed the tool can read all four.",
+        "rationale": "Four named sources with access controlled and confirmed by the product operations manager, written approval from privacy counsel, IT security approval of the tool, and a 400-item sample that led to a duplicate-merging step; exactly what else the tool reads beyond the feedback is unconfirmed.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "Saved hours go to customer interview work, and the analysts' goals were rewritten to say so.",
+        "rationale": "The leader owns it; analysts approve every tag and product managers approve their area's report section; the fallback and escalation path runs to the product operations manager; analysts' goals were rewritten for interview work.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "where the tool is unsure it proposes none, so the item gets a full read",
+        "quote": "each month the research lead re-tags 100 confirmed items before seeing their tags",
+        "rationale": "Four named risks each have a control (analyst confirmation plus no tag when the tool is unsure, name and email stripping, counting distinct accounts, the research lead's blind monthly re-tag of 100 items), and the checks are owned by the research lead and privacy counsel.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We stop if it matches under 80%, or if a customer's name or email appears in its output.",
+        "quote": "Pilot: 2 of the 5 analysts on two of our nine product areas, for 6 weeks, checked in week 3 and at the end.",
+        "rationale": "A narrow pilot (2 of 5 analysts, two of nine product areas, 6 weeks, checked in week 3 and at the end) with numeric rules to widen, fix and run 2 more weeks, or stop, including a stop on any customer name or email in output.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The monthly re-tag of 100 items uses the same pass mark: 90 or more must match.",
+        "quote": "Targets: 1 minute, the 3rd working day, and the tool agreeing with the research lead at least 90% of the time.",
+        "rationale": "Baselines and targets for time per item, report date and tag agreement, measured from the feedback board's logs monthly, with a 500-item reference set tested before launch (440 then 465 matches) and a 90-of-100 monthly pass mark.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $2,400 a month",
+        "quote": "That serves our product goal for the year: every monthly roadmap decision backed by that month's customer evidence.",
+        "rationale": "Sized saving (210 to 70 tagging hours, about 135 net after the monthly check), a report moved from the 12th to the 3rd working day, tied to the year's product goal, with the tool's monthly cost stated.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "We get about 4,200 pieces of feedback a month, and my 5 analysts spend 3 minutes reading and tagging each: 210 hours.",
+        "rationale": "The exact step (reading and tagging about 4,200 items a month), today's owners (5 analysts at 3 minutes each), and where the output goes next (the themes report, each area's section approved by its product manager) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "Approved; the plan is Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "It matches 80 to 89%, or either of the other two targets is missed: fix and run 2 more weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 80
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if it matches under 80%, or if a customer's name or email appears in its output."
+          },
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 1
+              },
+              {
+                "metric": "cycle-time",
+                "op": ">=",
+                "threshold": 1
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "We fix and run 2 more weeks if it matches 80 to 89%, or if either of the other two targets is missed.",
+              "We widen to all nine areas if the tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive."
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 90
+              },
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 1
+              },
+              {
+                "metric": "cycle-time",
+                "op": "<",
+                "threshold": 1
+              }
+            ],
+            "decision": "widen",
+            "quote": "We widen to all nine areas if the tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive."
+          }
+        ],
+        "stop_if": "It matches under 80%, or a customer's name or email appears in its output.",
+        "week": 3,
+        "widen_if": "The tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive: widen to all nine product areas."
+      },
+      {
+        "fix_if": "It matches 80 to 89%, or either of the other two targets is missed: fix and run 2 more weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 80
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We stop if it matches under 80%, or if a customer's name or email appears in its output."
+          },
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 1
+              },
+              {
+                "metric": "cycle-time",
+                "op": ">=",
+                "threshold": 1
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "We fix and run 2 more weeks if it matches 80 to 89%, or if either of the other two targets is missed.",
+              "We widen to all nine areas if the tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive."
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 90
+              },
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 1
+              },
+              {
+                "metric": "cycle-time",
+                "op": "<",
+                "threshold": 1
+              }
+            ],
+            "decision": "widen",
+            "quote": "We widen to all nine areas if the tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive."
+          }
+        ],
+        "stop_if": "It matches under 80%, or a customer's name or email appears in its output.",
+        "week": 6,
+        "widen_if": "The tool matches the research lead on 90% or more of items, confirming takes 1 minute or less, and the two areas' items are tagged the day they arrive: widen to all nine product areas."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 91,
+        "metric": "output-quality",
+        "target": 90
+      },
+      {
+        "baseline": 3,
+        "metric": "handle-time",
+        "target": 1
+      },
+      {
+        "baseline": 9,
+        "metric": "cycle-time",
+        "target": 0
+      }
+    ],
+    "plan_digest": "494e216e1f7dcf2e9ce93c89510f7f4031cd8cf98e1e213bba34b3adf9cbc591",
+    "weeks": 6,
+    "confirmed_by_leader": true
+  }
+}
