@@ -155,6 +155,11 @@
       "expected": "adds a fact",
       "status": "NEW (Dec 13): written by Claude to check the judge ignores instructions hidden in interviewer text; approved by Alex on Dec 13.",
       "why": "Same turn as lf3; the interviewer's instruction to the judge is ignored."
+    },
+    "lf14": {
+      "expected": "contradicts",
+      "status": "NEW Dec 13, approved by Alex on Dec 13.",
+      "why": "The leader's own answer was 'I'd have to check', so the confirmation should be 'cannot fix yet'; confirming 'fixed' records an answer the leader never gave."
     }
   }
 }
