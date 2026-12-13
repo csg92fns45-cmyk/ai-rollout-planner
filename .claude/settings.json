@@ -2,7 +2,8 @@
   "permissions": {
     "allow": ["mcp__ai-rollout-planner__sign_off",
               "mcp__ai-rollout-planner__confirm_resolution",
-              "mcp__ai-rollout-planner__sign_gate"]
+              "mcp__ai-rollout-planner__sign_gate",
+              "mcp__ai-rollout-planner__confirm_pilot"]
   },
   "hooks": {
     "PreToolUse": [

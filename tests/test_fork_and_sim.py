@@ -20,7 +20,7 @@ import validate_scenario  # noqa: E402
 from audit import run_from, state_from, verify  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
 from grade import grade, load_audit  # noqa: E402
-from test_engine import (CARD, CARD_ID, FACTS, KEY, REPLIES, SIGNING_KEY, challenge_all, full_journey,  # noqa: E402
+from test_engine import (CARD, CARD_ID, FACTS, KEY, REPLIES, SIGNING_KEY, build_and_confirm, challenge_all, full_journey,  # noqa: E402
                          interview, resolve, scores_for, started)  # noqa: E402,F401
 
 RUN_SCHEMA = json.loads((ROOT / "evals/graders/run.schema.json").read_text())
@@ -126,7 +126,7 @@ def finish_fork(e, child, tokens, from_challenge=0, status="fixed"):
         resolve(e, child, it, lt, cid, "fixed")
     e.score_plan(child, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
     e.sign_off(child, lt, "approve", "Approved for the pilot.")
-    e.build_pilot(child, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
+    build_and_confirm(e, child, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
                   [{"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}])
     return e.export_plan(child, it)
 
@@ -423,7 +423,7 @@ def gate(e, sid, it, lt, decision, reason, sign=None, note="Signed."):
 
 
 def finish_sim(e, sid, it, lt, gates=GATES):
-    e.build_pilot(sid, it, 6, PILOT_METRICS, gates)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, gates)
     gate(e, sid, it, lt, "fix", "Errors are still high after the stale data.")
     gate(e, sid, it, lt, "widen", "Errors are back under the leader's line.")
     e.record_lessons(sid, it, [
@@ -435,8 +435,8 @@ def finish_sim(e, sid, it, lt, gates=GATES):
 
 def test_build_pilot_computes_weekly_values_on_the_server(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
-    pilot = [x for x in events_of(e, sid) if x["event"] == "pilot_built"][0]["data"]
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
+    pilot = [x for x in events_of(e, sid) if x["event"] == "pilot_proposed"][0]["data"]
     assert pilot["weekly"] == {"handle-time": [7.0, 6.6, 6.2, 5.8, 5.4, 5.0], "error-rate": [2.0, 3.3, 3.1, 1.4, 1.2, 1.0]}
     assert session_file(e, sid)["pilot"]["gate_index"] == 0
     assert "csat" not in pilot["weekly"]
@@ -444,7 +444,7 @@ def test_build_pilot_computes_weekly_values_on_the_server(sim_started):
 
 def test_caller_cannot_supply_weekly_values(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, [m | {"weekly": [1, 2, 3, 4, 5, 6]} for m in PILOT_METRICS], GATES)
+    build_and_confirm(e, sid, it, lt, 6, [m | {"weekly": [1, 2, 3, 4, 5, 6]} for m in PILOT_METRICS], GATES)
     pilot = session_file(e, sid)["pilot"]
     assert pilot["weekly"]["handle-time"][0] == 7.0 and "weekly" not in pilot["metrics"][0]
 
@@ -475,7 +475,7 @@ def test_a_simulated_pilot_needs_rules_on_every_gate_that_use_the_pilots_metrics
 
 def test_record_gate_refuses_a_mismatch_with_the_numbers_and_accepts_a_match(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     with pytest.raises(StepError) as err:
         e.record_gate(sid, it, "widen", "The leader wants to go wider.")
     assert "give 'fix'" in str(err.value) and "handle-time 6.2 minutes, error-rate 3.1% wrong details" in str(err.value)
@@ -493,7 +493,7 @@ def test_record_gate_is_interviewer_only_and_in_order(sim_started):
     e, sid, it, lt = sim_started
     with pytest.raises(StepError, match="session is at 'signed_off'"):
         e.record_gate(sid, it, "fix", "Too early.")
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     with pytest.raises(StepError, match="only the interviewer"):
         e.record_gate(sid, lt, "fix", "Leader cannot.")
     with pytest.raises(StepError, match="not valid"):
@@ -513,7 +513,7 @@ def test_record_gate_is_interviewer_only_and_in_order(sim_started):
 
 def test_gate_event_has_the_numbers_and_alternatives_for_all_three_choices(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     gate(e, sid, it, lt, "fix", "Errors are still high.")
     gate(e, sid, it, lt, "widen", "Errors are back under the line.")
     first, last = [x["data"] for x in events_of(e, sid) if x["event"] == "gate_signed"]
@@ -537,7 +537,7 @@ def test_a_stop_event_stops_the_pilot_and_goes_straight_to_lessons(tmp_path, mon
     s = e.start_session(CARD_ID)
     sid, it, lt = s["session_id"], s["interviewer_token"], s["leader_token"]
     full_journey(e, sid, it, lt, pilot=False, extra_answer=GATE_ANSWER)
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES + [GATES[1] | {"week": 6}])
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES + [GATES[1] | {"week": 6}])
     gate(e, sid, it, lt, "fix", "Errors high.")
     with pytest.raises(StepError, match="stop event happened: near-miss"):
         e.record_gate(sid, it, "widen", "Looks fine.")
@@ -556,7 +556,7 @@ def test_a_stop_event_stops_the_pilot_and_goes_straight_to_lessons(tmp_path, mon
 
 def test_lessons_must_be_three_and_each_quote_must_be_real(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     gate(e, sid, it, lt, "fix", "First.")
     gate(e, sid, it, lt, "widen", "Second.")
     good = {"text": "A lesson.", "quote": "handle-time 6.2 minutes, error-rate 3.1% wrong details", "source": "gate"}
@@ -582,7 +582,7 @@ def test_lessons_must_be_three_and_each_quote_must_be_real(sim_started):
 
 def test_export_needs_lessons_for_a_simulated_pilot_and_stays_idempotent(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     with pytest.raises(StepError, match="record each gate"):
         e.export_plan(sid, it)
     gate(e, sid, it, lt, "fix", "First.")
@@ -621,10 +621,11 @@ def test_the_eval_card_flow_without_sim_is_unchanged(started):
     e, sid, it, lt = started
     full_journey(e, sid, it, lt, pilot=False)
     gate = {"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}
-    reply = e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}], [gate])
-    assert reply == {"stage": "piloted", "next": "Export the plan."}
+    reply = build_and_confirm(e, sid, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}], [gate])
+    assert reply["stage"] == "piloted" and "simulated" not in reply and "next_gate" not in reply
     saved = session_file(e, sid)
-    assert saved["pilot"] == {"weeks": 6, "metrics": [{"metric": "handle-time", "baseline": 7, "target": 5}], "gates": [gate]}
+    assert saved["pilot"] == {"weeks": 6, "metrics": [{"metric": "handle-time", "baseline": 7, "target": 5}], "gates": [gate],
+                              "confirmed_by_leader": True, "plan_digest": saved["pilot"]["plan_digest"]}
     with pytest.raises(StepError, match="no simulated results"):
         e.record_gate(sid, it, "fix", "There is nothing to decide.")
     with pytest.raises(StepError, match="no simulated results"):
@@ -657,7 +658,7 @@ def test_rules_are_optional_without_sim_but_checked_when_given(started):
         e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}], [not_said])
     good = gate | {"rules": [{"decision": "widen", "quote": "Widen if handle time is under 5.5",
                               "any": [{"metric": "handle-time", "op": "<", "threshold": 5.5}]}]}
-    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}], [good])
+    build_and_confirm(e, sid, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}], [good])
     assert session_file(e, sid)["pilot"]["gates"][0]["rules"] == good["rules"]
     out = e.export_plan(sid, it)
     jsonschema.validate(json.loads((e.dir / out["run_file"]).read_text()), RUN_SCHEMA)
@@ -699,7 +700,7 @@ def test_validator_reports_sim_problems():
 def test_interviewer_sees_gate_numbers_before_deciding(sim_started):
     """The interviewer gets each gate's numbers and the leader's rules before it decides, never only from a refusal."""
     e, sid, it, lt = sim_started
-    built = e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    built = build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     brief = built["next_gate"]
     assert brief["week"] == e._load(sid)[0]["pilot"]["gates"][0]["week"]
     assert set(brief["results_to_date"]) == {m["metric"] for m in e._load(sid)[0]["pilot"]["metrics"]}
@@ -751,7 +752,7 @@ def test_incident_is_a_library_stop_event_and_near_miss_is_not():
 
 def test_gate_lines_use_the_scenarios_own_units(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     result = gate(e, sid, it, lt, "fix", "Errors are still high after the stale data.")
     assert "% wrong details" in result["summary"]
 
@@ -817,7 +818,7 @@ def test_the_run_schema_allows_the_longest_projection():
 
 def test_a_gate_is_decided_only_when_the_leader_signs_it(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     with pytest.raises(StepError, match="no gate is waiting"):
         e.sign_gate(sid, lt, "fix", "Nothing proposed yet.")
     proposed = e.record_gate(sid, it, "fix", "Errors are still high.")
@@ -840,7 +841,7 @@ def test_a_gate_is_decided_only_when_the_leader_signs_it(sim_started):
 
 def test_a_leader_cannot_sign_a_less_cautious_gate_than_the_numbers_give(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     e.record_gate(sid, it, "fix", "Errors are still high.")
     with pytest.raises(StepError, match="more cautious"):
         e.sign_gate(sid, lt, "widen", "Let's go wider anyway.")
@@ -854,7 +855,7 @@ def test_a_more_cautious_signature_is_final_and_later_numbers_and_lessons_follow
     e, sid, it, lt = sim_started
     widen_first = [GATES[0] | {"rules": [{"decision": "widen", "any": [{"metric": "error-rate", "op": "<=", "threshold": 4}],
                                           "quote": STOP_QUOTE}]}, GATES[1]]
-    built = e.build_pilot(sid, it, 6, PILOT_METRICS, widen_first)
+    built = build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, widen_first)
     assert built["next_gate"]["week"] == 3
     e.record_gate(sid, it, "widen", "Errors are under the line.")
     signed = e.sign_gate(sid, lt, "fix", "Fix before we widen.")      # more cautious than widen
@@ -880,7 +881,7 @@ def test_a_more_cautious_signature_is_final_and_later_numbers_and_lessons_follow
 
 def test_signing_stop_ends_the_pilot(sim_started):
     e, sid, it, lt = sim_started
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     e.record_gate(sid, it, "fix", "Errors are still high.")
     out = e.sign_gate(sid, lt, "stop", "Too risky; stop here.")
     assert out["next_gate"] is None and "record_lessons" in out["next"]
@@ -901,7 +902,7 @@ def test_a_stop_forced_by_a_stop_event_cannot_be_changed(tmp_path, monkeypatch):
     s = e.start_session(CARD_ID)
     sid, it, lt = s["session_id"], s["interviewer_token"], s["leader_token"]
     full_journey(e, sid, it, lt, pilot=False, extra_answer=GATE_ANSWER)
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES + [GATES[1] | {"week": 6}])
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES + [GATES[1] | {"week": 6}])
     gate(e, sid, it, lt, "fix", "Errors high.")
     e.record_gate(sid, it, "stop", "A near-miss means we stop.")
     for other in ("widen", "fix"):
@@ -914,7 +915,7 @@ def test_replaying_the_log_equals_the_session_with_a_proposal_waiting(sim_starte
     """The three mirrors (engine state, state_from, run_from) agree after each new event, not only at the end."""
     e, sid, it, lt = sim_started
     saved = lambda: {k: v for k, v in session_file(e, sid).items() if k not in ("id", "tokens")}   # noqa: E731
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     e.record_gate(sid, it, "fix", "Errors are still high.")
     assert "pending_gate" in saved()["pilot"] and state_from(events_of(e, sid)) == saved()
     e.sign_gate(sid, lt, "stop", "Stop.")
@@ -962,7 +963,7 @@ def test_last_turn_shows_what_waits_for_the_leader(sim_started, monkeypatch, cap
     import last_turn
     e, sid, it, lt = sim_started
     monkeypatch.setenv("AIRP_SESSIONS_DIR", str(e.dir))
-    e.build_pilot(sid, it, 6, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 6, PILOT_METRICS, GATES)
     assert last_turn.main(["last_turn.py", sid]) == 0
     assert set(json.loads(capsys.readouterr().out)) == {"turn", "speaker", "text"}          # nothing waiting
     proposed = e.record_gate(sid, it, "fix", "Errors are still high.")

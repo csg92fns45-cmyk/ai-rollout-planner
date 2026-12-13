@@ -19,7 +19,7 @@ from audit import _sign, run_from  # noqa: E402
 from grade import grade, load_audit  # noqa: E402
 from suite import summarize  # noqa: E402
 from test_branches import DEMO1, DP, demo_runs  # noqa: E402,F401  (the fake end-to-end demo run, with forks)
-from test_engine import CARD, CARD_ID, FACTS, KEY, REPLIES, SIGNING_KEY, interview, resolve, scores_for, started  # noqa: E402,F401
+from test_engine import CARD, CARD_ID, FACTS, KEY, REPLIES, SIGNING_KEY, build_and_confirm, interview, resolve, scores_for, started  # noqa: E402,F401
 from test_fork_and_sim import events_of, finish_sim, sim_started  # noqa: E402,F401
 
 WORKFLOW_FACT = next(f["statement"] for f in FACTS if f["dimension"] == "workflow_fit")
@@ -40,7 +40,7 @@ def journey(e, sid, it, lt):
         resolve(e, sid, it, lt, cid, status, confirm=confirm)
     e.score_plan(sid, it, "final", scores_for(KEY["expected_after"]["scores"], after=True))
     e.sign_off(sid, lt, "approve", "Approved for the pilot.")
-    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
+    build_and_confirm(e, sid, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
                   [{"week": 3, "widen_if": "Under 5.5 minutes", "fix_if": "5.5 to 6.5", "stop_if": "CSAT below 4.2"}])
     return e.export_plan(sid, it)
 

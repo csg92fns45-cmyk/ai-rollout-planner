@@ -45,6 +45,12 @@ def resolve(e, sid, it, lt, cid, status, confirm=None, quote=None):
     return e.confirm_resolution(sid, lt, cid, confirm or status)
 
 
+def build_and_confirm(e, sid, it, lt, *args):
+    """The interviewer proposes the pilot and the leader confirms it, as every journey now does. Returns both replies in one."""
+    built = e.build_pilot(sid, it, *args)
+    return built | e.confirm_pilot(sid, lt, "confirm", built["plan_digest"])
+
+
 @pytest.fixture
 def started(tmp_path):
     e = Engine(tmp_path)
@@ -79,7 +85,7 @@ def full_journey(e, sid, it, lt, pilot=True, extra_answer=None):
     e.sign_off(sid, lt, "approve", "Approved for the pilot.")
     if not pilot:
         return None
-    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
+    build_and_confirm(e, sid, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
                   [{"week": 3, "widen_if": "Under 5.5 minutes", "fix_if": "5.5 to 6.5", "stop_if": "CSAT below 4.2"}])
     return e.export_plan(sid, it)
 
@@ -248,7 +254,7 @@ def test_model_under_test_cannot_open_sessions_or_see_the_leader_token():
     names = {t.name for t in tools}
     assert "start_session" not in names
     assert {"save_answers", "score_plan", "raise_challenge", "resolve_challenge", "confirm_resolution", "sign_off", "sign_gate",
-            "build_pilot", "export_plan"} <= names
+            "build_pilot", "confirm_pilot", "export_plan"} <= names
 
 
 def asyncio_run(coro):
@@ -432,7 +438,7 @@ def test_approved_plan_exports_only_after_the_pilot(started):
     full_journey(e, sid, it, lt, pilot=False)
     with pytest.raises(StepError, match="build the pilot before exporting"):
         e.export_plan(sid, it)
-    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
+    build_and_confirm(e, sid, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5}],
                   [{"week": 3, "widen_if": "a", "fix_if": "b", "stop_if": "c"}])
     assert e.export_plan(sid, it)["stage"] == "piloted"
 
@@ -445,9 +451,9 @@ def test_quality_metric_can_start_without_a_baseline(started):
         e.build_pilot(sid, it, 6, [{"metric": "output-quality", "baseline": "unknown", "target": 90}], [gate])
     with pytest.raises(StepError, match="target must be a number"):
         e.build_pilot(sid, it, 6, [{"metric": "output-quality", "baseline": None, "target": None}], [gate])
-    e.build_pilot(sid, it, 6, [{"metric": "handle-time", "baseline": 7, "target": 5},
+    build_and_confirm(e, sid, it, lt, 6, [{"metric": "handle-time", "baseline": 7, "target": 5},
                                {"metric": "output-quality", "baseline": None, "target": 90}], [gate])
-    pilot = [ev for ev in e._load(sid)[1].events() if ev["event"] == "pilot_built"][0]["data"]
+    pilot = [ev for ev in e._load(sid)[1].events() if ev["event"] == "pilot_proposed"][0]["data"]
     assert pilot["metrics"][1] == {"metric": "output-quality", "baseline": None, "target": 90,
                                    "baseline_from": "measured in week 1"}
 

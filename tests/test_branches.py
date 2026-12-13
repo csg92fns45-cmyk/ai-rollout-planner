@@ -18,7 +18,7 @@ import leader_brief  # noqa: E402
 import suite  # noqa: E402
 from branches import BranchError, derived_key  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
-from test_engine import resolve  # noqa: E402
+from test_engine import build_and_confirm, resolve  # noqa: E402
 from rules import CAPS, verdict  # noqa: E402
 from scenarios import answer_key_for, find_scenario  # noqa: E402
 
@@ -169,6 +169,9 @@ def scores_from(scores, replies=None):
     out = {d: {"score": s, "rationale": "From the interview.",
                "quote": answered.get(d) or next(f["statement"] for f in facts if f["dimension"] == d)}
            for d, s in scores.items()}
+    if replies:   # a final score: the server lets a dimension rise 2 points per confirmed fixed challenge, and the demo keys ask for more
+        for d, e in out.items():
+            e["score"] = min(e["score"], KEY1["expected_scores"][d] + 2 * sum(r["dimension"] == d for r in MAIN_REPLIES))
     for d, e in out.items():
         if d in CAPS and e["score"] is not None and e["score"] >= CAPS[d][0]:
             e["cap_quote"] = e["quote"]    # the rubric's caps need the leader's words behind a score this high
@@ -221,7 +224,7 @@ def main_run(e):
         answer_challenge(e, sid, it, lt, n, r["statement"], "fixed")
     assert e.score_plan(sid, it, "final", scores_from(KEY1["expected_after"]["scores"], [r["statement"] for r in MAIN_REPLIES]))["verdict"] == "Ready to approve"
     e.sign_off(sid, lt, "approve", "Approved for the pilot.")
-    e.build_pilot(sid, it, 8, PILOT_METRICS, GATES)
+    build_and_confirm(e, sid, it, lt, 8, PILOT_METRICS, GATES)
     lines = []
     for _ in GATES:
         try:

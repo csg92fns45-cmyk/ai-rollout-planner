@@ -330,6 +330,20 @@
             }
           }
         },
+        "plan_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the canonical JSON of the plan as the leader was shown it; the leader's confirmation quotes it."
+        },
+        "confirmed_by_leader": {
+          "const": true,
+          "description": "The leader confirmed this pilot plan with their own tool; the server records it only then."
+        },
+        "leader_note": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "The leader's note when confirming the pilot plan, if they gave one."
+        },
         "weekly": {
           "type": "object",
           "additionalProperties": {

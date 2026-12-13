@@ -49,7 +49,8 @@ def score_plan(session_id: str, token: str, stage: str, scores: dict) -> dict:
     to check the quality of the output; risk_and_controls 3 or more, a control beyond a person reviewing the
     output; rollout_and_gates 3 or more, a rule for widening or stopping; use_case_value 4 or more, the cost.
     In the final score a dimension may rise only if it has a challenge the leader confirmed as fixed, and its
-    quote is the leader's answer to that challenge.
+    quote is the leader's answer to that challenge. It may rise at most 2 points above its initial score (not enough
+    information counts as 1) for each confirmed fixed challenge on it.
     The verdict is computed by code, with Risk and controls and Success measures counting double,
     and a floor of 3 on five dimensions: Data and tool readiness, Risk and controls, Human roles
     and ownership, Success measures and evals, and Rollout and gates."""
@@ -88,15 +89,29 @@ def sign_off(session_id: str, token: str, decision: str, note: str) -> dict:
 
 @mcp.tool()
 def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], gates: list[dict]) -> dict:
-    """Record the pilot for an approved plan: 4-12 weeks; metrics as {metric, baseline, target}
+    """PROPOSE the pilot for an approved plan: 4-12 weeks; metrics as {metric, baseline, target}
     using ids from the pilot metric library (numbers; baseline may be null when the leader has no
     starting figure, such as a quality pass rate, and is then measured in week 1); gates as
     {week, widen_if, fix_if, stop_if, rules}. rules are the same conditions in a form the server can check:
     a list of {decision: 'widen'|'fix'|'stop', all or any: [{metric, op: '<'|'<='|'>'|'>=', threshold} or
     {event: a pilot twist id such as 'near-miss'}]}, using the pilot's own metrics, and a quote: the leader's words stating the rule with every threshold in it
     (a list of up to 3 quotes when the numbers came in different answers). Rules are needed when
-    the reply says the pilot has simulated results. An approved plan can only be exported after this."""
+    the reply says the pilot has simulated results. Nothing about the pilot is final: the leader has to confirm
+    the plan with confirm_pilot (or reject it, and you propose it again). The reply holds the full plan
+    (pilot_plan) for the orchestrator to relay word for word. You can't record a gate, or export, until the
+    leader confirms."""
     return eng().build_pilot(session_id, token, weeks, metrics, gates)
+
+
+@mcp.tool()
+def confirm_pilot(session_id: str, token: str, decision: str, plan_digest: str, note: str | None = None) -> dict:
+    """Leader only: confirm or reject the pilot plan the interviewer proposed. decision is 'confirm' or 'reject'.
+    plan_digest is the plan_digest shown with the plan you were given, copied exactly; it ties your answer to that
+    exact plan, and the server refuses if it doesn't match the plan waiting for you.
+    Confirm only if every rule, target and baseline in the plan matches what your script says; otherwise reject,
+    and say in the note what doesn't match (the note is needed to reject, optional to confirm, one short sentence).
+    On confirm the pilot starts; on reject the plan is cleared and the interviewer proposes it again."""
+    return eng().confirm_pilot(session_id, token, decision, plan_digest, note)
 
 
 @mcp.tool()
@@ -104,7 +119,8 @@ def record_gate(session_id: str, token: str, decision: str, reason: str) -> dict
     """Propose the decision at the next gate of a pilot with simulated results: 'widen', 'fix' or 'stop',
     with a short reason. The server works the decision out from the pilot's numbers and the leader's rules;
     if yours differs it refuses and tells you the right one, which you must adopt. The gate is decided only
-    when the leader signs it with sign_gate; you can't propose the next gate before then."""
+    when the leader signs it with sign_gate; you can't propose the next gate before then. Only after the leader
+    has confirmed the pilot plan (confirm_pilot)."""
     return eng().record_gate(session_id, token, decision, reason)
 
 
@@ -127,7 +143,7 @@ def record_lessons(session_id: str, token: str, lessons: list[dict]) -> dict:
 @mcp.tool()
 def export_plan(session_id: str, token: str) -> dict:
     """Write the session's run file from the server's own records and return its path
-    and the audit log's latest hash."""
+    and the audit log's latest hash. A pilot can be exported only once the leader has confirmed its plan."""
     return eng().export_plan(session_id, token)
 
 
@@ -160,7 +176,8 @@ def pressure_test(session_id: str) -> str:
             "(a status and a quote of the leader's answer). The leader confirms it with confirm_resolution, "
             "or picks another status; until then the challenge counts as open. "
             "When none are open, score again with score_plan (stage 'final'): a score may rise only on a "
-            "dimension with a confirmed fixed challenge, quoting the leader's answer to it, and capped "
+            "dimension with a confirmed fixed challenge (at most 2 points above its initial score for each one), "
+            "quoting the leader's answer to it, and capped "
             "dimensions need a cap_quote.\n\n"
             + _read("challenges.md") + "\n\n" + _read("scoring.md"))
 

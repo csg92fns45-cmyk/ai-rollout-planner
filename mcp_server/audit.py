@@ -102,26 +102,94 @@ def _first(events: list[dict], name: str) -> dict | None:
     return next((e["data"] for e in events if e["event"] == name), None)
 
 
+def plan_digest(plan: dict) -> str:
+    """SHA-256 of the canonical JSON of the pilot plan as the leader is shown it (the pilot_plan view).
+    The leader's confirmation quotes it, so a confirmation is tied to exactly that plan."""
+    return hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+GATE_EVENTS = ("gate_proposed", "gate_signed", "lessons_recorded")
+
+
+def _check_order(events: list[dict]) -> None:
+    """Raise ValueError for an ordering the engine can never produce: a pilot confirmed or rejected with no
+    pending proposal, a proposal while a confirmed pilot exists, or a gate or lessons event before confirmation.
+    (The legacy pilot_built event counts as a confirmed pilot, so old logs still replay.)"""
+    pending = confirmed = False
+    for i, e in enumerate(events):
+        kind = e.get("event")
+        if kind == "pilot_proposed":
+            if confirmed:
+                raise ValueError(f"event {i}: a pilot was proposed while a confirmed pilot exists")
+            pending = True
+        elif kind in ("pilot_confirmed", "pilot_rejected"):
+            if not pending:
+                raise ValueError(f"event {i}: {kind} with no pilot plan waiting for the leader")
+            pending, confirmed = False, kind == "pilot_confirmed"
+        elif kind == "pilot_built":
+            pending, confirmed = False, True
+        elif kind in GATE_EVENTS and not confirmed:
+            raise ValueError(f"event {i}: {kind} before the leader confirmed a pilot plan")
+
+
 def finished_problems(events: list[dict]) -> list[str]:
-    """Problems with a log that should hold a finished run: it must end at the export and hold the leader's
-    sign-off. Every prefix of a signed log is itself a validly signed log, so without this a log cut short
-    (before a decline, say) would still verify."""
+    """Problems with a log that should hold a finished run: it must end at the export, and hold, in this order,
+    the leader's sign-off; if that approved, a proposed pilot plan and the leader's confirmation of it (a rejection
+    sends it back to needing a new proposal); and only then any gate or lessons events. Every prefix of a signed
+    log is itself a validly signed log, so without this a log cut short (before a decline, say) would still verify.
+    The legacy pilot_built event is flagged: current code never writes it."""
     problems = []
     if not events or events[-1].get("event") != "exported":
         problems.append("the audit log doesn't end at the export; it may have been cut short")
-    if not any(e.get("event") == "signed_off" and e.get("role") == "leader" for e in events):
+    signed = approved = pending = confirmed = False
+    digest = None
+    for e in events:
+        kind, d = e.get("event"), e.get("data") or {}
+        if kind == "signed_off" and e.get("role") == "leader" and not signed:
+            signed, approved = True, d.get("decision") == "approve"
+        elif kind == "pilot_built":
+            problems.append("the audit log holds a pilot_built event, which current code never writes")
+        elif kind == "pilot_proposed":
+            if not (signed and approved):
+                problems.append("a pilot plan was proposed before the leader approved the plan")
+            if confirmed:
+                problems.append("a pilot plan was proposed after the leader had confirmed one")
+            if pending:
+                problems.append("a pilot plan was proposed while another was still waiting for the leader")
+            if not d.get("plan_digest"):
+                problems.append("a pilot plan was proposed without a plan digest")
+            pending, digest = True, d.get("plan_digest")
+        elif kind in ("pilot_confirmed", "pilot_rejected"):
+            if not pending:
+                problems.append(f"the audit log holds {kind} with no pilot plan waiting for the leader")
+            if e.get("role") != "leader":
+                problems.append("the pilot plan was " + ("confirmed" if kind == "pilot_confirmed" else "rejected")
+                                + " by someone other than the leader")
+            if d.get("plan_digest") != digest:
+                problems.append("the pilot plan the leader answered isn't the one that was proposed (digest mismatch)")
+            if pending:
+                confirmed = kind == "pilot_confirmed" and e.get("role") == "leader"
+            pending = False
+        elif kind in GATE_EVENTS and not confirmed:
+            problems.append(f"the audit log holds {kind} before the leader confirmed a pilot plan")
+    if not signed:
         problems.append("the audit log has no sign-off by the leader")
+    if pending:
+        problems.append("the audit log holds a pilot plan the leader never confirmed")
+    elif approved and not confirmed:
+        problems.append("the leader approved the plan but the audit log has no confirmed pilot plan")
     return problems
 
 
 def run_from(events: list[dict]) -> dict:
     """The full run (conversation, challenges, scorecards, and any fork, pilot, gates and lessons),
-    rebuilt only from audit events."""
+    rebuilt only from audit events. Raises ValueError for an ordering the engine can't produce."""
+    _check_order(events)
     start = next((e for e in events if e["event"] == "session_started"), None)
     if start is None:
         raise ValueError("the audit log has no session_started event")
     start = start["data"]
-    challenges, cards = {}, {}
+    challenges, cards, proposed, pilot = {}, {}, None, None
     for e in events:
         d = e["data"]
         if e["event"] == "challenge_raised":
@@ -132,6 +200,15 @@ def run_from(events: list[dict]) -> dict:
             challenges[d["id"]]["status"] = d["status"]
         elif e["event"] == "scored":
             cards[d["stage"]] = {"scores": d["card"], "verdict": d["verdict"]}
+        elif e["event"] == "pilot_built":   # logs from before the leader confirmed the pilot plan
+            pilot = d
+        elif e["event"] == "pilot_proposed":
+            proposed = d
+        elif e["event"] == "pilot_rejected":
+            proposed = None
+        elif e["event"] == "pilot_confirmed":
+            pilot = proposed | {"confirmed_by_leader": True} | ({"leader_note": d["note"]} if d.get("note") else {})
+            proposed = None
     run = {"scenario_id": start["scenario_id"], "model": start["model"], "prompt_version": start["prompt_version"],
            "code_fingerprint": start.get("code_fingerprint", ""),
            "transcript": transcript_from(events), "challenges": [challenges[i] for i in sorted(challenges)],
@@ -140,7 +217,7 @@ def run_from(events: list[dict]) -> dict:
     lessons = _first(events, "lessons_recorded")
     signed = _first(events, "signed_off")
     for name, value in (("sign_off", signed), ("forked_from", _first(events, "forked_from")),
-                        ("pilot", _first(events, "pilot_built")),
+                        ("pilot", pilot),
                         ("gates", gates or None), ("lessons", lessons["lessons"] if lessons else None)):
         if value is not None:
             run[name] = value
@@ -150,7 +227,8 @@ def run_from(events: list[dict]) -> dict:
 def state_from(events: list[dict]) -> dict:
     """The session's state (everything in session.json except its id and token hashes), replayed from
     audit events alone. This is how a fork gets its state, and a full log replays to exactly what the
-    engine saved. A forked log holds its parent's events too, so the first forked_from is the immediate parent (a fork of a fork keeps its grandparent's forked_from among the copied events)."""
+    engine saved. Raises ValueError for an ordering the engine can't produce. A forked log holds its parent's events too, so the first forked_from is the immediate parent (a fork of a fork keeps its grandparent's forked_from among the copied events)."""
+    _check_order(events)
     s = {"stage": "interview", "turns": [], "challenges": [], "initial": None, "final": None, "sign_off": None,
          "pilot": None}
     for e in events:
@@ -176,8 +254,21 @@ def state_from(events: list[dict]) -> dict:
         elif kind == "signed_off":
             s["sign_off"] = d
             s["stage"] = "signed_off" if d["decision"] == "approve" else "declined"
-        elif kind == "pilot_built":
+        elif kind == "pilot_built":   # logs from before the leader confirmed the pilot plan
             s["pilot"] = dict(d) | ({"gate_index": 0, "decisions": [], "lessons": None} if "weekly" in d else {})
+            s["stage"] = "piloted"
+        elif kind == "pilot_proposed":
+            s["pilot"] = dict(d)
+            s["stage"] = "pilot_proposed"
+        elif kind == "pilot_rejected":
+            s["pilot"] = None
+            s["stage"] = "signed_off"
+        elif kind == "pilot_confirmed":
+            p = s["pilot"]
+            p["confirmed_by_leader"] = True
+            if d.get("note"):
+                p["leader_note"] = d["note"]
+            p |= {"gate_index": 0, "decisions": [], "lessons": None} if "weekly" in p else {}
             s["stage"] = "piloted"
         elif kind == "gate_proposed":
             s["pilot"]["pending_gate"] = d

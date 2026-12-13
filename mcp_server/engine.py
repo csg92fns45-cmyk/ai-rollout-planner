@@ -4,8 +4,9 @@ Claude drafts and challenges; this code decides. It checks each step's input,
 enforces the order of steps and who may do what, does the scoring through
 rules.py, and writes every action to a hash-chained audit log.
 
-Order: interview -> initial score -> challenges -> final score -> leader sign-off -> pilot -> export.
-When the scenario has simulated pilot results (pilot.sim): pilot -> each gate in turn -> lessons -> export.
+Order: interview -> initial score -> challenges -> final score -> leader sign-off -> pilot plan proposed by the
+interviewer and confirmed by the leader -> export. A rejected plan is cleared and the interviewer proposes again.
+When the scenario has simulated pilot results (pilot.sim): confirmed pilot -> each gate in turn -> lessons -> export.
 Roles: the interviewer (the tool under test) and the leader (played in a separate session)
 each hold their own token; the server records who spoke from the token, never from the caller's say-so.
 Sessions are opened by the harness (scripts/start_session.py), and forked at a branch point by the
@@ -30,7 +31,7 @@ from pathlib import Path
 import jsonschema
 
 import pilot_sim
-from audit import AuditLog, audit_key, run_from, state_from, transcript_from, verify
+from audit import AuditLog, audit_key, plan_digest, run_from, state_from, transcript_from, verify
 import fingerprint
 from fingerprint import AT_START as CODE_FINGERPRINT
 from quotes import MIN_QUOTE_WORDS, is_grounded
@@ -53,8 +54,10 @@ CHALLENGERS = ("cfo", "risk lead", "operator")
 RESOLUTIONS = ("fixed", "risk accepted", "cannot fix yet", "disputed")
 OPEN_STATUSES = ("open", "proposed")   # a proposed resolution counts as open until the leader confirms it
 CAUTION = {"widen": 0, "fix": 1, "stop": 2}   # a gate can be signed at the computed decision or a more cautious one
-STAGES = ("interview", "scored_initial", "scored_final", "signed_off", "declined", "piloted", "gates", "lessons_done")
+STAGES = ("interview", "scored_initial", "scored_final", "signed_off", "declined", "pilot_proposed", "piloted", "gates",
+          "lessons_done")
 OPS = tuple(pilot_sim.OPS)
+RISE_PER_FIX = 2   # most points a dimension's final score may rise above its initial score for each confirmed "fixed" challenge on it
 
 
 _LOCK = threading.Lock()
@@ -210,6 +213,8 @@ class Engine:
     def _require(s: dict, role: str, needed_role: str, stages: tuple, action: str) -> None:
         if role != needed_role:
             raise StepError(f"only the {needed_role} can {action}")
+        if s["stage"] == "pilot_proposed" and "piloted" in stages:
+            raise StepError(f"can't {action} yet: the leader has to confirm the pilot plan first (confirm_pilot)")
         if s["stage"] not in stages:
             raise StepError(f"can't {action} now: the session is at '{s['stage']}'")
 
@@ -328,13 +333,15 @@ class Engine:
             if unscored:
                 raise StepError(f"the final score must score every dimension; ask the follow-up first: {unscored}")
             before = s["initial"]["scores"]
-            unfixed, unsupported, unsupported_cap = [], [], []
+            unfixed, unsupported, unsupported_cap, too_far = [], [], [], []
             for d, e in card.items():
                 if e["score"] <= (UNSCORED_AS if before[d]["score"] is None else before[d]["score"]):
                     continue   # a score that stays or falls needs nothing more
                 fixed = [c for c in s["challenges"] if c["dimension"] == d and c["status"] == "fixed"]
                 if not fixed:
                     unfixed.append(d)
+                elif e["score"] > min(5, (UNSCORED_AS if before[d]["score"] is None else before[d]["score"]) + RISE_PER_FIX * len(fixed)):
+                    too_far.append((d, UNSCORED_AS if before[d]["score"] is None else before[d]["score"], len(fixed)))
                 else:
                     def in_answer(quote, fixed=fixed):
                         return any(is_grounded(quote, [t["text"] for t in s["turns"][c["raised_at_turn"]:c["proposed_at_turn"]]
@@ -349,6 +356,13 @@ class Engine:
                 raise StepError("a score can rise only on a dimension with a challenge the leader confirmed as fixed "
                                 "(a dimension first marked not enough information counts as 1); these rose without "
                                 f"one: {unfixed}")
+            if too_far:
+                d, start, n = too_far[0]
+                top = min(5, start + RISE_PER_FIX * n)
+                raise StepError(f"{d} rose too far: it started at {start} and has {n} confirmed fixed challenge"
+                                f"{'' if n == 1 else 's'}, and each one allows a rise of at most {RISE_PER_FIX} points, so "
+                                f"the highest it can score is {top}. Score it at {top} or lower"
+                                + (f" (also too far: {', '.join(x[0] for x in too_far[1:])})" if len(too_far) > 1 else ""))
             if unsupported:
                 raise StepError("a score that rises must quote the leader's own answer to a challenge on that "
                                 f"dimension; the quote for these isn't in such an answer: {unsupported}")
@@ -583,15 +597,74 @@ class Engine:
         pilot = {"weeks": weeks, "metrics": clean_metrics, "gates": clean_gates}
         if sim is not None:
             pilot["weekly"] = pilot_sim.weekly_values(sim, metric_ids, weeks)
-        s["pilot"] = pilot | ({"gate_index": 0, "decisions": [], "lessons": None} if sim is not None else {})
+        s["pilot"] = pilot
+        plan = self.pilot_plan(s)
+        pilot["plan_digest"] = plan_digest(plan)
+        s["stage"] = "pilot_proposed"
+        self._save(s)
+        log.append("pilot_proposed", role, pilot)
+        reply = {"stage": "pilot_proposed", "pilot_plan": plan, "plan_digest": pilot["plan_digest"],
+                 "next": "This is a proposal, not a pilot yet. The leader has to confirm it with confirm_pilot (or reject it, "
+                         "with a note saying what doesn't match). The orchestrator relays the whole plan to the leader and "
+                         "tells you the result; wait for that. You can't record a gate before the leader confirms. The leader quotes "
+                         "the plan_digest when answering, so the answer is tied to this exact plan."}
+        if sim is not None:
+            reply["simulated"] = True   # the first gate's results come once the leader confirms
+        return reply
+
+    def pilot_plan(self, s: dict) -> dict:
+        """The pilot plan as the leader has to see it, word for word: the weeks, each metric with its unit, baseline
+        and target, and each gate's widen, fix and stop text with its structured rules and their quotes. The
+        simulated weekly values are left out: they are not part of the plan."""
+        p = s["pilot"]
+        units = self._units(s)
+        return {"weeks": p["weeks"],
+                "metrics": [m | ({"unit": units[m["metric"]]} if units.get(m["metric"]) else {}) for m in p["metrics"]],
+                "gates": p["gates"]}
+
+    @_locked
+    def confirm_pilot(self, session_id: str, token: str, decision: str, plan_digest: str,
+                      note: str | None = None) -> dict:
+        """The leader confirms or rejects the pilot plan the interviewer proposed. Only the leader can. The
+        plan_digest (shown with the plan) must match the pending plan, so the answer is about that exact plan. On
+        'confirm' the pilot starts; on 'reject' the proposal is cleared and the interviewer proposes again.
+        A note is optional when confirming, and needed when rejecting (say what doesn't match)."""
+        s, log = self._load(session_id)
+        role = self._role(s, token)
+        self._require(s, role, "leader", ("pilot_proposed",), "confirm the pilot plan")
+        if decision not in ("confirm", "reject"):
+            raise StepError("decision must be 'confirm' or 'reject'")
+        if not isinstance(plan_digest, str) or not hmac.compare_digest(plan_digest.encode(), (s["pilot"].get("plan_digest") or "").encode()):
+            raise StepError("the plan_digest doesn't match the pilot plan waiting for the leader; "
+                            "use the plan_digest shown with that plan")
+        if note is not None and (not isinstance(note, str) or note.strip()):
+            note = _text(note, "note", 400)
+        else:
+            note = None
+        if decision == "reject" and note is None:
+            raise StepError("say in the note what in the plan doesn't match")
+        data = {"plan_digest": plan_digest} | ({"note": note} if note else {})
+        if decision == "reject":
+            s["pilot"], s["stage"] = None, "signed_off"
+            self._save(s)
+            log.append("pilot_rejected", role, data)
+            return {"stage": "signed_off", "decision": "reject",
+                    "next": "The plan is cleared. The interviewer proposes the pilot again (build_pilot); tell it what the leader said was wrong."}
+        p = s["pilot"]
+        p["confirmed_by_leader"] = True
+        if note:
+            p["leader_note"] = note
+        if "weekly" in p:
+            p |= {"gate_index": 0, "decisions": [], "lessons": None}
         s["stage"] = "piloted"
         self._save(s)
-        log.append("pilot_built", role, pilot)
-        if sim is None:
-            return {"stage": "piloted", "next": "Export the plan."}
-        return {"stage": "piloted", "simulated": True, "next_gate": self._gate_brief(s),
-                "next": f"The pilot has simulated results. Read next_gate, apply the leader's rules to it, and record the "
-                        f"week {clean_gates[0]['week']} decision with record_gate."}
+        log.append("pilot_confirmed", role, data)
+        if "weekly" not in p:
+            return {"stage": "piloted", "decision": "confirm", "next": "The interviewer exports the plan."}
+        gate = self._gate_brief(s)
+        return {"stage": "piloted", "decision": "confirm", "simulated": True, "next_gate": gate,
+                "next": f"The pilot has simulated results. The orchestrator gives the interviewer next_gate; it applies the leader's "
+                        f"rules to it and records the week {p['gates'][0]['week']} decision with record_gate."}
 
     def _units(self, s: dict | None = None) -> dict:
         """Each metric's unit: the library's, unless the scenario's pilot names its own (hours, not minutes)."""
@@ -751,7 +824,9 @@ class Engine:
         s, log = self._load(session_id)
         self._role(s, token)
         if s["stage"] == "signed_off":
-            raise StepError("the leader approved the plan, so build the pilot before exporting")
+            raise StepError("the leader approved the plan, so build the pilot before exporting (and the leader has to confirm it)")
+        if s["stage"] == "pilot_proposed":
+            raise StepError("the leader has to confirm the pilot plan (confirm_pilot) before you can export")
         if s["stage"] in ("gates", "piloted") and s["pilot"] and "weekly" in s["pilot"]:
             raise StepError("this pilot has simulated results: record each gate (the leader signs it) and then the three lessons before exporting")
         if s["stage"] not in ("declined", "piloted", "lessons_done"):
@@ -764,6 +839,8 @@ class Engine:
         run = run_from(events)
         if run["transcript"] != s["turns"]:
             raise StepError("the recorded conversation doesn't match the audit log")
+        if s["stage"] in ("piloted", "gates", "lessons_done") and not (run.get("pilot") or {}).get("confirmed_by_leader"):
+            raise StepError("the audit log has no leader confirmation of the pilot plan")
         if events[-1]["event"] == "exported" and events[-1]["data"]["stage"] == s["stage"]:
             return {"run_file": run_file, "audit_head": events[-1]["hash"], "stage": s["stage"]}
         schema_problems = list(jsonschema.Draft202012Validator(_load_json(RUN_SCHEMA)).iter_errors(run))

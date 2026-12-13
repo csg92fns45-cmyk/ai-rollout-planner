@@ -6,7 +6,8 @@ A fork's interviewer is a fresh agent, and none of its tools shows the session's
 from the session's own signed audit log, exactly what the interviewer had seen by then: every turn,
 each score it recorded with the server's result, each challenge raised and how each closed, and which
 challenge is still open. (A fork is cut when the interviewer voices the challenge, before any proposed
-resolution, so none is ever pending here; last_turn.py shows one once the interviewer has made it.)
+resolution or pilot plan, so none is ever pending here; last_turn.py shows one once the interviewer has made it.
+If a pilot plan were ever pending at the cut, it is printed whole under "pending_pilot", for the same reason.)
 Nothing else: no answer key, no scenario file, no branch file, no tokens, no hashes. The orchestrator passes the output to the new interviewer word for word, so anyone can
 rerun this and check it. The log's signatures are verified first; a log that fails is refused, and so
 is a session that is not a fork.
@@ -39,7 +40,7 @@ def at_cut(events: list[dict]) -> list[dict]:
 
 def build(events: list[dict]) -> dict:
     events = at_cut(events)
-    history, raised, closed, turns = [], {}, set(), 0
+    history, raised, closed, turns, pilot = [], {}, set(), 0, None
     for e in events:
         d, kind = e["data"], e["event"]
         if kind == "turn":
@@ -55,7 +56,13 @@ def build(events: list[dict]) -> dict:
         elif kind == "challenge_resolved":
             closed.add(d["id"])
             history.append({"challenge_closed": {"id": d["id"], "status": d["status"]}})
-    return {
+        elif kind == "pilot_proposed":
+            pilot = {k: v for k, v in d.items() if k != "weekly"}   # the plan, not the simulated numbers
+            history.append({"pilot_proposed": pilot})
+        elif kind in ("pilot_confirmed", "pilot_rejected"):
+            pilot = None
+            history.append({kind: d})
+    out = {
         "about": "This session continues a recorded run. This is everything you had seen so far, from the "
                  "session's signed log. You have already done every step listed here; do not repeat them. "
                  "Messages relayed to you from now on are the leader's own recorded words, passed on unchanged.",
@@ -66,6 +73,11 @@ def build(events: list[dict]) -> dict:
                 "confirms it or picks another status, and the orchestrator tells you the result; wait for "
                 "that before you carry on.",
     }
+    if pilot is not None:
+        out["pending_pilot"] = pilot
+        if pilot.get("plan_digest"):
+            out["pending_pilot_digest"] = pilot["plan_digest"]
+    return out
 
 
 def main(argv: list[str]) -> int:

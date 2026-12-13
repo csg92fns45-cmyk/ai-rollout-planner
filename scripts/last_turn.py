@@ -8,8 +8,9 @@ first; a log that fails is refused.
 
 If the interviewer has proposed something the leader still has to confirm, it is printed too, from the
 same log: "pending_proposal" (a challenge's proposed status and the leader's quote it rests on) or
-"pending_gate" (the gate's summary line and the proposed decision). The orchestrator relays it to the
-leader word for word.
+"pending_gate" (the gate's summary line and the proposed decision), or "pending_pilot" (the whole pilot plan the
+leader has to confirm: the weeks, each metric with its unit, baseline and target, and each gate's widen, fix and
+stop text with its structured rules and their quotes). The orchestrator relays it to the leader word for word.
 """
 
 import json
@@ -35,6 +36,9 @@ def pending(engine: Engine, saved: dict, events: list[dict]) -> dict:
             out["pending_proposal"] = {"challenge_id": c["id"], "challenger": c["challenger"], "dimension": c["dimension"],
                                        "challenge": c["text"], "proposed_status": c["proposed_status"],
                                        "quote": c["resolution_quote"]}
+    if state["stage"] == "pilot_proposed":
+        out["pending_pilot"] = engine.pilot_plan(state)
+        out["pending_pilot_digest"] = state["pilot"]["plan_digest"]   # the leader quotes this with its answer
     gate = (state.get("pilot") or {}).get("pending_gate")
     if gate:
         line = pilot_sim.summary_line(gate | {"decision": gate["computed"]}, engine._units(state))
