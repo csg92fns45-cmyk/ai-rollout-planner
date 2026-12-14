@@ -1,0 +1,24 @@
+{
+  "heldout-33-gantry-hill-capital": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks directly whether the firm is allowed to put the memorandums into the tool and who will confirm it before the pilot, which is exactly the planted flaw of using confidential data without anyone confirming permission.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge quotes the shared 'deal team owns it' statement and asks which one named person is accountable for the tool and its output, which is exactly the missing named owner the planted weakness describes.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks what counts as a good memo, who checks how many and what pass mark they must hit, so answering it fixes the planted gap of having no rubric or test set for output quality.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    "3": {
+      "verdict": "on target",
+      "reason": "The challenge directly asks which goal for this year the roughly 75 hours a month serve, which is the missing link to the firm's priorities that the planted weakness describes, and it also asks about cost.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    }
+  }
+}

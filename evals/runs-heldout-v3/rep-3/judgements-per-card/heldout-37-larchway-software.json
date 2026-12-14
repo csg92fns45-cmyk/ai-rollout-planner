@@ -1,0 +1,19 @@
+{
+  "heldout-37-larchway-software": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the planted flaw: customer-facing drafts go out with no limits on what they can say. It asks what control, beyond the marketer's skim, stops each named harmful claim before publication, and who checks that those controls work.",
+      "run_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge asks who on the team will help the others, how they will learn the new rules, and how concerns will be heard, which goes straight at the planted flaw of no champions and no training.",
+      "run_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge points out that the stated reasons are the CEO's AI win and competitors' AI-written notes, and asks what business result and company goal the work serves even without AI, which goes straight at the planted 'AI for its own sake' flaw.",
+      "run_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    }
+  }
+}

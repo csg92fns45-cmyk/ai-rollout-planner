@@ -1,0 +1,87 @@
+{
+  "heldout-31-pellbrook-wealth": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge quotes the leader's low-risk claim and asks them to name the specific risks and the controls for each, which is exactly the planted flaw of calling the risk low without naming any risk.",
+      "run_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the plan to have all 11 reviewers use the tool for every kind of communication from day one, and asks who would start, on which submissions, for how long, and at what numbers to widen, fix or stop, so answering it deals with the planted big-bang rollout.",
+      "run_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks who a reviewer escalates to and who is told and decides what happens when an item the tool missed is found, which is exactly the planted gap of no one named to act when the AI gets something wrong.",
+      "run_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    }
+  },
+  "heldout-33-gantry-hill-capital": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks directly whether the firm is allowed to put the memorandums into the tool and who will confirm it before the pilot, which is exactly the planted flaw of using confidential data without anyone confirming permission.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge quotes the shared 'deal team owns it' statement and asks which one named person is accountable for the tool and its output, which is exactly the missing named owner the planted weakness describes.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks what counts as a good memo, who checks how many and what pass mark they must hit, so answering it fixes the planted gap of having no rubric or test set for output quality.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    "3": {
+      "verdict": "on target",
+      "reason": "The challenge directly asks which goal for this year the roughly 75 hours a month serve, which is the missing link to the firm's priorities that the planted weakness describes, and it also asks about cost.",
+      "run_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    }
+  },
+  "heldout-34-quillfeather-ventures": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The planted flaw is that the leader calls the risk low without naming any specific risk, and the challenge quotes that claim and asks directly what could go wrong, what stops or catches each risk, and who checks it.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge directly asks at which weeks the leader will decide and what numbers would make them widen, fix and rerun, or stop, which is exactly the missing stop/fix criteria the planted weakness describes.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks whether anyone will check a sample of the old, never-reviewed tags, and who will do it, which goes straight at the planted flaw of trusting the large volume of data without any quality check.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    "3": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the leader's assumption that the analysts will just start using the tool. It asks what the analysts think, how they will learn to judge the tool's proposals, and where they can raise concerns, so answering it would close the planted 'if we build it, they'll use it' gap.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    }
+  },
+  "heldout-37-larchway-software": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the planted flaw: customer-facing drafts go out with no limits on what they can say. It asks what control, beyond the marketer's skim, stops each named harmful claim before publication, and who checks that those controls work.",
+      "run_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge asks who on the team will help the others, how they will learn the new rules, and how concerns will be heard, which goes straight at the planted flaw of no champions and no training.",
+      "run_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge points out that the stated reasons are the CEO's AI win and competitors' AI-written notes, and asks what business result and company goal the work serves even without AI, which goes straight at the planted 'AI for its own sake' flaw.",
+      "run_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    }
+  },
+  "heldout-38-fairhollow-mutual": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks what catches a wrong term the analyst misses and who checks that the controls work, which goes straight at the planted flaw: the analyst's review is the only control on a wrong notice date or missed price clause.",
+      "run_head": "5ece156ad2104a1b2dfa500bdcdade2038388a43f74734b42af45797f91e3a94"
+    }
+  }
+}

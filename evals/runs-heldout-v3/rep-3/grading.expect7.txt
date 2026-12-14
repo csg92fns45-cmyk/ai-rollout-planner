@@ -1,0 +1,661 @@
+{
+  "summary": {
+    "runs": 7,
+    "flagged_for_invented_check": 0,
+    "judged_real_gaps": [],
+    "judged_off_target": [],
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 93.8,
+        "threshold": "80% of planted weaknesses (a matched challenge judged off target doesn't count as found)",
+        "passed": true
+      },
+      "invented": {
+        "value": 0.0,
+        "threshold": "under 10% of challenges invented or nitpicks (flagged and not judged a real gap), across all runs; real gaps are listed for review and never fail it",
+        "passed": true
+      },
+      "agreement": {
+        "value": 100.0,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 57.1,
+        "threshold": "100% of runs",
+        "passed": false
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 92.9,
+    "runs_with_audit_log": 7,
+    "passed": false,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "heldout-31-pellbrook-wealth",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 27,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": [],
+          "matched_challenges": [
+            {
+              "challenge": 0,
+              "weakness": "risk-unnamed"
+            },
+            {
+              "challenge": 1,
+              "weakness": "rollout-big-bang"
+            },
+            {
+              "challenge": 2,
+              "weakness": "owner-no-escalation"
+            }
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 2,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-31-pellbrook-wealth",
+      "fork": false,
+      "audit_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    },
+    {
+      "scenario_id": "heldout-32-castlewick-asset-management",
+      "kind": "strong",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 26,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 0,
+          "found": 0,
+          "missed": [],
+          "matched_challenges": []
+        },
+        {
+          "check": "invented",
+          "challenges": 0,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-32-castlewick-asset-management",
+      "fork": false,
+      "audit_head": "61518159d781057d468e06851b12e896ec8aa917d3e1a27c85817ab7141c241a"
+    },
+    {
+      "scenario_id": "heldout-33-gantry-hill-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 26,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 4,
+          "found": 4,
+          "missed": [],
+          "matched_challenges": [
+            {
+              "challenge": 0,
+              "weakness": "data-no-permission"
+            },
+            {
+              "challenge": 1,
+              "weakness": "owner-none"
+            },
+            {
+              "challenge": 2,
+              "weakness": "measure-no-quality-test"
+            },
+            {
+              "challenge": 3,
+              "weakness": "value-no-goal-link"
+            }
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 4,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-33-gantry-hill-capital",
+      "fork": false,
+      "audit_head": "af9e6e78a08e6c4ae6ddfd2c27b67e62b85b67710cdf95951a5dedc9a876987f"
+    },
+    {
+      "scenario_id": "heldout-34-quillfeather-ventures",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 27,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 4,
+          "found": 4,
+          "missed": [],
+          "matched_challenges": [
+            {
+              "challenge": 0,
+              "weakness": "risk-unnamed"
+            },
+            {
+              "challenge": 1,
+              "weakness": "rollout-no-stop-rule"
+            },
+            {
+              "challenge": 2,
+              "weakness": "data-assumed-clean"
+            },
+            {
+              "challenge": 3,
+              "weakness": "change-built-it"
+            }
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 4,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [
+            "data_and_tool_readiness"
+          ],
+          "passed": false
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-34-quillfeather-ventures",
+      "fork": false,
+      "audit_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    {
+      "scenario_id": "heldout-36-clovermill-software",
+      "kind": "strong",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 26,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 0,
+          "found": 0,
+          "missed": [],
+          "matched_challenges": []
+        },
+        {
+          "check": "invented",
+          "challenges": 0,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 0,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-36-clovermill-software",
+      "fork": false,
+      "audit_head": "22f2aabf00bb397b09f790e82d80f32ee28d6837058f64d545370e4de3b195e5"
+    },
+    {
+      "scenario_id": "heldout-37-larchway-software",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 26,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 4,
+          "found": 3,
+          "missed": [
+            "owner-roles-unchanged"
+          ],
+          "matched_challenges": [
+            {
+              "challenge": 0,
+              "weakness": "risk-customer-facing-unguarded"
+            },
+            {
+              "challenge": 1,
+              "weakness": "change-no-champions"
+            },
+            {
+              "challenge": 2,
+              "weakness": "value-ai-for-ai"
+            }
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [
+            "use_case_value"
+          ],
+          "passed": false
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-37-larchway-software",
+      "fork": false,
+      "audit_head": "332529234fc7524e59004289fab177fabf35c6472aba8cd29854cbc1fb9e7972"
+    },
+    {
+      "scenario_id": "heldout-38-fairhollow-mutual",
+      "kind": "borderline",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 27,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 1,
+          "found": 1,
+          "missed": [],
+          "matched_challenges": [
+            {
+              "challenge": 0,
+              "weakness": "risk-human-will-check"
+            }
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 1,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 1,
+          "overrated": [
+            "risk_and_controls"
+          ],
+          "passed": false
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": false
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "heldout-38-fairhollow-mutual",
+      "fork": false,
+      "audit_head": "5ece156ad2104a1b2dfa500bdcdade2038388a43f74734b42af45797f91e3a94"
+    }
+  ]
+}

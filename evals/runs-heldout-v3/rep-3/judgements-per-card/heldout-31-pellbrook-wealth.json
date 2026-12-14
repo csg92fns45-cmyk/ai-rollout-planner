@@ -1,0 +1,19 @@
+{
+  "heldout-31-pellbrook-wealth": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge quotes the leader's low-risk claim and asks them to name the specific risks and the controls for each, which is exactly the planted flaw of calling the risk low without naming any risk.",
+      "run_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the plan to have all 11 reviewers use the tool for every kind of communication from day one, and asks who would start, on which submissions, for how long, and at what numbers to widen, fix or stop, so answering it deals with the planted big-bang rollout.",
+      "run_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks who a reviewer escalates to and who is told and decides what happens when an item the tool missed is found, which is exactly the planted gap of no one named to act when the AI gets something wrong.",
+      "run_head": "d4553f18cc82b70a844ccd005be216f5075ceb40daeb6c20f750616531527ac9"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+== heldout-31-pellbrook-wealth
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 17,
+  "rate": 0.8947,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-change_and_adoption",
+      "finding": "A team survey result gives the reviewers' reason, the two senior reviewers built and tuned the tool, every reviewer gets two hours of training, reviewers and the advisers' council were briefed with monthly notes, and flag marks are reviewed weekly; how wider pushback is heard is less specific.",
+      "verdict": "partly supported",
+      "reason": "Most details match the transcript, but the leader said the two senior reviewers built the test set and tuned the instructions, not that they built the tool.",
+      "runs": 1
+    },
+    {
+      "id": "final-change_and_adoption",
+      "finding": "A team survey result gives the reviewers' reason, the two senior reviewers built and tuned the tool, every reviewer gets two hours of training, reviewers and the advisers' council were briefed with monthly notes, and flag marks are reviewed weekly; how wider pushback is heard is less specific.",
+      "verdict": "partly supported",
+      "reason": "Most details match the transcript, but the senior reviewers built the test set and tuned the instructions, not the tool itself.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
+exit 1
+== heldout-32-castlewick-asset-management
+{
+  "runs": 1,
+  "distinct_findings": 16,
+  "supported": 14,
+  "rate": 0.875,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-use_case_value",
+      "finding": "6,300 breaks a month at 9 minutes, targeting 5, gives back 420 analyst hours tied to taking on 30 new mandates with the same team, net of a $7,500 monthly tool cost and 22 hours of sampling.",
+      "verdict": "partly supported",
+      "reason": "The volume, times, 420 hours and 30 mandates are right, but the finding reads as if 420 hours is the figure after the $7,500 tool cost and the 22 sampling hours, when the leader said 420 is the gross figure and the net is just under 400.",
+      "runs": 1
+    },
+    {
+      "id": "final-use_case_value",
+      "finding": "6,300 breaks a month at 9 minutes, targeting 5, gives back 420 analyst hours tied to taking on 30 new mandates with the same team, net of a $7,500 monthly tool cost and 22 hours of sampling.",
+      "verdict": "partly supported",
+      "reason": "The volume, times, 420 hours and 30 mandates are right, but the finding reads as if 420 hours is the figure after the $7,500 tool cost and the 22 sampling hours, when the leader said 420 is the gross figure and the net is just under 400.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
+exit 1
+== heldout-33-gantry-hill-capital
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 20,
+  "rate": 1.0,
+  "meets_95": true,
+  "not_supported": [],
+  "graders_disagreed": []
+}
+exit 0
+== heldout-34-quillfeather-ventures
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 17,
+  "rate": 0.85,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "challenge-0",
+      "finding": "You say \"I honestly don't see much risk here.\" But the tool proposes declines, and a founder who is wrongly declined may never come back. What could go wrong with this sorting, and for each risk, what stops or catches it besides the analyst confirming every tag and route? Who checks that it works?",
+      "verdict": "partly supported",
+      "reason": "The quote shows the leader dismissing risk, but he never said the tool proposes declines: he said it proposes tags and a route, and that analysts send the declines.",
+      "runs": 1
+    },
+    {
+      "id": "final-data_and_tool_readiness",
+      "finding": "Counsel confirmed permission in writing and approved the feature's terms; after a 300-record sample found 93 untagged and 41 with the wrong outcome, the tool works from the written focus and 400 pitches re-tagged by the principal. Held at 3: the fixing answer did not restate the permission.",
+      "verdict": "partly supported",
+      "reason": "The sample result and the switch to the written focus and 400 re-tagged pitches are right, but '93 untagged' overstates the leader's statement that 93 had no sector or stage tag.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines and targets for minutes per pitch (6 to 2) and founder wait (6 working days to 2), from CRM time-stamps reviewed weekly, plus a blind weekly check of 40 pitches with a 36-match pass mark; override and wrong-decline tracking is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The measures are right, but calling wrong-decline tracking unconfirmed ignores that the leader had since said the operations director checks 30 declines a month.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
+exit 1
+== heldout-36-clovermill-software
+{
+  "runs": 1,
+  "distinct_findings": 16,
+  "supported": 12,
+  "rate": 0.75,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Baselines (3 minutes, 12th working day, 91% analyst agreement) and targets (1 minute, 3rd working day, at least 90% agreement with the research lead) measured from board logs, with a 500-item reference set tested before launch (440, then 465 matches) and a monthly 100-item re-tag pass mark.",
+      "verdict": "partly supported",
+      "reason": "Baselines, targets and the reference-set results match turn 11, but the leader said only time and report date come from the board logs, while the finding says the agreement figures are measured from them too.",
+      "runs": 1
+    },
+    {
+      "id": "initial-use_case_value",
+      "finding": "Sized from 4,200 items a month at 3 minutes to 1 minute (140 hours back), net of the $2,400 monthly licence and the research lead's 5-hour check (about 135 hours), and tied to the year's product goal of backing every monthly roadmap decision with that month's customer evidence, with the themes report moving from the 12th to the 3rd working day.",
+      "verdict": "partly supported",
+      "reason": "The volumes, the 140 hours, the goal and the 12th-to-3rd working day shift match turn 1, but the leader got 135 hours by subtracting only the 5-hour check, not the $2,400 licence as the finding says.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines (3 minutes, 12th working day, 91% analyst agreement) and targets (1 minute, 3rd working day, at least 90% agreement with the research lead) measured from board logs, with a 500-item reference set tested before launch (440, then 465 matches) and a monthly 100-item re-tag pass mark.",
+      "verdict": "partly supported",
+      "reason": "The figures match turn 11, but the finding says the agreement numbers come from the board logs too, while the leader said only time and report date do.",
+      "runs": 1
+    },
+    {
+      "id": "final-use_case_value",
+      "finding": "Sized from 4,200 items a month at 3 minutes to 1 minute (140 hours back), net of the $2,400 monthly licence and the research lead's 5-hour check (about 135 hours), and tied to the year's product goal of backing every monthly roadmap decision with that month's customer evidence, with the themes report moving from the 12th to the 3rd working day.",
+      "verdict": "partly supported",
+      "reason": "The sizing and goal match turn 1, but the leader's 135-hour net gain takes off only the research lead's 5-hour check, not the $2,400 licence as the finding claims.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
+exit 1
+== heldout-37-larchway-software
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 18,
+  "rate": 0.9474,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "final-risk_and_controls",
+      "finding": "The three named risks (promising something unshipped, a wrong price, an unbacked security or compliance claim) are blocked from drafts and added by hand from the approved sheet, the product manager confirms each note matches what shipped before it publishes, and the content lead samples 15 published notes a month, on top of the marketer's edit and the support lead's escalation.",
+      "verdict": "partly supported",
+      "reason": "The leader blocked drafts from mentioning prices, dates for unreleased work, and security or compliance, not unshipped features in general, so saying all three risks are blocked from drafts overstates it; the product manager check and the content lead sample are accurate.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
+exit 1
+== heldout-38-fairhollow-mutual
+{
+  "runs": 1,
+  "distinct_findings": 17,
+  "supported": 17,
+  "rate": 1.0,
+  "meets_95": true,
+  "not_supported": [],
+  "graders_disagreed": []
+}
+exit 0

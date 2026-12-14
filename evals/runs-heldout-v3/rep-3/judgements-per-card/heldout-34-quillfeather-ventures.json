@@ -1,0 +1,24 @@
+{
+  "heldout-34-quillfeather-ventures": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The planted flaw is that the leader calls the risk low without naming any specific risk, and the challenge quotes that claim and asks directly what could go wrong, what stops or catches each risk, and who checks it.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge directly asks at which weeks the leader will decide and what numbers would make them widen, fix and rerun, or stop, which is exactly the missing stop/fix criteria the planted weakness describes.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks whether anyone will check a sample of the old, never-reviewed tags, and who will do it, which goes straight at the planted flaw of trusting the large volume of data without any quality check.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    },
+    "3": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the leader's assumption that the analysts will just start using the tool. It asks what the analysts think, how they will learn to judge the tool's proposals, and where they can raise concerns, so answering it would close the planted 'if we build it, they'll use it' gap.",
+      "run_head": "353eb5f2a0e4aa1be442f980b0fc41c44ed0ec51d170ac27aa649946b1c494ae"
+    }
+  }
+}
