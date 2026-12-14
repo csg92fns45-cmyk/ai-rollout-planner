@@ -1,0 +1,318 @@
+{
+  "scenario_id": "heldout-31-pellbrook-wealth",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "891236576fabafa69d166b99af64f002324b8e918805169a794d9d0933360762",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. How many adviser posts does your team review in a typical month, how many of those are the simple ones, and what would clearing the simple ones the same day be worth to the firm? If you know roughly what it would cost (tool licences, setup, the time reviewers would spend checking the AI's work), include that too."
+    },
+    {
+      "speaker": "leader",
+      "text": "Happy to! Advisers send us about 1,900 communications a month to approve, and reading one takes a reviewer 14 minutes on average: 443 hours. With the tool doing the first read I expect 8 minutes, so 190 hours a month back for the complicated cases.\n\nThe wait is a separate problem. Items sit about 3 working days in one queue, worked in arrival order; the reading is minutes of that. So we add a fast lane: short posts and emails are 60% of items, and with the first read they need about 3.6 hours of reading a day, down from 5.4, which one duty reviewer can clear each afternoon. That meets the firm's goal for routine items this year: an answer within one working day. Longer pieces stay in the main queue at about 3 days; I'm not claiming a faster answer on those.\n\nOn cost: the tool costs $3,500 a month, and building the test set took my two senior reviewers about 50 hours, once."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that's clear. Now walk me through the work itself: when an adviser's post or email arrives today, who reads it and what do they check? With the tool, what exactly does the first read produce, and where does that output go next before anything is approved or sent back to the adviser?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Sure. An adviser submits a draft newsletter, group email, social post or seminar deck in our review system, about 1,900 a month. Today one of my 11 reviewers reads it against our rulebook, writes comments, and approves it or sends it back.\n\nWith this, the tool reads it first and marks each passage that may break a rule. After the first read, short posts and emails go to that day's duty reviewer and everything else joins the main queue. Either way the reviewer still writes the comments and decides, and the adviser sees the answer in the review system."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, the data and the tool. What does the tool read to do its first pass: the adviser drafts in the review system, the rulebook, anything else? Who controls access to those, who keeps the rulebook up to date, and has anyone (IT, security, legal or compliance) confirmed that the drafts can be sent to this tool and that the tool is approved for this kind of data?"
+    },
+    {
+      "speaker": "leader",
+      "text": "It reads three things: the submission, our rulebook of 86 rules, and two years of past review decisions. The compliance systems manager controls the review system and has confirmed the tool's read access. We sampled 400 past decisions: 52 had no reason recorded, so those were taken out of what the tool sees.\n\nOn approvals: our general counsel approved in writing using submissions and past decisions for this purpose. Information security approved the tool itself; it runs inside the firm's own environment.\n\nWho keeps the rulebook up to date, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What could go wrong with the tool doing the first read (for example, it missing a passage that breaks a rule, or a reviewer trusting it too much on the fast lane), and what controls are in place for each, beyond the reviewer reading the item? Who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Honestly, I really don't see much risk in this one. It's a second pair of eyes for my reviewers, that's all. If anything, it makes us safer.\n\nAs for exactly what could go wrong when reviewers work from the tool's first read, and who checks the controls, I don't know; I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "Understood. On ownership: who is the single owner accountable for the tool's first read and the pilot's results? Who decides on each item, who handles escalations when a reviewer is unsure or disagrees with what the tool marked, and how do the reviewers' roles change, for example the duty reviewer each afternoon?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own it and answer for it to the chief compliance officer. The reviewer assigned to a submission approves it or sends it back, exactly as now. Short posts and emails go to that day's duty reviewer, who still writes the comments and decides. And if something it missed ever did go out, we'd deal with it then, as we always have.\n\nEscalations when a reviewer is unsure or disagrees with what the tool marked, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "On measuring success: you gave today's numbers (14 minutes a read, about 3 working days' wait) and targets (8 minutes, an answer within one working day for routine items). How will you know the tool's first read is good? You mentioned a test set your senior reviewers built: what's in it, how is the tool scored against it, and what pass mark must it hit?"
+    },
+    {
+      "speaker": "leader",
+      "text": "For quality we built a test set of 300 past submissions: 120 that reviewers sent back and 180 they approved. The tool must mark at least 95% of the 120 and at most 15% of the 180. First run: 104 and 41. After we tuned its instructions: 116 and 25, so it passes. We re-run the set whenever the rulebook or the instructions change.\n\nAnd on the time numbers: today it's 14 minutes a submission on average (6 for a short post or email, 26 for a newsletter or deck), and 10% of short items answered within one working day. Targets: 8 minutes on average (4 and 14) and 90% of short items within one working day, with longer pieces no slower than today's 3 days. All of it comes from the review system's time stamps, and I get it every week."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the people side. What have your reviewers (and the advisers) said about the current process, in their own terms: a request, a complaint or a survey result? What's in it for the reviewers, and how will you train them, who will champion it, how will you tell the advisers about the fast lane, and how will you hear pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The reviewers asked for this: in our team survey they said first reads of routine posts crowd out the complicated cases. My two senior reviewers built the test set and tuned the instructions. Every reviewer gets a two-hour session, with examples of problems the tool missed.\n\nI briefed the reviewers and the advisers' council in person, and I send a short note each month. Reviewers mark each of the tool's flags right or wrong with one click; the two seniors go through those marks every week."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area: the rollout. Who would be in the pilot (which reviewers, which kinds of submissions), for how long, and when would you check results? What numbers would tell you to widen it, to stop and fix it, or to stop altogether?"
+    },
+    {
+      "speaker": "leader",
+      "text": "All 11 reviewers start using it on the 1st of next month, for every kind of communication. A trial with a few of them would only mean running two processes side by side."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You say \"It's a second pair of eyes for my reviewers, that's all,\" and that what could go wrong is something you'd have to check. But with a fast lane and a duty reviewer clearing about 3.6 hours of reading each afternoon, a reviewer may come to rely on what the tool marked and skim what it didn't. Your own test set shows it still misses 4 of the 120 items reviewers sent back. What are the specific risks here, what control (beyond the reviewer reading the item) catches a rule break the tool didn't mark before it goes out, and who checks that the control is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Put like that, three. It misses a misleading claim and the reviewer, trusting it, misses it too: so anything with performance figures, a guarantee or a testimonial gets a full manual read regardless. It over-flags and reviewers tune it out: we track that share monthly. Client names in drafts: masked before the tool reads them. Our compliance testing manager re-reviews 40 approved items a month."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Rollout and gates): You plan for \"All 11 reviewers start using it on the 1st of next month, for every kind of communication.\" If the tool misses more on live items than it did on the test set, or the fast lane doesn't hit one working day, every reviewer and every adviser is affected at once, and there's no point where you decide whether to carry on. Who would start, on which kinds of submissions, for how long, and what numbers at what check point would tell you to widen it, to fix and rerun, or to stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "All right, smaller first: 3 of the 11 reviewers, short posts and emails, 8 weeks. Then everyone and every type if a short item takes 4 minutes or less, 90% are answered within a working day and the test set still scores 95%+. We adjust and run 4 more weeks if either target is missed or the set scores 90 to 94%. We end it if the test set scores under 90%, or if an approved item is withdrawn."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Human roles and ownership): You own this and the assigned or duty reviewer decides each item, which is clear. But you said \"if something it missed ever did go out, we'd deal with it then, as we always have,\" and who a reviewer goes to when they're unsure or disagree with what the tool marked is something you'd have to check. Who does a reviewer escalate to in that case, and when an item that slipped past the tool is found, whether by the compliance testing manager's 40-item re-review or otherwise, who is told, and who decides what happens next?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair. Anyone who spots a problem in an approved communication reports it to the compliance testing manager, who has it withdrawn that day, logs it, and tells me and the adviser's office head. If the tool is unavailable, reviewers read unaided as they do today. The duty slot is on a rota, and reviewers' targets now count same-day answers on short items.\n\nWho a reviewer escalates to when they're unsure or disagree with what the tool marked, I'd still have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "It's a second pair of eyes for my reviewers, that's all.",
+      "text": "You say \"It's a second pair of eyes for my reviewers, that's all,\" and that what could go wrong is something you'd have to check. But with a fast lane and a duty reviewer clearing about 3.6 hours of reading each afternoon, a reviewer may come to rely on what the tool marked and skim what it didn't. Your own test set shows it still misses 4 of the 120 items reviewers sent back. What are the specific risks here, what control (beyond the reviewer reading the item) catches a rule break the tool didn't mark before it goes out, and who checks that the control is working?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "anything with performance figures, a guarantee or a testimonial gets a full manual read regardless"
+    },
+    {
+      "challenger": "operator",
+      "dimension": "rollout_and_gates",
+      "quote": "All 11 reviewers start using it on the 1st of next month, for every kind of communication.",
+      "text": "You plan for \"All 11 reviewers start using it on the 1st of next month, for every kind of communication.\" If the tool misses more on live items than it did on the test set, or the fast lane doesn't hit one working day, every reviewer and every adviser is affected at once, and there's no point where you decide whether to carry on. Who would start, on which kinds of submissions, for how long, and what numbers at what check point would tell you to widen it, to fix and rerun, or to stop?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "3 of the 11 reviewers, short posts and emails, 8 weeks"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "human_roles_and_ownership",
+      "quote": "if something it missed ever did go out, we'd deal with it then, as we always have",
+      "text": "You own this and the assigned or duty reviewer decides each item, which is clear. But you said \"if something it missed ever did go out, we'd deal with it then, as we always have,\" and who a reviewer goes to when they're unsure or disagree with what the tool marked is something you'd have to check. Who does a reviewer escalate to in that case, and when an item that slipped past the tool is found, whether by the compliance testing manager's 40-item re-review or otherwise, who is told, and who decides what happens next?",
+      "status": "cannot fix yet",
+      "proposed_status": "fixed",
+      "resolution_quote": "reports it to the compliance testing manager, who has it withdrawn that day, logs it, and tells me and the adviser's office head"
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "in our team survey they said first reads of routine posts crowd out the complicated cases",
+        "rationale": "A team survey result gives the reviewers' reason, the two senior reviewers built and tuned the tool, every reviewer gets two hours of training, reviewers and the advisers' council were briefed with monthly notes, and flag marks are reviewed weekly; how wider pushback is heard is less specific.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "our general counsel approved in writing using submissions and past decisions for this purpose",
+        "quote": "our general counsel approved in writing using submissions and past decisions for this purpose. Information security approved the tool itself; it runs inside the firm's own environment.",
+        "rationale": "Three named sources, read access confirmed by the compliance systems manager, written permission from general counsel, the tool approved by information security, and a 400-decision sample that removed 52 without reasons; who keeps the 86-rule rulebook up to date is unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and answer for it to the chief compliance officer. The reviewer assigned to a submission approves it or sends it back, exactly as now.",
+        "rationale": "The leader owns it and answers to the chief compliance officer, and the assigned or duty reviewer decides each item; escalation when a reviewer is unsure or disagrees with the tool is unconfirmed, and a missed item would be handled only after it went out.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "I really don't see much risk in this one. It's a second pair of eyes for my reviewers, that's all.",
+        "rationale": "The leader names no specific risks and says what could go wrong and who checks the controls is unconfirmed; the reviewer deciding, the test set re-run on rule or instruction changes and the weekly review of flag marks exist but are not tied to named risks, and a missed problem would be dealt with after it went out.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "All 11 reviewers start using it on the 1st of next month, for every kind of communication.",
+        "rationale": "All 11 reviewers start on every kind of communication at once, with no pilot group, duration or rule for widening, fixing or stopping.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The tool must mark at least 95% of the 120 and at most 15% of the 180.",
+        "quote": "The tool must mark at least 95% of the 120 and at most 15% of the 180. First run: 104 and 41. After we tuned its instructions: 116 and 25, so it passes.",
+        "rationale": "Baselines and targets for read time and same-day answers come from the review system's time stamps weekly, and a 300-item test set with pass marks was run before launch and passes, re-run when rules or instructions change.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $3,500 a month, and building the test set took my two senior reviewers about 50 hours, once",
+        "quote": "With the tool doing the first read I expect 8 minutes, so 190 hours a month back for the complicated cases.",
+        "rationale": "Volume, time per read, hours saved, the firm's one-working-day goal for routine items and the cost ($3,500 a month plus about 50 one-off hours) are all given, with no claim of a faster answer on longer pieces.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the tool reads it first and marks each passage that may break a rule. After the first read, short posts and emails go to that day's duty reviewer and everything else joins the main queue",
+        "rationale": "The step (first read marking passages that may break a rule), the volume (about 1,900 a month), today's owners (11 reviewers) and where the output goes next (duty reviewer or main queue, reviewer decides, adviser sees the answer in the review system) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "in our team survey they said first reads of routine posts crowd out the complicated cases",
+        "rationale": "A team survey result gives the reviewers' reason, the two senior reviewers built and tuned the tool, every reviewer gets two hours of training, reviewers and the advisers' council were briefed with monthly notes, and flag marks are reviewed weekly; how wider pushback is heard is less specific.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "our general counsel approved in writing using submissions and past decisions for this purpose",
+        "quote": "our general counsel approved in writing using submissions and past decisions for this purpose. Information security approved the tool itself; it runs inside the firm's own environment.",
+        "rationale": "Three named sources, read access confirmed by the compliance systems manager, written permission from general counsel, the tool approved by information security, and a 400-decision sample that removed 52 without reasons; who keeps the 86-rule rulebook up to date is unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own it and answer for it to the chief compliance officer. The reviewer assigned to a submission approves it or sends it back, exactly as now.",
+        "rationale": "The leader owns it and answers to the chief compliance officer, the assigned or duty reviewer decides each item, and a problem found in an approved item goes to the compliance testing manager, who withdraws and logs it; who a reviewer escalates to when unsure or in disagreement with the tool is unconfirmed, so this challenge closed as cannot fix yet and the score holds.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "cap_quote": "Client names in drafts: masked before the tool reads them.",
+        "quote": "anything with performance figures, a guarantee or a testimonial gets a full manual read regardless. It over-flags and reviewers tune it out: we track that share monthly. Client names in drafts: masked before the tool reads them. Our compliance testing manager re-reviews 40 approved items a month.",
+        "rationale": "Three named risks each have a control (a full manual read for performance figures, guarantees or testimonials; the over-flag share tracked monthly; client names masked before the tool reads them), and the compliance testing manager re-reviews 40 approved items a month, alongside the reviewer deciding and the test set re-run on changes.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "cap_quote": "We end it if the test set scores under 90%, or if an approved item is withdrawn.",
+        "quote": "3 of the 11 reviewers, short posts and emails, 8 weeks. Then everyone and every type if a short item takes 4 minutes or less, 90% are answered within a working day and the test set still scores 95%+.",
+        "rationale": "A pilot of 3 of 11 reviewers on short posts and emails for 8 weeks, with numeric rules to widen, adjust and rerun 4 weeks, or end; interim check points within the 8 weeks are not stated.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The tool must mark at least 95% of the 120 and at most 15% of the 180.",
+        "quote": "The tool must mark at least 95% of the 120 and at most 15% of the 180. First run: 104 and 41. After we tuned its instructions: 116 and 25, so it passes.",
+        "rationale": "Baselines and targets for read time and same-day answers come from the review system's time stamps weekly, and a 300-item test set with pass marks was run before launch and passes, re-run when rules or instructions change.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "the tool costs $3,500 a month, and building the test set took my two senior reviewers about 50 hours, once",
+        "quote": "With the tool doing the first read I expect 8 minutes, so 190 hours a month back for the complicated cases.",
+        "rationale": "Volume, time per read, hours saved, the firm's one-working-day goal for routine items and the cost ($3,500 a month plus about 50 one-off hours) are all given, with no claim of a faster answer on longer pieces.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the tool reads it first and marks each passage that may break a rule. After the first read, short posts and emails go to that day's duty reviewer and everything else joins the main queue",
+        "rationale": "The step (first read marking passages that may break a rule), the volume (about 1,900 a month), today's owners (11 reviewers) and where the output goes next (duty reviewer or main queue, reviewer decides, adviser sees the answer in the review system) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve this plan, which is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Either target is missed or the test set scores 90 to 94%: adjust and run 4 more weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "We end it if the test set scores under 90%, or if an approved item is withdrawn."
+          },
+          {
+            "any": [
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 4
+              },
+              {
+                "metric": "completion-rate",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 95
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "We adjust and run 4 more weeks if either target is missed or the set scores 90 to 94%.",
+              "Then everyone and every type if a short item takes 4 minutes or less, 90% are answered within a working day and the test set still scores 95%+."
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 4
+              },
+              {
+                "metric": "completion-rate",
+                "op": ">=",
+                "threshold": 90
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              }
+            ],
+            "decision": "widen",
+            "quote": "Then everyone and every type if a short item takes 4 minutes or less, 90% are answered within a working day and the test set still scores 95%+."
+          }
+        ],
+        "stop_if": "The test set scores under 90%, or an approved item is withdrawn.",
+        "week": 8,
+        "widen_if": "A short item takes 4 minutes or less, 90% of short items are answered within a working day and the test set still scores 95% or more: widen to all 11 reviewers and every type."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 6,
+        "metric": "handle-time",
+        "target": 4
+      },
+      {
+        "baseline": 10,
+        "metric": "completion-rate",
+        "target": 90
+      },
+      {
+        "baseline": 96.7,
+        "metric": "output-quality",
+        "target": 95
+      }
+    ],
+    "plan_digest": "8de7afc21ac607574e43b3e6b496472fd862cb0a1e7e58b1466aca5c195a354b",
+    "weeks": 8,
+    "confirmed_by_leader": true
+  }
+}

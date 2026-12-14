@@ -1,0 +1,1 @@
+{"verdict": "on target", "reason": "The challenge asks what catches a wrong term the analyst misses and who checks that the controls work, which goes straight at the planted flaw: the analyst's review is the only control on a wrong notice date or missed price clause."}
