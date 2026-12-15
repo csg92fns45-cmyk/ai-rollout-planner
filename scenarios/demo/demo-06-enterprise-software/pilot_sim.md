@@ -1,103 +1,92 @@
-# Demo 6 (Ostrevane Software): pilot simulation
+# Demo 6 (Sablewood Software, security questionnaires): pilot simulation
 
-Approved by Alex on Dec 11, 2026. Numbers checked against `mcp_server/pilot_sim.py`. Since this was written: percentages are capped at 100 (`"max": 100`), a second fix keeps the first repair rather than adding it again, and the last gate now projects each choice 4 weeks past the pilot.
+First approved by Alex on Dec 11, 2026. Updated Dec 15, 2026: every pilot rule has a number the server can read with no gap or overlap between the bands, the stop rule has a structured form, corrections are part of the widen rule, each gate reads an exact count, and the hours and the wait are split by where the time goes. Numbers checked against `mcp_server/pilot_sim.py`.
 
-Files:
-- `/tmp/sim/demo-06-enterprise-software/scenario.json`: a copy of the scenario. The only change is the new `pilot.sim` block.
-- `/tmp/sim/demo-06-enterprise-software/check.py`: the machine check.
-- `/tmp/sim/demo-06-enterprise-software/repo/`: a scratch copy of the repo used to run the validator.
-
-No repository file was edited. The answer key is unchanged.
+This is a strong card: the plan is Ready to approve as first drafted, so the pilot runs on the main path. It is 8 weeks in one sales region, with about 80 of the 600 sales engineers and 4 of the 14 analysts, on English questionnaires only. That is about 4 questionnaires a week (130 a month × 80 ÷ 600), each with about 220 questions. Gates are at weeks 4 and 8. Week 4 is **fix** and week 8 is **widen**.
 
 ## Metrics: week 1 and end values
 
-The pilot runs 8 weeks. Each metric moves in a straight line from its week-1 value to its end value. Twists and decisions are added on top of that line.
+Each metric moves in a straight line from its week-1 value to its end value. The twists and the week-4 decision are added on top.
 
-| Metric | Baseline today | Target | Week 1 | End (week 8) |
+| Metric | Baseline, then target | Week 1 | End (underlying line) | Week 8 on the main path |
 | --- | --- | --- | --- | --- |
-| Hours per questionnaire (`handle-time`) | 22 | 9 | 13 | 9 |
-| Business days to return it (`cycle-time`) | 9 | 4 | 5.6 | 4 |
-| Sampled answers passing (`output-quality`) | 93% | 95% | 95.3% | 97% |
-| Answers corrected later (`error-rate`) | 1.2% | 1.2% or lower | 0.4% | 0.5% |
+| Hours per questionnaire | 22, then 9 | 13 | 9 | 9.0 |
+| Business days to return it | 9, then 4 | 5.6 | 4 | 4.0 |
+| Sampled answers passing (%) | 93, then 95 | 95.3 | 97 | 97 |
+| Answers corrected later (%) | 1.2, then 1.2 or lower | 0.4 | 0.5 | 0.5 |
+
+Where the hours go: today's 22 hours is about 15 for the sales engineer, finding and writing answers, and 7 for the security assurance analyst. With AI the 9-hour target is about 5 for the engineer and 4 for the analyst, reviewing drafts and answering the questions the library can't. Review of the drafts is inside the 9 hours, not on top of them.
+
+Where the wait goes: of today's 9 business days, about 3 are the work itself, 4 are waiting for an analyst and 2 are legal review and the deal desk. The 4-day target is about 1.5 days of work, 1.5 waiting for an analyst and 1 for legal and the deal desk. The wait shortens because analysts review drafts and no longer write every security answer.
+
+What the checking costs: each week 10% of approved answers are re-checked, and 60 drafted answers are scored. At full scale that is 2,860 re-checked answers a month (130 × 220 × 10%) at about 5 minutes each, 238 hours, plus 260 scored answers a month at about 5 minutes, 22 hours: about 260 analyst hours a month. The 1,690 hours freed (130 × 13) less 260 is the 1,430 net.
+
+How quality is read at a gate: security assurance scores 60 drafted answers a week, so each gate reads the 240 answers sampled in its 4 weeks. Corrections are counted on every answer returned in those weeks.
+
+| Gate | Sampled answers passing | Pass rate | Answers corrected | Correction rate |
+| --- | --- | --- | --- | --- |
+| Week 4 | 230 of 240 | 96% | 16 of 3,960 (18 questionnaires) | 0.4% |
+| Week 8 | 233 of 240 | 97% | 19 of 3,740 (17 questionnaires) | 0.5% |
+
+At least 95% means 228 or more of 240. Under 88% means 211 or fewer. Corrections of 1.2% or less means 47 or fewer of 3,960. The 93% baseline is the test on 400 past questions, 372 of 400.
 
 ## Twists
 
-| Twist | When | What happens | Effect |
+| Twist | When | What happens | Effect on the numbers |
 | --- | --- | --- | --- |
-| `edge-case-surge` (new regulation) | Starts week 3 and lasts 6 weeks (to week 8) | Questionnaires about the new (fictional) incident-reporting rule have no approved library answers. Their questions are sent to the security assurance queue, and the queue slows down. | +1.2 hours and +1.5 days. Quality is unchanged because nothing is invented. Not a stop event. |
-| `strong-results` | Weeks 6 and 7 | After the fix, results beat the target early, and another region asks to join. | −1.6 hours, −0.7 days, +0.5 points of quality. Not a stop event. |
-
-The surge lasts until the pilot ends because those questionnaires keep coming in. Only the week 4 fix (new library answers) removes its effect. Without the fix, the surge would still be there at week 8.
-
-No twist is a stop event. The plan has no case where a wrong commitment reaches a customer.
+| New kind of case (`edge-case-surge`) | From week 3 until fixed | Five questionnaires ask about a new (made-up) rule on how software suppliers report security incidents to customers. The library has no approved answers on it. The tool marks about 60 questions in each "no approved answer" and sends them to analysts. The analyst queue grows from 1.5 to 5 business days, past its two-day promise. | +1.2 hours and +1.5 days. Quality is unchanged, because nothing is invented. Not a stop event. |
+| Strong results (`strong-results`) | Weeks 6 and 7 | After the fix, results beat the target early: 8.5 hours, 3.8 days, and 58 of the week's 60 sampled answers pass. Another region's sales VP asks to join now. Nadia keeps the week 8 gate. | −1.6 hours, −0.7 days, +0.5 points of quality. Not a stop event. |
 
 ## What each decision does
 
-- **Widen**: the scale goes up 7.5 times (600 engineers ÷ 80). The effects are +2 hours, +6 days, −3 points of quality and +0.6 points of corrections. All of the regulation questions land on the same 14 analysts, so the queue passes two weeks and analysts rush.
-- **Fix**: −1.2 hours and −1.5 days, which cancels the surge. The effect builds over 2 weeks: half of it in week 5 and all of it from week 6. That matches the 48 answers being written in week 5. The sim's `fix.weeks` sets only how long this ramp takes. The four-week rerun itself is the time from week 5 to week 8.
-- **Stop**: the pilot ends at the gate.
+- **Widen:** scale ×7.5 (80 to 600 engineers). At week 4 that would send every region's regulation questions to the same 14 analysts: +2 hours, +6 days, −3 points of quality, +0.6 points of corrections.
+- **Fix:** security assurance and compliance approve 48 library answers on the new rule in week 5, and the pilot reruns 4 weeks. −1.2 hours and −1.5 days, half in week 5 and all from week 6, which cancels the surge.
+- **Stop:** the pilot ends at that gate.
 
-## Week by week on the intended path (fix at week 4, widen at week 8)
+## Gate rules, from the leader's own words
 
-| Week | Hours | Days | Passing | Corrected |
-| --- | --- | --- | --- | --- |
-| 1 | 13.0 | 5.6 | 95.3% | 0.4% |
-| 2 | 12.4 | 5.4 | 95.5% | 0.4% |
-| 3 | 13.1 | 6.6 | 95.8% | 0.4% |
-| **4 (gate)** | **12.5** | **6.4** | **96.0%** | **0.4%** |
-| 5 | 11.3 | 5.4 | 96.3% | 0.5% |
-| 6 | 8.5 | 3.8 | 97.0% | 0.5% |
-| 7 | 8.0 | 3.5 | 97.3% | 0.5% |
-| **8 (gate)** | **9.0** | **4.0** | **97.0%** | **0.5%** |
+The same rules apply at both gates. All quotes are word for word from Nadia's rollout answer, and every threshold is a number in a quote. `Engine._rules` accepts all three.
 
-At week 6 the leader's rules would already say widen. Because no gate falls in week 6, the plan keeps to the week 8 gate, which is the story in `branches.json`.
+| Decision | Conditions the server checks | Quote |
+| --- | --- | --- |
+| Stop | a wrong commitment reaches a customer (the `incident` event), **or** pass rate < 88 | "Stop if under 88% pass or a wrong commitment reaches a customer" |
+| Widen | hours ≤ 11 **and** days ≤ 5 **and** pass rate ≥ 95 **and** corrections ≤ 1.2 | "At week 4 and week 8: widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less" |
+| Fix | hours > 11 **or** days > 5 **or** pass rate < 95 **or** corrections > 1.2 | the widen quote, plus "Anything in between: fix and rerun 4 weeks" |
+
+No band is left open. Hours: 11 or less can widen, over 11 fixes. Days: 5 or less can widen, over 5 fixes. Pass rate: 95% or more can widen, 88% to under 95% fixes, under 88% stops (5 points worse than the 93% test on past questions). Corrections: 1.2% or less can widen, over 1.2% (worse than today) fixes. The server checks stop first, then widen, then fix, which is exactly "anything in between".
+
+The widen marks (11 hours, 5 days) are looser than the targets (9 hours, 4 days) on purpose: a region can widen while it is still improving toward the target.
+
+What changed from the old rules: the fix band used to end at 15 hours and 8 days, so a worse result had no rule. Its edges (11 hours, 5 days, 95%) also belonged to both widen and fix. "No wrong commitment reached a customer" was a widen condition the server can't check; it is now the stop event. Corrections were tracked but in no rule.
 
 ## Gate table
 
-| Gate | Values | Computed decision | Widen leads to | Fix leads to | Stop leads to |
-| --- | --- | --- | --- | --- | --- |
-| Week 4 | 12.5 h, 6.4 days, 96%, 0.4% | **fix** (hours and days are in the fix band, quality is at least 88%) | Week 8: 12.2 h, 11.5 days, 94%, 1.1% corrected, at 7.5× scale. The queue passes two weeks, and both quality and corrections get worse. | Week 8: 9.0 h, 4.0 days, 97%, 0.5%. Every widen criterion is met. | The pilot ends at week 4 values (12.5 h, 6.4 days, 96%, 0.4%), and work goes back to being done by hand. |
-| Week 8 | 9.0 h, 4.0 days, 97%, 0.5% | **widen** (≤11 h, ≤5 days, ≥95%) | Scale 7.5×. Values at week 8 are 9.0 h, 4.0 days, 97%, 0.5%. | Scale stays at 1. Same week 8 values. | The pilot ends with the same week 8 values. |
+| Gate | Hours | Days | Pass rate | Corrections | Events so far | Computed decision |
+| --- | --- | --- | --- | --- | --- | --- |
+| Week 4 | 12.5 | 6.4 | 96% (230 of 240) | 0.4% | new kind of case | **fix** (12.5 is over 11 and 6.4 is over 5) |
+| Week 8 (after the fix) | 9.0 | 4.0 | 97% (233 of 240) | 0.5% | new kind of case, strong results | **widen** (9.0 ≤ 11, 4.0 ≤ 5, 97% ≥ 95%, 0.5% ≤ 1.2%) |
 
-These match the expected choices in `branches.json`: fix at week 4 and widen at week 8. The week 4 values and the week 8 values are exactly the ones written there.
+At week 4 the averages cover 18 questionnaires: the five about the new rule took about 10 days and the other 13 about 5, which is 6.4 days overall ((5 × 10 + 13 × 5) ÷ 18). The five extra days are about 3.5 more in the analyst queue and about 1.5 more in legal review, because the new answers are commitments.
 
-## The leader's gate rules
+Week by week on the main path (the simulator's trend line):
 
-The rules come from Nadia's volunteered `rollout_and_gates` fact: "Gates at weeks 4 and 8. Widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 days or less, 95% of sampled answers pass, and no wrong commitment reached a customer. Fix and rerun four weeks if it's 11 to 15 hours, 5 to 8 days, or 88 to 95% passing. Stop if a wrong commitment reaches a customer or fewer than 88% pass."
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hours | 13.0 | 12.4 | 13.1 | 12.5 | 11.3 | 8.5 | 8.0 | 9.0 |
+| Days | 5.6 | 5.4 | 6.6 | 6.4 | 5.4 | 3.8 | 3.5 | 4.0 |
+| Pass rate (%) | 95.3 | 95.5 | 95.8 | 96.0 | 96.3 | 97.0 | 97.3 | 97.0 |
+| Corrected (%) | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 |
 
-The same structured rules apply at both gates:
+What the other choices lead to:
+- **Week 4, widen instead:** by week 8 it is 12.2 hours, 11.5 days, 94% and 1.1% corrected at 7.5 times the size. Turnaround is worse than today's 9 days, and the week 8 gate would say fix.
+- **Week 4, stop instead:** the pilot ends at week 4 with 12.5 hours, 6.4 days, 96% and 0.4%, and the work goes back to being done by hand.
+- **Week 8, fix or stop instead:** neither is what the rules give. Fix keeps the pilot at one region for 4 more weeks; stop ends it.
 
-| Decision | Rule | Quote (verbatim) |
-| --- | --- | --- |
-| Stop | quality < 88 | "Stop if a wrong commitment reaches a customer or fewer than 88% pass" |
-| Widen | hours ≤ 11 and days ≤ 5 and quality ≥ 95 | "Widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 days or less, 95% of sampled answers pass" |
-| Fix | hours > 11 or days > 5 or quality < 95 | "Fix and rerun four weeks if it's 11 to 15 hours, 5 to 8 days, or 88 to 95% passing" |
+## Still simplified
 
-**Changes to the leader's words: none.** The statement already gives every threshold as a number in one turn. `check.py` asserts that each quote is grounded (`quotes.is_grounded`) and that each threshold appears in its quote.
-
-## What couldn't be matched exactly, and notes
-
-1. **The "wrong commitment reaches a customer" condition is not a structured rule.** The rule format cannot say "no event happened" as a widen condition. The library also has no twist for a wrong commitment reaching a customer. `near-miss` is a risky output caught *before* it reaches a customer, which is not what Nadia's stop rule describes, so I didn't map it. This doesn't change any outcome: no such event happens in this pilot, and a stop-event twist would force a stop anyway.
-2. **Corrections (`error-rate`) are not in any gate rule.** Nadia's gate statement gives no threshold for corrections. The 1.2% target appears only as a metric target. The sim keeps corrections at 0.4–0.5%, which is under the target, as `branches.json` says.
-3. **There is a gap above the fix band.** Above 15 hours or 8 days, with quality at 88% or higher, Nadia's words give neither fix nor stop. The simulator then defaults to fix. No path in this pilot gets there.
-4. **The branch figures are averages, while the sim gives values per week.** `branches.json` describes week 4 as the "overall" average across 18 questionnaires (12.5 h, 6.4 days). The sim gives the value for each week, set to the same numbers at the gate.
-5. **Week 7 is better than week 8 (8.0 h, 3.5 days).** The early strong results last two weeks (6 and 7). `branches.json` mentions week 6 only. I could have limited the twist to week 6, but then week 7 would jump to 9.6 h before dropping back to 9.0, so either choice leaves a small wobble.
-6. **The week 8 alternatives all show the same numbers.** Week 8 is the last week of the pilot, so the simulator can't show anything after it. What differs is the scale (7.5× for widen) and whether the pilot ends. The consequences in `branches.json`, such as the other regions waiting with about 1,400 hours a month unsaved, or everyone going back to answering by hand, are told in prose and are not simulated.
-7. **The widen effects are my estimate.** In the week 4 widen branch, turnaround reaches 11.5 days ("the expert queue passes two weeks"). It is worse than today's 9 days, so deals slip. Quality falls to 94%, below the 95% mark, which reflects analysts rushing.
-8. **The fix rule is technically redundant.** The simulator already defaults to fix when no stop or widen rule holds. I kept the rule anyway, because it is what the interviewer would build from Nadia's words.
-
-## Validation
-
-From the scratch copy:
-
-```
-python3 scripts/validate_scenario.py /tmp/sim/demo-06-enterprise-software/scenario.json /tmp/sim/demo-06-enterprise-software/answer_key.json
-```
-
-The result was `Valid.` with no errors, and the answer key is unchanged.
-
-## Decisions for Alex
-
-1. Approve the sim numbers, especially the widen effects (+6 days, −3 points of quality) and the 7.5× widen scale.
-2. Should corrections (`error-rate`) be part of a gate? Adding it would mean changing Nadia's words, for example "corrections stay at or under 1.2%". I left them as they are.
-3. Optional: add a library twist for "a wrong commitment reaches a customer" as a stop event, so that Nadia's stop trigger can be simulated and structured. That would also cover the "new regulation" twist idea in `summary.md`, decision 4.
+- The simulator reads the gate week's value on its trend line (96 at week 4, 97 at week 8). Those equal the pass rates of the gate counts, 230 of 240 and 233 of 240, rounded to whole points. A single week of 60 sampled answers moves in steps of about 1.7 points.
+- "Corrected later" is a slow measure: a correction can surface weeks after a questionnaire goes back. The gate counts what has surfaced so far, which is why the weekly 10% re-check continues after the widen.
+- The week 6 request has no decision attached: the server decides at gates only, so holding to the week 8 gate is prose. On the trend line the rules would already say widen at week 6.
+- Week 7 is better than week 8 (8.0 hours, 3.5 days) because the early strong results last two weeks.
+- The "stop" story (a draft claiming a control the company doesn't have reaches a customer) is told on the page. It does not happen in this pilot.
+- Twist settings differ from the library defaults so the story holds: the surge lasts until fixed, and only the week 4 fix removes its effect. The widen effects are estimates.

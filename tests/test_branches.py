@@ -114,8 +114,8 @@ def test_every_challenge_branch_in_every_demo_maps_to_one_response():
     ([DEMO1, "--branch", f"{DP}=revise", "--branch", f"{DP}=push_back"], "chosen twice"),
     ([DEMO1, "--branch", f"{DP}=revise", "--branch", f"{DP}=revise"], "chosen twice"),
     ([CARD, "--branch", f"{DP}=revise"], "eval card"),
-    (["demo-06-ostrevane-software", "--branch", "gate-week-4=revise"], "pilot gate"),
-    (["demo-06-ostrevane-software", "--branch", "gate-week-4=push_back"], "simulator"),
+    (["demo-06-sablewood-software", "--branch", "gate-week-4=revise"], "pilot gate"),
+    (["demo-06-sablewood-software", "--branch", "gate-week-4=push_back"], "simulator"),
     ([DEMO1, "--branch", "Data Permission=revise"], "must look like"),
     ([DEMO1, "--branch", f"{DP}"], "must look like"),
 ])
@@ -413,7 +413,7 @@ def test_a_derived_key_refuses_what_a_brief_refuses_and_a_branches_file_that_dis
     with pytest.raises(BranchError, match="eval card"):
         derived_key(find_scenario(CARD), key, [(DP, "revise")])
     with pytest.raises(BranchError, match="pilot gate"):
-        derived_key(find_scenario("demo-06-ostrevane-software"), key, [("gate-week-4", "revise")])
+        derived_key(find_scenario("demo-06-sablewood-software"), key, [("gate-week-4", "revise")])
     wrong = dict(key, expected_after=dict(key["expected_after"], scores=dict(key["expected_after"]["scores"],
                                                                              risk_and_controls=1)))
     with pytest.raises(BranchError, match="branches.json records"):

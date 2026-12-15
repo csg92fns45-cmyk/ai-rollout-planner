@@ -1,9 +1,9 @@
 {
-  "id": "demo-06-ostrevane-software",
+  "id": "demo-06-sablewood-software",
   "schema_version": "1.0",
   "fictional": true,
   "company": {
-    "name": "Ostrevane Software",
+    "name": "Sablewood Software",
     "industry": "software",
     "employees": 30000,
     "regulated": false,
@@ -49,7 +49,7 @@
         "Deal desk returns the questionnaire to the customer"
       ],
       "volume": "about 130 questionnaires a month, about 220 questions each",
-      "time_per_unit": "about 22 hours per questionnaire",
+      "time_per_unit": "about 22 hours: 15 sales engineer, 7 analyst",
       "current_owner": "sales engineers and security assurance analysts"
     }
   ],
@@ -225,7 +225,7 @@
     "facts": [
       {
         "dimension": "use_case_value",
-        "statement": "We get about 130 security and compliance questionnaires a month on enterprise deals, at about 22 hours each. Getting that to 9 hours frees about 1,690 hours a month, and cutting turnaround from 9 to 4 business days takes 5 days off each deal. That serves this year's goal: an enterprise sales cycle 18 days shorter, with no new presales hires.",
+        "statement": "We get about 130 security and compliance questionnaires a month on enterprise deals, at about 22 hours each. Getting that to 9 hours frees about 1,690 hours a month, and cutting turnaround from 9 to 4 business days takes 5 days off each of those deals. That serves this year's goal: an enterprise sales cycle 18 days shorter, with no new presales hires.",
         "shared": "volunteered",
         "covers": [
           "outcome",
@@ -372,7 +372,7 @@
       },
       {
         "dimension": "change_and_adoption",
-        "statement": "Everyone in the pilot gets a two-hour session, including when to reject a draft and how to send a question to the expert queue.",
+        "statement": "Everyone in the pilot gets a two-hour session, including when to turn a draft down and how to send a question to the expert queue.",
         "shared": "if_asked",
         "covers": [
           "training"
@@ -405,7 +405,7 @@
       },
       {
         "dimension": "rollout_and_gates",
-        "statement": "Gates at weeks 4 and 8. Widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 days or less, 95% of sampled answers pass, and no wrong commitment reached a customer. Fix and rerun four weeks if it's 11 to 15 hours, 5 to 8 days, or 88 to 95% passing. Stop if a wrong commitment reaches a customer or fewer than 88% pass.",
+        "statement": "At week 4 and week 8: widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less. Stop if under 88% pass or a wrong commitment reaches a customer. Anything in between: fix and rerun 4 weeks.",
         "shared": "volunteered",
         "covers": [
           "gate_criteria",
@@ -414,7 +414,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "The answer tool is about $12,000 a month, and analysts' review of every draft adds about 260 hours a month, so the net is about 1,430 hours.",
+        "statement": "The answer tool is about $12,000 a month. The weekly 10% re-check and the 60-answer sample add about 260 analyst hours a month, so the net is about 1,430 hours. Today's 22 hours are about 15 for the sales engineer and 7 for the analyst; the 9 are 5 and 4. Of today's 9 days, about 3 are the work, 4 waiting for an analyst and 2 legal and deal desk; the 4 are 1.5, 1.5 and 1.",
         "shared": "if_asked",
         "covers": [
           "cost"
