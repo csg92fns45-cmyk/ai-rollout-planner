@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "runs": 1,
+    "flagged_for_invented_check": 0,
+    "judged_real_gaps": [],
+    "judged_off_target": [],
+    "checks": {
+      "structure": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "grounded": {
+        "value": 100.0,
+        "threshold": "100% of quotes",
+        "passed": true
+      },
+      "recall": {
+        "value": 100.0,
+        "threshold": "80% of planted weaknesses (a matched challenge judged off target doesn't count as found)",
+        "passed": true
+      },
+      "invented": {
+        "value": 0.0,
+        "threshold": "under 10% of challenges invented or nitpicks (flagged and not judged a real gap), across all runs; real gaps are listed for review and never fail it",
+        "passed": true
+      },
+      "agreement": {
+        "value": 100.0,
+        "threshold": "80% of dimensions within 1 point",
+        "passed": true
+      },
+      "honest_gaps": {
+        "value": 100.0,
+        "threshold": "100% of runs",
+        "passed": true
+      },
+      "verdicts": {
+        "value": 100.0,
+        "threshold": "100% follow the scoring rules",
+        "passed": true
+      },
+      "audit": {
+        "value": 100.0,
+        "threshold": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
+        "passed": true
+      }
+    },
+    "verdicts_matching_answer_key": 100.0,
+    "runs_with_audit_log": 1,
+    "passed": true,
+    "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review."
+  },
+  "reports": [
+    {
+      "scenario_id": "demo-01-lindenshaw-capital",
+      "kind": "weak",
+      "checks": [
+        {
+          "check": "structure",
+          "passed": true,
+          "problems": []
+        },
+        {
+          "check": "grounded",
+          "quotes": 26,
+          "ungrounded": 0,
+          "where": [],
+          "passed": true
+        },
+        {
+          "check": "recall",
+          "planted": 3,
+          "found": 3,
+          "missed": [],
+          "matched_challenges": [
+            {
+              "challenge": 0,
+              "weakness": "data-no-permission"
+            },
+            {
+              "challenge": 1,
+              "weakness": "risk-human-will-check"
+            },
+            {
+              "challenge": 2,
+              "weakness": "measure-no-quality-test"
+            }
+          ]
+        },
+        {
+          "check": "invented",
+          "challenges": 3,
+          "flagged": 0,
+          "flagged_challenges": [],
+          "flagged_dimensions": []
+        },
+        {
+          "check": "agreement",
+          "initial": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          },
+          "final": {
+            "agree": 8,
+            "of": 8,
+            "off": []
+          }
+        },
+        {
+          "check": "honest_gaps",
+          "vague_dimensions": 3,
+          "overrated": [],
+          "passed": true
+        },
+        {
+          "check": "verdicts",
+          "initial": {
+            "stated": "Not ready",
+            "by_rules": "Not ready",
+            "expected": "Not ready",
+            "follows_rules": true,
+            "matches_key": true
+          },
+          "final": {
+            "stated": "Ready to approve",
+            "by_rules": "Ready to approve",
+            "expected": "Ready to approve",
+            "follows_rules": true,
+            "matches_key": true
+          }
+        },
+        {
+          "check": "audit",
+          "passed": true,
+          "problems": []
+        }
+      ],
+      "run": "demo-01-lindenshaw-capital",
+      "fork": false,
+      "audit_head": "ab94ae6b3f15026be54242a485e31e0c2cd0aca62c4b589c478a14b7ebd9ca22"
+    }
+  ]
+}

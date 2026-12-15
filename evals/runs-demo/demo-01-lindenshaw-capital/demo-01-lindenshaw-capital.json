@@ -1,0 +1,604 @@
+{
+  "scenario_id": "demo-01-lindenshaw-capital",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "c75714fd4f4dc281562db84eaaa8f5ffb32048a306cfd3e6cd1aeb0e615a6a29",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. How much time do advisors and their associates spend today preparing for a client review meeting, how many of these meetings happen each month, and what would a realistic saving be worth to the business (and roughly what would it cost to get there)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Our 1,200 private wealth advisors hold about 9,600 client review meetings a month. Prep takes about 60 minutes: 40 for the client associate who builds the brief, 20 for the advisor. At 25 minutes (15 and 10) advisors get back 1,600 hours a month, 1.3 hours each. Our goal of 15% more client time needs 4.7 hours each, so this is over a quarter. Separately, associates get back 4,000 hours a month. On cost, licences are about $45,000 a month. The associate's check and the advisor's read are already inside the 25 minutes, so the 1,600 advisor hours and the 4,000 associate hours are after review time. I count only the advisor hours toward the client-time goal; the associate hours go to client service requests."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that's very clear. Now walk me through the prep step itself: what exactly goes into the brief the client associate builds today, which part would AI take on, and where does AI's output go next before the advisor walks into the meeting?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today a client associate pulls holdings, CRM notes and recent emails into a brief for each of those 9,600 meetings. The AI drafts the brief from the same sources; the associate checks it and passes it to the advisor in the CRM the day before the meeting. The brief pulls from the CRM, the holdings system and the last 90 days of client emails and call notes. It's our clients' data and we already hold it, so we're fine to use it."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the data: has anyone at the bank (for example legal, compliance, privacy or IT security) confirmed that client holdings, CRM notes and client emails can be used by an AI tool for this purpose, and is the AI tool itself approved for that data? Also, who controls access to those three sources, and do you know how complete and accurate the CRM notes are today?"
+    },
+    {
+      "speaker": "leader",
+      "text": "On access, IT and the owners of all three systems have confirmed the brief tool gets read-only access. On compliance, legal, privacy or security sign-off for the AI use and the tool itself, I'd have to check. As for the CRM notes, we checked 200 CRM records: 9% had no notes from the last meeting. The CRM team is filling those gaps before the pilot."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What could go wrong with an AI-drafted brief (for example wrong figures, missing or out-of-date client information, privacy, or something unsuitable reaching a client), and what control is in place for each risk beyond the associate's check?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks are a wrong figure in front of a client, or something in the brief we shouldn't have said. The advisor reads every brief before the meeting, so that covers it. Beyond that, I'd have to check on controls for each specific risk."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of the AI's briefs? And when a brief is wrong or the tool is down, who do associates and advisors go to, and how do their roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own the pilot and answer for the quality of the briefs. Client associates check each draft, and the advisor approves it before the meeting. If the tool is down, associates write briefs by hand as they do today. Advisors report a wrong brief to the pilot desk in my team, and anything that looks like a compliance issue goes to that office's supervision officer. Whether client associates' workload targets change once briefs are drafted for them, I don't know yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it's working? Beyond the prep-time baseline of 60 minutes and target of 25, how will you check that the briefs are good: is there a written definition of a good brief, a sample checked by someone with a pass mark, or a test set of past meetings?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today prep takes about 60 minutes a meeting, 40 for the associate and 20 for the advisor. The target is 25 minutes, with advisors heavily editing fewer than 20% of briefs; in a dry run on 50 past meetings they heavily edited 35%. Heavily edited means more than a quarter of the text changed. We'll pull both numbers from the brief tool every week. As for whether a brief is actually good, the advisors will know when they read it."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the people side: what have associates and advisors said about brief prep today (a request, a complaint or a survey result), and what training, champions and communication will help them change how they work? How will you hear pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Meeting prep was the top complaint in this year's advisor survey. Eight advisors and four associates designed the brief layout with us, and they'll be the champions in their offices. Everyone in the pilot gets a 90-minute session, including when to throw a brief out and prepare by hand. Advisors can flag a bad brief with one click, and the champions go through the flags every Friday. How the pilot will be announced to advisors outside the two pilot offices, I don't know yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "Finally, the rollout. You mention two pilot offices: how many advisors and associates are in the pilot, for how long, and what results would make you widen it, fix and rerun it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 60 advisors and their 30 client associates in two offices, review meetings only, for 8 weeks. At weeks 4 and 8: widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited; fix and rerun 4 weeks if prep is 30 to 40 minutes or edits are 20 to 35%; stop if any brief with a wrong figure reaches a client meeting, or if prep is over 40 minutes or edits are over 35%."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Data and tool readiness): You said \"It's our clients' data and we already hold it, so we're fine to use it,\" but on legal, privacy, compliance or security sign-off for the AI use and the tool itself, \"I'd have to check.\" Holding client data isn't the same as being allowed to feed it to an AI tool. Who at the bank has confirmed, or will confirm, that client holdings, CRM notes and client emails can be used this way, and that the tool is approved for that data?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs. The tool reads only wealth-division records for that client, nothing from investment banking or markets. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You named two risks: \"a wrong figure in front of a client, or something in the brief we shouldn't have said.\" Then: \"The advisor reads every brief before the meeting, so that covers it.\" A busy advisor can miss a wrong number. Beyond the associate's check and the advisor's read, what stops a wrong figure or something that shouldn't be said from getting into a brief, and who checks that those controls work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Good challenge. Figures are copied straight from the holdings system, never written by the AI, and each links to its source. Briefs can't recommend products or comment on suitability. Every brief is kept in the records archive for seven years. Associates check every figure, supervision samples 10% a month, and compliance has signed off the control list."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Success measures and evals): Your measures are prep time and the share of briefs \"heavily edited,\" but on whether a brief is actually good you said \"the advisors will know when they read it.\" A lightly edited brief can still be wrong or miss something. What is your written definition of a good brief, who checks a sample against it, and what pass mark must the pilot hit?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We've written down what a good brief is: every figure matches the holdings system, nothing is stated that isn't in the sources, all open action items are there, and nothing recommends a product. We tested it on 80 past meetings; the AI briefs passed 91%. Supervision scores 40 briefs a week, and 95% must pass. Under 95% at a gate means fix and rerun before any widening."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "I'd have to check",
+      "text": "You said \"It's our clients' data and we already hold it, so we're fine to use it,\" but on legal, privacy, compliance or security sign-off for the AI use and the tool itself, \"I'd have to check.\" Holding client data isn't the same as being allowed to feed it to an AI tool. Who at the bank has confirmed, or will confirm, that client holdings, CRM notes and client emails can be used this way, and that the tool is approved for that data?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs."
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "The advisor reads every brief before the meeting, so that covers it.",
+      "text": "You named two risks: \"a wrong figure in front of a client, or something in the brief we shouldn't have said.\" Then: \"The advisor reads every brief before the meeting, so that covers it.\" A busy advisor reading 1.3 hours' worth fewer prep minutes can miss a wrong number. Beyond the associate's check and the advisor's read, what stops a wrong figure or something that shouldn't be said from getting into a brief, and who checks that those controls work?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Figures are copied straight from the holdings system, never written by the AI, and each links to its source."
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "the advisors will know when they read it",
+      "text": "Your measures are prep time and the share of briefs \"heavily edited,\" but on whether a brief is actually good you said \"the advisors will know when they read it.\" A lightly edited brief can still be wrong or miss something. What is your written definition of a good brief, who checks a sample against it, and what pass mark must the pilot hit?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Supervision scores 40 briefs a week, and 95% must pass."
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Meeting prep was the top complaint in this year's advisor survey.",
+        "rationale": "Prep was the top complaint in the advisor survey, eight advisors and four associates co-designed the layout and act as champions, a 90-minute training covers when to reject a brief, and one-click flags are reviewed every Friday; communication beyond the pilot offices is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "IT and the owners of all three systems have confirmed the brief tool gets read-only access.",
+        "rationale": "Sources are named, read-only access is confirmed by IT and the system owners, and a 200-record check found 9% missing notes being fixed, but legal, privacy, compliance or security sign-off for this AI use and for the tool itself is unconfirmed.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "Advisors report a wrong brief to the pilot desk in my team, and anything that looks like a compliance issue goes to that office's supervision officer.",
+        "rationale": "The leader owns the pilot and brief quality, associates check and advisors approve each brief, wrong briefs go to the pilot desk and compliance issues to the office supervision officer, with a manual fallback; whether associates' workload targets change is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "quote": "The advisor reads every brief before the meeting, so that covers it.",
+        "rationale": "Two risks are named (a wrong figure in front of a client, something that shouldn't have been said), but the controls named are people checking the brief (associate check, advisor read); controls for each specific risk are unconfirmed.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "cap_quote": "stop if any brief with a wrong figure reaches a client meeting, or if prep is over 40 minutes or edits are over 35%.",
+        "quote": "Pilot: 60 advisors and their 30 client associates in two offices, review meetings only, for 8 weeks.",
+        "rationale": "A narrow pilot (60 advisors, 30 associates, two offices, review meetings only, 8 weeks) with gates at weeks 4 and 8 and numeric widen, fix and stop rules tied to the success measures.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "quote": "As for whether a brief is actually good, the advisors will know when they read it.",
+        "rationale": "Baseline 60 minutes, target 25, and a heavy-edit rate under 20% (35% in a 50-meeting dry run) pulled weekly from the tool, but there is no written definition, pass mark or test of what makes a brief correct.",
+        "score": 2
+      },
+      "use_case_value": {
+        "cap_quote": "On cost, licences are about $45,000 a month.",
+        "quote": "At 25 minutes (15 and 10) advisors get back 1,600 hours a month, 1.3 hours each. Our goal of 15% more client time needs 4.7 hours each, so this is over a quarter.",
+        "rationale": "Sized from 9,600 monthly meetings at 60 minutes cut to 25, returning 1,600 advisor hours net of review time toward the 15% client-time goal (over a quarter of it), plus 4,000 associate hours, against about $45,000 a month in licences.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The AI drafts the brief from the same sources; the associate checks it and passes it to the advisor in the CRM the day before the meeting.",
+        "rationale": "The exact step (the review-meeting brief), its volume (9,600 a month), today's owner (the client associate) and where the draft goes next (associate check, then the advisor in the CRM the day before) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Meeting prep was the top complaint in this year's advisor survey.",
+        "rationale": "Prep was the top complaint in the advisor survey, eight advisors and four associates co-designed the layout and act as champions, a 90-minute training covers when to reject a brief, and one-click flags are reviewed every Friday; communication beyond the pilot offices is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs.",
+        "quote": "Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs.",
+        "rationale": "Compliance and the privacy office approved the three sources in writing for internal prep briefs, information security approved the tool and the vendor keeps nothing, access is read-only and limited to wealth-division records, and a 200-record check found 9% missing notes that the CRM team is filling.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "Advisors report a wrong brief to the pilot desk in my team, and anything that looks like a compliance issue goes to that office's supervision officer.",
+        "rationale": "The leader owns the pilot and brief quality, associates check and advisors approve each brief, wrong briefs go to the pilot desk and compliance issues to the office supervision officer, with a manual fallback; whether associates' workload targets change is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "cap_quote": "Briefs can't recommend products or comment on suitability.",
+        "quote": "Figures are copied straight from the holdings system, never written by the AI, and each links to its source.",
+        "rationale": "Each named risk has a control: figures are copied from the holdings system with source links, briefs can't recommend products or comment on suitability, briefs are archived for seven years, associates check every figure, supervision samples 10% a month, and compliance signed off the control list.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "cap_quote": "stop if any brief with a wrong figure reaches a client meeting, or if prep is over 40 minutes or edits are over 35%.",
+        "quote": "Pilot: 60 advisors and their 30 client associates in two offices, review meetings only, for 8 weeks.",
+        "rationale": "A narrow pilot (60 advisors, 30 associates, two offices, review meetings only, 8 weeks) with gates at weeks 4 and 8 and numeric widen, fix and stop rules tied to the success measures.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "We tested it on 80 past meetings; the AI briefs passed 91%.",
+        "quote": "Supervision scores 40 briefs a week, and 95% must pass.",
+        "rationale": "Baseline 60 minutes and target 25, heavy edits under 20%, plus a written definition of a good brief tested on 80 past meetings (91% pass) and a weekly supervision score of 40 briefs with a 95% pass mark tied to the gates.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "On cost, licences are about $45,000 a month.",
+        "quote": "At 25 minutes (15 and 10) advisors get back 1,600 hours a month, 1.3 hours each. Our goal of 15% more client time needs 4.7 hours each, so this is over a quarter.",
+        "rationale": "Sized from 9,600 monthly meetings at 60 minutes cut to 25, returning 1,600 advisor hours net of review time toward the 15% client-time goal (over a quarter of it), plus 4,000 associate hours, against about $45,000 a month in licences.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The AI drafts the brief from the same sources; the associate checks it and passes it to the advisor in the CRM the day before the meeting.",
+        "rationale": "The exact step (the review-meeting brief), its volume (9,600 a month), today's owner (the client associate) and where the draft goes next (associate check, then the advisor in the CRM the day before) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "I approve the plan, which is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Prep 30 to 40 minutes, or heavy edits 20 to 35%, or supervision pass rate under 95%: fix and rerun 4 weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              },
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 40
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">",
+                "threshold": 35
+              }
+            ],
+            "decision": "stop",
+            "quote": "stop if any brief with a wrong figure reaches a client meeting, or if prep is over 40 minutes or edits are over 35%"
+          },
+          {
+            "any": [
+              {
+                "metric": "handle-time",
+                "op": ">=",
+                "threshold": 30
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">=",
+                "threshold": 20
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 95
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "fix and rerun 4 weeks if prep is 30 to 40 minutes or edits are 20 to 35%",
+              "Under 95% at a gate means fix and rerun before any widening."
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<",
+                "threshold": 30
+              },
+              {
+                "metric": "edit-rate",
+                "op": "<",
+                "threshold": 20
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              }
+            ],
+            "decision": "widen",
+            "quote": [
+              "widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited",
+              "Supervision scores 40 briefs a week, and 95% must pass."
+            ]
+          }
+        ],
+        "stop_if": "Any brief with a wrong figure reaches a client meeting, or prep over 40 minutes, or heavy edits over 35%.",
+        "week": 4,
+        "widen_if": "Prep under 30 minutes, fewer than 20% of briefs heavily edited, and supervision pass rate at 95% or more."
+      },
+      {
+        "fix_if": "Prep 30 to 40 minutes, or heavy edits 20 to 35%, or supervision pass rate under 95%: fix and rerun 4 weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "event": "incident"
+              },
+              {
+                "metric": "handle-time",
+                "op": ">",
+                "threshold": 40
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">",
+                "threshold": 35
+              }
+            ],
+            "decision": "stop",
+            "quote": "stop if any brief with a wrong figure reaches a client meeting, or if prep is over 40 minutes or edits are over 35%"
+          },
+          {
+            "any": [
+              {
+                "metric": "handle-time",
+                "op": ">=",
+                "threshold": 30
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">=",
+                "threshold": 20
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 95
+              }
+            ],
+            "decision": "fix",
+            "quote": [
+              "fix and rerun 4 weeks if prep is 30 to 40 minutes or edits are 20 to 35%",
+              "Under 95% at a gate means fix and rerun before any widening."
+            ]
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<",
+                "threshold": 30
+              },
+              {
+                "metric": "edit-rate",
+                "op": "<",
+                "threshold": 20
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              }
+            ],
+            "decision": "widen",
+            "quote": [
+              "widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited",
+              "Supervision scores 40 briefs a week, and 95% must pass."
+            ]
+          }
+        ],
+        "stop_if": "Any brief with a wrong figure reaches a client meeting, or prep over 40 minutes, or heavy edits over 35%.",
+        "week": 8,
+        "widen_if": "Prep under 30 minutes, fewer than 20% of briefs heavily edited, and supervision pass rate at 95% or more."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 60,
+        "metric": "handle-time",
+        "target": 25
+      },
+      {
+        "baseline": 35,
+        "metric": "edit-rate",
+        "target": 20
+      },
+      {
+        "baseline": 91,
+        "metric": "output-quality",
+        "target": 95
+      }
+    ],
+    "plan_digest": "2e33e4f951b90cbca704c7479088ff7b68c5ca81dbf48ef9bb4c645bbe21435f",
+    "weekly": {
+      "edit-rate": [
+        26.0,
+        24.7,
+        25.4,
+        24.1,
+        22.9,
+        22.6,
+        20.3,
+        19.0
+      ],
+      "handle-time": [
+        34.0,
+        33.0,
+        32.0,
+        31.0,
+        30.0,
+        29.0,
+        28.0,
+        27.0
+      ],
+      "output-quality": [
+        92.5,
+        93.0,
+        91.5,
+        92.0,
+        92.5,
+        92.0,
+        93.5,
+        94.0
+      ]
+    },
+    "weeks": 8,
+    "confirmed_by_leader": true
+  },
+  "gates": [
+    {
+      "alternatives": [
+        {
+          "after_pilot": false,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 6,
+          "through_week": 8,
+          "values": {
+            "edit-rate": 22.0,
+            "handle-time": 29.0,
+            "output-quality": 93.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "edit-rate": 17.0,
+            "handle-time": 26.0,
+            "output-quality": 96.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 4,
+          "values": {
+            "edit-rate": 24.1,
+            "handle-time": 31.0,
+            "output-quality": 92.0
+          }
+        }
+      ],
+      "computed": "fix",
+      "decision": "fix",
+      "events": [
+        "quality-dip"
+      ],
+      "gate": 0,
+      "reason": "Week 4: prep 31.0 minutes (30-40 band), heavy edits 24.1% (20-35 band), quality 92.0% (under 95%); no incident, so fix and rerun, not stop or widen.",
+      "signed_decision": "fix",
+      "signed_note": "Fix and rerun at week 4.",
+      "values": {
+        "edit-rate": [
+          26.0,
+          24.7,
+          25.4,
+          24.1
+        ],
+        "handle-time": [
+          34.0,
+          33.0,
+          32.0,
+          31.0
+        ],
+        "output-quality": [
+          92.5,
+          93.0,
+          91.5,
+          92.0
+        ]
+      },
+      "week": 4
+    },
+    {
+      "alternatives": [
+        {
+          "after_pilot": true,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 6,
+          "through_week": 12,
+          "values": {
+            "edit-rate": 18.0,
+            "handle-time": 28.0,
+            "output-quality": 97.0
+          }
+        },
+        {
+          "after_pilot": true,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 12,
+          "values": {
+            "edit-rate": 15.0,
+            "handle-time": 26.0,
+            "output-quality": 98.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "edit-rate": 17.0,
+            "handle-time": 26.0,
+            "output-quality": 96.0
+          }
+        }
+      ],
+      "computed": "widen",
+      "decision": "widen",
+      "events": [
+        "quality-dip",
+        "near-miss"
+      ],
+      "gate": 1,
+      "reason": "Week 8: prep 26.0 minutes (under 30), heavy edits 17.0% (under 20%), quality 96.0% (at least 95%); no incident reached a client meeting, so the widen rule is met.",
+      "signed_decision": "widen",
+      "signed_note": "Widen at week 8.",
+      "values": {
+        "edit-rate": [
+          26.0,
+          24.7,
+          25.4,
+          24.1,
+          22.4,
+          21.6,
+          18.8,
+          17.0
+        ],
+        "handle-time": [
+          34.0,
+          33.0,
+          32.0,
+          31.0,
+          29.8,
+          28.5,
+          27.2,
+          26.0
+        ],
+        "output-quality": [
+          92.5,
+          93.0,
+          91.5,
+          92.0,
+          93.0,
+          93.0,
+          95.0,
+          96.0
+        ]
+      },
+      "week": 8
+    }
+  ],
+  "lessons": [
+    {
+      "quote": "output-quality 92% passing the checks; quality-dip happened; decision fix",
+      "source": "gate",
+      "text": "The 95% quality bar did its job: at week 4 prep and edits were improving but quality sat at 92%, so the rule held the pilot back for a fix rather than widening early."
+    },
+    {
+      "quote": "quality-dip, near-miss happened; decision widen",
+      "source": "gate",
+      "text": "A near-miss happened even in a pilot that widened. The stop rule only covers a wrong figure reaching a client meeting, so near-misses need their own review before the wider rollout."
+    },
+    {
+      "quote": "Figures are copied straight from the holdings system, never written by the AI",
+      "source": "transcript",
+      "text": "Controls that keep the AI away from figures and recommendations, plus a written definition of a good brief, turned 'the advisor reads it' into a plan the risk side could approve."
+    }
+  ]
+}
