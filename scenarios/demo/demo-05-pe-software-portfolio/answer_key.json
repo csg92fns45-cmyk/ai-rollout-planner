@@ -22,7 +22,7 @@
     "use_case_value": 5,
     "workflow_fit": 5,
     "data_and_tool_readiness": 5,
-    "risk_and_controls": 4,
+    "risk_and_controls": 3,
     "human_roles_and_ownership": 2,
     "success_measures_and_evals": 2,
     "change_and_adoption": 4,
@@ -34,7 +34,7 @@
       "use_case_value": 5,
       "workflow_fit": 5,
       "data_and_tool_readiness": 5,
-      "risk_and_controls": 4,
+      "risk_and_controls": 3,
       "human_roles_and_ownership": 4,
       "success_measures_and_evals": 4,
       "change_and_adoption": 4,
@@ -43,5 +43,5 @@
     "verdict": "Not ready"
   },
   "approved_by_alex": true,
-  "notes": "Demo scenario 5, not an eval card. Before (weighted 3.5; floors fail on human roles, success measures and rollout, so Not ready): Value 5: fact 0 has outcome, size (600 renewals x 2 h saved = 1,200 h a quarter; 1 point of retention on $260M = $2.6M) and goal; cost in fact 15 (600 x 15 min manager review = 150 h; net 1,050 h). Workflow 5. Data 5: sources, access, contract permission, tool approved, 150-account sample. Risk 4: three risks each with a control; who checks the controls keep working is unknown. Human roles 2: no named owner. Success 2: 'CSMs get their afternoons back', baseline only if asked. Change 4: feedback loop unknown. Rollout 2: all 70 CSMs on one portfolio-wide date. After (weighted 4.1, Not ready): human roles 4 (VP of Customer Success named; workload counting unknown). Success 4: one fixed challenge lifts a dimension by at most 2 points (scoring.md; RISE_PER_FIX in mcp_server/engine.py), so 2 becomes 4, not 5, although the fix covers the full checklist. Rollout stays 2: the leader accepts the big-bang launch, and accepting a risk can't clear a floor. Sum: 5 + 5 + 5 + (4 x 2) + 4 + (4 x 2) + 4 + 2 = 41; 41 / 10 = 4.1. Branch: a 20-CSM pilot at this company with gates takes rollout to 4: 43 / 10 = 4.3, Ready to approve. Approved by Alex Dec 11. Dec 15: renamed Rowanby Software; VP renamed Emeka Arrandale (first name clashed with demo 3's leader); after-scores cut for the rise limit. Domain fixes: quality scoring was 20 briefs a week but the pilot writes about 13 (600 x 20 / 70 / 13 weeks), now 'up to 20, every brief if fewer'; the 60-renewal test now says 24 left, 21 of them flagged, and 5 of the 36 who renewed flagged wrongly; gates read exact counts (33 of 39 = 85%, 36 of 39 = 92%); the stop rule no longer fires on the internal renewal call where managers review briefs; the week 5 request and the stop story stay inside this company. The review's 'account managers' are CSMs here."
+  "notes": "Demo scenario 5, not an eval card. Before (weighted 3.3; floors fail on human roles, success measures and rollout, so Not ready): Value 5: fact 0 has outcome, size (600 renewals x 2 h saved = 1,200 h a quarter; 1 point of retention on $260M = $2.6M) and goal; cost in fact 15 (600 x 15 min manager review = 150 h; net 1,050 h). Workflow 5. Data 5: sources, access, contract permission, tool approved, 150-account sample. Risk 3: three risks each with a control, but who checks that the controls keep working is unknown, a gap an approver would note (rubric: look for who checks the control works). Human roles 2: no named owner. Success 2: 'CSMs get their afternoons back', baseline only if asked. Change 4: feedback loop unknown. Rollout 2: all 70 CSMs on one portfolio-wide date. After (weighted 3.9, Not ready): human roles 4 (VP of Customer Success named; workload counting unknown). Success 4: one fixed challenge lifts a dimension by at most 2 points (scoring.md; RISE_PER_FIX in mcp_server/engine.py), so 2 becomes 4, not 5, although the fix covers the full checklist. Rollout stays 2: the leader accepts the big-bang launch, and accepting a risk can't clear a floor. Sum: 5 + 5 + 5 + (3 x 2) + 4 + (4 x 2) + 4 + 2 = 39; 39 / 10 = 3.9. Branch: a 20-CSM pilot at this company with gates takes rollout to 4: 41 / 10 = 4.1, Ready to approve. Approved by Alex Dec 11. Dec 15: risk 4 to 3 (who checks the controls is unknown; every weighted score is 0.2 lower, verdicts unchanged); renamed Rowanby Software; VP renamed Emeka Arrandale (first name clashed with demo 3's leader); after-scores cut for the rise limit. Domain fixes: quality scoring was 20 briefs a week but the pilot writes about 13 (600 x 20 / 70 / 13 weeks), now 'up to 20, every brief if fewer'; the 60-renewal test now says 24 left, 21 of them flagged, and 5 of the 36 who renewed flagged wrongly; gates read exact counts (33 of 39 = 85%, 36 of 39 = 92%); the stop rule no longer fires on the internal renewal call where managers review briefs; the week 5 request and the stop story stay inside this company. The review's 'account managers' are CSMs here."
 }

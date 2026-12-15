@@ -330,7 +330,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "The drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed. The 17 minutes saved are all writing time: 25 minutes of writing becomes 8 of checking and editing. Reading the evidence (12) and filing (5) don't change.",
+        "statement": "The drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month. The 17 minutes saved are all writing time: 25 minutes of writing becomes 8 of checking and editing. Reading the evidence (12) and filing (5) don't change.",
         "shared": "if_asked",
         "covers": [
           "cost"

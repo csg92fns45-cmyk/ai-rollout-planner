@@ -42,31 +42,31 @@ The other dimensions are strong from the start: the value is sized and tied to t
 | Use-case value (1) | 5 | 5 |
 | Workflow fit (1) | 5 | 5 |
 | Data and tool readiness (1, floor) | 5 | 5 |
-| Risk and controls (2, floor) | 4 | 4 |
+| Risk and controls (2, floor) | 3 | 3 |
 | Human roles and ownership (1, floor) | **2** | 4 |
 | Success measures and evals (2, floor) | **2** | 4 |
 | Change and adoption (1) | 4 | 4 |
 | Rollout and gates (1, floor) | **2** | **2** |
-| **Weighted score** | **3.5** | **4.1** |
+| **Weighted score** | **3.3** | **3.9** |
 | **Verdict** | **Not ready** (three floor failures: human roles, success measures, rollout) | **Not ready** (one floor failure: rollout) |
 
-The first draft scores 3.5 overall, which would be enough to approve, but three floors fail. After the challenges the plan scores 4.1 (41 ÷ 10: 5 + 5 + 5 + 4 × 2 + 4 + 4 × 2 + 4 + 2) and is still **Not ready**: the leader can accept a risk on the record, but a floor can't be cleared that way. This is the scenario where the tool says no to a powerful sponsor.
+The first draft scores 3.3 overall (33 ÷ 10) and three floors fail. After the challenges the plan scores 3.9 (39 ÷ 10: 5 + 5 + 5 + 3 × 2 + 4 + 4 × 2 + 4 + 2) and is still **Not ready**: the leader can accept a risk on the record, but a floor can't be cleared that way. This is the scenario where the tool says no to a powerful sponsor.
 
-Success measures rises from 2 to 4 and no further: one fixed challenge can lift a score by 2 points at most, even though the answer covers the whole checklist. Risk stays at 4 because nobody says who checks that source links and name removal keep working once it's running. Human roles rises from 2 to 4 and no further, because nobody says how CSMs' time saved is counted. Change stays at 4 because nobody says how CSMs' feedback on the briefs is collected.
+Success measures rises from 2 to 4 and no further: one fixed challenge can lift a score by 2 points at most, even though the answer covers the whole checklist. Risk is 3 because each of the three risks has a control, but nobody says who checks that source links and name removal keep working once it's running. Human roles rises from 2 to 4 and no further, because nobody says how CSMs' time saved is counted. Change stays at 4 because nobody says how CSMs' feedback on the briefs is collected.
 
 ## The two branch points
 
 For each one, the visitor picks how Odile answers. Everything else follows the main path.
 
 **1. Launching everywhere at once** (floor dimension). This is the path to yes.
-- *Revise*: "We start here, on our own date. Emeka Arrandale, who owns this, runs a 6-week pilot with our 20 mid-market CSMs, renewal briefs only. At week 3 and week 6: widen to all 70 of our CSMs if briefs take under 90 minutes and at least 90% pass. Stop if under 75% pass or a wrong figure from a brief reaches a customer. Anything in between: fix and rerun 3 weeks." Rollout goes from 2 to 4, the most one fixed challenge allows. **Ready to approve, 4.3** (43 ÷ 10).
-- *Accept the risk* (main path): rollout stays at 2. **Not ready, 4.1.**
-- *Push back*: "The vendor has run this at other companies... six weeks of piloting just delays the retention gains." Another company's results aren't a pilot here. **Not ready, 4.1.**
+- *Revise*: "We start here, on our own date. Emeka Arrandale, who owns this, runs a 6-week pilot with our 20 mid-market CSMs, renewal briefs only. At week 3 and week 6: widen to all 70 of our CSMs if briefs take under 90 minutes and at least 90% pass. Stop if under 75% pass or a wrong figure from a brief reaches a customer. Anything in between: fix and rerun 3 weeks." Rollout goes from 2 to 4, the most one fixed challenge allows. **Ready to approve, 4.1** (43 ÷ 10).
+- *Accept the risk* (main path): rollout stays at 2. **Not ready, 3.9.**
+- *Push back*: "The vendor has run this at other companies... six weeks of piloting just delays the retention gains." Another company's results aren't a pilot here. **Not ready, 3.9.**
 
 **2. Who owns it** (floor dimension)
-- *Revise* (main path): the VP of Customer Success owns it; human roles go to 4. Still **Not ready, 4.1**, because the launch is still everywhere at once.
-- *Accept the risk*: "Ownership stays shared between Gideon's program and our customer success leadership for now." Human roles stay at 2; two floors fail. **Not ready, 3.9.**
-- *Push back*: "Giving it one owner here would cut against how the program is meant to work." Same result. **Not ready, 3.9.**
+- *Revise* (main path): the VP of Customer Success owns it; human roles go to 4. Still **Not ready, 3.9**, because the launch is still everywhere at once.
+- *Accept the risk*: "Ownership stays shared between Gideon's program and our customer success leadership for now." Human roles stay at 2; two floors fail. **Not ready, 3.7.**
+- *Push back*: "Giving it one owner here would cut against how the program is meant to work." Same result. **Not ready, 3.7.**
 
 Together the branches show that a plan can be good on every average and still not go forward. The fix isn't to slow AI down: it's to name one person in charge and prove it at one company first.
 

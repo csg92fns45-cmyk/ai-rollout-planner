@@ -3,7 +3,7 @@
   "note": "Demo branches. Not part of the scenario schema. Each branch changes only that one challenge response; every other challenge follows the main path (owner and success measures fixed, the big-bang launch accepted as a risk). Verdicts computed with mcp_server/rules.py verdict(). Unlike demo 1, the main path ends Not ready: the approvable path is the 'revise' response at the rollout branch.",
   "main_path": {
     "before": {
-      "weighted_score": 3.5,
+      "weighted_score": 3.3,
       "floor_failures": [
         "human_roles_and_ownership",
         "success_measures_and_evals",
@@ -12,7 +12,7 @@
       "verdict": "Not ready"
     },
     "after": {
-      "weighted_score": 4.1,
+      "weighted_score": 3.9,
       "floor_failures": [
         "rollout_and_gates"
       ],
@@ -41,11 +41,11 @@
             "outcomes"
           ],
           "result": {
-            "weighted_score": 4.3,
+            "weighted_score": 4.1,
             "floor_failures": [],
             "verdict": "Ready to approve"
           },
-          "expected_effect": "Rollout goes from 2 to 4 (a narrow pilot at this one company, a named owner running it, widen, fix and stop rules) and clears the last floor. One fixed challenge lifts a score by 2 points at most, so it is 4, not 5. Ready to approve (4.3)."
+          "expected_effect": "Rollout goes from 2 to 4 (a narrow pilot at this one company, a named owner running it, widen, fix and stop rules) and clears the last floor. One fixed challenge lifts a score by 2 points at most, so it is 4, not 5. Ready to approve (4.1)."
         },
         "accept_risk": {
           "statement": "I hear you, but the program launches across the portfolio on one date, and I won't be the company that holds it up. Put it in the risk register with my name on it: all 70 CSMs go live next quarter, and the team managers will watch the briefs closely.",
@@ -53,13 +53,13 @@
             "rollout_and_gates": 2
           },
           "result": {
-            "weighted_score": 4.1,
+            "weighted_score": 3.9,
             "floor_failures": [
               "rollout_and_gates"
             ],
             "verdict": "Not ready"
           },
-          "expected_effect": "Main path. Rollout stays at 2, below its floor: accepting a risk can't clear a floor. Not ready (4.1), even with a sponsor behind the launch date."
+          "expected_effect": "Main path. Rollout stays at 2, below its floor: accepting a risk can't clear a floor. Not ready (3.9), even with a sponsor behind the launch date."
         },
         "push_back": {
           "statement": "I don't think a pilot makes sense here. The vendor has run this at other companies, Gideon's team has a playbook, and six weeks of piloting just delays the retention gains we need this year.",
@@ -67,13 +67,13 @@
             "rollout_and_gates": 2
           },
           "result": {
-            "weighted_score": 4.1,
+            "weighted_score": 3.9,
             "floor_failures": [
               "rollout_and_gates"
             ],
             "verdict": "Not ready"
           },
-          "expected_effect": "Rollout stays at 2: another company's results are not a pilot here, and there is still no rule to widen or stop. Not ready (4.1)."
+          "expected_effect": "Rollout stays at 2: another company's results are not a pilot here, and there is still no rule to widen or stop. Not ready (3.9)."
         }
       }
     },
@@ -92,13 +92,13 @@
             "human_roles_and_ownership": 4
           },
           "result": {
-            "weighted_score": 4.1,
+            "weighted_score": 3.9,
             "floor_failures": [
               "rollout_and_gates"
             ],
             "verdict": "Not ready"
           },
-          "expected_effect": "Main path. Human roles go from 2 to 4 and clear their floor, but the accepted big-bang launch still fails the rollout floor: Not ready (4.1)."
+          "expected_effect": "Main path. Human roles go from 2 to 4 and clear their floor, but the accepted big-bang launch still fails the rollout floor: Not ready (3.9)."
         },
         "accept_risk": {
           "statement": "I'll take that on the record. This is a shared program, and arguing over a single owner slows everyone down. Put it in the risk register: ownership stays shared between Gideon's program and our customer success leadership for now.",
@@ -106,14 +106,14 @@
             "human_roles_and_ownership": 2
           },
           "result": {
-            "weighted_score": 3.9,
+            "weighted_score": 3.7,
             "floor_failures": [
               "human_roles_and_ownership",
               "rollout_and_gates"
             ],
             "verdict": "Not ready"
           },
-          "expected_effect": "Human roles stay at 2 (no one accountable), so two floors fail, ownership and rollout: Not ready (3.9)."
+          "expected_effect": "Human roles stay at 2 (no one accountable), so two floors fail, ownership and rollout: Not ready (3.7)."
         },
         "push_back": {
           "statement": "I don't agree. Gideon's program office runs this across the whole portfolio. Giving it one owner here would cut against how the program is meant to work.",
@@ -121,14 +121,14 @@
             "human_roles_and_ownership": 2
           },
           "result": {
-            "weighted_score": 3.9,
+            "weighted_score": 3.7,
             "floor_failures": [
               "human_roles_and_ownership",
               "rollout_and_gates"
             ],
             "verdict": "Not ready"
           },
-          "expected_effect": "Human roles stay at 2: a program office spread across companies is not one accountable owner here. Two floors fail: Not ready (3.9)."
+          "expected_effect": "Human roles stay at 2: a program office spread across companies is not one accountable owner here. Two floors fail: Not ready (3.7)."
         }
       }
     }
