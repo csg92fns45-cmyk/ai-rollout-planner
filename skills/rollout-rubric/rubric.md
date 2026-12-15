@@ -20,7 +20,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the use case produces a specific business outcome, sized, and tied to a goal executives already care about.
 
-**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost and, in the leader's own words, the company goal the value serves. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal.
+**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost and, in the leader's own words, the company goal the value serves. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal. If one of those is the only reason the leader gives, use-case value scores 2 at most, even when the time or cost saving is sized: an approver would send it back and ask what the saving is for.
 
 **Typical weakness:** AI for its own sake; value claimed but not sized.
 

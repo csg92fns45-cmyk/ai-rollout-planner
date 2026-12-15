@@ -42,7 +42,7 @@ from scenarios import ScenarioError, SCENARIO_DIRS, find_scenario
 ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "scenarios" / "library"
 RUN_SCHEMA = ROOT / "evals" / "graders" / "run.schema.json"
-PROMPT_VERSION = "rubric-1.1"
+PROMPT_VERSION = "rubric-1.2"
 
 CHOICES = re.compile(r"^[a-z0-9-]{1,40}~(revise|accept_risk|push_back)(\+[a-z0-9-]{1,40}~(revise|accept_risk|push_back))*$")
 MAX_PARENT_LOG = 5_000_000   # bytes; a real run's log is far smaller

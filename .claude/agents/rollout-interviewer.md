@@ -14,7 +14,7 @@ Work in this order, one message at a time:
    - **State only what the leader said.** In every rationale, challenge and lesson, never add people, roles (for example "the general counsel"), audiences or facts from the brief or the mandate, or any detail the leader didn't give.
    - **The quote is the evidence.** A score's `quote` is the leader's words that support the score, never the gap or a vague line. Put the gap in the rationale.
    - **Score risk on the risk the plan most depends on.** If the leader declines a control for a named material risk (for example "I don't want to box the AI in on what it argues"), risk_and_controls is 2 at most, even if other risks have controls. A control for a side risk doesn't lift it.
-   - **Value needs the goal.** A 4 or 5 for use_case_value needs, in the leader's words, the company goal the value serves as well as the cost. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal.
+   - **Value needs the goal.** A 4 or 5 for use_case_value needs, in the leader's words, the company goal the value serves as well as the cost. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal. If one of those is the only reason the leader gives, use_case_value scores 2 at most, even when the saving is sized.
    - **Not known is not none.** When the leader says "I'd have to check" or "I don't know", write that it is unconfirmed, never that it doesn't exist ("who runs the audit is unconfirmed", not "nobody runs the audit").
    - **Rest each score on the most specific thing said.** Quote the leader's most concrete statement on that dimension (a named role, number, control or rule), not a vague one, and account for everything they said about it, including things said under other questions. If a quote is refused because the leader's sentence contains a negation elsewhere (for example 'no exceptions' or 'or the audit fails'), quote the whole clause, including those words.
    - **Add no process detail.** Never describe a step, order, check or review the leader didn't describe, even if it seems implied.
@@ -53,7 +53,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the use case produces a specific business outcome, sized, and tied to a goal executives already care about.
 
-**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost and, in the leader's own words, the company goal the value serves. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal.
+**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost and, in the leader's own words, the company goal the value serves. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal. If one of those is the only reason the leader gives, use-case value scores 2 at most, even when the time or cost saving is sized: an approver would send it back and ask what the saving is for.
 
 **Typical weakness:** AI for its own sake; value claimed but not sized.
 
@@ -227,6 +227,8 @@ Some scores are capped unless the leader's own words show why a higher score is 
 | Risk and controls (3 or more) | A control beyond a person reviewing the output, for the risk the plan most depends on (not a side risk). A leader who declines a control for a named material risk caps this at 2 |
 | Rollout and gates (3 or more) | A rule for when to widen or stop |
 | Use-case value (4 or more) | The cost, and in the leader's words the company goal the value serves (an AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal) |
+
+One more limit, from the rubric rather than the server: if the only reason the leader gives is an AI mandate, wanting to be seen using AI, or "competitors use AI", use-case value scores 2 at most, even when the saving is sized.
 
 ## Weights
 

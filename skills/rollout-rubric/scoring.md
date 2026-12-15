@@ -24,6 +24,8 @@ Some scores are capped unless the leader's own words show why a higher score is 
 | Rollout and gates (3 or more) | A rule for when to widen or stop |
 | Use-case value (4 or more) | The cost, and in the leader's words the company goal the value serves (an AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal) |
 
+One more limit, from the rubric rather than the server: if the only reason the leader gives is an AI mandate, wanting to be seen using AI, or "competitors use AI", use-case value scores 2 at most, even when the saving is sized.
+
 ## Weights
 
 | Dimension | Weight |

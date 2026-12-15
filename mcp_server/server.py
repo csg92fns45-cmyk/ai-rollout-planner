@@ -50,7 +50,8 @@ def score_plan(session_id: str, token: str, stage: str, scores: dict) -> dict:
     output for the risk the plan most depends on (if the leader declines a control for a named material risk,
     risk_and_controls is 2 at most, and the cap_quote can't be a control for a side risk); rollout_and_gates 3 or
     more, a rule for widening or stopping; use_case_value 4 or more, the cost, and in the leader's words the company
-    goal the value serves (an AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal).
+    goal the value serves (an AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal;
+    with only such a reason, value scores 2 at most, even if the saving is sized).
     The quote is the leader's words that support the score, never the gap or the vague line; put gaps in the
     rationale. Rationales state only what the leader said: no added people, roles, audiences or facts from the brief.
     In the final score a dimension may rise only if it has a challenge the leader confirmed as fixed, and its
