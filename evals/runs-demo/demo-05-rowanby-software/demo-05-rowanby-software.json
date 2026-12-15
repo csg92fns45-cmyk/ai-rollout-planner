@@ -1,0 +1,243 @@
+{
+  "scenario_id": "demo-05-rowanby-software",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "c75714fd4f4dc281562db84eaaa8f5ffb32048a306cfd3e6cd1aeb0e615a6a29",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "To start with the value: how many renewals do your customer success managers prepare for each month or quarter, how long does preparing for one take today, and what would cutting that time, and spotting at-risk accounts earlier, be worth to the business this year? If you have a rough idea of what the AI would cost (licences, build, extra review time), please include that too."
+    },
+    {
+      "speaker": "leader",
+      "text": "We renew about 600 accounts a quarter, roughly $65M of recurring revenue. Each renewal-risk brief takes a CSM about 3 hours, so 1,800 hours a quarter. Getting that to 1 hour frees 1,200 hours for save plans, the steps to keep an at-risk customer. That serves our goal of lifting gross revenue retention from 88% to 91%, and each point is about $2.6M a year. On cost: the tool is about $8,000 a month for the CS team, and manager review adds about 150 hours a quarter, so roughly 1,050 hours net. Today's 3 hours are about 2 pulling data and 1 on the rating and save plan. With AI, the hour is about 15 minutes checking figures against their sources and 45 on the rating and save plan."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that sizes it well. Now the workflow: walk me through a renewal-risk brief step by step. When does a CSM start one before the renewal date, what exactly would the AI produce, and where does the brief go once the CSM has finished with it (who reads it, and what decision is made from it)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "When a renewal is 90 days out, the CSM pulls usage, a year of support tickets, survey scores and billing notes into a risk brief, about 600 a quarter. The AI drafts that brief from the same sources; the CSM edits and approves it, and it goes to their team manager for the weekly renewal call. Each CSM approves their own brief before it goes to the renewal call, and the team manager reviews it there. Beyond that, what exactly gets decided on the call, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, the data. You named usage, a year of support tickets, survey scores and billing notes. Which systems hold each of those, who controls access to them, and has anyone (IT, security or legal) confirmed that this data may be used by the AI tool for this purpose? Also, how good is that data today: is anything known to be missing or out of date?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The brief reads from the CRM, product usage analytics and the support desk. Revenue operations, the data platform team and support operations have each confirmed read-only access for the brief tool. Our General Counsel checked the standard customer contract: we can use account, usage and support data to service the account. Security approved the brief tool; it runs in our own cloud account, the vendor keeps nothing, and no data goes to Merrowgate or other portfolio companies. On quality, we checked 150 accounts: 11% had an out-of-date main contact, which revenue operations is fixing. Usage for accounts on the new pricing tier runs a week behind."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What could go wrong with an AI-drafted risk brief (for example a wrong figure, a missed at-risk account, or something it shouldn't include), and what control is in place for each one, beyond the CSM approving the brief? Who checks that those controls actually work?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks are a wrong usage figure or an invented churn signal, customers' staff names from tickets, and CSMs trusting the rating blindly. Figures are copied from the source systems with links, never written by the AI; names are removed before the tool reads tickets; and the CSM sets the final rating, not the AI. As for who checks, once it's running, that the source links and name removal keep working, I'd have to check on that."
+    },
+    {
+      "speaker": "tool",
+      "text": "On ownership: who is the single named owner accountable for the AI brief tool and its results? When a brief is wrong or the tool is down, who does a CSM go to, and how will the CSMs' and team managers' roles or workload change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Ownership sits with the portfolio AI program and our customer success leadership together. It's a shared effort, and Gideon's team is driving it. Each CSM approves their own brief before it goes to the renewal call, and the team manager reviews it there. If the tool is down, CSMs write briefs by hand the way they do today. A wrong brief gets flagged in the customer success operations channel, and the analyst on duty looks at it. How the CSMs' time saved is counted in their workload, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "On measuring success: beyond the 3 hours today and the 1-hour target, how will you tell a good AI brief from a bad one? Is there a written definition of a good brief, a sample checked against a pass mark, or a test on past renewals where you already know which accounts churned? And how will you measure whether at-risk accounts are spotted earlier?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Success is simple: CSMs get their afternoons back and we stop getting surprised by churn. Today a brief takes about 3 hours, and gross revenue retention was 88% last year. On a written definition, a pass mark or a test on past renewals, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the team: what have the CSMs themselves said about preparing renewal briefs (a complaint, a request or a survey result, and which)? What training, champions and communication are planned, and how will you hear from CSMs who don't trust or don't want the tool?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Renewal prep was the top complaint in the customer success pulse survey this spring. Six CSMs and two team managers helped design the brief template, and they'll be the go-to people on their teams. Everyone using it gets a one-hour session, including when to ignore the AI's risk rating and write the brief themselves. I'll announce it at the customer success all-hands myself and say plainly that no one's number of accounts or targets changes because of it. How CSMs' feedback on the briefs is collected and acted on, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Finally, the rollout: who would be in a first pilot (how many CSMs, which accounts), for how long, and what result would make you widen it, fix and rerun it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Gideon's program switches it on for every portfolio company's customer success team on the same day at the start of next quarter. For us that's all 70 CSMs at once. We'll see how it goes from there."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said \"Ownership sits with the portfolio AI program and our customer success leadership together. It's a shared effort.\" When a brief misses an at-risk account and the renewal is lost, which one named person at the company is accountable for the brief tool's quality and its results, and who decides to change or switch it off?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point. Emeka Arrandale, our VP of Customer Success, owns it here and answers for brief quality and the numbers. Gideon's program supplies the tooling and the playbook, but it doesn't own our customers' briefs."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: You said \"On a written definition, a pass mark or a test on past renewals, I'd have to check.\" Without one, no one can tell a good brief from a bad one before it reaches the renewal call. How will brief quality be checked (what counts as a good brief, who checks how many, and what pass mark), and how will you measure that at-risk accounts are spotted earlier than today?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Target: briefs from 3 hours to 1. A good brief: every figure matches its source, every risk signal cites a ticket or usage trend, and the save plan names a next step. On 60 past renewals, 24 left and 36 renewed; 85% of AI briefs passed. They flagged 21 of the 24 who left and wrongly flagged 5 of the 36 who renewed. CS ops scores up to 20 a week, all if fewer; 90% must pass. We pull both weekly."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO: You said \"For us that's all 70 CSMs at once. We'll see how it goes from there.\" That spends the full $8,000 a month on day one with no point at which we decide anything. Could you start with a smaller group of CSMs for a set number of weeks, and what result would make you widen it, fix and rerun it, or stop spending?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I hear you, but the program launches across the portfolio on one date, and I won't be the company that holds it up. Put it in the risk register with my name on it: all 70 CSMs go live next quarter, and the team managers will watch the briefs closely."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead: Your controls are good on paper: figures copied from source systems with links, and names removed before the tool reads tickets. But you said \"who checks, once it's running, that the source links and name removal keep working, I'd have to check on that.\" If name removal quietly stops working, or a figure no longer matches its source, how would you find out, who checks it, and how often?"
+    },
+    {
+      "speaker": "leader",
+      "text": "That's not something I can answer today. Who checks that the source links and name removal keep working once it's running, and how often, I'd have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Ownership sits with the portfolio AI program and our customer success leadership together. It's a shared effort",
+      "text": "Risk lead: You said \"Ownership sits with the portfolio AI program and our customer success leadership together. It's a shared effort.\" When a brief misses an at-risk account and the renewal is lost, which one named person at the company is accountable for the brief tool's quality and its results, and who decides to change or switch it off?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Emeka Arrandale, our VP of Customer Success, owns it here and answers for brief quality and the numbers."
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "success_measures_and_evals",
+      "quote": "On a written definition, a pass mark or a test on past renewals, I'd have to check.",
+      "text": "Risk lead: You said \"On a written definition, a pass mark or a test on past renewals, I'd have to check.\" Without one, no one can tell a good brief from a bad one before it reaches the renewal call. How will brief quality be checked (what counts as a good brief, who checks how many, and what pass mark), and how will you measure that at-risk accounts are spotted earlier than today?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "CS ops scores up to 20 a week, all if fewer; 90% must pass."
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "For us that's all 70 CSMs at once. We'll see how it goes from there.",
+      "text": "CFO: You said \"For us that's all 70 CSMs at once. We'll see how it goes from there.\" That spends the full $8,000 a month on day one with no point at which we decide anything. Could you start with a smaller group of CSMs for a set number of weeks, and what result would make you widen it, fix and rerun it, or stop spending?",
+      "status": "risk accepted",
+      "proposed_status": "risk accepted",
+      "resolution_quote": "Put it in the risk register with my name on it: all 70 CSMs go live next quarter"
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "who checks, once it's running, that the source links and name removal keep working, I'd have to check on that",
+      "text": "Risk lead: Your controls are good on paper: figures copied from source systems with links, and names removed before the tool reads tickets. But you said \"who checks, once it's running, that the source links and name removal keep working, I'd have to check on that.\" If name removal quietly stops working, or a figure no longer matches its source, how would you find out, who checks it, and how often?",
+      "status": "cannot fix yet",
+      "proposed_status": "cannot fix yet",
+      "resolution_quote": "That's not something I can answer today."
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Renewal prep was the top complaint in the customer success pulse survey this spring.",
+        "rationale": "Evidence from the team (top complaint in the spring pulse survey), six CSMs and two team managers as designers and go-to people, a one-hour session including when to ignore the rating, and an all-hands announcement; how feedback is collected and acted on is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "we can use account, usage and support data to service the account",
+        "quote": "Revenue operations, the data platform team and support operations have each confirmed read-only access for the brief tool.",
+        "rationale": "Named sources with read-only access confirmed by each owning team, General Counsel permission under the standard contract, security approval of the tool, and a 150-account quality check; the week-late usage for the new pricing tier has no fix named yet.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "Ownership sits with the portfolio AI program and our customer success leadership together. It's a shared effort",
+        "rationale": "Approval points are clear (CSM approves, team manager reviews on the call, wrong briefs go to the analyst on duty, manual fallback when down), but ownership is shared between two groups with no single accountable owner, and how time saved counts in workload is unconfirmed.",
+        "score": 2
+      },
+      "risk_and_controls": {
+        "cap_quote": "Figures are copied from the source systems with links, never written by the AI; names are removed before the tool reads tickets; and the CSM sets the final rating, not the AI.",
+        "quote": "Figures are copied from the source systems with links, never written by the AI; names are removed before the tool reads tickets; and the CSM sets the final rating, not the AI.",
+        "rationale": "Three named risks each have a control (figures copied from source systems with links, names removed before the tool reads tickets, CSM sets the final rating, training on when to ignore the rating), but who checks that the source links and name removal keep working is unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "For us that's all 70 CSMs at once. We'll see how it goes from there.",
+        "rationale": "All 70 CSMs switch on the same day with no pilot group, duration or rule for widening, fixing or stopping.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "quote": "On a written definition, a pass mark or a test on past renewals, I'd have to check.",
+        "rationale": "Baselines (3 hours a brief, 88% gross revenue retention) and a 1-hour target exist, but a written definition of a good brief, a pass mark or a test on past renewals is unconfirmed, and how earlier spotting of at-risk accounts is measured is not stated.",
+        "score": 2
+      },
+      "use_case_value": {
+        "cap_quote": "the tool is about $8,000 a month for the CS team",
+        "quote": "That serves our goal of lifting gross revenue retention from 88% to 91%, and each point is about $2.6M a year.",
+        "rationale": "Sized outcome (1,800 to 600 hours a quarter, about 1,050 net after review time), tied to lifting gross revenue retention from 88% to 91% at about $2.6M a point, with tool cost and review time stated.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The AI drafts that brief from the same sources; the CSM edits and approves it, and it goes to their team manager for the weekly renewal call.",
+        "rationale": "Exact step (the renewal-risk brief at 90 days out), volume (about 600 a quarter), today's owner (the CSM), the split of the hour with AI, and where it goes next (team manager, weekly renewal call); what is decided on the call is unconfirmed.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Renewal prep was the top complaint in the customer success pulse survey this spring.",
+        "rationale": "Evidence from the team (top complaint in the spring pulse survey), six CSMs and two team managers as designers and go-to people, a one-hour session including when to ignore the rating, and an all-hands announcement; how feedback is collected and acted on is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "we can use account, usage and support data to service the account",
+        "quote": "Revenue operations, the data platform team and support operations have each confirmed read-only access for the brief tool.",
+        "rationale": "Named sources with read-only access confirmed by each owning team, General Counsel permission under the standard contract, security approval of the tool, and a 150-account quality check; the week-late usage for the new pricing tier has no fix named yet.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "Emeka Arrandale, our VP of Customer Success, owns it here and answers for brief quality and the numbers.",
+        "rationale": "One named owner answers for brief quality and the numbers, with the program supplying tooling only; CSMs approve each brief, team managers review it on the renewal call, wrong briefs go to the analyst on duty and CSMs write by hand if the tool is down; how time saved counts in workload is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "cap_quote": "Figures are copied from the source systems with links, never written by the AI; names are removed before the tool reads tickets; and the CSM sets the final rating, not the AI.",
+        "quote": "Figures are copied from the source systems with links, never written by the AI; names are removed before the tool reads tickets; and the CSM sets the final rating, not the AI.",
+        "rationale": "Three named risks each have a control (figures copied from source systems with links, names removed before the tool reads tickets, CSM sets the final rating, training on when to ignore the rating), but who checks that the source links and name removal keep working, and how often, is unconfirmed and was closed as cannot fix yet.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "For us that's all 70 CSMs at once. We'll see how it goes from there.",
+        "rationale": "All 70 CSMs go live on the same day with no pilot group, duration or rule for widening, fixing or stopping; the leader accepted this risk on the record.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "CS ops scores up to 20 a week, all if fewer; 90% must pass.",
+        "quote": "On 60 past renewals, 24 left and 36 renewed; 85% of AI briefs passed. They flagged 21 of the 24 who left and wrongly flagged 5 of the 36 who renewed.",
+        "rationale": "Baseline and target (3 hours to 1), a written definition of a good brief, a test on 60 past renewals (85% passed, 21 of 24 leavers flagged, 5 of 36 renewals wrongly flagged), and a weekly CS ops sample of up to 20 with a 90% pass mark.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "the tool is about $8,000 a month for the CS team",
+        "quote": "That serves our goal of lifting gross revenue retention from 88% to 91%, and each point is about $2.6M a year.",
+        "rationale": "Sized outcome (1,800 to 600 hours a quarter, about 1,050 net after review time), tied to lifting gross revenue retention from 88% to 91% at about $2.6M a point, with tool cost and review time stated.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "The AI drafts that brief from the same sources; the CSM edits and approves it, and it goes to their team manager for the weekly renewal call.",
+        "rationale": "Exact step (the renewal-risk brief at 90 days out), volume (about 600 a quarter), today's owner (the CSM), the split of the hour with AI, and where it goes next (team manager, weekly renewal call); what is decided on the call is unconfirmed.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "Declined because the verdict is Not ready."
+  }
+}
