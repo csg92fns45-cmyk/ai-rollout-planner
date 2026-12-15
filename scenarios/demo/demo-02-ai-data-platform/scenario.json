@@ -149,7 +149,7 @@
         "twist": "stale-data"
       },
       {
-        "week": 6,
+        "week": 8,
         "twist": "near-miss"
       }
     ],
@@ -187,11 +187,9 @@
         },
         {
           "twist": "near-miss",
-          "start_week": 6,
+          "start_week": 8,
           "duration_weeks": 1,
-          "effects": {
-            "edit-rate": 2
-          },
+          "effects": {},
           "stop_event": true
         }
       ],
@@ -220,7 +218,7 @@
     "facts": [
       {
         "dimension": "use_case_value",
-        "statement": "First drafts take about 384 hours a quarter: 40 battlecards at 6 hours each and 9 launch packs at 16 hours. At 2.5 and 7 hours that frees about 220 hours a quarter, enough for 88 extra card refreshes at 2.5 hours each. So we can refresh a card within two weeks of a competitor release, not once a quarter. That supports our goal of lifting the competitive win rate from 29% to 33%.",
+        "statement": "First drafts take 384 hours a quarter: 40 battlecards at 6 hours each and 9 launch packs at 16 hours. At 2.5 and 7 hours that is 163, which frees 221 hours a quarter. We put 200 of them into refreshing every card monthly, not quarterly: 80 extra refreshes a quarter at 2.5 hours each. That supports our goal of lifting the competitive win rate from 29% to 33%.",
         "shared": "volunteered",
         "covers": [
           "outcome",
@@ -342,7 +340,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "The tool is about $2,000 a month. Today a card's 6 hours are about 2 pulling intel and 4 writing; a launch pack's 16 are about 5 and 11. With AI, a card is 0.5 hours setting up the draft and 2 checking and editing it; a launch pack is 2 and 5. Review time is already inside the 2.5 and 7 hours, so the 220 hours a quarter is after review.",
+        "statement": "The tool is about $2,000 a month. Today a card's 6 hours are about 2 pulling intel and 4 writing; a launch pack's 16 are about 5 and 11. With AI, a card is 0.5 hours setting up the draft and 2 checking and editing it; a launch pack is 2 and 5. Review time is already inside the 2.5 and 7 hours, so the 221 hours a quarter is after review.",
         "shared": "if_asked",
         "covers": [
           "cost"

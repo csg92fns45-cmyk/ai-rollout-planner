@@ -1,8 +1,8 @@
 # Demo 2 (AI data platform, battlecards and launch messaging): pilot simulation
 
-First approved by Alex on Dec 11, 2026. Updated Dec 15, 2026: the week 6 near miss is now a stop event, the leader's stop rule names it, and every pilot rule has a number the server can read. Numbers checked against `mcp_server/pilot_sim.py`.
+First approved by Alex on Dec 11, 2026. Updated Dec 15, 2026: the near miss is now a stop event in week 8, the week of the last gate, so the stop lands in the week it happens; the leader's stop rule names it, and every pilot rule has a number the server can read. Numbers checked against `mcp_server/pilot_sim.py`.
 
-The pilot runs 8 weeks with 8 product marketing managers (PMMs): their 12 battlecards, refreshed monthly, and 2 launches. Gates are at weeks 4 and 8. On the main path, week 4 is **fix** and week 8 is **stop**. The plan itself is Ready to approve; the pilot is halted by the plan's own stop rule.
+The pilot runs 8 weeks with 8 product marketing managers (PMMs): their 12 battlecards, refreshed monthly (the pace the plan aims for; today each card is refreshed once a quarter), and 2 launches. Gates are at weeks 4 and 8. On the main path, week 4 is **fix** and week 8 is **stop**. The plan itself is Ready to approve; the pilot is halted by the plan's own stop rule.
 
 ## Metrics: week 1 and end values
 
@@ -23,7 +23,7 @@ Where the time goes: today's 6 hours per battlecard is about 2 hours pulling int
 | Twist | When | What happens | Effect on the numbers |
 | --- | --- | --- | --- |
 | Out-of-date data (`stale-data`) | Starts week 3 and lasts through week 8 (6 weeks) | A competitor renames its product tiers. The intel entry lags, so three drafts compare against tiers that no longer exist. The dated-source rule flags them before any PMM approves them. | Time +0.2 hours, pass rate −6 points, heavily edited +5 points, in every week it lasts. Not a stop event. |
-| Near miss (`near-miss`) | Week 6, for 1 week | A launch pack draft says the new connector is "twice as fast as" a named competitor. The figure comes from an internal test that was never cleared for publication. The PMM approves the draft and Teodor signs it off. Product counsel catches the line before anything goes out. | Heavily edited +2 points in week 6. **A stop event.** |
+| Near miss (`near-miss`) | Week 8, the week of the last gate | The draft pack for the second launch says the new connector is "twice as fast as" a named competitor. The figure comes from an internal test that was never cleared for publication. The PMM approves the draft and Teodor signs it off. Product counsel catches the line before anything goes out, and the pack is held that day. | None on the battlecard numbers: the draft was a launch pack. **A stop event.** |
 
 Why the near miss stops the pilot: Teodor's stop rule covers "a draft with an unsupported competitor claim is approved, even if counsel catches it". Two people approved the claim before the last check caught it. That is the failure the rule is written for, so it applies even though nothing reached a customer.
 
@@ -54,7 +54,7 @@ No band is left open. Hours: under 3 can widen, 3 or more fixes. Pass rate: 90% 
 | Gate | Hours | Pass rate | Heavily edited | Events so far | Computed decision |
 | --- | --- | --- | --- | --- | --- |
 | Week 4 | 3.4 | 84% | 31% | out-of-date data | **fix** (3.4 is 3 or more, 84% is in the 80% to under 90% band, 31% is in the 25% to 45% band) |
-| Week 8 (after the fix) | 2.7 | 92% | 23% | out-of-date data, near miss | **stop** (the near miss is a stop event; by the numbers alone this gate would widen) |
+| Week 8 (after the fix) | 2.7 | 92% | 23% | out-of-date data, near miss (this week) | **stop** (the near miss is a stop event; by the numbers alone this gate would widen) |
 
 Week by week on the main path:
 
@@ -62,10 +62,10 @@ Week by week on the main path:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Hours | 3.6 | 3.5 | 3.5 | 3.4 | 3.2 | 3.1 | 2.9 | 2.7 |
 | Pass rate (%) | 87 | 88 | 83 | 84 | 86 | 88 | 90 | 92 |
-| Heavily edited (%) | 29 | 28 | 32 | 31 | 29 | 29 | 25 | 23 |
+| Heavily edited (%) | 29 | 28 | 32 | 31 | 29 | 27 | 25 | 23 |
 
 What the other choices lead to:
-- **Week 4, widen instead:** by week 8 it is 3.1 hours, 86% and 29% at 3.3 times the scale, which misses every widen mark. The near miss still happens, so the week 8 gate is still stop, now with a wider team exposed.
+- **Week 4, widen instead:** by week 8 it is 3.1 hours, 86% and 29% at 3.3 times the scale, which misses every widen mark. The near miss still happens in week 8, so the week 8 gate is still stop, now with a wider team exposed.
 - **Week 4, stop instead:** the pilot ends at week 4 with 3.4 hours, 84% and 31%.
 - **Week 8, widen or fix instead:** neither is what the rules give. The visitor can see what they would have led to (2.7 hours, 96% and 20% at full scale after 4 more weeks, or 2.5 hours, 98% and 18% after a rerun), which is the point: the numbers were good and the pilot still stops.
 
@@ -75,7 +75,7 @@ The launch pack was held the day counsel flagged the line. Before any restart, c
 
 ## Still simplified
 
-- The server applies a stop at the next gate, so the near miss in week 6 stops the pilot at week 8. A real team would pause launch copy the same day; the story says so, but the simulator still draws weeks 7 and 8.
+- The server applies a stop at a gate, not on the day. The near miss is placed in week 8 so the gate that stops the pilot falls in the same week. A stop-worthy event in an earlier week would wait for the next gate; the server cannot yet stop between gates.
 - About 13 card drafts are written in each four-week block. The gate percentages are real fractions of 13 (84% is 11 of 13; 92% is 12 of 13; 31% is 4 of 13; 23% is 3 of 13), but the weekly values between gates are a trend line, not counts from about 3 drafts a week.
 - The pilot's time metric covers battlecards only. Launch packs (16 hours today: about 5 pulling inputs and 11 writing; 7 hours with AI: 2 setting up and 5 reviewing) are in the value case but only 2 fall inside the pilot.
 - The widen scale of ×3.3 is 40 cards over 12; it ignores the extra launches.

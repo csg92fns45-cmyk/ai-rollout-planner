@@ -151,9 +151,9 @@
         "story": "A competitor renames and repackages its product tiers. The intel hub entry hasn't caught up, so three new drafts compare against tiers that no longer exist. The dated-source rule flags them before any PMM approves them, and the checklist pass rate falls."
       },
       {
-        "week": 6,
+        "week": 8,
         "twist": "near-miss",
-        "story": "A launch pack draft says the new connector is 'twice as fast as' a named competitor. The figure comes from an internal test that was never cleared for publication. The PMM approves the draft and Teodor signs it off. Product counsel catches the line in review before anything goes out. Under Teodor's own rule that is a stop: an unsupported claim about a competitor was approved, even though counsel caught it."
+        "story": "In week 8 the draft pack for the pilot's second launch says the new connector is 'twice as fast as' a named competitor. The figure comes from an internal test that was never cleared for publication. The PMM approves the draft and Teodor signs it off. Product counsel catches the line in review before anything goes out, and the pack is held that day. Under Teodor's own rule that is a stop: an unsupported claim about a competitor was approved, even though counsel caught it. The week 8 gate, held that same week, stops the pilot."
       }
     ],
     "rules": {
@@ -184,9 +184,9 @@
         },
         "widen": "What the visitor would see: drafts take 2.7 hours, 92% pass and 23% are heavily edited, which meets every widen mark. Widening here would mean ignoring the stop rule because the numbers look good.",
         "fix": "What the visitor would see: a rerun with a tighter claims check. The rule does not allow it: the stop rule comes first, and it does not depend on the numbers.",
-        "stop": "What the visitor sees (the expected outcome): the week 6 'twice as fast' claim was approved by the PMM and signed off by Teodor before counsel caught it. Teodor's own stop rule covers exactly that, so the pilot stops at this gate although 2.7 hours, 92% and 23% would otherwise widen. The launch pack was held the day counsel flagged it. Before any restart, counsel reviews the controls, and speed or cost comparisons with a named competitor need a test counsel has cleared for publication. Lesson: the stop rule has to be applied honestly even when the numbers look good."
+        "stop": "What the visitor sees (the expected outcome): this week a 'twice as fast' claim about a named competitor was approved by the PMM and signed off by Teodor before counsel caught it. Teodor's own stop rule covers exactly that, so the pilot stops at this gate, in the week it happened, although 2.7 hours, 92% and 23% would otherwise widen. The launch pack was held the day counsel flagged it. Before any restart, counsel reviews the controls, and speed or cost comparisons with a named competitor need a test counsel has cleared for publication. Lesson: the stop rule has to be applied honestly even when the numbers look good."
       }
     ],
-    "note": "Gate numbers are proposals for the simulated pilot. About 13 card drafts are written in each four-week block (12 cards refreshed monthly plus ad hoc updates), so 84% is 11 of 13 and 92% is 12 of 13; 31% heavily edited is 4 of 13 and 23% is 3 of 13. The rerun after the week 4 fix ends at week 8. The week 6 near miss is a stop event (stop_event true in the scenario's sim), and the leader's stop rule names it, so the week 8 gate is stop whatever the numbers."
+    "note": "Gate numbers are proposals for the simulated pilot. About 13 card drafts are written in each four-week block (12 cards refreshed monthly plus ad hoc updates), so 84% is 11 of 13 and 92% is 12 of 13; 31% heavily edited is 4 of 13 and 23% is 3 of 13. The rerun after the week 4 fix ends at week 8. The near miss happens in week 8, the week of the last gate, so the stop lands in the week of the incident. It is a stop event (stop_event true in the scenario's sim) with no effect on the battlecard numbers, because the draft was a launch pack. The leader's stop rule names it, so the week 8 gate is stop whatever the numbers."
   }
 }
