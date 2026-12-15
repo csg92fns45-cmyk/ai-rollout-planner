@@ -1,0 +1,226 @@
+{
+  "scenario_id": "demo-04-alderway-strategy",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "c75714fd4f4dc281562db84eaaa8f5ffb32048a306cfd3e6cd1aeb0e615a6a29",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result should this deliver, and how big is it? For example, how many first research briefs does the research team produce today, how long does each take to reach a case team, what would faster briefs be worth (in research hours, cases served or anything else you track), which company goal does it serve, and roughly what would it cost to run (licences, build, the review time it adds)?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Our 520 research specialists write about 2,200 first-draft briefs a month for roughly 900 active case teams, at about 7 hours each. Cutting that to 3 hours frees about 8,800 hours a month, around 12% of the research team's time, which covers most of this year's goal of serving 15% more case teams without adding research staff. Today a first brief reaches the case team 4 working days after the request: about 3 days waiting for a free specialist and 1 day of work. On cost, licences and the secure deployment are about $60,000 a month. With AI, a brief's 3 hours are about 0.5 scoping the request, 2 checking every source link and 0.5 editing. The weekly 10% quality sample is 220 briefs a month at about an hour each, so the net is about 8,600 hours."
+    },
+    {
+      "speaker": "tool",
+      "text": "Walk me through the task itself. Exactly which step of writing a first brief would AI take on, who does that step today, and where does the AI's output go next before it reaches the case team?"
+    },
+    {
+      "speaker": "leader",
+      "text": "A case team files a request. Today a specialist searches the library, reads expert-call notes, earlier case documents and market reports, and writes the brief: 2.5 hours searching, 2.5 reading and 2 writing, 2,200 times a month. The AI would write that first draft with a source link on every point; the specialist checks and edits it and sends it to the case team manager in the request system."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the data and the tool. Where do the library, expert-call notes, earlier case documents and market reports live, who controls access to them, are you allowed to use each of them for this purpose (and who said so), is the AI tool approved for this data, and do you know how current and accurate those sources are?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The drafts draw on our whole knowledge library: about 142,000 documents from past client cases, 31,000 expert-call notes, 9,000 licensed market reports and 4,000 pieces of our own published research. We wrote those case documents ourselves, so that knowledge is the firm's to reuse. The knowledge systems team has confirmed read-only access to the library, and the tool only opens documents the requesting team is already cleared to see. Information security approved the drafting tool for client-confidential material. It runs inside our own cloud setup and the vendor keeps nothing. On currency, we sampled 400 library documents, mostly from the case archive: 18% of the market reports were more than three years old and 7% of documents had no industry tag. Knowledge managers are retagging, and every draft shows each source's date."
+    },
+    {
+      "speaker": "tool",
+      "text": "What could go wrong with these drafts (for example accuracy, confidentiality, or anything else you worry about), and what control do you have for each risk?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The risks are a made-up or misattributed figure, one client's information turning up in another team's brief, expert names leaking from call notes, and case teams trusting a polished draft without checking it. Every claim in a draft links to its source, and anything without a source is flagged red. The tool only reads what the team is cleared to open, so our conflict walls carry over, and expert and client names are stripped. Specialists check every source link before a brief goes out. On top of that, our knowledge quality lead's team samples 10% of briefs every week for sourcing and confidentiality and reports to me monthly."
+    },
+    {
+      "speaker": "tool",
+      "text": "Who owns this use case and is accountable for the quality of the AI's drafts? Who approves a brief before it reaches the case team, who handles escalations when a draft is wrong or the tool is down, and how will the specialists' roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own the pilot and answer for the quality of the briefs. The research specialist checks and signs off every draft, and the case team manager accepts it. If a draft is wrong, the case team flags it to the specialist who signed it, and anything that looks like a confidentiality slip goes straight to the firm's confidentiality officer. If the tool is down, specialists write briefs the way they do today. Specialists will review the AI drafts on top of their normal request load. It shouldn't add much."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you know it worked? What are today's numbers and the targets, how will each be measured, and how will you judge whether a draft brief is good: is there a written definition, a test set or a review sample with a pass mark?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Today a first brief takes a specialist about 7 hours and reaches the case team 4 working days after the request: about 3 days waiting for a free specialist and 1 day of work. The targets are 3 hours and 2 days, 1 waiting and 1 working, and both come out of the request system every week. A good brief passes five checks: every figure traces to a source, nothing comes from a document the team isn't cleared to see, it answers the case team's questions, sources are under three years old unless flagged, and no expert or client is named. On 60 past requests, AI drafts passed 84%. Knowledge managers score 25 pilot briefs a week, and 90% must pass."
+    },
+    {
+      "speaker": "tool",
+      "text": "Why would the specialists and case teams want to work this way? What have they said about the problem today (a request, a complaint or a survey result), and what training, champions and communication will you use, and how will you hear pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Case teams' biggest complaint is waiting four days for a first brief, and in the spring survey our specialists said first drafts are the most repetitive part of their week. Ten specialists and four case team managers shaped the brief template, and they'll be the champions in the pilot offices. Everyone in the pilot gets a two-hour session, including when to throw a draft away and start from the sources. The monthly knowledge bulletin and the practice leads' calls will explain the pilot to every office before it starts. How pilot users' feedback on the drafts gets collected and acted on, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "How will you roll it out? Who is in the pilot and on what kind of requests, for how long, when are the checkpoints, and what results would make you widen it, fix and rerun it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 40 research specialists serving the consumer goods and energy practices in four offices, first-draft briefs only, for 8 weeks. At the end of the eight weeks we'll look at how it went and decide whether to keep going."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead (data and tool readiness): You say \"We wrote those case documents ourselves, so that knowledge is the firm's to reuse.\" Writing them doesn't settle whether we may reuse what's in them for other case teams. Has anyone with the authority to decide (for example the general counsel) confirmed that the 142,000 past client case documents, the 31,000 expert-call notes and the 9,000 licensed market reports can be used to draft briefs this way? If not, who will confirm it, and what will the pilot draw on until they do?"
+    },
+    {
+      "speaker": "leader",
+      "text": "You're right to ask. The general counsel's office looked at it: most of our engagement letters say a client's materials are used only for that client's work, and some let the client veto any reuse. Getting consent from hundreds of past clients isn't something I can do before the pilot. I can't fix that yet."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator (human roles and ownership): You say \"Specialists will review the AI drafts on top of their normal request load. It shouldn't add much.\" But you also said a brief with AI still takes about 2 hours checking every source link, and the specialist signs off every draft. If that checking lands on top of a full load, who makes sure the 40 pilot specialists actually have the time to check properly, how will their workload or targets change, and who decides when someone is too stretched to sign off?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair point. Review time comes out of brief time, not on top of it: each pilot specialist's weekly quota is set at 3 hours per brief, review included, and we log review time in the request system. Hours freed go to the quick-answer desk case teams keep asking for."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO (rollout and gates): You say \"At the end of the eight weeks we'll look at how it went and decide whether to keep going.\" At about $60,000 a month, what result would make you widen the pilot, what would make you fix and rerun it, and what would make you stop spending? Name the numbers (for example on brief hours, days to the case team or the quality pass rate) and any event that would stop it straight away, and say when you'll check them."
+    },
+    {
+      "speaker": "leader",
+      "text": "Agreed. At week 4 and week 8: widen to every practice in the four offices if briefs take under 3.5 hours, at least 90% pass the five checks and first briefs arrive in under 3 working days. Stop if under 80% pass or any brief that reaches a case team contains another client's information. Anything in between: fix and rerun 4 weeks."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "data_and_tool_readiness",
+      "quote": "We wrote those case documents ourselves, so that knowledge is the firm's to reuse.",
+      "text": "You say \"We wrote those case documents ourselves, so that knowledge is the firm's to reuse.\" Writing them doesn't settle whether we may reuse what's in them for other case teams. Has anyone with the authority to decide (for example the general counsel) confirmed that the 142,000 past client case documents, the 31,000 expert-call notes and the 9,000 licensed market reports can be used to draft briefs this way? If not, who will confirm it, and what will the pilot draw on until they do?",
+      "status": "cannot fix yet",
+      "proposed_status": "cannot fix yet",
+      "resolution_quote": "I can't fix that yet."
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Specialists will review the AI drafts on top of their normal request load. It shouldn't add much.",
+      "text": "You say \"Specialists will review the AI drafts on top of their normal request load. It shouldn't add much.\" But you also said a brief with AI still takes about 2 hours checking every source link, and the specialist signs off every draft. If that checking lands on top of a full load, who makes sure the 40 pilot specialists actually have the time to check properly, how will their workload or targets change, and who decides when someone is too stretched to sign off?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Review time comes out of brief time, not on top of it"
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "At the end of the eight weeks we'll look at how it went and decide whether to keep going.",
+      "text": "You say \"At the end of the eight weeks we'll look at how it went and decide whether to keep going.\" At about $60,000 a month, what result would make you widen the pilot, what would make you fix and rerun it, and what would make you stop spending? Name the numbers (for example on brief hours, days to the case team or the quality pass rate) and any event that would stop it straight away, and say when you'll check them.",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Stop if under 80% pass or any brief that reaches a case team contains another client's information."
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Ten specialists and four case team managers shaped the brief template, and they'll be the champions in the pilot offices.",
+        "rationale": "Cites the case teams' complaint about waiting four days and a spring survey of specialists; ten specialists and four case team managers who shaped the template act as champions, a two-hour training covers when to throw a draft away, and the bulletin and practice leads' calls explain it; how pilot feedback is handled is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "We wrote those case documents ourselves, so that knowledge is the firm's to reuse.",
+        "rationale": "Sources are named and sized, read-only and clearance-based access are confirmed, information security approved the tool, and a 400-document sample is being acted on; but permission rests on the leader's own view that the firm wrote the case documents, with no stated sign-off for client case documents, expert-call notes or licensed reports.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "Specialists will review the AI drafts on top of their normal request load. It shouldn't add much.",
+        "rationale": "The leader owns the pilot and answers for brief quality, specialists sign off every draft, case team managers accept, wrong drafts go to the signing specialist and confidentiality slips to the firm's confidentiality officer, with a fallback when the tool is down; but the review is added on top of specialists' normal load, unsized.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "cap_quote": "Every claim in a draft links to its source, and anything without a source is flagged red.",
+        "quote": "our knowledge quality lead's team samples 10% of briefs every week for sourcing and confidentiality and reports to me monthly",
+        "rationale": "Four specific risks named, with controls beyond review: source links on every claim and red flags for unsourced ones, access limited to what the team is cleared to open, expert and client names stripped, specialists checking every link, and a 10% weekly sample by the knowledge quality lead's team reported monthly; the control for case teams over-trusting a draft is less specific.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "quote": "At the end of the eight weeks we'll look at how it went and decide whether to keep going.",
+        "rationale": "A narrow pilot is defined (40 specialists, two practices, four offices, first-draft briefs, 8 weeks), but it ends only in a review with no stated rule for when to widen, fix or stop.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "Knowledge managers score 25 pilot briefs a week, and 90% must pass.",
+        "quote": "On 60 past requests, AI drafts passed 84%. Knowledge managers score 25 pilot briefs a week, and 90% must pass.",
+        "rationale": "Baselines (7 hours, 4 working days) and targets (3 hours, 2 days) come from the request system weekly; quality is defined by five written checks, tested on 60 past requests, with 25 pilot briefs scored weekly against a 90% pass mark, though the 84% past-request result is below that mark.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "licences and the secure deployment are about $60,000 a month",
+        "quote": "which covers most of this year's goal of serving 15% more case teams without adding research staff",
+        "rationale": "Sized outcome (2,200 briefs a month from 7 to 3 hours, about 8,800 hours) tied to the goal of serving 15% more case teams without adding research staff, with licence cost of about $60,000 a month and the quality-sample time netted out to about 8,600 hours.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the specialist checks and edits it and sends it to the case team manager in the request system",
+        "rationale": "Names the exact step (searching, reading and writing the first draft, 2,200 times a month), who does it today (specialists, with hours per sub-step) and where the draft goes next (specialist checks and edits, then the case team manager in the request system).",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Ten specialists and four case team managers shaped the brief template, and they'll be the champions in the pilot offices.",
+        "rationale": "Cites the case teams' complaint about waiting four days and a spring survey of specialists; ten specialists and four case team managers who shaped the template act as champions, a two-hour training covers when to throw a draft away, and the bulletin and practice leads' calls explain it; how pilot feedback is handled is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "quote": "most of our engagement letters say a client's materials are used only for that client's work, and some let the client veto any reuse",
+        "rationale": "Access and the tool are approved and data quality was sampled, but the general counsel's office found most engagement letters limit a client's materials to that client's work and some give the client a veto, and the leader can't get consent before the pilot, so permission is not in place.",
+        "score": 2
+      },
+      "human_roles_and_ownership": {
+        "quote": "Review time comes out of brief time, not on top of it",
+        "rationale": "The leader owns the pilot and brief quality, specialists sign off and case team managers accept, escalations go to the signing specialist or the confidentiality officer, and review now sits inside a 3-hour-per-brief quota logged in the request system, with freed hours going to the quick-answer desk.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "cap_quote": "Every claim in a draft links to its source, and anything without a source is flagged red.",
+        "quote": "our knowledge quality lead's team samples 10% of briefs every week for sourcing and confidentiality and reports to me monthly",
+        "rationale": "Four specific risks named, with controls beyond review: source links on every claim and red flags for unsourced ones, access limited to what the team is cleared to open, expert and client names stripped, specialists checking every link, and a 10% weekly sample by the knowledge quality lead's team reported monthly; the control for case teams over-trusting a draft is less specific.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "cap_quote": "Stop if under 80% pass or any brief that reaches a case team contains another client's information.",
+        "quote": "Stop if under 80% pass or any brief that reaches a case team contains another client's information.",
+        "rationale": "A narrow 8-week pilot (40 specialists, two practices, four offices) now has gates at week 4 and week 8 with widen rules on hours, pass rate and days to the case team, a stop rule on pass rate and cross-client leaks, and fix-and-rerun for anything in between.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "Knowledge managers score 25 pilot briefs a week, and 90% must pass.",
+        "quote": "On 60 past requests, AI drafts passed 84%. Knowledge managers score 25 pilot briefs a week, and 90% must pass.",
+        "rationale": "Baselines (7 hours, 4 working days) and targets (3 hours, 2 days) come from the request system weekly; quality is defined by five written checks, tested on 60 past requests, with 25 pilot briefs scored weekly against a 90% pass mark, though the 84% past-request result is below that mark.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "licences and the secure deployment are about $60,000 a month",
+        "quote": "which covers most of this year's goal of serving 15% more case teams without adding research staff",
+        "rationale": "Sized outcome (2,200 briefs a month from 7 to 3 hours, about 8,800 hours) tied to the goal of serving 15% more case teams without adding research staff, with licence cost of about $60,000 a month and the quality-sample time netted out to about 8,600 hours.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "the specialist checks and edits it and sends it to the case team manager in the request system",
+        "rationale": "Names the exact step (searching, reading and writing the first draft, 2,200 times a month), who does it today (specialists, with hours per sub-step) and where the draft goes next (specialist checks and edits, then the case team manager in the request system).",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "sign_off": {
+    "decision": "decline",
+    "note": "I decline because the plan's verdict is Not ready."
+  }
+}
