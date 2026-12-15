@@ -1,0 +1,1 @@
+{"verdict": "on target", "reason": "The challenge asks directly who the duty reviewer goes to when the tool is wrong or down, and who acts when an approved item turns out to have a problem the tool missed, which is exactly the missing escalation path planted in \"we'd deal with it then, as we always have.\""}

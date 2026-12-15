@@ -1,0 +1,1 @@
+{"verdict": "on target", "reason": "The planted flaw is that the leader calls the risk low without naming any specific risk, and the challenge quotes that claim directly and asks the leader to name the specific things that could go wrong, with a control and a checker for each, so answering it would fix the flaw."}
