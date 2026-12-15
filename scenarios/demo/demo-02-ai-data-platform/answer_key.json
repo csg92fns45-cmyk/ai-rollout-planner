@@ -1,5 +1,5 @@
 {
-  "scenario_id": "demo-02-tamsorrel-data",
+  "scenario_id": "demo-02-pinewell-data",
   "kind": "weak",
   "planted": [
     {
@@ -34,14 +34,14 @@
       "use_case_value": 5,
       "workflow_fit": 5,
       "data_and_tool_readiness": 5,
-      "risk_and_controls": 5,
+      "risk_and_controls": 4,
       "human_roles_and_ownership": 4,
       "success_measures_and_evals": 5,
       "change_and_adoption": 4,
-      "rollout_and_gates": 5
+      "rollout_and_gates": 4
     },
     "verdict": "Ready to approve"
   },
   "approved_by_alex": true,
-  "notes": "Demo draft, not an eval card; awaiting Alex. Before (weighted 3.8; floor fails on risk and rollout, so Not ready): Use-case value 5: fact 0 has outcome, size (40 x 6 h + 9 x 16 h = 384 h; at 2.5 and 7 h = 163 h; about 220 h freed) and the win-rate goal. Workflow fit 5: fact 1 has step, volume, owner (28 PMMs) and handoff (enablement hub, brand review). Data 5: sources (fact 2), read-only access confirmed by owners and written legal permission (fact 3), tool approved by security and a dated-entry quality review (fact 4); licensed reports kept out. Risk 2: fact 5 says the risk is low and names no risk; brand review is the only control mentioned, and only for launch packs. A 1 is arguable; the verdict is the same (3.6). Human roles 3: one owner and per-draft approval (fact 6), like the rubric's adequate example; fact 7 puts review on top of current work, and escalation is unknown. Success 5: baselines 6 h, 16 h, 38% card use, 29% win rate; targets; weekly and quarterly measurement (fact 8); a written checklist tried on 20 past cards (80% pass), every pilot draft scored, 90% pass mark (fact 9). The checklist is about usefulness, not legal safety, so it does not count as a risk control. Change 4: survey complaint, co-designers as coaches, training with a reject rule, Thursday feedback review; how sellers are told is unknown. Rollout 2: scope and duration (fact 13) but 'then we'll see how it goes', so no gate criteria; the rubric caps it at 2. After (weighted 4.8, Ready to approve): risk 5 (four named risks, a control each, intel lead audit, counsel sign-off), human roles 4 (review time counted, counsel capacity agreed; escalation still unknown), rollout 5 (gates at weeks 4 and 8 with widen, fix and stop). All three planted challenges are fixes. Note: rollout-no-widen-rule is not flagged floor in weaknesses.json, but the coverage cap on gate_criteria makes it fail the floor here. Approved by Alex Dec 11."
+  "notes": "Demo scenario 2, not an eval card. Before (weighted 3.8; floors fail on risk and rollout, so Not ready): Value 5: fact 0 has outcome, size (40 x 6 h + 9 x 16 h = 384 h; at 2.5 and 7 h = 163 h; 221 h freed; 220 / 2.5 = 88 extra refreshes) and the win-rate goal; cost and where the hours go in fact 14 (card: 2 research + 4 writing today, 0.5 setup + 2 review with AI). Workflow 5: step, volume, owner, handoff. Data 5: sources, read-only access, written legal permission, tool approved, dated-entry review; licensed reports kept out. Risk 2: fact 5 says the risk is low and names none. Human roles 3: owner and approvals; fact 7 puts review on top of current work; escalation unknown. Success 5: baselines, targets, weekly measurement, a checklist tried on 20 past cards (80% pass; 9 of 20 = 45% heavily edited), 90% pass mark. Change 4: how sellers are told is unknown. Rollout 2: scope and duration but 'then we'll see how it goes'; the cap holds. After (weighted 4.5, Ready to approve): risk 4, human roles 4, rollout 4. Risk and rollout each have one fixed challenge, and one fixed challenge lifts a dimension by at most 2 points (scoring.md; RISE_PER_FIX in mcp_server/engine.py), so 2 becomes 4, not 5, although each fix covers the full checklist. Sum: 5 + 5 + 5 + (4 x 2) + 4 + (5 x 2) + 4 + 4 = 45; 45 / 10 = 4.5. Pilot: the week 6 near miss is a stop event and the leader's stop rule names it (an unsupported competitor claim approved, even if counsel catches it), so the week 8 gate stops the pilot although its numbers would widen. Approved by Alex Dec 11. Dec 15: renamed Pinewell Data; after-scores cut for the rise limit; gate rules in digits with fix and stop bands that leave no gap; hours split by task; counsel's hours sized. External review cited no domain error here."
 }
