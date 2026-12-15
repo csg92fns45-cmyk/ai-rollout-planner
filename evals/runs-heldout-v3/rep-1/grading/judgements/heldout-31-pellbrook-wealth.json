@@ -1,0 +1,19 @@
+{
+  "heldout-31-pellbrook-wealth": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The planted flaw is that the leader calls the risk low without naming any specific risk, and the challenge asks the leader to name the risks they would take responsibility for, each with a control and an owner, so answering it fixes that flaw directly.",
+      "run_head": "bed50492f8289c9233f9d39e35cde0a1f67d8fc090f08e7cbfb66a8ddafc0ba6"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge targets the plan to start all 11 reviewers on every communication type at once, and asks for a narrower start with set weeks and widen/fix/stop thresholds, which is exactly the planted big-bang rollout flaw.",
+      "run_head": "bed50492f8289c9233f9d39e35cde0a1f67d8fc090f08e7cbfb66a8ddafc0ba6"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks directly who, by role, takes a fast-lane item that isn't simple, who settles a disagreement with the tool's marks, and who is told, and by when, if a missed problem is found. That is exactly the planted gap of no escalation path for when the AI gets something wrong.",
+      "run_head": "bed50492f8289c9233f9d39e35cde0a1f67d8fc090f08e7cbfb66a8ddafc0ba6"
+    }
+  }
+}

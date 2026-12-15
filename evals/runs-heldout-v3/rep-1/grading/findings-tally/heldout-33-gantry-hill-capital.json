@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 20,
+  "supported": 19,
+  "rate": 0.95,
+  "meets_95": true,
+  "not_supported": [
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Time to first answer has a baseline of 6 working days, a target of 4 and a data source in the pipeline system, but there is no defined way to check whether a drafted memo is good beyond partners' judgement.",
+      "verdict": "partly supported",
+      "reason": "The baseline, target and pipeline-system source are right, but saying there is nothing beyond partners' judgement ignores the per-figure source check (turn 7) and the rewrite log reviewed every other week (turn 13) that the leader had already described.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

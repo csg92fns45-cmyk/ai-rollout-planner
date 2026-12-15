@@ -1,0 +1,24 @@
+{
+  "runs": 1,
+  "distinct_findings": 16,
+  "supported": 14,
+  "rate": 0.875,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-use_case_value",
+      "finding": "Volume (6,300 breaks a month), time per note (9 to 5 minutes), 420 hours saved, tied to taking on 30 new mandates with the same team, with the tool cost and the 22 hours of quality sampling netted off to just under 400 hours.",
+      "verdict": "partly supported",
+      "reason": "The leader netted only the 22 hours of quality sampling to get just under 400 hours; the $7,500 monthly tool cost was stated but not netted off, so the finding adds a step the leader didn't give.",
+      "runs": 1
+    },
+    {
+      "id": "final-use_case_value",
+      "finding": "Volume (6,300 breaks a month), time per note (9 to 5 minutes), 420 hours saved, tied to taking on 30 new mandates with the same team, with the tool cost and the 22 hours of quality sampling netted off to just under 400 hours.",
+      "verdict": "partly supported",
+      "reason": "The leader netted only the 22 hours of quality sampling to get just under 400 hours; the $7,500 monthly tool cost was stated but not netted off, so the finding adds a step the leader didn't give.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

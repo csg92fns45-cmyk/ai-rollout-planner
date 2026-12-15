@@ -1,0 +1,19 @@
+{
+  "heldout-34-quillfeather-ventures": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks directly at what week and what numbers the pilot would be widened, paused to fix, or switched off, which is exactly the planted gap of a pilot with a start date but no conditions for stopping or fixing it.",
+      "run_head": "cc66ab73b9d0096db29badee864502a5554ff984b1fbafda2119d500855b90dc"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the leader's assumption that the analysts will 'just start using it' and that there is 'nothing to roll out'. It asks whether the analysts were consulted and what training, support and feedback routes will be ready before launch, so answering it deals with the planted flaw: adoption assumed just because the tool exists.",
+      "run_head": "cc66ab73b9d0096db29badee864502a5554ff984b1fbafda2119d500855b90dc"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge goes straight at the planted flaw: the leader treats eight years of tags that nobody has checked as fine because there are so many, and the challenge asks who will check a sample of those tags before the pilot, how many, and what happens if they are wrong.",
+      "run_head": "cc66ab73b9d0096db29badee864502a5554ff984b1fbafda2119d500855b90dc"
+    }
+  }
+}

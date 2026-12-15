@@ -1,0 +1,9 @@
+{
+  "heldout-38-fairhollow-mutual": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The planted flaw is that the analyst's review is the only control, and the challenge asks directly what second check, beyond the analyst, would catch a term the analyst missed and who owns that check.",
+      "run_head": "8d5c60b7b4c9efdd9d71a5a4763afd4d8752f0270251c738ace1eb049b4b80e0"
+    }
+  }
+}

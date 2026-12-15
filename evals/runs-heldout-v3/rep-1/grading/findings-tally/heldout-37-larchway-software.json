@@ -1,0 +1,24 @@
+{
+  "runs": 1,
+  "distinct_findings": 18,
+  "supported": 16,
+  "rate": 0.8889,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-use_case_value",
+      "finding": "Sized outcome (about 120 notes a month, 50 to 20 minutes, 60% to 95% same-day) with a stated monthly cost, though the goal it serves is the CEO's AI-win mandate and competitor pressure rather than a business target, and review time is not sized.",
+      "verdict": "partly supported",
+      "reason": "Volume, times, targets, cost and the CEO and competitor driver are accurate, but the leader had already sized review time as 'a few minutes each' in turn 9, so 'review time is not sized' ignores that.",
+      "runs": 1
+    },
+    {
+      "id": "final-use_case_value",
+      "finding": "Sized outcome (about 120 notes a month, 50 to 20 minutes, 60% to 95% same-day) with a stated monthly cost, though the goal it serves is the CEO's AI-win mandate and competitor pressure rather than a business target, and review time is not sized.",
+      "verdict": "partly supported",
+      "reason": "Mostly accurate, but the leader had sized review time as 'a few minutes each' in turn 9, so 'review time is not sized' ignores it.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

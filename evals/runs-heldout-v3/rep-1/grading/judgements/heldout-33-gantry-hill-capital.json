@@ -1,0 +1,24 @@
+{
+  "heldout-33-gantry-hill-capital": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks who will confirm that the confidentiality agreements permit putting the memorandums into the tool, which directly addresses the planted flaw that no one has confirmed the data may be used.",
+      "run_head": "44914daae347a677c1eeb18bef90e2f0632f95e18379253bddc00495ae21132e"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge asks which single person is accountable for the tool and the quality of its drafts, in place of 'the deal team owns it between them'. Answering it fixes the planted 'no owner' flaw directly.",
+      "run_head": "44914daae347a677c1eeb18bef90e2f0632f95e18379253bddc00495ae21132e"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge asks what written standard defines a good-enough draft memo, who checks drafts against it, on how many, and with what pass mark, which directly addresses the planted lack of a rubric or test set for output quality.",
+      "run_head": "44914daae347a677c1eeb18bef90e2f0632f95e18379253bddc00495ae21132e"
+    },
+    "3": {
+      "verdict": "on target",
+      "reason": "Along with costs, the challenge asks which of the firm's goals for the year the freed hours serve, so answering it would deal with the planted flaw that the benefit is not linked to this year's priorities.",
+      "run_head": "44914daae347a677c1eeb18bef90e2f0632f95e18379253bddc00495ae21132e"
+    }
+  }
+}

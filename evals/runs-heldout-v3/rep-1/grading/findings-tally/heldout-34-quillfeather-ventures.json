@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 18,
+  "rate": 0.9474,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "final-data_and_tool_readiness",
+      "finding": "Access is switched on by the operations director and outside counsel confirmed in writing that sorting is covered and approved the feature's terms; after a 300-record sample found 93 untagged and 41 wrong outcomes, the tool now works from the written investment focus and 400 pitches the principal re-tagged by hand; whether decks are read is unconfirmed.",
+      "verdict": "partly supported",
+      "reason": "The leader said 93 records had no sector or stage tag, but the finding calls them 'untagged', which stretches it to no tags at all; the rest matches turns 5 and 19.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

@@ -1,0 +1,24 @@
+{
+  "runs": 1,
+  "distinct_findings": 16,
+  "supported": 14,
+  "rate": 0.875,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Baselines and targets for time per item, report date and agreement, measured from the board's logs monthly, plus a 500-item reference set tested before launch and a 90-of-100 pass mark for the monthly re-tag.",
+      "verdict": "partly supported",
+      "reason": "Baselines, targets, the 500-item reference set and the 90-of-100 pass mark are all stated, but the leader said only time and report date come from the board's logs, not agreement, which comes from the research lead's re-tag.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines and targets for time per item, report date and agreement, measured from the board's logs monthly, plus a 500-item reference set tested before launch and a 90-of-100 pass mark for the monthly re-tag.",
+      "verdict": "partly supported",
+      "reason": "Baselines, targets, the 500-item reference set and the 90-of-100 pass mark are all stated, but the leader said only time and report date come from the board's logs, not agreement, which comes from the research lead's re-tag.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

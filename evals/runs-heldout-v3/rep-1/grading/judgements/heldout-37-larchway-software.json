@@ -1,0 +1,14 @@
+{
+  "heldout-37-larchway-software": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks what control, beyond the marketer's skim, will stop unsupported claims before a customer-facing note goes live, which goes straight at the planted flaw of AI output reaching customers with no limits on what it can say.",
+      "run_head": "22d533ca675e5e6b0f6f67672073867788c42c340a9a7bc2702af47c9120d3df"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge asks who will show the pilot marketers the new workflow and support them, and how their concerns will be heard; that is the gap the planted weakness describes, since the plan has no one helping the team and no training.",
+      "run_head": "22d533ca675e5e6b0f6f67672073867788c42c340a9a7bc2702af47c9120d3df"
+    }
+  }
+}
