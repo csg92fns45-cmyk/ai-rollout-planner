@@ -377,7 +377,7 @@ def test_two_choices_apply_in_order_and_label_round_trips():
     assert scores["data_and_tool_readiness"] == 2 and scores["success_measures_and_evals"] == 2
     assert scores["risk_and_controls"] == KEY1["expected_after"]["scores"]["risk_and_controls"]
     assert derived["expected_after"]["verdict"] == "Not ready"
-    assert verdict(scores)["weighted_score"] == 3.9
+    assert verdict(scores)["weighted_score"] == 3.7
     assert derived["derived"]["label"] == f"{DP}~accept_risk+{QT}~push_back"
     assert branches.choices_from_label(derived["derived"]["label"]) == [(DP, "accept_risk"), (QT, "push_back")]
     assert branches.choices_from_label("0") is None

@@ -9,7 +9,7 @@
     "regulated": true,
     "description": "A fictional global investment bank with three divisions: investment banking, global markets, and asset and wealth management. The wealth division serves private clients through advisors in offices across three regions.",
     "company_goals": [
-      "Give private wealth advisors 15% more time with clients this year without adding headcount",
+      "Give private wealth advisors 15% more time with clients this year (about 31 hours a month each today) without adding headcount",
       "No material findings in this year's supervision and records reviews"
     ]
   },
@@ -46,7 +46,7 @@
         "Brief is filed with the client record"
       ],
       "volume": "about 9,600 review meetings a month",
-      "time_per_unit": "about 60 minutes",
+      "time_per_unit": "about 60 minutes: 40 associate, 20 advisor",
       "current_owner": "client associates, with the advisor reviewing"
     }
   ],
@@ -70,7 +70,7 @@
       "owner": "Compliance records team",
       "access": "confirmed",
       "permission": "unknown",
-      "quality_notes": "Kept under records retention rules; the brief would use the last 90 days only."
+      "quality_notes": "Kept under records retention rules. The brief uses the last 90 days only, and only the advisor's and associate's own correspondence with that client; nothing from investment banking or markets."
     }
   ],
   "risks": [
@@ -207,7 +207,7 @@
     "facts": [
       {
         "dimension": "use_case_value",
-        "statement": "Our 1,200 private wealth advisors hold about 9,600 client review meetings a month, and prep takes about 60 minutes each. Getting that to 25 minutes frees about 5,600 hours a month, which goes straight to this year's goal of 15% more client time per advisor without adding headcount.",
+        "statement": "Our 1,200 private wealth advisors hold about 9,600 client review meetings a month. Prep takes about 60 minutes: 40 for the client associate who builds the brief, 20 for the advisor. At 25 minutes (15 and 10) advisors get back 1,600 hours a month, 1.3 hours each. Our goal of 15% more client time needs 4.7 hours each, so this is over a quarter. Separately, associates get back 4,000 hours a month.",
         "shared": "volunteered",
         "covers": [
           "outcome",
@@ -279,7 +279,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "Today prep takes about 60 minutes a meeting. The target is 25 minutes, with advisors heavily editing fewer than 20% of briefs; in a dry run on 50 past meetings they heavily edited 35%. We'll pull both numbers from the brief tool every week.",
+        "statement": "Today prep takes about 60 minutes a meeting, 40 for the associate and 20 for the advisor. The target is 25 minutes, with advisors heavily editing fewer than 20% of briefs; in a dry run on 50 past meetings they heavily edited 35%. Heavily edited means more than a quarter of the text changed. We'll pull both numbers from the brief tool every week.",
         "shared": "volunteered",
         "covers": [
           "baseline",
@@ -329,7 +329,7 @@
       },
       {
         "dimension": "rollout_and_gates",
-        "statement": "At weeks 4 and 8: widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited; fix and rerun four weeks if prep is 30 to 40 minutes or edits are 20 to 35%; stop if any brief with a wrong figure reaches a client meeting.",
+        "statement": "At weeks 4 and 8: widen to the whole region if prep is under 30 minutes and fewer than 20% of briefs are heavily edited; fix and rerun 4 weeks if prep is 30 to 40 minutes or edits are 20 to 35%; stop if any brief with a wrong figure reaches a client meeting, or if prep is over 40 minutes or edits are over 35%.",
         "shared": "volunteered",
         "covers": [
           "gate_criteria",
@@ -338,7 +338,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "Licences are about $45,000 a month, and supervision sampling and associate checks add about 1,200 hours a month, so the net is roughly 4,400 hours.",
+        "statement": "Licences are about $45,000 a month. The associate's check and the advisor's read are already inside the 25 minutes, so the 1,600 advisor hours and the 4,000 associate hours are after review time. I count only the advisor hours toward the client-time goal; the associate hours go to client service requests.",
         "shared": "if_asked",
         "covers": [
           "cost"
@@ -360,7 +360,7 @@
         "dimension": "data_and_tool_readiness",
         "topic": "whether we are allowed to use client emails, notes and holdings for this, and who said so",
         "response": "fix",
-        "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
+        "statement": "Fair. Compliance and the privacy office have approved in writing using CRM notes, holdings and the past 90 days of emails for internal prep briefs. The tool reads only wealth-division records for that client, nothing from investment banking or markets. Information security approved the brief tool for client data, and the vendor keeps nothing. No pilot starts without those approvals on file.",
         "covers": [
           "permission",
           "tool_approved"
@@ -381,7 +381,7 @@
         "dimension": "success_measures_and_evals",
         "topic": "how the quality of a brief is defined and tested",
         "response": "fix",
-        "statement": "We've written down what a good brief is: every figure matches the holdings system, nothing is stated that isn't in the sources, all open action items are there, and nothing recommends a product. We tested it on 80 past meetings; the AI briefs passed 91%. Supervision scores 40 briefs a week, and 95% must pass.",
+        "statement": "We've written down what a good brief is: every figure matches the holdings system, nothing is stated that isn't in the sources, all open action items are there, and nothing recommends a product. We tested it on 80 past meetings; the AI briefs passed 91%. Supervision scores 40 briefs a week, and 95% must pass. Under 95% at a gate means fix and rerun before any widening.",
         "covers": [
           "quality_test",
           "measurement"
