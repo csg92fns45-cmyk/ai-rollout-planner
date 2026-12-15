@@ -1,0 +1,538 @@
+{
+  "scenario_id": "demo-06-sablewood-software",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "c75714fd4f4dc281562db84eaaa8f5ffb32048a306cfd3e6cd1aeb0e615a6a29",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "To start with the value: how many security and compliance questionnaires does the team handle in a typical month, how long does one take to get back to a customer today, and what would getting them back faster be worth to the business (for example, deals closing sooner, or hours saved)? If you have a rough idea of what the AI tool and the extra review time would cost, please include that too."
+    },
+    {
+      "speaker": "leader",
+      "text": "We get about 130 security and compliance questionnaires a month on enterprise deals, at about 22 hours each, and turnaround today is 9 business days. Getting that to 9 hours frees about 1,690 hours a month, and cutting turnaround from 9 to 4 business days takes 5 days off each of those deals. That serves this year's goal: an enterprise sales cycle 18 days shorter, with no new presales hires. On cost, the answer tool is about $12,000 a month. The weekly 10% re-check and the 60-answer sample add about 260 analyst hours a month, so the net is about 1,430 hours."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you. Now the workflow: walk me through how a questionnaire is handled today, step by step. Who does the work now, which exact step would the AI take on, and where does the AI's output go next before it reaches the customer?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Each of those 130 questionnaires has about 220 questions, and today a sales engineer and a security assurance analyst answer every one by hand. In the plan, the engineer loads the questionnaire into the deal desk portal and the AI drafts each answer from the approved answer library. They review their sections, legal checks commitments, and the deal desk returns it to the customer."
+    },
+    {
+      "speaker": "tool",
+      "text": "Let's talk about the data and tools. What's in the approved answer library, who owns and keeps it up to date, and how do you know its answers are current? And has anyone (IT, security or legal) approved the AI tool for use with this library and with customer questionnaires? If so, who?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Drafts come from our approved answer library: 2,300 answers, each owned by someone in security assurance. The tool also looks at about 2,100 questionnaires we completed in the last 18 months, only to find which library answer fits a question. Every library answer has a review date. We checked 300 of them: 7% were past their date, and all of those were re-approved by their owners before the pilot. On approvals: security assurance controls access to the library and the deal desk controls the questionnaire archive. IT has set up read-only access for the tool, and both owners have confirmed it. Information security approved the tool for confidential customer data in October. It runs in our own cloud account and the model provider keeps nothing. Legal confirmed in writing that our standard customer NDA lets us process questionnaires in approved internal tools, and approved using the past questionnaires once customer and contact names are removed."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What's the worst thing a questionnaire answer could say to a customer, and what other things could go wrong (for example accuracy, commitments, confidentiality)? For each one, what control stops it, apart from people reviewing their sections, and who checks that the control is working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Four risks: a draft claims a control or certification we don't have and it ends up in a contract; a customer's confidential questionnaire leaves our approved systems; customer names from old questionnaires get reused; and reviewers start approving drafts without really reading them. The AI may only answer from the library and cites the entry it used. If nothing fits, it marks the question 'no approved answer' and routes it to an analyst; it never writes its own security claim. Certifications and regulatory statements come only from a locked list that compliance owns. The tool stays inside our cloud account and keeps nothing, and old questionnaires were stripped of names before use. Against rubber-stamping, we track the share of drafts approved with no edits, and 10% of approved answers are re-checked every week. The head of security assurance runs that weekly re-check, commercial legal reviews every answer marked as a commitment, and our chief compliance officer signed off the control list on November 20."
+    },
+    {
+      "speaker": "tool",
+      "text": "Next, ownership. Who is the single owner accountable for this use case and its results? Who approves what before a questionnaire goes back to the customer, who handles escalations when a draft is wrong or the tool is down, and how do the sales engineers' and analysts' roles change?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own the pilot and answer for its results. Sales engineers approve product and commercial answers, a security assurance analyst approves every security and compliance answer, and commercial legal approves anything marked as a commitment before it goes out. Questions with no approved answer go to the security assurance queue, which answers within two business days. If the tool is down, teams search the library by hand, as they do now. Wrong answers are reported to the pilot desk my program manager runs. Analysts move from writing answers to reviewing them and keeping the library current. With the head of security assurance, we changed their targets from questionnaires completed to review turnaround and library answers refreshed."
+    },
+    {
+      "speaker": "tool",
+      "text": "On measuring success: you've given baselines of 22 hours and 9 business days, with targets of 9 hours and 4 business days. How will you judge whether the drafted answers are good? What counts as a good answer, how is it checked (a sample, a test set, a scoring guide), and what pass mark must the answers meet?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We wrote down what a good answer is: it matches the current library, answers the question actually asked, commits us to nothing beyond the approved answer, and cites its source. On 400 past questions with known approved answers, 93% of drafts passed. In the pilot, security assurance scores 60 drafted answers a week; 95% must pass. Also, today 1.2% of submitted answers need a correction later, and the target is corrections no higher than 1.2%. The deal desk portal reports hours, days and corrections every week."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the people side. Why would sales engineers and analysts want to work this way? What have they said about the questionnaire workload (a request, a complaint, a survey result: which?), and what training, champions, communication and channel for concerns are planned?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Questionnaires were the biggest time drain in this year's sales engineer survey, and the analysts asked for help with their backlog. Six sales engineers and three analysts designed the review screen with us, and they're the pilot champions. Everyone in the pilot gets a two-hour session, including when to turn a draft down and how to send a question to the expert queue. I announce the pilot at the monthly sales all-hands, the program manager posts results each week in the presales channel, and regions outside the pilot get a monthly sales operations update. Reviewers can mark a bad draft from the review screen. The champions and the program manager read every mark on Thursdays, and changes go out every two weeks."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last, the rollout. Who is in the pilot and on what scope, for how long, and what are the gate points? At each gate, what numbers tell you to widen, to fix and rerun, or to stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: one sales region, about 80 of our 600 sales engineers and 4 of the 14 analysts, English-language questionnaires only, for 8 weeks. At week 4 and week 8: widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less. Stop if under 88% pass or a wrong commitment reaches a customer. Anything in between: fix and rerun 4 weeks."
+    }
+  ],
+  "challenges": [],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Questionnaires were the biggest time drain in this year's sales engineer survey, and the analysts asked for help with their backlog.",
+        "rationale": "Evidence from the team (questionnaires the biggest time drain in this year's sales engineer survey; analysts asked for help with their backlog), co-design by six engineers and three analysts who act as champions, two-hour training, a communication plan, and a feedback mark read every Thursday with changes every two weeks.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Legal confirmed in writing that our standard customer NDA lets us process questionnaires in approved internal tools, and approved using the past questionnaires once customer and contact names are removed.",
+        "quote": "We checked 300 of them: 7% were past their date, and all of those were re-approved by their owners before the pilot.",
+        "rationale": "Named sources with owners (2,300 library answers owned in security assurance, 2,100 past questionnaires controlled by the deal desk), read-only access confirmed by both owners, the tool approved by information security in October, legal permission in writing, and a quality check of 300 answers with the 7% past date re-approved before the pilot.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own the pilot and answer for its results.",
+        "rationale": "The leader owns the pilot and its results; approval points are split between sales engineers, security assurance analysts and commercial legal; questions with no approved answer go to the security assurance queue within two business days, wrong answers go to a pilot desk run by the program manager, and analysts' roles and targets have been changed with the head of security assurance.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "Certifications and regulatory statements come only from a locked list that compliance owns.",
+        "quote": "The AI may only answer from the library and cites the entry it used.",
+        "rationale": "Four specific risks each have a control (library-only answers with citations and routing when nothing fits, a compliance-owned locked list for certifications, the tool kept in the company's cloud account with names stripped from old questionnaires, edit-rate tracking and a weekly 10% re-check against rubber-stamping), with named checkers and a control list signed off on November 20.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "Stop if under 88% pass or a wrong commitment reaches a customer.",
+        "quote": "Pilot: one sales region, about 80 of our 600 sales engineers and 4 of the 14 analysts, English-language questionnaires only, for 8 weeks.",
+        "rationale": "A narrow pilot (one region, about 80 of 600 sales engineers, 4 of 14 analysts, English-language only, 8 weeks) with gates at weeks 4 and 8 and numeric rules for widen, fix and rerun, and stop.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "In the pilot, security assurance scores 60 drafted answers a week; 95% must pass.",
+        "quote": "On 400 past questions with known approved answers, 93% of drafts passed.",
+        "rationale": "Baselines and targets for hours (22 to 9), turnaround (9 to 4 days) and corrections (1.2%, held), a written definition of a good answer, a test on 400 past questions with known answers (93% passed), and a weekly scored sample of 60 answers with a 95% pass mark, with hours, days and corrections reported weekly from the deal desk portal.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "On cost, the answer tool is about $12,000 a month. The weekly 10% re-check and the 60-answer sample add about 260 analyst hours a month, so the net is about 1,430 hours.",
+        "quote": "That serves this year's goal: an enterprise sales cycle 18 days shorter, with no new presales hires.",
+        "rationale": "Sized at 130 questionnaires a month going from 22 to 9 hours and 9 to 4 business days, tied to this year's goal of an 18-day shorter enterprise sales cycle with no new presales hires, and netted against $12,000 a month in licences and about 260 added analyst hours for about 1,430 hours saved.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "Each of those 130 questionnaires has about 220 questions",
+        "rationale": "Names the step (drafting each of about 220 answers per questionnaire, done by hand today by a sales engineer and a security assurance analyst), its volume of about 130 a month, and the path after it: section review, legal check on commitments, deal desk return to the customer.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Questionnaires were the biggest time drain in this year's sales engineer survey, and the analysts asked for help with their backlog.",
+        "rationale": "Evidence from the team (questionnaires the biggest time drain in this year's sales engineer survey; analysts asked for help with their backlog), co-design by six engineers and three analysts who act as champions, two-hour training, a communication plan, and a feedback mark read every Thursday with changes every two weeks.",
+        "score": 5
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Legal confirmed in writing that our standard customer NDA lets us process questionnaires in approved internal tools, and approved using the past questionnaires once customer and contact names are removed.",
+        "quote": "We checked 300 of them: 7% were past their date, and all of those were re-approved by their owners before the pilot.",
+        "rationale": "Named sources with owners (2,300 library answers owned in security assurance, 2,100 past questionnaires controlled by the deal desk), read-only access confirmed by both owners, the tool approved by information security in October, legal permission in writing, and a quality check of 300 answers with the 7% past date re-approved before the pilot.",
+        "score": 5
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own the pilot and answer for its results.",
+        "rationale": "The leader owns the pilot and its results; approval points are split between sales engineers, security assurance analysts and commercial legal; questions with no approved answer go to the security assurance queue within two business days, wrong answers go to a pilot desk run by the program manager, and analysts' roles and targets have been changed with the head of security assurance.",
+        "score": 5
+      },
+      "risk_and_controls": {
+        "cap_quote": "Certifications and regulatory statements come only from a locked list that compliance owns.",
+        "quote": "The AI may only answer from the library and cites the entry it used.",
+        "rationale": "Four specific risks each have a control (library-only answers with citations and routing when nothing fits, a compliance-owned locked list for certifications, the tool kept in the company's cloud account with names stripped from old questionnaires, edit-rate tracking and a weekly 10% re-check against rubber-stamping), with named checkers and a control list signed off on November 20.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "Stop if under 88% pass or a wrong commitment reaches a customer.",
+        "quote": "Pilot: one sales region, about 80 of our 600 sales engineers and 4 of the 14 analysts, English-language questionnaires only, for 8 weeks.",
+        "rationale": "A narrow pilot (one region, about 80 of 600 sales engineers, 4 of 14 analysts, English-language only, 8 weeks) with gates at weeks 4 and 8 and numeric rules for widen, fix and rerun, and stop.",
+        "score": 5
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "In the pilot, security assurance scores 60 drafted answers a week; 95% must pass.",
+        "quote": "On 400 past questions with known approved answers, 93% of drafts passed.",
+        "rationale": "Baselines and targets for hours (22 to 9), turnaround (9 to 4 days) and corrections (1.2%, held), a written definition of a good answer, a test on 400 past questions with known answers (93% passed), and a weekly scored sample of 60 answers with a 95% pass mark, with hours, days and corrections reported weekly from the deal desk portal.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "On cost, the answer tool is about $12,000 a month. The weekly 10% re-check and the 60-answer sample add about 260 analyst hours a month, so the net is about 1,430 hours.",
+        "quote": "That serves this year's goal: an enterprise sales cycle 18 days shorter, with no new presales hires.",
+        "rationale": "Sized at 130 questionnaires a month going from 22 to 9 hours and 9 to 4 business days, tied to this year's goal of an 18-day shorter enterprise sales cycle with no new presales hires, and netted against $12,000 a month in licences and about 260 added analyst hours for about 1,430 hours saved.",
+        "score": 5
+      },
+      "workflow_fit": {
+        "quote": "Each of those 130 questionnaires has about 220 questions",
+        "rationale": "Names the step (drafting each of about 220 answers per questionnaire, done by hand today by a sales engineer and a security assurance analyst), its volume of about 130 a month, and the path after it: section review, legal check on commitments, deal desk return to the customer.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "Approved; the plan is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Anything in between: fix and rerun 4 weeks.",
+        "rules": [
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 11
+              },
+              {
+                "metric": "cycle-time",
+                "op": "<=",
+                "threshold": 5
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              },
+              {
+                "metric": "error-rate",
+                "op": "<=",
+                "threshold": 1.2
+              }
+            ],
+            "decision": "widen",
+            "quote": "widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less"
+          },
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 88
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "Stop if under 88% pass or a wrong commitment reaches a customer."
+          }
+        ],
+        "stop_if": "Stop if under 88% of sampled answers pass or a wrong commitment reaches a customer.",
+        "week": 4,
+        "widen_if": "Widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less."
+      },
+      {
+        "fix_if": "Anything in between: fix and rerun 4 weeks.",
+        "rules": [
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<=",
+                "threshold": 11
+              },
+              {
+                "metric": "cycle-time",
+                "op": "<=",
+                "threshold": 5
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              },
+              {
+                "metric": "error-rate",
+                "op": "<=",
+                "threshold": 1.2
+              }
+            ],
+            "decision": "widen",
+            "quote": "widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less"
+          },
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 88
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "Stop if under 88% pass or a wrong commitment reaches a customer."
+          }
+        ],
+        "stop_if": "Stop if under 88% of sampled answers pass or a wrong commitment reaches a customer.",
+        "week": 8,
+        "widen_if": "Widen to every region if a questionnaire takes 11 hours or less, turnaround is 5 business days or less, at least 95% of sampled answers pass and corrections are 1.2% or less."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 22,
+        "metric": "handle-time",
+        "target": 9
+      },
+      {
+        "baseline": 9,
+        "metric": "cycle-time",
+        "target": 4
+      },
+      {
+        "baseline": 93,
+        "metric": "output-quality",
+        "target": 95
+      },
+      {
+        "baseline": 1.2,
+        "metric": "error-rate",
+        "target": 1.2
+      }
+    ],
+    "plan_digest": "6b4594128bdb2eab8a4ae0ecb6dc6eb46ed8c48491d512e6aed19297d10ea385",
+    "weekly": {
+      "cycle-time": [
+        5.6,
+        5.4,
+        6.6,
+        6.4,
+        6.2,
+        5.3,
+        5.0,
+        5.5
+      ],
+      "error-rate": [
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "handle-time": [
+        13.0,
+        12.4,
+        13.1,
+        12.5,
+        11.9,
+        9.7,
+        9.2,
+        10.2
+      ],
+      "output-quality": [
+        95.3,
+        95.5,
+        95.8,
+        96.0,
+        96.3,
+        97.0,
+        97.3,
+        97.0
+      ]
+    },
+    "weeks": 8,
+    "confirmed_by_leader": true
+  },
+  "gates": [
+    {
+      "alternatives": [
+        {
+          "after_pilot": false,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 7.5,
+          "through_week": 8,
+          "values": {
+            "cycle-time": 11.5,
+            "error-rate": 1.1,
+            "handle-time": 12.2,
+            "output-quality": 94.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "cycle-time": 4.0,
+            "error-rate": 0.5,
+            "handle-time": 9.0,
+            "output-quality": 97.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 4,
+          "values": {
+            "cycle-time": 6.4,
+            "error-rate": 0.4,
+            "handle-time": 12.5,
+            "output-quality": 96.0
+          }
+        }
+      ],
+      "computed": "fix",
+      "decision": "fix",
+      "events": [
+        "edge-case-surge"
+      ],
+      "gate": 0,
+      "reason": "Week 4: handle time 12.5 hours (widen needs 11 or less) and turnaround 6.4 business days (needs 5 or less) miss the widen rule; quality 96.0% and corrections 0.4% pass, no stop condition (quality not under 88%, no incident), so fix and rerun 4 weeks.",
+      "signed_decision": "fix",
+      "signed_note": "Week 4 decision is fix.",
+      "values": {
+        "cycle-time": [
+          5.6,
+          5.4,
+          6.6,
+          6.4
+        ],
+        "error-rate": [
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ],
+        "handle-time": [
+          13.0,
+          12.4,
+          13.1,
+          12.5
+        ],
+        "output-quality": [
+          95.3,
+          95.5,
+          95.8,
+          96.0
+        ]
+      },
+      "week": 4
+    },
+    {
+      "alternatives": [
+        {
+          "after_pilot": true,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 7.5,
+          "through_week": 12,
+          "values": {
+            "cycle-time": 8.5,
+            "error-rate": 1.1,
+            "handle-time": 9.8,
+            "output-quality": 94.0
+          }
+        },
+        {
+          "after_pilot": true,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 12,
+          "values": {
+            "cycle-time": 2.5,
+            "error-rate": 0.5,
+            "handle-time": 7.8,
+            "output-quality": 97.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "cycle-time": 4.0,
+            "error-rate": 0.5,
+            "handle-time": 9.0,
+            "output-quality": 97.0
+          }
+        }
+      ],
+      "computed": "widen",
+      "decision": "widen",
+      "events": [
+        "edge-case-surge",
+        "strong-results"
+      ],
+      "gate": 1,
+      "reason": "Week 8: handle time 9.0 hours (11 or less), turnaround 4.0 business days (5 or less), quality 97.0% (95% or more) and corrections 0.5% (1.2% or less) meet every widen condition; no incident, so widen to every region.",
+      "signed_decision": "widen",
+      "signed_note": "Week 8 decision is widen.",
+      "values": {
+        "cycle-time": [
+          5.6,
+          5.4,
+          6.6,
+          6.4,
+          5.4,
+          3.8,
+          3.5,
+          4.0
+        ],
+        "error-rate": [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "handle-time": [
+          13.0,
+          12.4,
+          13.1,
+          12.5,
+          11.3,
+          8.5,
+          8.0,
+          9.0
+        ],
+        "output-quality": [
+          95.3,
+          95.5,
+          95.8,
+          96.0,
+          96.3,
+          97.0,
+          97.3,
+          97.0
+        ]
+      },
+      "week": 8
+    }
+  ],
+  "lessons": [
+    {
+      "quote": "handle-time 12.5 hours per questionnaire, cycle-time 6.4 business days, output-quality 96%",
+      "source": "gate",
+      "text": "Quality was not the bottleneck at week 4: answers passed at 96% while hours and turnaround missed the widen rule during a surge of unusual questions. Speed targets can lag quality early on, and a fix-and-rerun gate gives time to catch up."
+    },
+    {
+      "quote": "The AI may only answer from the library and cites the entry it used.",
+      "source": "transcript",
+      "text": "Limiting drafts to library answers, with no answer written when nothing fits, kept corrections at 0.4 to 0.5% against a 1.2% baseline while volume rose. Strict sourcing is what kept speed gains safe."
+    },
+    {
+      "quote": "Week 8: handle-time 9 hours per questionnaire, cycle-time 4 business days, output-quality 97%",
+      "source": "gate",
+      "text": "A widen rule needing all four numbers at once stopped an early widen on good quality alone; by week 8 every condition held (9 hours, 4 days, 97%, 0.5%), so the widen decision rests on the full set of targets."
+    }
+  ]
+}
