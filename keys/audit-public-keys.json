@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "key_id": "c5ff32f21a7f3671cd45d8e70c7293657311e2ac03fa2b4691e84a81f36de754",
+    "alg": "ed25519",
+    "public_key_b64": "bU4nHfp58EKcxyFFtxd/THMxqtVJf2l6qKVEsjpIdtE=",
+    "added": "2026-12-15"
+  }
+]
