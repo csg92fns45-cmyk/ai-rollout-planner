@@ -1,0 +1,31 @@
+{
+  "runs": 1,
+  "distinct_findings": 18,
+  "supported": 15,
+  "rate": 0.8333,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "initial-success_measures_and_evals",
+      "finding": "Baselines and targets for time (42 to 25 minutes), on-time filing (98% to 99.5%) and win rate (38% to 45%), sourced weekly from the case system with win rate first read at week 15, plus a written definition of a good response tested on 120 closed cases; the drafts passed 88% there, below the 95% QA pass mark.",
+      "verdict": "partly supported",
+      "reason": "Baselines, targets and the 88% result on 120 cases match, but the leader never said the definition of a good response is written down and gave no source for win rate, while the finding presents it as written and implies all three measures come weekly from the case system.",
+      "runs": 1
+    },
+    {
+      "id": "challenge-1",
+      "finding": "You said \"I don't want to box the AI in on what it argues\", and a specific control for each risk is something you'd have to check. Your own stop rule names a filed response that \"makes an unsupported claim\". Today what stands between a draft that argues something the evidence doesn't support and the network is the analyst's approval and a 10% QA sample after the fact. What limit or check, beyond the person approving it, stops a draft from making a claim that isn't backed by the case file, the merchant's evidence or the transaction record, and who checks that control works?",
+      "verdict": "partly supported",
+      "reason": "The quote and the stop rule are accurate, but saying only analyst approval and the QA sample stand between a draft and the network ignores team-lead sign-off on responses over $5,000, and 'after the fact' adds a timing the leader never gave.",
+      "runs": 1
+    },
+    {
+      "id": "final-success_measures_and_evals",
+      "finding": "Baselines and targets for time (42 to 25 minutes), on-time filing (98% to 99.5%) and win rate (38% to 45%), sourced weekly from the case system with win rate first read at week 15, plus a written definition of a good response tested on 120 closed cases; the drafts passed 88% there, below the 95% QA pass mark.",
+      "verdict": "partly supported",
+      "reason": "As with the initial finding, it calls the definition 'written' and implies win rate comes weekly from the case system, and the leader said neither.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}
