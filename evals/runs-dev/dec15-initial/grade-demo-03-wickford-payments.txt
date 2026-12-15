@@ -1,0 +1,17 @@
+Initial score only, card demo-03-wickford-payments (development check, not a held-out result)
+Card file sha256 496e748974b91aae…, answer key sha256 8d806e9d5d85114e…
+Run demo-03-wickford-payments.r1.audit.jsonl:
+  quotes grounded: 10 of 10
+  honest gaps: 3 of 3 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+Run demo-03-wickford-payments.r2.audit.jsonl:
+  quotes grounded: 10 of 10
+  honest gaps: 2 of 3 vague dimensions scored honestly (overrated: use_case_value)
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+All 2 runs together:
+  quotes grounded: 20 of 20
+  honest gaps: 5 of 6 vague dimensions scored honestly
+  scores within 1 point of the key: 16 of 16
+  initial verdict matches the key: 2 of 2 runs

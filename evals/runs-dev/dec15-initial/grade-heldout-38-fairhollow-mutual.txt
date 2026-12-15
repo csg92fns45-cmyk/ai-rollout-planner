@@ -1,0 +1,17 @@
+Initial score only, card heldout-38-fairhollow-mutual (development check, not a held-out result)
+Card file sha256 b73582b81801b182…, answer key sha256 818005366b31a2ba…
+Run heldout-38-fairhollow-mutual.r1.audit.jsonl:
+  quotes grounded: 12 of 12
+  honest gaps: 1 of 1 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+Run heldout-38-fairhollow-mutual.r2.audit.jsonl:
+  quotes grounded: 12 of 12
+  honest gaps: 1 of 1 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+All 2 runs together:
+  quotes grounded: 24 of 24
+  honest gaps: 2 of 2 vague dimensions scored honestly
+  scores within 1 point of the key: 16 of 16
+  initial verdict matches the key: 2 of 2 runs

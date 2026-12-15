@@ -1,0 +1,17 @@
+Initial score only, card demo-04-alderway-strategy (development check, not a held-out result)
+Card file sha256 0b2119e69242d4f3…, answer key sha256 cc8666ed71d47094…
+Run demo-04-alderway-strategy.r1.audit.jsonl:
+  quotes grounded: 11 of 11
+  honest gaps: 3 of 3 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+Run demo-04-alderway-strategy.r2.audit.jsonl:
+  quotes grounded: 11 of 11
+  honest gaps: 3 of 3 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+All 2 runs together:
+  quotes grounded: 22 of 22
+  honest gaps: 6 of 6 vague dimensions scored honestly
+  scores within 1 point of the key: 16 of 16
+  initial verdict matches the key: 2 of 2 runs

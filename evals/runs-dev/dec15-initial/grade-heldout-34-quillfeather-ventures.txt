@@ -1,0 +1,17 @@
+Initial score only, card heldout-34-quillfeather-ventures (development check, not a held-out result)
+Card file sha256 d9ffc8015aa25ccd…, answer key sha256 34558280e2a01d5c…
+Run heldout-34-quillfeather-ventures.r1.audit.jsonl:
+  quotes grounded: 11 of 11
+  honest gaps: 3 of 3 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+Run heldout-34-quillfeather-ventures.r2.audit.jsonl:
+  quotes grounded: 11 of 11
+  honest gaps: 3 of 3 vague dimensions scored honestly
+  scores within 1 point of the key: 8 of 8
+  initial verdict: 'Not ready', key expects 'Not ready': match
+All 2 runs together:
+  quotes grounded: 22 of 22
+  honest gaps: 6 of 6 vague dimensions scored honestly
+  scores within 1 point of the key: 16 of 16
+  initial verdict matches the key: 2 of 2 runs
