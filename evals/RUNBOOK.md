@@ -30,3 +30,13 @@ Code versions are checked automatically: the server refuses to work on a session
 9. **Share the results for review:** commit the three run files (they are gitignored, so use `git add -f`) and the grading output to a branch named `eval/<card id>`, push it, and report the verdicts. Don't merge to main; Alex reviews first.
 
 The orchestrator must not edit the run, the audit log or the head file; the graders will catch it if anything changes.
+
+## Initial-score check (development only)
+
+A cheap way to test a fix to how the interviewer scores, on cards you choose, without running a whole session.
+
+1. Run the card as above, but stop as soon as the interviewer has recorded its **initial score** (`score_plan` with stage `initial`). Don't raise challenges. Then save the files by hand: copy `sessions/<session id>/audit.jsonl` to `evals/runs/<name>.audit.jsonl` and write the log's last event hash to `evals/runs/<name>.head` (the run is unfinished, so it has no export).
+2. Run `python3 scripts/grade_initial.py <card id> evals/cards/answer_keys/<card id>.json evals/runs` (or give one log and its head file instead of the folder). It checks each log with `AIRP_AUDIT_KEY`, then reports, for each run and for all runs together: quotes grounded in what the leader said, honest gaps, scores within 1 point of the key, and the initial verdict against the key's.
+3. To see what a fix does to a run you already have, `python3 scripts/replay_session.py <log> <head file>` replays it through the current code in a temporary folder and lists every call the code now refuses. It needs AIRP_AUDIT_KEY to check the log's signatures; without it, add `--unverified` to replay on the hash chain alone, which can't catch edited event text.
+
+This is for testing a fix on chosen cards. It is **never a held-out result**: the cards have been seen, the runs stop early, and nothing here is graded against the thresholds. Real results still come from full runs and `suite.py`.
