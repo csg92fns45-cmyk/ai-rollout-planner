@@ -1,67 +1,74 @@
-# Demo 4 (strategy consulting): simulated pilot
+# Demo 4 (strategy consulting, research briefs): pilot simulation
 
-Approved by Alex on Dec 11, 2026. Numbers checked against `mcp_server/pilot_sim.py`. Since this was written: percentages are capped at 100 (`"max": 100`), a second fix keeps the first repair rather than adding it again, and the last gate now projects each choice 4 weeks past the pilot.
+First approved by Alex on Dec 11, 2026. Updated Dec 15, 2026: every pilot rule has a number the server can read, the stop rule has a structured form, and the hours and the wait are split by where the time goes. Numbers checked against `mcp_server/pilot_sim.py`.
 
-The main path ends "Not ready", so the pilot runs on the approvable path: branch 1 "revise" (narrowed sources) with the main-path fixes for human roles and rollout. The pilot is 8 weeks, with 40 specialists in the consumer goods and energy practices, and gates at weeks 4 and 8.
+The main path ends "Not ready", so the pilot runs on the only path that can be approved: branch 1 "revise" (narrowed sources) with the main-path fixes for human roles and rollout. The pilot is 8 weeks, with 40 research specialists serving the consumer goods and energy practices in four offices. That is about 39 briefs a week (40 × 2,200 ÷ 520 a month). Gates are at weeks 4 and 8. Week 4 is **fix** and week 8 is **widen**.
 
-Files: `scenario.json` (copy with `pilot.sim` added), `check.py`, `repo/` (scratch copy for validation). No repository file was changed.
+## Metrics: week 1 and end values
 
-## Metrics
+Each metric moves in a straight line from its week-1 value to its end value. The twists and the week-4 decision are added on top.
 
-| Metric | Baseline → target | Week 1 | End of the straight line (week 8, before decisions) | Week 8 on the intended path |
+| Metric | Baseline, then target | Week 1 | End (underlying line) | Week 8 on the main path |
 | --- | --- | --- | --- | --- |
-| Hours per brief (`handle-time`) | 7 → 3 | 4.2 | 3.2 | 3.2 |
-| Briefs passing the five checks (`output-quality`) | 84% → 90% | 88% | 88% | 92% (after the fix) |
-| Working days to first brief (`cycle-time`) | 4 → 2 | 2.9 | 2.0 | 2.0 |
+| Hours per brief | 7, then 3 | 4.2 | 3.2 | 3.2 |
+| Briefs passing the five checks (%) | 84, then 90 | 88 | 88 | 92 (after the fix) |
+| Working days to first brief | 4, then 2 | 2.9 | 2.0 | 2.0 |
 
-The pass rate is flat at 88% without help. That is deliberate: without the week 4 fix the pilot never reaches the 90% bar, so the fix is what earns the widen.
+Where the hours go: today's 7 hours is about 2.5 searching the library and public sources, 2.5 reading and 2 writing. With AI the 3-hour target is about 0.5 scoping the request, 2 checking every source link and 0.5 editing. Review is inside the 3 hours, not on top of them.
+
+Where the wait goes: of today's 4 working days, about 3 are the request waiting for a free specialist and 1 is the work. The 2-day target is 1 day waiting and 1 day working. The wait shortens because each brief ties a specialist up for 3 hours, not 7.
+
+Knowledge managers score 25 pilot briefs a week, 100 in each four-week block. Read over a block, 86% is 86 of 100. A single week of 25 moves in 4-point steps, which the simulator's trend line smooths out.
+
+The pass rate is flat at 88% without help. That is deliberate: without the week 4 fix the pilot never reaches the 90% mark, so the fix is what earns the widen.
 
 ## Twists
 
-- **Stale data, weeks 3 to 4.** Energy briefs lean on market reports more than three years old, and without the case archive there is less to balance them. Pass rate −2 points (88% → 86%). The library default is −5 points and +1 on error rate; error rate isn't a metric in this pilot, and −5 would push week 4 to 83%, too far from the 86% in `branches.json`.
-- **Near miss, week 6 only.** A misfiled past-client case summary is quoted in a draft. The specialist catches it before the brief goes out. Pass rate −1 point that week (the draft fails the "not cleared to see" check). **`stop_event` is false**, because nothing reached a case team. The library default is `true`; I changed it because the leader's stop rule is about a brief that *reaches* a case team.
-
-## Decisions
-
-- **Widen** (to every practice in the four offices): scale ×3; hours +0.3, pass rate −2 points, days +0.2 (new practices and specialists, and fewer sources for some practices without the case archive).
-- **Fix** (drafts leave out reports over three years old unless the specialist adds them; rerun four weeks): pass rate +4 points, phased in over 4 weeks.
-- **Stop:** the pilot ends at the gate.
-
-## Gates
-
-| Gate | Values | Computed decision | Other choices lead to |
+| Twist | When | What happens | Effect on the numbers |
 | --- | --- | --- | --- |
-| Week 4 | 3.8 hours, 86%, 2.5 days; stale data happened | **Fix** (86% is in the 80 to 90% band; 3.8 hours is not under 3.5) | **Widen:** by week 8, 3.5 hours, 86%, 2.2 days, at 3× scale. That misses both widen thresholds, and the week 8 gate would say fix. **Stop:** ends at week 4 with 3.8 hours, 86%, 2.5 days. |
-| Week 8 | 3.2 hours, 92%, 2.0 days; stale data and near miss happened (no stop event) | **Widen** (under 3.5 hours and at least 90%) | **Fix:** same numbers, stays at 1× scale. **Stop:** pilot ends at 3.2 hours, 92%, 2.0 days. At the last gate the three choices have the same week 8 numbers; only the scale and whether the pilot continues differ. |
+| Out-of-date sources (`stale-data`) | Weeks 3 and 4 | Energy briefs lean on market reports more than three years old, and without the case archive there is less to balance them. | Pass rate −2 points. Not a stop event. |
+| Near miss (`near-miss`) | Week 6, for 1 week | A past client's case summary had been misfiled in the firm's own research folder, and a draft quotes from it. The specialist spots the client's figures before the brief goes to the case team. | Pass rate −1 point that week. **Not a stop event:** Devraj's stop rule is about a brief that reaches a case team, and this one did not. |
 
-Week by week on the intended path (fix at 4, widen at 8):
-- Hours: 4.2, 4.1, 3.9, 3.8, 3.6, 3.5, 3.3, 3.2
-- Pass rate: 88, 88, 86, 86, 89, 89, 91, 92
-- Days: 2.9, 2.8, 2.6, 2.5, 2.4, 2.3, 2.1, 2.0
+## What each decision does
 
-The "stop version" the visitor sees at week 8: if the near miss had reached the case team (`stop_event: true`), the simulator forces **stop** at week 8, whatever the numbers. I checked this separately; it is not in the scenario.
+- **Widen:** scale ×3 (every practice in the four offices). New practices and specialists cost a little at first: hours +0.3, pass rate −2 points, days +0.2.
+- **Fix:** drafts leave out reports over three years old unless the specialist adds them, and the pilot reruns 4 weeks. Pass rate +4 points, phased in over the rerun.
+- **Stop:** the pilot ends at that gate.
 
-## Gate rules and the leader's words
+## Gate rules, from the leader's own words
 
-The rules come from the rollout challenge response in `scenario.json` (the main-path fix). Its text is the same as branch 2's "revise" text in `branches.json`. Branch 1's revise text, which becomes the data challenge response on the fork, states no gate rules. I didn't change it.
+The same rules apply at both gates. All quotes are word for word from Devraj's answer to the rollout challenge, and every threshold is a number in a quote. `Engine._rules` accepts all three.
 
-> "Agreed. Gates at weeks 4 and 8: widen to every practice in the four offices if briefs take under 3.5 hours and at least 90% pass the five checks; fix and rerun four weeks if the pass rate is 80 to 90%; stop at once if any brief that reaches a case team contains another client's information."
+| Decision | Conditions the server checks | Quote |
+| --- | --- | --- |
+| Stop | a brief with another client's information reaches a case team (the `incident` event), **or** pass rate < 80 | "Stop if under 80% pass or any brief that reaches a case team contains another client's information" |
+| Widen | hours < 3.5 **and** pass rate ≥ 90 **and** days < 3 | "At week 4 and week 8: widen to every practice in the four offices if briefs take under 3.5 hours, at least 90% pass the five checks and first briefs arrive in under 3 working days" |
+| Fix | hours ≥ 3.5 **or** pass rate < 90 **or** days ≥ 3 | the widen quote, plus "Anything in between: fix and rerun 4 weeks" |
 
-- Widen: hours < 3.5 and pass rate ≥ 90. Quote: "widen to every practice in the four offices if briefs take under 3.5 hours and at least 90% pass the five checks".
-- Fix: pass rate ≥ 80 and ≤ 90. Quote: "fix and rerun four weeks if the pass rate is 80 to 90%".
-- Both gates use the same rules.
+No band is left open. Hours: under 3.5 can widen, 3.5 or more fixes. Pass rate: 90% or more can widen, 80% to under 90% fixes, under 80% stops (worse than the 84% dry run). Days: under 3 can widen, 3 or more fixes. The server checks stop first, then widen, then fix, which is exactly "anything in between".
 
-**I changed no wording.** The statement already gives every threshold (3.5, 90, 80) as a number in one turn.
+## Gate table
 
-## What doesn't match exactly, and what Alex needs to decide
+| Gate | Hours | Pass rate | Days | Events so far | Computed decision |
+| --- | --- | --- | --- | --- | --- |
+| Week 4 | 3.8 | 86% | 2.5 | out-of-date sources | **fix** (3.8 is 3.5 or more, and 86% is in the 80% to under 90% band) |
+| Week 8 (after the fix) | 3.2 | 92% | 2.0 | out-of-date sources, near miss (caught) | **widen** (3.2 < 3.5, 92% ≥ 90%, 2.0 < 3) |
 
-1. **No structured stop rule.** "Stop if any brief that reaches a case team contains another client's information" has no number. No library twist means "reached a case team": `near-miss` means caught *before* it reached anyone. Mapping the rule to `{"event": "near-miss"}` would force a stop at week 8 and contradict the story. So the stop rule stays in prose (`stop_if`), and the gates carry widen and fix rules only. **Decision for Alex:** keep it this way, or add a library twist for a leak that reaches a client or case team (a library change that needs approval).
-2. **`near-miss` `stop_event` is set to false,** against the library default of true, for the reason above.
-3. **Pass rates below 80% have no rule.** The leader gives no rule for that case, so the simulator's default is fix. The intended path never goes below 86%.
-4. **Units in the summary line.** `pilot_metrics.json` gives `handle-time` in minutes, so `pilot_sim.summary_line` prints "3.8 minutes" for what are hours here. The scenario's own unit says "hours per brief". This is cosmetic, but a visitor would see it if the page uses the library unit.
-5. **Week 8 fix branch.** `branches.json` says the fix alternative at week 8 applies if the pass rate is still under 90% or the walls don't cover misfiled documents. On the intended numbers the rules give widen, so the fix branch shows only as a choice, not as what the rules give.
-6. All gate values in `branches.json` (3.8 / 86 / 2.5 and 3.2 / 92 / 2) are matched exactly.
+Week by week on the main path:
 
-## Validation
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hours | 4.2 | 4.1 | 3.9 | 3.8 | 3.6 | 3.5 | 3.3 | 3.2 |
+| Pass rate (%) | 88 | 88 | 86 | 86 | 89 | 89 | 91 | 92 |
+| Days | 2.9 | 2.8 | 2.6 | 2.5 | 2.4 | 2.3 | 2.1 | 2.0 |
 
-`python3 scripts/validate_scenario.py <copy>/scenario.json scenarios/demo/demo-04-strategy-consulting/answer_key.json`, run from the scratch repo, printed **Valid.** The answer key is unchanged. `check.py` passes: the quotes are grounded, the thresholds are stated, and the computed decisions are [fix, widen], as intended.
+What the other choices lead to:
+- **Week 4, widen instead:** by week 8 it is 3.5 hours, 86% and 2.2 days at 3 times the scale. That misses two widen marks, and the week 8 gate would say fix.
+- **Week 4, stop instead:** the pilot ends at week 4 with 3.8 hours, 86% and 2.5 days.
+- **Week 8, fix or stop instead:** neither is what the rules give. Fix keeps the pilot at its current size for 4 more weeks; stop ends it.
+
+## Still simplified
+
+- Hours are measured on the narrowed source set. Savings per brief may be smaller than the 7-to-3 claim, which was made for the full library.
+- The week 8 "stop" story (the misfiled summary reaching the case team) is told on the page. It does not happen in this pilot, so the simulator's stop alternative only shows the pilot ending with the same numbers.
+- The server applies a stop at a gate, not on the day. Nothing in this pilot needs a stop between gates.

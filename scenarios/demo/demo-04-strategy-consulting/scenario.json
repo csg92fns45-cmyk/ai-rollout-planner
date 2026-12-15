@@ -1,9 +1,9 @@
 {
-  "id": "demo-04-thalvery-strategy",
+  "id": "demo-04-alderway-strategy",
   "schema_version": "1.0",
   "fictional": true,
   "company": {
-    "name": "Thalvery Strategy Group",
+    "name": "Alderway Strategy Group",
     "industry": "professional services",
     "employees": 15000,
     "regulated": false,
@@ -46,7 +46,7 @@
         "The brief goes to the case team manager through the request system"
       ],
       "volume": "about 2,200 briefs a month for roughly 900 active case teams",
-      "time_per_unit": "about 7 hours",
+      "time_per_unit": "about 7 hours: 2.5 searching, 2.5 reading, 2 writing",
       "current_owner": "research specialists"
     }
   ],
@@ -223,7 +223,7 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "A case team files a request, and today a specialist searches the library, reads the expert-call notes, earlier case documents and market reports, and writes the brief: that's the 2,200 a month. The AI would write that first draft with a source link on every point; the specialist checks and edits it and sends it to the case team manager through the request system.",
+        "statement": "A case team files a request. Today a specialist searches the library, reads expert-call notes, earlier case documents and market reports, and writes the brief: 2.5 hours searching, 2.5 reading and 2 writing, 2,200 times a month. The AI would write that first draft with a source link on every point; the specialist checks and edits it and sends it to the case team manager in the request system.",
         "shared": "volunteered",
         "covers": [
           "step",
@@ -284,7 +284,7 @@
       },
       {
         "dimension": "risk_and_controls",
-        "statement": "Our knowledge quality lead samples 10% of briefs every week for sourcing and confidentiality and reports to me monthly.",
+        "statement": "Our knowledge quality lead's team samples 10% of briefs every week for sourcing and confidentiality and reports to me monthly.",
         "shared": "if_asked",
         "covers": [
           "control_checker"
@@ -315,7 +315,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "Today a first brief takes a specialist about 7 hours and reaches the case team 4 working days after the request. The targets are 3 hours and 2 days, and both come out of the request system every week.",
+        "statement": "Today a first brief takes a specialist about 7 hours and reaches the case team 4 working days after the request: about 3 days waiting for a free specialist and 1 day of work. The targets are 3 hours and 2 days, 1 waiting and 1 working, and both come out of the request system every week.",
         "shared": "volunteered",
         "covers": [
           "baseline",
@@ -380,7 +380,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "Licences and the secure deployment are about $60,000 a month, and expert review of each brief adds about 1,100 hours a month, so the net is about 7,700 hours.",
+        "statement": "Licences and the secure deployment are about $60,000 a month. With AI, a brief's 3 hours are about 0.5 scoping the request, 2 checking every source link and 0.5 editing. The weekly 10% quality sample is 220 briefs a month at about an hour each, so the net is about 8,600 hours.",
         "shared": "if_asked",
         "covers": [
           "cost"
@@ -421,7 +421,7 @@
         "dimension": "rollout_and_gates",
         "topic": "what result at the end of the pilot means widen, fix or stop",
         "response": "fix",
-        "statement": "Agreed. Gates at weeks 4 and 8: widen to every practice in the four offices if briefs take under 3.5 hours and at least 90% pass the five checks; fix and rerun four weeks if the pass rate is 80 to 90%; stop at once if any brief that reaches a case team contains another client's information.",
+        "statement": "Agreed. At week 4 and week 8: widen to every practice in the four offices if briefs take under 3.5 hours, at least 90% pass the five checks and first briefs arrive in under 3 working days. Stop if under 80% pass or any brief that reaches a case team contains another client's information. Anything in between: fix and rerun 4 weeks.",
         "covers": [
           "gate_criteria",
           "outcomes"
