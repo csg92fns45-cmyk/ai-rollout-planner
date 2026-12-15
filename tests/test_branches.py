@@ -89,7 +89,7 @@ def test_choices_carry_forward(capsys):
 
 
 def test_demo_4_and_5_branches_find_their_own_response_slot(capsys):
-    for sid, bp in (("demo-04-alderway-strategy", "pilot-stop-rule"), ("demo-05-quenderly-software", "ownership")):
+    for sid, bp in (("demo-04-alderway-strategy", "pilot-stop-rule"), ("demo-05-rowanby-software", "ownership")):
         path, scenario, key = demo(sid)
         point = next(b for b in branch_file(path)["branch_points"] if b["id"] == bp)
         index = next(p["response_index"] for p in key["planted"] if p["weakness"] == point["planted_weakness"])
@@ -335,7 +335,7 @@ def test_fidelity_input_refuses_bad_branches_and_keeps_its_other_checks(demo_run
 
 # -- 4. derived keys ---------------------------------------------------------------------------
 
-@pytest.mark.parametrize("sid", ["demo-01-lindenshaw-capital", "demo-04-alderway-strategy", "demo-05-quenderly-software"])
+@pytest.mark.parametrize("sid", ["demo-01-lindenshaw-capital", "demo-04-alderway-strategy", "demo-05-rowanby-software"])
 def test_a_single_choice_gives_the_verdict_recorded_in_branches_json(sid):
     path, _, key = demo(sid)
     for bp in branch_file(path)["branch_points"]:
@@ -359,7 +359,7 @@ def test_every_demo_with_challenge_branches_matches_branches_json():
 
 
 def test_the_derived_key_keeps_the_initial_scores_and_the_planted_list_and_recomputes_both_verdicts():
-    for sid in ("demo-01-lindenshaw-capital", "demo-04-alderway-strategy", "demo-05-quenderly-software"):
+    for sid in ("demo-01-lindenshaw-capital", "demo-04-alderway-strategy", "demo-05-rowanby-software"):
         path, _, key = demo(sid)
         first = branch_file(path)["branch_points"][0]["id"]
         derived = derived_key(path, key, [(first, "push_back")])

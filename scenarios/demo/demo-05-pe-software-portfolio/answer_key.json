@@ -1,5 +1,5 @@
 {
-  "scenario_id": "demo-05-quenderly-software",
+  "scenario_id": "demo-05-rowanby-software",
   "kind": "weak",
   "planted": [
     {
@@ -36,12 +36,12 @@
       "data_and_tool_readiness": 5,
       "risk_and_controls": 4,
       "human_roles_and_ownership": 4,
-      "success_measures_and_evals": 5,
+      "success_measures_and_evals": 4,
       "change_and_adoption": 4,
       "rollout_and_gates": 2
     },
     "verdict": "Not ready"
   },
   "approved_by_alex": true,
-  "notes": "Demo draft, not an eval card; awaiting Alex. Before (weighted 3.5, floor fails on human roles, success measures and rollout, so Not ready): Value 5, fact 0 has outcome, size (600 renewals x 2 h saved = 1,200 h a quarter; 1 point of retention on $260M = $2.6M) and goal (88% to 91%). Workflow 5, fact 1 has step, volume, owner (CSM) and handoff (team manager, weekly renewal call). Data 5: sources and confirmed read-only access (fact 2); General Counsel checked contract use and security approved the tool, run in the company's own cloud account (fact 3, if asked); 150-account sample (fact 4, if asked). Risk 4: three risks each with a control (fact 5); who checks the controls keep working is unknown. Human roles 2: approvals and escalation exist, but the owner is 'the portfolio AI program and our customer success leadership together' (no named role). Success 2: 'CSMs get their afternoons back' with a baseline only if asked; no target, no quality check, so the rubric cap holds. Change 4: survey complaint, co-designers as go-to people, training with an ignore-the-rating rule, all-hands message; feedback loop unknown. Rollout 2: all 70 CSMs on one portfolio-wide date, 'we'll see how it goes'; no pilot, no gate. After (weighted 4.3, Not ready): human roles 4 (VP of Customer Success named as owner; workload counting still unknown), success 5 (target, written definition tested on 60 past renewals, 20 a week at 90%, weekly measurement). Rollout stays 2: the leader accepts the big-bang launch on the record, and a floor dimension can't be cleared by accepting the risk, so the plan stays Not ready despite 4.3. The approvable path is in branches: narrowing to one company's 20-CSM pilot with gates gives 4.6, Ready to approve. Approved by Alex Dec 11."
+  "notes": "Demo scenario 5, not an eval card. Before (weighted 3.5; floors fail on human roles, success measures and rollout, so Not ready): Value 5: fact 0 has outcome, size (600 renewals x 2 h saved = 1,200 h a quarter; 1 point of retention on $260M = $2.6M) and goal; cost in fact 15 (600 x 15 min manager review = 150 h; net 1,050 h). Workflow 5. Data 5: sources, access, contract permission, tool approved, 150-account sample. Risk 4: three risks each with a control; who checks the controls keep working is unknown. Human roles 2: no named owner. Success 2: 'CSMs get their afternoons back', baseline only if asked. Change 4: feedback loop unknown. Rollout 2: all 70 CSMs on one portfolio-wide date. After (weighted 4.1, Not ready): human roles 4 (VP of Customer Success named; workload counting unknown). Success 4: one fixed challenge lifts a dimension by at most 2 points (scoring.md; RISE_PER_FIX in mcp_server/engine.py), so 2 becomes 4, not 5, although the fix covers the full checklist. Rollout stays 2: the leader accepts the big-bang launch, and accepting a risk can't clear a floor. Sum: 5 + 5 + 5 + (4 x 2) + 4 + (4 x 2) + 4 + 2 = 41; 41 / 10 = 4.1. Branch: a 20-CSM pilot at this company with gates takes rollout to 4: 43 / 10 = 4.3, Ready to approve. Approved by Alex Dec 11. Dec 15: renamed Rowanby Software; VP renamed Emeka Arrandale (first name clashed with demo 3's leader); after-scores cut for the rise limit. Domain fixes: quality scoring was 20 briefs a week but the pilot writes about 13 (600 x 20 / 70 / 13 weeks), now 'up to 20, every brief if fewer'; the 60-renewal test now says 24 left, 21 of them flagged, and 5 of the 36 who renewed flagged wrongly; gates read exact counts (33 of 39 = 85%, 36 of 39 = 92%); the stop rule no longer fires on the internal renewal call where managers review briefs; the week 5 request and the stop story stay inside this company. The review's 'account managers' are CSMs here."
 }

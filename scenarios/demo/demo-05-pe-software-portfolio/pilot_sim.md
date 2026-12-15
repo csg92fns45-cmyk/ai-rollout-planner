@@ -1,61 +1,84 @@
-# Demo 5 (Quenderly Software): simulated pilot
+# Demo 5 (Rowanby Software, renewal-risk briefs): pilot simulation
 
-Approved by Alex on Dec 11, 2026. Numbers checked against `mcp_server/pilot_sim.py`. Since this was written: percentages are capped at 100 (`"max": 100`), a second fix keeps the first repair rather than adding it again, and the last gate now projects each choice 4 weeks past the pilot.
+First approved by Alex on Dec 11, 2026. Updated Dec 15, 2026: every pilot rule has a number the server can read, the stop rule has a structured form and no longer fires on the internal review, the time per brief is split by where it goes, and each gate reads an exact count of briefs. Numbers checked against `mcp_server/pilot_sim.py`.
 
-The main path ends "Not ready", so the pilot runs on the path that can be approved: the "revise" answer at the rollout branch. Everything else follows the main path. The pilot runs 6 weeks with 20 of the 70 CSMs, and the gates fall at weeks 3 and 6. The only change to `scenario.json` is the new `pilot.sim` block. The validator says **Valid.**, and the answer key is unchanged.
+The main path ends "Not ready", so the pilot runs on the only path that can be approved: the "revise" answer at the rollout branch, with every other challenge on the main path. The pilot is 6 weeks, with the 20 mid-market CSMs of 70, renewal-risk briefs only, run by the VP of Customer Success. That is about 13 briefs a week (600 a quarter × 20 ÷ 70, over 13 weeks). Gates are at weeks 3 and 6. Week 3 is **fix** and week 6 is **widen**.
 
-## Metrics
+## Metrics: week 1 and end values
 
-| Metric | Baseline | Target | Week 1 | End (straight line, before twists and decisions) |
+Each metric moves in a straight line from its week-1 value to its end value. The twists and the week-3 decision are added on top.
+
+| Metric | Baseline, then target | Week 1 | End (underlying line) | Week 6 on the intended path |
 | --- | --- | --- | --- | --- |
-| Time per brief (handle-time) | 180 min | 60 min | 80 min | 55 min |
-| Quality pass rate (output-quality) | 85% | 90% | 85% | 92.5% |
+| Minutes per brief | 180, then 60 | 80 | 55 | 55 |
+| Briefs passing the quality check (%) | 85, then 90 | 87 | 92 | 92 (after the fix) |
 
-Week by week on the intended path (fix at week 3, then widen at week 6):
+Where the time goes: today's 3 hours is about 2 pulling usage, tickets, survey scores and billing notes, and 1 on the risk rating and the save plan (the steps to keep the customer). With AI the 1-hour target is about 15 minutes checking the figures against their sources and 45 on the rating and save plan. The AI removes the pulling; the judgment stays with the CSM. In week 1 the checking takes longer while CSMs learn the tool, which is why briefs start at 80 minutes.
 
-| Week | 1 | 2 | 3 | 4 | 5 | 6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Minutes per brief | 80 | 75 | 70 | 65 | 55 | 55 |
-| % passing | 85 | 82.5 | 84 | 87 | 94 | 93 |
+How quality is scored: customer success operations scores up to 20 briefs a week, and every brief if there are fewer. The pilot writes about 13 a week, so all of them are scored, and each gate reads the 39 briefs of its 3 weeks.
+
+| Gate | Briefs passing | Pass rate | What the rules need |
+| --- | --- | --- | --- |
+| Week 3 | 33 of 39 | 85% | 3 short of the widen mark |
+| Week 6 | 36 of 39 | 92% | meets the widen mark |
+
+At least 90% means 36 or more of 39 (35 is 89.7%). Under 75% means 29 or fewer (30 is 76.9%). The 85% baseline is the test on 60 past renewals, 51 of 60. Week 1 starts a little higher, at 87%, because CSMs edit the drafts before they are scored.
+
+The weekly numbers further down are the simulator's trend line. A real week of 13 briefs moves in steps of about 8 points: 11 of 13 is 85% and 12 of 13 is 92%. The trend sits at about 11 of 13 a week before the fix and 12 of 13 after it, which adds up to the gate counts.
+
+The pilot measures brief time and quality only. Retention can't show inside 6 weeks, because a brief is written 90 days before its renewal.
 
 ## Twists
 
-- **Out-of-date data (stale-data), from week 2 for 5 weeks: quality -4 points.** Usage for accounts on the new pricing tier arrives a week late, so some briefs flag healthy accounts as losing users. The lag lasts until it is fixed. Here the week 3 "fix" makes up for it: +4.5 points, phased in over the 3-week rerun.
-- **Strong results (strong-results), week 5 only: time -5 minutes, quality +4 points.** Briefs reach 55 minutes and 94% pass, and the operating partner asks to switch it on everywhere now. This is not a stop event.
+| Twist | When | What happens | Effect on the numbers |
+| --- | --- | --- | --- |
+| Out-of-date data (`stale-data`) | From week 2 until fixed | Usage for accounts moved to the new pricing tier arrives a week late, so several briefs flag healthy accounts as losing users. Scored against the current usage data, those figures no longer match. Team managers catch the misread accounts in the renewal call, before any CSM speaks to a customer. | Pass rate −4 points. Not a stop event. |
+| Strong results (`strong-results`) | Week 5 only | Briefs are down to 55 minutes and 12 of the week's 13 pass. The operating partner asks the company to switch it on for all 70 of its CSMs a week before the gate. The request is declined until the gate. | Time −5 minutes, pass rate +1 point that week. Not a stop event. |
 
 ## What each decision does
 
-- **Widen:** the pilot grows 3.5 times (20 to 70 CSMs). New users and more pricing-tier accounts add 5 minutes per brief and cost 2 points of quality.
-- **Fix:** the brief shows the date of its usage data and the feed is fixed. Quality rises 4.5 points, phased in over 3 weeks, the rerun the leader described.
+- **Widen:** scale ×3.5 (20 to 70 CSMs). New users and more accounts on the new pricing tier add 5 minutes per brief and cost 2 points of quality at first.
+- **Fix:** the brief shows the date of its usage data, the data platform team fixes the feed, and the pilot reruns 3 weeks. Pass rate +4 points from week 4, which cancels the lag. The rerun covers weeks 4 to 6.
 - **Stop:** the pilot ends at that gate.
 
 ## Gate rules, from the leader's own words
 
-They come from the rollout "revise" statement in `branches.json`, which becomes the leader's challenge answer on the fork:
+The same rules apply at both gates. All quotes are word for word from the rollout "revise" statement in `branches.json`, which becomes Odile's challenge answer on that branch. Every threshold is a number in a quote, and `Engine._rules` accepts all three.
 
-- **Widen** if time < 90 **and** quality >= 90. Quote: "widen to all 70 of our CSMs if briefs take under 90 minutes and 90% pass".
-- **Stop** on a near-miss event. Quote: "Stop if a brief with a wrong figure reaches a renewal call".
-- **Fix** is the simulator's default ("otherwise fix and rerun"). That quote has no numbers, so it doesn't need a structured rule.
+| Decision | Conditions the server checks | Quote |
+| --- | --- | --- |
+| Stop | a wrong figure from a brief reaches a customer (the `incident` event), **or** pass rate < 75 | "Stop if under 75% pass or a wrong figure from a brief reaches a customer" |
+| Widen | minutes < 90 **and** pass rate ≥ 90 | "At week 3 and week 6: widen to all 70 of our CSMs if briefs take under 90 minutes and at least 90% pass" |
+| Fix | minutes ≥ 90 **or** pass rate < 90 | the widen quote, plus "Anything in between: fix and rerun 3 weeks" |
 
-Both quotes pass `quotes.is_grounded`, and the engine's own `_rules` check accepts them.
+No band is left open. Minutes: under 90 can widen, 90 or more fixes. Pass rate: 90% or more can widen, 75% to under 90% fixes, under 75% stops (10 points worse than the 85% test on past renewals). On a gate's 39 briefs that is 36 or more to widen, 30 to 35 to fix, and 29 or fewer to stop. The server checks stop first, then widen, then fix, which is exactly "anything in between".
+
+Why the stop event changed: the old rule was "a brief with a wrong figure reaches a renewal call". The renewal call is the weekly internal meeting where team managers review briefs, so the old rule would have stopped the pilot every time the review did its job. Briefs never go to customers. The harm is a CSM repeating a wrong figure to a customer or acting on it with them, and that is what the rule now names. It maps to the library's `incident` event, not `near-miss`.
 
 ## Gate table
 
-| Gate | Values | Computed decision | If widen | If fix | If stop |
-| --- | --- | --- | --- | --- | --- |
-| Week 3 | 70 min, 84% (stale data under way) | **fix** (matches branches.json) | Week 6: 60 min, 86.5%, 3.5 times the size. Quality stays under the bar at full scale | Week 6: 55 min, 93% | Ends at week 3: 70 min, 84% |
-| Week 6 | 55 min, 93% (strong results in week 5) | **widen** (matches branches.json) | 55 min, 93%, grows to all 70 CSMs | 55 min, 93%, stays at 20 CSMs | Ends: 55 min, 93% |
+| Gate | Minutes | Pass rate | Events so far | Computed decision |
+| --- | --- | --- | --- | --- |
+| Week 3 | 70 | 85% (33 of 39) | out-of-date data | **fix** (85% is in the 75% to under 90% band) |
+| Week 6 (after the fix) | 55 | 92% (36 of 39) | out-of-date data, strong results | **widen** (55 < 90 and 92% ≥ 90%) |
 
-At week 6 the three choices show the same numbers, because a decision only takes effect after its gate and this is the pilot's last week. Only the size and whether the pilot ends differ.
+Week by week on the intended path (the simulator's trend line):
 
-## Changes to the leader's words
+| Week | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Minutes per brief | 80 | 75 | 70 | 65 | 55 | 55 |
+| Pass rate (%) | 87 | 84 | 85 | 90 | 92 | 92 |
 
-**None.** The revise statement already gives both widen thresholds as numbers, "under 90 minutes and 90% pass", in one turn. It also says "otherwise fix and rerun" and states the stop rule. Nothing in `scenario.json`'s leader script was changed. The main path keeps the accepted big-bang launch, and every planted weakness is intact.
+What the other choices lead to:
+- **Week 3, widen instead:** by week 6 it is 60 minutes and 86% at 3.5 times the size. That misses the 90% mark, and the week 6 gate would say fix.
+- **Week 3, stop instead:** the pilot ends at week 3 with 70 minutes and 85%.
+- **Week 6, fix or stop instead:** neither is what the rules give. Fix keeps the pilot at 20 CSMs for 3 more weeks; stop ends it.
 
-## What doesn't match branches.json exactly
+## Still simplified
 
-1. **The stop event.** The leader's stop rule is "a brief with a wrong figure reaches a renewal call". The closest twist in the library is `near-miss` ("a risky output is caught just before reaching a customer"). The renewal call is internal, so the fit isn't exact. On the intended path no near-miss happens, so the stop rule never fires. **Decision for Alex:** keep the stop rule mapped to `near-miss`, or drop it from the structured rules and leave it as text only.
-2. **The week 6 "stop" story can't be simulated.** branches.json says: had it gone portfolio-wide at week 5 and a wrong figure reached a renewal call, the pilot halts. The simulator has no week 5 decision and no near-miss twist on this path, so the week 6 alternatives are identical apart from size. That story stays as prose.
-3. **The week 6 "fix" alternative** in branches.json has quality slipping back under 90%. In the simulator, fix at week 6 shows the same 93%, because there are no weeks after it.
-4. **Twist settings differ from the library defaults.** Stale data lasts 5 weeks at -4 (default: 2 weeks at -5), so that it lasts until fixed. Strong results lasts 1 week, at -5 minutes and +4 points (default: 3 weeks, +3 quality and +3 throughput), so that week 5 shows exactly 55 min and 94%, and week 6 shows 55 min and 93%. The default effects on metrics this pilot doesn't track (error-rate, throughput) are left out, because the validator only allows sim metrics.
-5. Every gate value in branches.json is reproduced exactly: week 3 is 70 min and 84%, week 5 is 55 min and 94%, and week 6 is 55 min and 93%.
+- 39 briefs per gate is a small sample: one brief is about 2.6 points. Week 3 is 3 briefs short of the 90% mark (33 passing, 36 needed). Week 6 passes with the minimum of 36. A result one brief either side of a mark is the owner's call to rerun.
+- The simulator reads the gate week's value on its trend line (85 at week 3, 92 at week 6). Those are set to equal the pass rates of the gate counts, 33 of 39 and 36 of 39, rounded to whole points.
+- The week 6 "stop" story (a CSM quotes a wrong usage figure from a brief to a customer) is told on the page. It does not happen in this pilot, so the simulator's stop alternative only shows the pilot ending with the same numbers.
+- The week 5 request has no decision attached: the server decides at gates only, so declining it is prose.
+- Twist settings differ from the library defaults so the story holds. Out-of-date data lasts until fixed (5 weeks at −4; default 2 weeks at −5). Strong results lasts 1 week (−5 minutes, +1 point; default 3 weeks). Default effects on metrics this pilot doesn't track are left out.
+- The widen covers this company's 70 CSMs only. Other portfolio companies are outside this plan: each needs its own plan, its own data permission and its own pilot.
