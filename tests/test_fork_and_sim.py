@@ -303,7 +303,7 @@ def test_fork_and_start_session_are_not_mcp_tools():
 
 def test_graders_find_demo_scenarios_and_their_answer_keys():
     import scenarios
-    path = scenarios.find_scenario("demo-01-ombrelyn-capital")
+    path = scenarios.find_scenario("demo-01-lindenshaw-capital")
     assert path.name == "scenario.json" and "demo" in path.parts
     assert scenarios.answer_key_for(path).name == "answer_key.json" and scenarios.answer_key_for(path).is_file()
     card = scenarios.find_scenario(CARD_ID)

@@ -8,10 +8,10 @@ Every scenario is run only after Alex has approved it, and nothing is published 
 
 **The key (older HMAC runs).** Every session must sign with the same key, so set `AIRP_AUDIT_KEY` once in your cloud environment's environment variables; a key file made by `start_session.py` lives only in that session's workspace and is lost with it. Never commit the key or paste it into a chat. Check it is set (`test ${#AIRP_AUDIT_KEY} -ge 32 && echo ok`) before starting a run. One run (main or fork) is finished in one session; the next can start in another. Only the orchestrator's shell uses the key: never pass it to the interviewer or leader (they have only the planner's tools and no shell). Keep a private copy. Every committed run is checked and forked with the key that signed it, so a lost or replaced key makes those runs uncheckable: never make a new key and re-sign old runs; rerun them instead.
 
-Throughout, `<id>` is the scenario id (for example `demo-01-ombrelyn-capital`), not the folder name. Runs for one scenario go in one folder, `evals/runs-demo/<id>/`:
+Throughout, `<id>` is the scenario id (for example `demo-01-lindenshaw-capital`), not the folder name. Runs for one scenario go in one folder, `evals/runs-demo/<id>/`:
 
 - main run: `<id>.json`, `<id>.audit.jsonl`, `<id>.head`
-- a fork: `<id>.fork-<label>.json`, `.audit.jsonl`, `.head`, where the label lists the choices that run took, in the order taken, as `<branch point id>~<option>` joined with `+`. Example: `demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~push_back.json`. The options are `revise`, `accept_risk` and `push_back`. The suite works out what the run should score from this name, so the name must be exactly right.
+- a fork: `<id>.fork-<label>.json`, `.audit.jsonl`, `.head`, where the label lists the choices that run took, in the order taken, as `<branch point id>~<option>` joined with `+`. Example: `demo-01-lindenshaw-capital.fork-data-permission~accept_risk+quality-test~push_back.json`. The options are `revise`, `accept_risk` and `push_back`. The suite works out what the run should score from this name, so the name must be exactly right.
 
 The main run counts as no choice: its leader answers are the scenario script as written.
 

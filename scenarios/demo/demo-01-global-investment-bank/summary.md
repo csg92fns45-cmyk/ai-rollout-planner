@@ -4,7 +4,7 @@ First approved by Alex on Dec 11, 2026; updated Dec 15, 2026 (score rises, time 
 
 ## The company
 
-**Ombrelyn Capital Group** (invented name; the public page will only say "a global investment bank"). About 45,000 people across investment banking, global markets, and asset and wealth management. It is regulated.
+**Lindenshaw Capital Group** (invented name; the public page will only say "a global investment bank"). About 45,000 people across investment banking, global markets, and asset and wealth management. It is regulated.
 
 Company goals this year:
 - Give private wealth advisors 15% more time with clients (about 31 hours a month each today), without adding headcount.

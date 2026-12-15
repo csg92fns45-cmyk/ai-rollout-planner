@@ -1,9 +1,9 @@
 {
-  "id": "demo-01-ombrelyn-capital",
+  "id": "demo-01-lindenshaw-capital",
   "schema_version": "1.0",
   "fictional": true,
   "company": {
-    "name": "Ombrelyn Capital Group",
+    "name": "Lindenshaw Capital Group",
     "industry": "bank",
     "employees": 45000,
     "regulated": true,

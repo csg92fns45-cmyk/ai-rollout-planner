@@ -544,7 +544,7 @@ def test_findings_input_gives_the_background_the_interviewer_had(started, tmp_pa
 def test_start_session_makes_no_key_file_when_the_key_is_set(tmp_path):
     import subprocess
     import sys as _sys
-    scenario_id = "demo-01-ombrelyn-capital"
+    scenario_id = "demo-01-lindenshaw-capital"
     env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "AIRP_SESSIONS_DIR": str(tmp_path / "sessions"),
            "AIRP_AUDIT_KEY": "k" * 64}
     out = subprocess.run([_sys.executable, "-I", str(ROOT / "scripts" / "start_session.py"), scenario_id, "test"],

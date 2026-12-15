@@ -1,5 +1,5 @@
 {
-  "scenario_id": "demo-01-ombrelyn-capital",
+  "scenario_id": "demo-01-lindenshaw-capital",
   "note": "Demo branches. Not part of the scenario schema. Each branch changes only that one challenge response; every other challenge follows the main path (all fixed). A fixed challenge lifts its dimension by 2 points at most, so each fix here takes a 2 to a 4. Verdicts computed with mcp_server/rules.py verdict().",
   "main_path": {
     "before": {

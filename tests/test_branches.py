@@ -23,7 +23,7 @@ from rules import CAPS, verdict  # noqa: E402
 from scenarios import answer_key_for, find_scenario  # noqa: E402
 
 DEMO_DIR = ROOT / "scenarios" / "demo"
-DEMO1 = "demo-01-ombrelyn-capital"
+DEMO1 = "demo-01-lindenshaw-capital"
 CARD = "card-02-harbor-and-pine"
 DP, QT = "data-permission", "quality-test"
 
@@ -335,7 +335,7 @@ def test_fidelity_input_refuses_bad_branches_and_keeps_its_other_checks(demo_run
 
 # -- 4. derived keys ---------------------------------------------------------------------------
 
-@pytest.mark.parametrize("sid", ["demo-01-ombrelyn-capital", "demo-04-thalvery-strategy", "demo-05-quenderly-software"])
+@pytest.mark.parametrize("sid", ["demo-01-lindenshaw-capital", "demo-04-thalvery-strategy", "demo-05-quenderly-software"])
 def test_a_single_choice_gives_the_verdict_recorded_in_branches_json(sid):
     path, _, key = demo(sid)
     for bp in branch_file(path)["branch_points"]:
@@ -359,7 +359,7 @@ def test_every_demo_with_challenge_branches_matches_branches_json():
 
 
 def test_the_derived_key_keeps_the_initial_scores_and_the_planted_list_and_recomputes_both_verdicts():
-    for sid in ("demo-01-ombrelyn-capital", "demo-04-thalvery-strategy", "demo-05-quenderly-software"):
+    for sid in ("demo-01-lindenshaw-capital", "demo-04-thalvery-strategy", "demo-05-quenderly-software"):
         path, _, key = demo(sid)
         first = branch_file(path)["branch_points"][0]["id"]
         derived = derived_key(path, key, [(first, "push_back")])
@@ -501,12 +501,12 @@ def test_suite_refuses_fork_labels_that_do_not_fit_the_scenario(demo_runs, tmp_p
 
 
 def test_fork_names_allow_choice_labels_and_legacy_labels_but_not_a_plain_run_with_forked_from():
-    ok = ["demo-01-ombrelyn-capital.fork-data-permission~accept_risk+quality-test~push_back", "card-02-x.fork-0", "card-02-x.fork-a-b"]
+    ok = ["demo-01-lindenshaw-capital.fork-data-permission~accept_risk+quality-test~push_back", "card-02-x.fork-0", "card-02-x.fork-a-b"]
     assert all(suite.FORK_NAME.match(n) for n in ok)
-    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital.fork-")
-    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital.fork-A")
-    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital.fork-a/b")
-    assert not suite.FORK_NAME.match("demo-01-ombrelyn-capital")
+    assert not suite.FORK_NAME.match("demo-01-lindenshaw-capital.fork-")
+    assert not suite.FORK_NAME.match("demo-01-lindenshaw-capital.fork-A")
+    assert not suite.FORK_NAME.match("demo-01-lindenshaw-capital.fork-a/b")
+    assert not suite.FORK_NAME.match("demo-01-lindenshaw-capital")
 
 
 def test_a_plain_run_with_a_forked_from_record_is_refused(demo_runs, tmp_path, capsys):
