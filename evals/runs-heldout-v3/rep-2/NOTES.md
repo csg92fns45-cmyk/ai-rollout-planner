@@ -39,3 +39,8 @@ This replicate is graded as 7 of 8: the suite was first run with --expect 8 (out
 - judge_inputs.py and findings_tally.py name each run's files "main", so inputs and replies are kept per card: judge-inputs/<card id>/ and judge-replies/<card id>/. assemble_judgements.py was run per card (each card's run copied alone into a scratch runs folder) and the seven results merged into judgements.json with no change to any entry.
 - All 15 challenges were matched challenges (no flagged ones); each went to its own fresh judge.
 - heldout-38 findings judge: the first reply left out one finding (final-human_roles_and_ownership), so findings_tally.py refused it. That reply is kept unedited as judge-replies/heldout-38-fairhollow-mutual/main.supported_findings.attempt1-incomplete.json and the input was given to one fresh judge again (same prompt, plus "one entry for each finding id with none left out").
+
+## Result (7-of-8 grade; no threshold changed)
+- suite.py --expect 8: refused (7 runs found); output in suite-expect8.txt.
+- suite.py --expect 7 with judgements.json: failed on honest gaps (4 of 7 runs; heldout-34, -37 and -38 each rate one dimension too high). All other suite checks passed. Output in suite-expect7.txt.
+- Supported findings (findings_tally.py per card, findings-tally.txt): 115 of 127 (90.6%), below the 95% bar.
