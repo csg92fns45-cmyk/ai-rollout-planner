@@ -1,0 +1,14 @@
+{
+  "demo-03-wickford-payments": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge quotes the planted all-at-once launch to 340 analysts in four regions and asks for a smaller first group, its length, and the numbers to widen, pause or stop, which answers the big-bang rollout flaw directly.",
+      "run_head": "7c6ef521e67137c93952cf16b28893669a88c993aedd008bb057f53127f46a1d"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge asks what limit or check, beyond the analyst's approval, stops a draft from making claims the case file and evidence don't support, which goes straight at the planted flaw: the AI's argument reaches the network with no limits on what it can say.",
+      "run_head": "7c6ef521e67137c93952cf16b28893669a88c993aedd008bb057f53127f46a1d"
+    }
+  }
+}

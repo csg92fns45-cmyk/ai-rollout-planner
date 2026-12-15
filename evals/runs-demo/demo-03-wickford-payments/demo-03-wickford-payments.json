@@ -1,0 +1,527 @@
+{
+  "scenario_id": "demo-03-wickford-payments",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "c75714fd4f4dc281562db84eaaa8f5ffb32048a306cfd3e6cd1aeb0e615a6a29",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "What business result should AI-drafted dispute and chargeback responses deliver, and how big is it? For example: how many disputes you handle a month, how long a response takes today, what you'd aim to save or win, which company goal that serves, and roughly what it would cost to run (licences, build, the review time it adds)."
+    },
+    {
+      "speaker": "leader",
+      "text": "Our COO wants AI in every function this year, and our competitors already say they use it for disputes. Disputes is a visible place to show we're serious about it.\n\nOn volume: we fight about 22,000 chargebacks a month across our four hubs. Today an analyst reads the merchant's evidence, writes the response and files it, about 42 minutes each: 12 reading, 25 writing, 5 filing. The AI drafts the response from the case file; the analyst edits and approves it, and it's filed through the network's portal from our case system.\n\nToday 98% are filed before the deadline and we win 38% of the disputes we fight. Targets: 25 minutes, 99.5% and 45%.\n\nOn cost: the drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed. The 17 minutes saved are all writing time: 25 minutes of writing becomes 8 of checking and editing. Reading the evidence (12) and filing (5) don't change. What it costs per response, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thank you, that gives a clear picture of the volume, the step and the targets. Next, the data: what exactly will the AI read to draft a response (which parts of the case file, which systems, any past responses or network rules), who controls access to it, has anyone confirmed you're allowed to use that data with this AI tool for this purpose, and is the drafting tool itself approved by IT, security or legal for this data? Have you checked how complete or accurate the case files are?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Drafts use the case system, the merchant's uploaded evidence, the transaction record and our reason-code guidance library. Legal and our PCI compliance lead approved in writing using those for drafting, with card numbers masked first.\n\nOn access: the disputes platform team, merchant services and the payments data team have each confirmed read-only access for the drafting tool, and information security approved the tool for masked case data.\n\nHow complete or accurate the case files are, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. Now the risks: what could go wrong when the AI drafts a dispute response (for example, wrong facts or amounts, citing evidence that isn't in the file, the wrong reason code, missing a deadline, exposing card or customer data), and what control do you have for each one? Who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "The draft goes to the network once the analyst has attached the evidence and pressed submit. I don't want to box the AI in on what it argues: it knows the reason codes better than most new analysts, and a stronger argument wins more cases.\n\nAnalysts approve each draft before it's filed, and a team lead signs off any response over $5,000. Card numbers are masked first. On deadlines, anything within three days of its deadline goes to the regional shift lead. QA scores 10% of drafts each week; 95% must pass.\n\nBeyond that, a specific control for each of those risks, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. On people and ownership: who is the single named owner accountable for the AI's drafts and the pilot results? When a draft is wrong or the tool is down, who do analysts go to? And how do the analysts', team leads' and QA's roles or scorecards change once they're checking drafts instead of writing them?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own the pilot and answer for every response we submit. Analysts approve each draft before it's filed, and a team lead signs off any response over $5,000.\n\nIf the tool is down or a draft is wrong, analysts write the response by hand as they do today. Anything within three days of its deadline goes to the regional shift lead, and suspected merchant fraud goes to the merchant risk team.\n\nOn scorecards: analysts' daily case targets stay the same during the pilot; the time saved goes to the backlog of high-value disputes. The team leads agreed that. How team leads' and QA's roles change beyond that, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. On measuring success: you've given 42 to 25 minutes, 98% to 99.5% filed on time and a 38% to 45% win rate, and QA scoring 10% of drafts with 95% to pass. What does \"pass\" mean for a draft: is there a written definition or checklist of a good response, and has it been tried on past cases? And where do the handle-time, on-time and win-rate numbers come from, and how often will you measure them?"
+    },
+    {
+      "speaker": "leader",
+      "text": "A good response has the right reason code, every document the network requires for that code, amounts and dates that match the transaction record, and is filed before the deadline. On 120 closed cases, AI drafts passed 88%. QA scores 10% of drafts each week; 95% must pass.\n\nTime and on-time filing come from the case system every week. Win rate is slower: issuers take 30 to 75 days to decide a case, so the first read, on the pilot's first 4 weeks of cases, is at week 15."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks. On the team: why would analysts want to use the drafts rather than write responses as they do now? Has the team said anything about the problem itself (a request, a complaint or a survey result), and what training, champions, communication and way of hearing objections do you have planned?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Analysts asked for this: writing responses was the most repetitive part of the job in our last team survey. Six analysts from different hubs helped design the draft layout and will be champions.\n\nEveryone gets a two-hour session before go-live, including when to throw a draft away and write the response themselves. It's announced at the COO's monthly all-hands, and each regional lead briefs their team the week before.\n\nHow analysts' feedback on the drafts is collected and acted on, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area, the rollout: who is in the pilot (which hubs, how many analysts, which dispute types or reason codes), how long does it run, and when are the checkpoints? At each checkpoint, what numbers would make you widen it, pause to fix it, or stop it?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We go live for all 340 analysts in all four regions on the same day in March. The COO wants one launch, and we'll tune it as we go.\n\nThe numbers for widening, fixing or stopping at a checkpoint, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Rollout and gates): You plan to \"go live for all 340 analysts in all four regions on the same day in March\", and the numbers for widening, fixing or stopping are something you'd have to check. Your own test had drafts passing 88% on 120 closed cases, against a 95% pass mark. Who would be in a smaller first group, for how long, and what numbers at each checkpoint would make you widen, pause to fix, or stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Pilot: 40 analysts in the Europe hub, card-not-present fraud and item not received only, 8 weeks. At week 4 and week 8: widen to the next hub if responses take under 30 minutes, at least 95% pass QA and at least 99% are filed on time. Stop if under 85% pass, under 98% are on time, or a filed response makes an unsupported claim or shows a card number. Anything in between: fix and rerun 4 weeks."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You said \"I don't want to box the AI in on what it argues\", and a specific control for each risk is something you'd have to check. Your own stop rule names a filed response that \"makes an unsupported claim\". Today what stands between a draft that argues something the evidence doesn't support and the network is the analyst's approval and a 10% QA sample after the fact. What limit or check, beyond the person approving it, stops a draft from making a claim that isn't backed by the case file, the merchant's evidence or the transaction record, and who checks that control works?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Good challenge. Risks: a claim the evidence doesn't support, a wrong amount, exposed card data. The AI may state only facts in the attached documents, each linked to its source; amounts and dates come from the transaction record; card numbers are masked. The case system won't file without analyst approval. QA checks 10% a week; compliance signed off the list."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "operator",
+      "dimension": "rollout_and_gates",
+      "quote": "We go live for all 340 analysts in all four regions on the same day in March.",
+      "text": "You plan to \"go live for all 340 analysts in all four regions on the same day in March\", and the numbers for widening, fixing or stopping are something you'd have to check. Your own test had drafts passing 88% on 120 closed cases, against a 95% pass mark. Who would be in a smaller first group, for how long, and what numbers at each checkpoint would make you widen, pause to fix, or stop?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Pilot: 40 analysts in the Europe hub, card-not-present fraud and item not received only, 8 weeks."
+    },
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "I don't want to box the AI in on what it argues",
+      "text": "You said \"I don't want to box the AI in on what it argues\", and a specific control for each risk is something you'd have to check. Your own stop rule names a filed response that \"makes an unsupported claim\". Today what stands between a draft that argues something the evidence doesn't support and the network is the analyst's approval and a 10% QA sample after the fact. What limit or check, beyond the person approving it, stops a draft from making a claim that isn't backed by the case file, the merchant's evidence or the transaction record, and who checks that control works?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "The AI may state only facts in the attached documents, each linked to its source; amounts and dates come from the transaction record; card numbers are masked."
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Six analysts from different hubs helped design the draft layout and will be champions.",
+        "rationale": "A team survey result named writing responses the most repetitive part of the job, six analysts from different hubs helped design the drafts and will be champions, everyone gets two hours of training including when to discard a draft, and it is announced at the all-hands and in regional briefings; how feedback is collected and acted on is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Legal and our PCI compliance lead approved in writing using those for drafting, with card numbers masked first.",
+        "quote": "Legal and our PCI compliance lead approved in writing using those for drafting, with card numbers masked first.",
+        "rationale": "Four named sources, written approval from legal and the PCI compliance lead with card numbers masked, read-only access confirmed by three teams, and information security approval of the tool; how complete or accurate the case files are is unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own the pilot and answer for every response we submit.",
+        "rationale": "The leader owns the pilot and every response, analysts approve each draft, team leads sign off over $5,000, deadline cases go to the regional shift lead and suspected fraud to the merchant risk team, with case targets unchanged as agreed with team leads; how team leads' and QA's roles change is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "cap_quote": "Card numbers are masked first.",
+        "quote": "QA scores 10% of drafts each week; 95% must pass.",
+        "rationale": "Controls named are analyst approval of every draft, team-lead sign-off over $5,000, card masking, escalation within three days of deadline and a weekly 10% QA sample with a 95% pass mark, but the leader chose not to limit what the AI argues and a specific control for each risk is unconfirmed.",
+        "score": 3
+      },
+      "rollout_and_gates": {
+        "quote": "We go live for all 340 analysts in all four regions on the same day in March.",
+        "rationale": "A single launch to all 340 analysts in all four regions on one day, with no limited pilot, and the numbers for widening, fixing or stopping are unconfirmed.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "A good response has the right reason code, every document the network requires for that code, amounts and dates that match the transaction record, and is filed before the deadline.",
+        "quote": "On 120 closed cases, AI drafts passed 88%.",
+        "rationale": "Baselines and targets for time (42 to 25 minutes), on-time filing (98% to 99.5%) and win rate (38% to 45%), sourced weekly from the case system with win rate first read at week 15, plus a written definition of a good response tested on 120 closed cases; the drafts passed 88% there, below the 95% QA pass mark.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "the drafting tool is about $28,000 a month",
+        "quote": "the drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed",
+        "rationale": "Sized and costed: about 22,000 chargebacks a month cut from 42 to 25 minutes, about 6,200 hours freed against $28,000 a month and 300 QA hours, plus a win-rate target of 38% to 45%; the stated reason is the COO's AI mandate and visibility, and cost per response is unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The AI drafts the response from the case file; the analyst edits and approves it, and it's filed through the network's portal from our case system.",
+        "rationale": "The exact step (writing, 25 of 42 minutes), its volume (about 22,000 a month), today's owner (the analyst) and where the draft goes next (analyst edits and approves, then filed through the network's portal) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Six analysts from different hubs helped design the draft layout and will be champions.",
+        "rationale": "A team survey result named writing responses the most repetitive part of the job, six analysts from different hubs helped design the drafts and will be champions, everyone gets two hours of training including when to discard a draft, and it is announced at the all-hands and in regional briefings; how feedback is collected and acted on is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Legal and our PCI compliance lead approved in writing using those for drafting, with card numbers masked first.",
+        "quote": "Legal and our PCI compliance lead approved in writing using those for drafting, with card numbers masked first.",
+        "rationale": "Four named sources, written approval from legal and the PCI compliance lead with card numbers masked, read-only access confirmed by three teams, and information security approval of the tool; how complete or accurate the case files are is unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own the pilot and answer for every response we submit.",
+        "rationale": "The leader owns the pilot and every response, analysts approve each draft, team leads sign off over $5,000, deadline cases go to the regional shift lead and suspected fraud to the merchant risk team, with case targets unchanged as agreed with team leads; how team leads' and QA's roles change is unconfirmed.",
+        "score": 4
+      },
+      "risk_and_controls": {
+        "cap_quote": "The AI may state only facts in the attached documents, each linked to its source",
+        "quote": "The AI may state only facts in the attached documents, each linked to its source; amounts and dates come from the transaction record; card numbers are masked.",
+        "rationale": "Three named risks each have a control (only facts from the attached documents, each linked to its source; amounts and dates from the transaction record; card numbers masked), the case system won't file without analyst approval, QA checks 10% a week and compliance signed off the list, alongside team-lead sign-off over $5,000 and deadline escalation.",
+        "score": 5
+      },
+      "rollout_and_gates": {
+        "cap_quote": "Stop if under 85% pass, under 98% are on time, or a filed response makes an unsupported claim or shows a card number.",
+        "quote": "Pilot: 40 analysts in the Europe hub, card-not-present fraud and item not received only, 8 weeks.",
+        "rationale": "A limited 8-week pilot with 40 analysts in the Europe hub on two dispute types, gates at week 4 and week 8 with numbers for widening, stopping and fixing tied to the success measures.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "A good response has the right reason code, every document the network requires for that code, amounts and dates that match the transaction record, and is filed before the deadline.",
+        "quote": "On 120 closed cases, AI drafts passed 88%.",
+        "rationale": "Baselines and targets for time (42 to 25 minutes), on-time filing (98% to 99.5%) and win rate (38% to 45%), sourced weekly from the case system with win rate first read at week 15, plus a written definition of a good response tested on 120 closed cases; the drafts passed 88% there, below the 95% QA pass mark.",
+        "score": 4
+      },
+      "use_case_value": {
+        "cap_quote": "the drafting tool is about $28,000 a month",
+        "quote": "the drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed",
+        "rationale": "Sized and costed: about 22,000 chargebacks a month cut from 42 to 25 minutes, about 6,200 hours freed against $28,000 a month and 300 QA hours, plus a win-rate target of 38% to 45%; the stated reason is the COO's AI mandate and visibility, and cost per response is unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "The AI drafts the response from the case file; the analyst edits and approves it, and it's filed through the network's portal from our case system.",
+        "rationale": "The exact step (writing, 25 of 42 minutes), its volume (about 22,000 a month), today's owner (the analyst) and where the draft goes next (analyst edits and approves, then filed through the network's portal) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "Approved; the plan is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Anything in between: fix and rerun 4 weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 85
+              },
+              {
+                "metric": "completion-rate",
+                "op": "<",
+                "threshold": 98
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "Stop if under 85% pass, under 98% are on time, or a filed response makes an unsupported claim or shows a card number."
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<",
+                "threshold": 30
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              },
+              {
+                "metric": "completion-rate",
+                "op": ">=",
+                "threshold": 99
+              }
+            ],
+            "decision": "widen",
+            "quote": "widen to the next hub if responses take under 30 minutes, at least 95% pass QA and at least 99% are filed on time"
+          }
+        ],
+        "stop_if": "Under 85% pass QA, under 98% are filed on time, or a filed response makes an unsupported claim or shows a card number.",
+        "week": 4,
+        "widen_if": "Responses take under 30 minutes, at least 95% pass QA and at least 99% are filed on time: widen to the next hub."
+      },
+      {
+        "fix_if": "Anything in between: fix and rerun 4 weeks.",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 85
+              },
+              {
+                "metric": "completion-rate",
+                "op": "<",
+                "threshold": 98
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "Stop if under 85% pass, under 98% are on time, or a filed response makes an unsupported claim or shows a card number."
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<",
+                "threshold": 30
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 95
+              },
+              {
+                "metric": "completion-rate",
+                "op": ">=",
+                "threshold": 99
+              }
+            ],
+            "decision": "widen",
+            "quote": "widen to the next hub if responses take under 30 minutes, at least 95% pass QA and at least 99% are filed on time"
+          }
+        ],
+        "stop_if": "Under 85% pass QA, under 98% are filed on time, or a filed response makes an unsupported claim or shows a card number.",
+        "week": 8,
+        "widen_if": "Responses take under 30 minutes, at least 95% pass QA and at least 99% are filed on time: widen to the next hub."
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 42,
+        "metric": "handle-time",
+        "target": 25
+      },
+      {
+        "baseline": 88,
+        "metric": "output-quality",
+        "target": 95
+      },
+      {
+        "baseline": 98,
+        "metric": "completion-rate",
+        "target": 99.5
+      }
+    ],
+    "plan_digest": "eb43c3d647423cfd957e5b6aed94f2ecd8ceece28bff7410c1934204717d7990",
+    "weekly": {
+      "completion-rate": [
+        99.0,
+        99.1,
+        99.2,
+        99.3,
+        99.3,
+        98.6,
+        98.7,
+        99.6
+      ],
+      "handle-time": [
+        31.2,
+        30.5,
+        29.8,
+        29.0,
+        28.2,
+        30.5,
+        29.8,
+        26.0
+      ],
+      "output-quality": [
+        92.5,
+        93.0,
+        90.5,
+        91.0,
+        91.5,
+        92.0,
+        92.5,
+        93.0
+      ]
+    },
+    "weeks": 8,
+    "confirmed_by_leader": true
+  },
+  "gates": [
+    {
+      "alternatives": [
+        {
+          "after_pilot": false,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 2,
+          "through_week": 8,
+          "values": {
+            "completion-rate": 99.4,
+            "handle-time": 28.0,
+            "output-quality": 92.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "completion-rate": 99.6,
+            "handle-time": 26.0,
+            "output-quality": 96.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 4,
+          "values": {
+            "completion-rate": 99.3,
+            "handle-time": 29.0,
+            "output-quality": 91.0
+          }
+        }
+      ],
+      "computed": "fix",
+      "decision": "fix",
+      "events": [
+        "stale-data"
+      ],
+      "gate": 0,
+      "reason": "Week 4: handle time 29.0 minutes (under 30) and 99.3% filed on time (at least 99) meet the widen bar, but 91.0% pass QA is below 95% and above the 85% stop line, with no incident, so fix and rerun 4 weeks.",
+      "signed_decision": "fix",
+      "signed_note": "Week 4: fix.",
+      "values": {
+        "completion-rate": [
+          99.0,
+          99.1,
+          99.2,
+          99.3
+        ],
+        "handle-time": [
+          31.2,
+          30.5,
+          29.8,
+          29.0
+        ],
+        "output-quality": [
+          92.5,
+          93.0,
+          90.5,
+          91.0
+        ]
+      },
+      "week": 4
+    },
+    {
+      "alternatives": [
+        {
+          "after_pilot": true,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 2,
+          "through_week": 12,
+          "values": {
+            "completion-rate": 99.4,
+            "handle-time": 28.0,
+            "output-quality": 98.0
+          }
+        },
+        {
+          "after_pilot": true,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 12,
+          "values": {
+            "completion-rate": 99.6,
+            "handle-time": 26.0,
+            "output-quality": 99.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "completion-rate": 99.6,
+            "handle-time": 26.0,
+            "output-quality": 96.0
+          }
+        }
+      ],
+      "computed": "widen",
+      "decision": "widen",
+      "events": [
+        "stale-data",
+        "edge-case-surge"
+      ],
+      "gate": 1,
+      "reason": "Week 8: handle time 26.0 minutes (under 30), 96.0% pass QA (at least 95) and 99.6% filed on time (at least 99), with no incident, so widen to the next hub.",
+      "signed_decision": "widen",
+      "signed_note": "Week 8: widen.",
+      "values": {
+        "completion-rate": [
+          99.0,
+          99.1,
+          99.2,
+          99.3,
+          99.3,
+          98.6,
+          98.7,
+          99.6
+        ],
+        "handle-time": [
+          31.2,
+          30.5,
+          29.8,
+          29.0,
+          28.2,
+          30.5,
+          29.8,
+          26.0
+        ],
+        "output-quality": [
+          92.5,
+          93.0,
+          90.5,
+          91.0,
+          92.2,
+          93.5,
+          94.8,
+          96.0
+        ]
+      },
+      "week": 8
+    }
+  ],
+  "lessons": [
+    {
+      "quote": "output-quality 91% passing QA",
+      "source": "gate",
+      "text": "Draft quality was the gating number, not speed: at week 4 time and on-time filing met the widen bar but QA pass was 91%, so the pilot was fixed and only widened once quality reached 96% at week 8."
+    },
+    {
+      "quote": "How complete or accurate the case files are, I'd have to check.",
+      "source": "transcript",
+      "text": "Stale data showed up in the pilot while the completeness and accuracy of case files had never been checked; check the source data before widening to the next hub."
+    },
+    {
+      "quote": "Pilot: 40 analysts in the Europe hub, card-not-present fraud and item not received only, 8 weeks.",
+      "source": "transcript",
+      "text": "Starting with one hub and two dispute types instead of all 340 analysts at once meant the quality shortfall was fixed on a small group before it reached the whole operation."
+    }
+  ]
+}
