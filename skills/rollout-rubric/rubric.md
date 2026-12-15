@@ -20,7 +20,7 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the use case produces a specific business outcome, sized, and tied to a goal executives already care about.
 
-**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost.
+**Look for:** a named outcome (revenue, cost, cycle time, risk), a size with its basis, the company goal it serves, and a rough cost or effort to get it (licences, build, the review time it adds), so the benefit is net. A 4 or 5 needs that rough cost and, in the leader's own words, the company goal the value serves. An AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal.
 
 **Typical weakness:** AI for its own sake; value claimed but not sized.
 
@@ -58,11 +58,11 @@ The weak, adequate and strong examples below show 2, 3 and 5. They are fictional
 
 **What it judges:** whether the plan names what could go wrong (accuracy, privacy, compliance, brand, security) and how each risk is controlled.
 
-**Look for:** specific risks, a specific control for each, and who checks that the control works.
+**Look for:** specific risks, a specific control for each, and who checks that the control works. Score on the risk the plan most depends on (the one that would hurt most if it went wrong), not the average over the easy ones.
 
 **Typical weakness:** risks unnamed, or a single control of "a human will check".
 
-**Cap:** if a person reviewing the output is the only control named for the material risks, this dimension scores 2 at most. Review is one control, not a set of them: a reviewer can miss things or tire, so a plan needs at least one more control (a limit on what the AI can say or do, content it is blocked from using, or a sample check by someone other than the reviewer) before it can pass the floor.
+**Cap:** if a person reviewing the output is the only control named for the material risks, this dimension scores 2 at most. Review is one control, not a set of them: a reviewer can miss things or tire, so a plan needs at least one more control (a limit on what the AI can say or do, content it is blocked from using, or a sample check by someone other than the reviewer) before it can pass the floor. If the leader declines a control for a named material risk (for example, "I don't want to box the AI in on what it argues"), this dimension scores 2 at most, even if other risks have controls. The control that lifts the cap must be for the material risk, not for a side risk.
 
 - **Weak (2):** "A person will review everything, so the risk is low."
 - **Adequate (3):** "Risks are wrong account information and tone. Agents approve every draft before it's sent, and no draft can include account balances."

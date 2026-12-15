@@ -5,7 +5,7 @@ Usage: python3 scripts/findings_tally.py RUNS_DIR CHECKS_DIR [SUFFIX] [--expect 
 Forks copy their parent's log up to the fork, so the same finding (the main run's first-round score
 rationales, say) appears in many runs. Counting it in every run would let one finding count up to nine
 times, for or against. This counts each distinct finding (same kind, dimension, quote and wording, made
-after the same conversation) once per scenario. Where graders gave the same finding different verdicts, the worst one counts, and the
+after the same conversation, and for a lesson the same gate results) once per scenario. Where graders gave the same finding different verdicts, the worst one counts, and the
 disagreement is listed.
 
 For each run <name>.json in RUNS_DIR (with its .audit.jsonl and .head), the grader's result is read from
@@ -54,7 +54,8 @@ def tally(runs_dir: Path, checks_dir: Path, suffix: str = "supported_findings.js
         heads.add(events[-1]["hash"])
         findings = {}
         for g in build(events)["groups"]:
-            context = hashlib.sha256(json.dumps(g["known_turns"], sort_keys=True).encode()).hexdigest()
+            seen_by = [g["known_turns"], g["gate_lines"]] if "gate_lines" in g else g["known_turns"]   # a lesson also rests on its gates
+            context = hashlib.sha256(json.dumps(seen_by, sort_keys=True).encode()).hexdigest()
             for f in g["findings"]:
                 findings[f["id"]] = f | {"context": context}
         result_file = checks_dir / f"{short_name(stem)}.{suffix}"

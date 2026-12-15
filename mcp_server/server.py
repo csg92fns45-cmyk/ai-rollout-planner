@@ -47,7 +47,12 @@ def score_plan(session_id: str, token: str, stage: str, scores: dict) -> dict:
     leader took back, such as "has not approved", doesn't count): data_and_tool_readiness 3 or more needs the
     leader confirming permission to use the data for this purpose; success_measures_and_evals 3 or more, a way
     to check the quality of the output; risk_and_controls 3 or more, a control beyond a person reviewing the
-    output; rollout_and_gates 3 or more, a rule for widening or stopping; use_case_value 4 or more, the cost.
+    output for the risk the plan most depends on (if the leader declines a control for a named material risk,
+    risk_and_controls is 2 at most, and the cap_quote can't be a control for a side risk); rollout_and_gates 3 or
+    more, a rule for widening or stopping; use_case_value 4 or more, the cost, and in the leader's words the company
+    goal the value serves (an AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal).
+    The quote is the leader's words that support the score, never the gap or the vague line; put gaps in the
+    rationale. Rationales state only what the leader said: no added people, roles, audiences or facts from the brief.
     In the final score a dimension may rise only if it has a challenge the leader confirmed as fixed, and its
     quote is the leader's answer to that challenge. It may rise at most 2 points above its initial score (not enough
     information counts as 1) for each confirmed fixed challenge on it.
@@ -94,7 +99,11 @@ def build_pilot(session_id: str, token: str, weeks: int, metrics: list[dict], ga
     starting figure, such as a quality pass rate, and is then measured in week 1); gates as
     {week, widen_if, fix_if, stop_if, rules}. rules are the same conditions in a form the server can check:
     a list of {decision: 'widen'|'fix'|'stop', all or any: [{metric, op: '<'|'<='|'>'|'>=', threshold} or
-    {event: a pilot twist id such as 'near-miss'}]}, using the pilot's own metrics, and a quote: the leader's words stating the rule with every threshold in it
+    {metric, op, threshold, out_of} or {event: a pilot twist id such as 'near-miss'}]}, using the pilot's own metrics.
+    When the leader gives a count out of a total for a metric measured in % ("18 of the 20 must pass", "stop if
+    fewer than 15 pass"), give the count as threshold and the total as out_of: both numbers must be in the quote,
+    the count can't be more than the total, and the server converts the count to the metric's unit (90%) but keeps
+    the count and out_of in the plan, so the leader sees what they said. Each rule also needs a quote: the leader's words stating the rule with every threshold in it
     (a list of up to 3 quotes when the numbers came in different answers). Rules are needed when
     the reply says the pilot has simulated results. Nothing about the pilot is final: the leader has to confirm
     the plan with confirm_pilot (or reject it, and you propose it again). The reply holds the full plan
@@ -136,7 +145,9 @@ def sign_gate(session_id: str, token: str, decision: str, note: str) -> dict:
 def record_lessons(session_id: str, token: str, lessons: list[dict]) -> dict:
     """After every gate is decided (or a stop), record exactly 3 lessons, each {text (up to 300 characters),
     quote, source}. source 'transcript': quote at least 3 words the leader actually said. source 'gate':
-    quote at least 3 words from one of the gate summary lines the server gave you."""
+    quote at least 3 words from one of the gate summary lines the server gave you. Each lesson states only what the
+    gate numbers and the leader's words show: no causes, trends or figures that are not in that data (for example,
+    no "while volume rose" with no volume figure, and no saying a control "is what kept" a result)."""
     return eng().record_lessons(session_id, token, lessons)
 
 

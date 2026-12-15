@@ -676,6 +676,16 @@
               "type": "number",
               "minimum": -1000000,
               "maximum": 1000000
+            },
+            "count": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "out_of": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
             }
           }
         },

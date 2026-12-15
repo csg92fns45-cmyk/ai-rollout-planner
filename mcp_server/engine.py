@@ -42,7 +42,7 @@ from scenarios import ScenarioError, SCENARIO_DIRS, find_scenario
 ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "scenarios" / "library"
 RUN_SCHEMA = ROOT / "evals" / "graders" / "run.schema.json"
-PROMPT_VERSION = "rubric-1.0"
+PROMPT_VERSION = "rubric-1.1"
 
 CHOICES = re.compile(r"^[a-z0-9-]{1,40}~(revise|accept_risk|push_back)(\+[a-z0-9-]{1,40}~(revise|accept_risk|push_back))*$")
 MAX_PARENT_LOG = 5_000_000   # bytes; a real run's log is far smaller
@@ -508,10 +508,14 @@ class Engine:
         return self._scenario(s).get("pilot", {}).get("sim")
 
     @staticmethod
-    def _rules(rules, metric_ids: list, label: str, leader_texts: list) -> list:
+    def _rules(rules, metric_ids: list, label: str, leader_texts: list, units: dict | None = None) -> list:
         """Check a gate's structured rules and return them in a clean shape. Each rule must carry a quote of
         the leader's own words, and every threshold in it must be a number that quote states: the rules that
-        decide the pilot's gates come from the leader, not from the interviewer."""
+        decide the pilot's gates come from the leader, not from the interviewer. A metric condition may carry
+        `out_of` when the leader gave a count ("18 of the 20 must pass") and the metric is a percentage or a
+        0-1 share: the threshold is then the count, stored converted to the metric's unit, and the rule keeps
+        the count and `out_of` so the leader signs what they said."""
+        units = units or {}
         twists = {t["id"] for t in _load_json(LIBRARY / "pilot_metrics.json")["twists"]}
         if not isinstance(rules, list) or not 1 <= len(rules) <= 8:
             raise StepError(f"{label}: rules must be a list of 1 to 8 rules")
@@ -531,7 +535,7 @@ class Engine:
                     if c["event"] not in twists:
                         raise StepError(f"{label}: unknown event '{c['event']}'; use one of {', '.join(sorted(twists))}")
                     cleaned.append({"event": c["event"]})
-                elif isinstance(c, dict) and set(c) == {"metric", "op", "threshold"}:
+                elif isinstance(c, dict) and set(c) in ({"metric", "op", "threshold"}, {"metric", "op", "threshold", "out_of"}):
                     if c["metric"] not in metric_ids:
                         raise StepError(f"{label}: rules can only use the pilot's own metrics: {', '.join(metric_ids)}")
                     if c["op"] not in OPS:
@@ -539,9 +543,26 @@ class Engine:
                     t = c["threshold"]
                     if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t) or abs(t) > 1e6 or _too_small(t):
                         raise StepError(f"{label}: threshold must be a number (0, or at least 0.0001 in size)")
-                    cleaned.append({"metric": c["metric"], "op": c["op"], "threshold": t})
+                    if "out_of" not in c:
+                        cleaned.append({"metric": c["metric"], "op": c["op"], "threshold": t})
+                        continue
+                    n = c["out_of"]
+                    if (isinstance(n, bool) or not isinstance(n, (int, float)) or not -1e6 <= n <= 1e6
+                            or not math.isfinite(n) or n <= 0):
+                        raise StepError(f"{label}: out_of must be a number above 0 (the 20 in '18 of the 20')")
+                    if t < 0 or t > n:
+                        raise StepError(f"{label}: the count {t} can't be more than out_of {n}, or below 0")
+                    unit = units.get(c["metric"], "")
+                    if unit == "%":
+                        converted = round(100 * t / n, 4)
+                    elif "0-1" in unit or unit in ("fraction", "share", "ratio"):
+                        converted = round(t / n, 4)
+                    else:
+                        raise StepError(f"{label}: '{c['metric']}' is measured in '{unit}', so a count out of {n} can't be "
+                                        "turned into its unit; give the threshold in the metric's own unit as the leader said it")
+                    cleaned.append({"metric": c["metric"], "op": c["op"], "threshold": converted, "count": t, "out_of": n})
                 else:
-                    raise StepError(f"{label}: each condition is {{metric, op, threshold}} or {{event}}")
+                    raise StepError(f"{label}: each condition is {{metric, op, threshold}}, {{metric, op, threshold, out_of}} or {{event}}")
             quote = r.get("quote")
             quotes = [quote] if isinstance(quote, str) else quote
             if (not isinstance(quotes, list) or not 1 <= len(quotes) <= 3
@@ -550,7 +571,9 @@ class Engine:
                                 "that states it, or a list of up to 3 such quotes when the leader gave the numbers "
                                 "in different answers")
             stated = set().union(*(_numbers_stated(q) for q in quotes))
-            unstated = [c["threshold"] for c in cleaned if "threshold" in c and float(c["threshold"]) not in stated]
+            unstated = [c["threshold"] for c in cleaned if "threshold" in c and "out_of" not in c
+                        and float(c["threshold"]) not in stated]
+            unstated += [x for c in cleaned if "out_of" in c for x in (c["count"], c["out_of"]) if float(x) not in stated]
             if unstated:
                 raise StepError(f"{label}: the quote doesn't state the threshold {unstated[0]}; use the leader's own numbers")
             clean.append({"decision": r["decision"], joins[0]: cleaned, "quote": quote})
@@ -610,7 +633,8 @@ class Engine:
                                                 for k in ("widen_if", "fix_if", "stop_if")}}
             if g.get("rules") is not None or sim is not None:
                 clean_gate["rules"] = self._rules(g.get("rules"), metric_ids, f"gate week {g['week']}",
-                                                  [t["text"] for t in s["turns"] if t["speaker"] == "leader"])
+                                                  [t["text"] for t in s["turns"] if t["speaker"] == "leader"],
+                                                  self._units(s))
             clean_gates.append(clean_gate)
         if sim is not None and any(a["week"] >= b["week"] for a, b in zip(clean_gates, clean_gates[1:])):
             raise StepError("list the gates in order of week, one gate per week")

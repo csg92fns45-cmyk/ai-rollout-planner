@@ -440,7 +440,11 @@ def run_suite(runs, capsys, judge=True):
                                                                         "run_head": r["audit_head"]}
         path = Path(runs).parent / f"{Path(runs).name}-judged.json"
         path.write_text(json.dumps(judged))
-        code = suite.main(["suite.py", str(runs), str(path)])
+        cap = {r["run"]: {i: {"verdict": "proves", "reason": "test", "run_head": r["audit_head"]} for i in r["cap_items"]}
+               for r in result["reports"] if r["cap_items"]}   # every cap quote judged as proving
+        cap_path = Path(runs).parent / f"{Path(runs).name}-cap-judged.json"
+        cap_path.write_text(json.dumps(cap))
+        code = suite.main(["suite.py", "--cap-judged", str(cap_path), str(runs), str(path)])
         out = capsys.readouterr()
     return code, (json.loads(out.out) if out.out else None), out.err
 
@@ -704,6 +708,63 @@ def test_findings_tally_counts_each_finding_once_and_the_worst_verdict(demo_runs
         findings_tally.tally(copy, checks)
 
 
+def _events(runs, stem):
+    return [json.loads(x) for x in (runs / f"{stem}.audit.jsonl").read_text().splitlines() if x.strip()]
+
+
+def test_findings_input_judges_the_lessons_against_the_gate_lines(demo_runs):
+    """Fix 6: the three lessons are findings too, in a group that carries the server's gate summary lines."""
+    import findings_input
+    events = _events(demo_runs["runs"], DEMO1)
+    groups = findings_input.build(events)["groups"]
+    last = groups[-1]
+    assert [f["id"] for f in last["findings"]] == ["lesson-1", "lesson-2", "lesson-3"]
+    lessons = next(e["data"]["lessons"] for e in events if e["event"] == "lessons_recorded")
+    for f, lesson in zip(last["findings"], lessons):
+        assert set(f) == {"id", "kind", "dimension", "quote", "finding"}      # the same five keys
+        assert f["kind"] == "lesson" and f["dimension"] is None and f["quote"] == lesson["quote"] and f["finding"] == lesson["text"]
+    signed = [e for e in events if e["event"] == "gate_signed"]
+    assert last["gate_lines"] and len(last["gate_lines"]) == len(signed)
+    assert last["gate_lines"][0].startswith(f"Week {signed[0]['data']['week']}:") and "decision" in last["gate_lines"][0]
+    assert all(q in last["gate_lines"] for q in (lessons[0]["quote"], lessons[1]["quote"]))   # the gate-sourced quotes are those lines
+    assert all("gate_lines" not in g for g in groups[:-1])                    # only the lesson group has them
+    assert last["made_after_turn"] == len(last["known_turns"]) - 1
+    assert "gate_lines" in findings_input.READING_RULE and "lesson" in findings_input.READING_RULE
+
+
+def test_findings_tally_keeps_fork_lessons_with_different_gates_apart(demo_runs, tmp_path, monkeypatch):
+    """Fix 6: two runs with the same lesson words and the same conversation but different gate results are
+    different findings; with the same gates they are one."""
+    import findings_input
+    import findings_tally
+    runs = demo_runs["runs"]
+    real = findings_input.build
+
+    def build_with(gates_of):
+        def build(events):
+            out = real(events)
+            out["groups"] = out["groups"] + [{"made_after_turn": 0, "known_turns": out["groups"][0]["known_turns"],
+                                              "gate_lines": gates_of(events), "findings": [
+                {"id": "lesson-1", "kind": "lesson", "dimension": None, "quote": "q q q", "finding": "Same words."}]}]
+            return out
+        return build
+
+    def tally_with(gates_of):
+        monkeypatch.setattr(findings_tally, "build", build_with(gates_of))
+        checks = tmp_path / f"checks-{id(gates_of)}"
+        checks.mkdir()
+        for run in sorted(runs.glob("*.json")):
+            stem = run.name.removesuffix(".json")
+            ids = [f["id"] for g in build_with(gates_of)(_events(runs, stem))["groups"] for f in g["findings"]]
+            (checks / f"{findings_tally.short_name(stem)}.supported_findings.json").write_text(
+                json.dumps([{"id": i, "verdict": "supported", "reason": "r"} for i in ids]))
+        return findings_tally.tally(runs, checks)
+
+    same = tally_with(lambda events: ["Week 4: handle-time 5 minutes; decision widen"])
+    different = tally_with(lambda events: [f"Week 4: handle-time {events[-1]['hash'][:2]} minutes; decision widen"])
+    assert different["distinct_findings"] == same["distinct_findings"] + 2     # three runs: one merged lesson became three
+
+
 def test_fork_choices_must_fit_the_scenario_the_challenge_and_the_parent(demo_runs, tmp_path):
     """Regression (external review, Dec 11): a fork at the data challenge could be labelled as the quality
     branch, and a fork of a fork could claim choices its parent never made."""
@@ -793,7 +854,8 @@ def test_the_suite_cannot_pass_without_judgements_when_there_are_challenges_to_j
     code, result, err = run_suite(demo_runs["runs"], capsys, judge=False)
     summary = result["summary"]
     assert code == 1 and not summary["passed"] and "model judgements" in summary["model_judgements_needed"].lower()
-    assert all(c["passed"] for c in summary["checks"].values())     # the rule-based checks are still reported, and pass
+    assert all(c["passed"] for k, c in summary["checks"].items() if k != "cap_quotes")   # the rule-based checks are still reported, and pass
+    assert not summary["checks"]["cap_quotes"]["passed"] and "cap-quote judgements" in summary["cap_quote_judgements_needed"]
 
 
 @pytest.mark.parametrize("text, kept", [

@@ -8,7 +8,7 @@ Each dimension gets:
 
 - `score`: an integer from 1 to 5, or `null` with `status: "not_enough_information"`
 - `rationale`: one sentence
-- `quote`: the leader's own words the score rests on (required whenever there is a score)
+- `quote`: the leader's own words that support the score, the evidence for it (required whenever there is a score). Never quote the gap or a vague line; the gap goes in the rationale
 - `follow_up`: the question that would settle it (required when the status is not enough information)
 - `cap_quote`: the leader's own words that show a cap's condition is met (required for a score at or above the cap, see below). Like every quote, it must be words the leader said and did not take back: "Legal has not approved it" can't back "Legal approved it"
 
@@ -20,9 +20,9 @@ Some scores are capped unless the leader's own words show why a higher score is 
 | --- | --- |
 | Data and tool readiness (3 or more) | The leader confirming permission to use the data for this purpose |
 | Success measures and evals (3 or more) | A way to check the quality of the output |
-| Risk and controls (3 or more) | A control beyond a person reviewing the output |
+| Risk and controls (3 or more) | A control beyond a person reviewing the output, for the risk the plan most depends on (not a side risk). A leader who declines a control for a named material risk caps this at 2 |
 | Rollout and gates (3 or more) | A rule for when to widen or stop |
-| Use-case value (4 or more) | The cost |
+| Use-case value (4 or more) | The cost, and in the leader's words the company goal the value serves (an AI mandate, wanting to be seen using AI, or "competitors use AI" is not a goal) |
 
 ## Weights
 

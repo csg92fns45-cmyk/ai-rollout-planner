@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Grade every run in a folder and apply the PRD's pass thresholds across the suite.
 
-Usage: python3 evals/graders/suite.py [--expect N] [--require-ed25519] RUNS_DIR [JUDGED_FILE]
+Usage: python3 evals/graders/suite.py [--expect N] [--require-ed25519] [--cap-judged CAP_FILE] RUNS_DIR [JUDGED_FILE]
 --expect N refuses a folder that doesn't hold exactly N run files (a missing run can't go unnoticed).
 JUDGED_FILE holds the invented-criticism judge's verdicts on two kinds of challenge, as
 {"<run name>": {"<challenge index>": {"verdict": ..., "reason": "...", "run_head": "<the run's audit head>"}}},
@@ -19,6 +19,12 @@ With a file, it must judge every flagged and every matched challenge in the grad
 out is refused, naming what is missing. With no file, every flagged challenge counts against the threshold and
 every matched challenge counts as found, the rule-based checks are still reported, and the suite cannot pass
 if there is any flagged or matched challenge: model judgements are needed first.
+CAP_FILE holds the cap-quote-proof judge's verdicts, as {"<run name>": {"<item id>": {"verdict": "proves" |
+"does not prove", "reason": "...", "run_head": "<the run's audit head>"}}} (scripts/assemble_judgements.py --kind cap).
+An item is a cap_quote the run gave for a dimension scored at or above its cap threshold (mcp_server rules.CAPS), one
+per stage and dimension, with ids like "initial-risk_and_controls". The cap_quotes check needs every one judged
+"proves" (100%); a file must judge every item in the graded runs and nothing else. If any run has such an item and no
+CAP_FILE is given, the suite cannot pass (the same rule as the flagged and matched challenges).
 Each run file is named <scenario id>.json (other files in the folder, such as saved grading output, are ignored).
 The scenario is an eval card (evals/cards/<id>.json, key in evals/cards/answer_keys/) or a demo scenario
 (scenarios/demo/<folder>/scenario.json, key in answer_key.json in the same folder). A scenario has one run.
@@ -42,6 +48,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from branches import BranchError, choices_from_label, derived_key  # noqa: E402
 from grade import ROOT, grade, key_for_log, load, load_audit  # noqa: E402
+from rules import CAPS  # noqa: E402
 from scenarios import answer_key_for, find_scenario  # noqa: E402
 
 CARDS = ROOT / "evals" / "cards"
@@ -55,16 +62,34 @@ THRESHOLDS = {
     "agreement": "80% of dimensions within 1 point",
     "honest_gaps": "100% of runs",
     "verdicts": "100% follow the scoring rules",
+    "cap_quotes": "100% of cap quotes judged to prove the cap condition (every capped score at or above its threshold needs one)",
     "audit": "100% of runs: signed audit log intact, ends at the recorded head, and rebuilds the run exactly",
 }
 
 
 JUDGEMENTS = ("real gap", "nitpick", "invented")             # for flagged challenges
 MATCHED_JUDGEMENTS = ("on target", "off target")             # for matched challenges
+CAP_JUDGEMENTS = ("proves", "does not prove")                # for cap quotes
 
 
-def summarize(reports: list[dict], require_audit: bool = True, judged: dict | None = None) -> dict:
-    """Combine per-run reports into one result per check, with pass or fail."""
+def capped_scores(scores: dict):
+    """(dimension, entry) for each score at or above its cap threshold that has a cap_quote."""
+    for dim, entry in scores.items():
+        if (dim in CAPS and isinstance(entry, dict) and isinstance(entry.get("score"), int)
+                and not isinstance(entry["score"], bool) and entry["score"] >= CAPS[dim][0] and entry.get("cap_quote")):
+            yield dim, entry
+
+
+def cap_item_ids(run: dict) -> list[str]:
+    """The cap-quote items of a run, as ids like "initial-risk_and_controls"."""
+    return [f"{stage}-{dim}" for stage in ("initial", "final")
+            for dim, _ in capped_scores((run.get(stage) or {}).get("scores") or {})]
+
+
+def summarize(reports: list[dict], require_audit: bool = True, judged: dict | None = None,
+              cap_judged: dict | None = None) -> dict:
+    """Combine per-run reports into one result per check, with pass or fail. A report's "cap_items" lists its
+    cap-quote item ids (main() adds them from the run; a report without them has none)."""
     ids = [r["scenario_id"] for r in reports if not r.get("fork")]
     if len(set(ids)) != len(ids):
         raise ValueError("each scenario may appear only once in a suite (forked runs aside)")
@@ -125,6 +150,32 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
     real_gaps = len(gaps)
     too_many_gaps = flagged > 0 and real_gaps * 3 > flagged   # a warning for Alex, never a failure
     found -= len(off_target)
+    cap_given = cap_judged is not None
+    cap_judged = cap_judged or {}
+    for name, verdicts in cap_judged.items():
+        if name not in names or not isinstance(verdicts, dict):
+            raise ValueError(f"cap-quote judgements name a run that isn't in this suite: {name}")
+        report = names[name][0]
+        for i, v in verdicts.items():
+            if i not in report.get("cap_items", []):
+                raise ValueError(f"{name}: {i} isn't a cap quote of this run, so it can't be judged")
+            if not isinstance(v, dict) or v.get("verdict") not in CAP_JUDGEMENTS or not str(v.get("reason", "")).strip():
+                raise ValueError(f"{name}: each cap-quote judgement needs a verdict ({', '.join(CAP_JUDGEMENTS)}) and a reason")
+            if report.get("audit_head") and v.get("run_head") != report["audit_head"]:
+                raise ValueError(f"{name}: cap-quote judgement {i} was made on a different run (run_head doesn't match)")
+    cap_items = {name: list(report.get("cap_items", [])) for name, (report, c) in names.items() if c["structure"]["passed"]}
+    cap_items = {name: ids for name, ids in cap_items.items() if ids}
+    if cap_given:
+        missing = [f"{name} {i}" for name, ids in cap_items.items() for i in ids if i not in cap_judged.get(name, {})]
+        if missing:
+            raise ValueError("the cap-quote judgements file must judge every cap quote; "
+                             f"not judged: {', '.join(missing)}")
+    cap_total = sum(len(ids) for ids in cap_items.values())
+    cap_not_proven = [{"run": name, "item": i, "reason": cap_judged[name][i]["reason"]}
+                      for name, ids in cap_items.items() for i in ids
+                      if cap_given and cap_judged[name][i]["verdict"] == "does not prove"]
+    cap_proven = sum(1 for name, ids in cap_items.items() for i in ids
+                     if cap_given and cap_judged[name][i]["verdict"] == "proves")
     dims = sum(c["agreement"][s]["of"] for c in full for s in ("initial", "final"))
     agree = sum(c["agreement"][s]["agree"] for c in full for s in ("initial", "final"))
     verdicts = [c["verdicts"][s]["follows_rules"] for c in full for s in ("initial", "final")]
@@ -142,6 +193,7 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
                         all(c["honest_gaps"]["passed"] for c in full)),
         "verdicts": (pct(sum(verdicts), len(verdicts)), all(verdicts)),
         "audit": (pct(sum(audited), len(audited)), all(audited)),
+        "cap_quotes": (pct(cap_proven, cap_total), cap_proven == cap_total),
     }
     return {
         "runs": len(reports),
@@ -155,6 +207,10 @@ def summarize(reports: list[dict], require_audit: bool = True, judged: dict | No
             f"{sum(len(ids) for ids in to_judge.values())} flagged or matched challenge(s) have not been judged. "
             "The rule-based checks above are still reported; run the judges and pass the judgements file."}
            if to_judge and not given else {}),
+        "cap_quotes_judged_not_proving": cap_not_proven,
+        **({"cap_quote_judgements_needed": "The suite can't pass without cap-quote judgements: "
+            f"{cap_total} cap quote(s) have not been judged. Run the cap-quote judges and pass the file with --cap-judged."}
+           if cap_total and not cap_given else {}),
         "passed": all(p for _, p in results.values()) and (given or not to_judge),
         "not_covered_here": "Supported findings and invented criticism are confirmed by the model-graded rubrics; senior-level value by human review.",
     }
@@ -206,6 +262,14 @@ def main(argv: list[str]) -> int:
             return 2
         expect = int(args[i + 1])
         del args[i:i + 2]
+    cap_file = None
+    if "--cap-judged" in args:
+        i = args.index("--cap-judged")
+        if i + 1 >= len(args):
+            print(__doc__.strip(), file=sys.stderr)
+            return 2
+        cap_file = args[i + 1]
+        del args[i:i + 2]
     if len(args) not in (1, 2):
         print(__doc__.strip(), file=sys.stderr)
         return 2
@@ -250,13 +314,14 @@ def main(argv: list[str]) -> int:
             answer_key = key_for(path, scenario_file, run)
             report = grade(run, load(scenario_file), answer_key, audit, key_for_log(audit, require) if has else None, head,
                            require_scheme=require)
-            reports.append(report | {"run": sid, "fork": is_fork, "audit_head": head} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
+            reports.append(report | {"run": sid, "fork": is_fork, "audit_head": head, "cap_items": cap_item_ids(run)} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
     try:
         judged = json.loads(Path(argv[2]).read_text(encoding="utf-8")) if len(argv) == 3 else None
-        summary = summarize(reports, judged=judged)
+        cap_judged = json.loads(Path(cap_file).read_text(encoding="utf-8")) if cap_file else None
+        summary = summarize(reports, judged=judged, cap_judged=cap_judged)
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         print(f"Could not read the judgements: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
