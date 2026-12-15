@@ -2,7 +2,7 @@
 
 The engine of AI Rollout Planner. Claude drafts and challenges; this server decides. It checks every step, enforces the order and who may do what, does the scoring through `rules.py`, and writes a tamper-evident audit log.
 
-Run it over stdio: `python3 mcp_server/server.py`. It needs `AIRP_AUDIT_KEY` (a secret of 32+ characters that signs the audit log) and stores sessions in `sessions/`, or the folder in `AIRP_SESSIONS_DIR`.
+Run it over stdio: `python3 mcp_server/server.py`. It needs `AIRP_AUDIT_KEY` (a secret of 32+ characters that signs the audit log the original way) or, for public-key signing, `AIRP_SIGNING_KEY` (see the audit section) and stores sessions in `sessions/`, or the folder in `AIRP_SESSIONS_DIR`.
 
 Sessions are opened by the harness, not over MCP: `python3 scripts/start_session.py <scenario id>`. The harness gives the interviewer token to the model under test and the leader token only to the separate session that plays the leader, so the model under test can never speak or sign off as the leader. The model under test should run with MCP tools only (no shell or file access), so it can't read the key or the session files.
 
@@ -34,7 +34,12 @@ Prompts: `interview` and `pressure_test`, built from `skills/rollout-rubric/`.
 - `rules.py`: weights, floor and verdict
 - `quotes.py`: quote matching, shared with the graders
 - `fingerprint.py`: a fingerprint of the engine, rubric skill and eval agents, recorded in the signed log; the server refuses sessions opened with different code, and the graders reject runs made with it
-- `audit.py`: the signed (HMAC) hash-chained audit log, its checker, and the run rebuilt from it
+- `audit.py`: the signed hash-chained audit log, its checker, and the run rebuilt from it. A log is signed one of two ways, and its first event (`session_started`) says which:
+  - **HMAC** (the original way, and the default): needs the secret `AIRP_AUDIT_KEY` to write or check. Old logs are like this and are never re-signed.
+  - **Ed25519** (when `AIRP_SIGNING_KEY` is set to the base64 of a 32-byte private seed): `session_started` gains `"signing": "ed25519"` and `"key_id"` (the full 64 hex characters of the SHA-256 of the raw public key). Each event's `hash` is the SHA-256 hex of its canonical JSON body (everything except `hash` and `sig`), `prev` is the previous event's `hash`, and `sig` is the base64 Ed25519 signature over the ASCII bytes `airp-audit-v1:` followed by the hash text (a domain tag, so the signature can't be reused for anything else). The canonical JSON is `json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)` after a walk that makes a browser's `JSON.stringify` give the same text: an integral float becomes an int, any other float must be between 1e-4 and 1e16 in size, an int must be below 2**53, NaN and Infinity are refused, and keys must be ASCII. An event that breaks these is refused when it is appended. `tests/fixtures/canonical_vectors.json` lists bodies with their expected canonical text and SHA-256 for testing a browser verifier. Anyone can check the log with `verify_public` (or `verify`, which picks the scheme from the log) and the public key listed in `keys/audit-public-keys.json`. A log with an unknown `key_id`, a missing or bad `sig`, a broken chain or a wrong head is refused. Make a key with `scripts/new_signing_key.py` on your own computer.
+  - A fork signs with the scheme the engine has now, whichever scheme its parent used; both kinds of parent are accepted. Its `forked_from` event records the parent's scheme (`parent_scheme`) and, for an Ed25519 parent, `parent_key_id`. When `AIRP_SIGNING_KEY` is set the engine never loads the HMAC secret; forking an HMAC parent loads `AIRP_AUDIT_KEY` only to check that parent.
+  - **Pinning:** `verify`, `key_for_log`, the graders and `grade_initial.py`/`replay_session.py` take `require_scheme="ed25519"` (the flag `--require-ed25519`), which refuses an HMAC log. Use it for published demo runs and held-out runs.
+  - **Keep the key away from the model under test:** never set `AIRP_SIGNING_KEY` in a shell or session where a model under test has a shell or file tools. The interviewer and leader agents have the planner's tools only. Run `scripts/new_signing_key.py` on your own computer and clear the terminal afterwards.
 - `server.py`: the thin FastMCP layer
 
 Tested by `tests/test_engine.py` (the full journey and each rule) and in the MCP Inspector.

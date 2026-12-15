@@ -31,7 +31,8 @@ from pathlib import Path
 import jsonschema
 
 import pilot_sim
-from audit import AuditLog, audit_key, plan_digest, run_from, state_from, transcript_from, verify
+from audit import (AuditLog, audit_key, key_for_log, log_scheme, plan_digest, signing_key, run_from, state_from,
+                   transcript_from, verify)
 import fingerprint
 from fingerprint import AT_START as CODE_FINGERPRINT
 from quotes import MIN_QUOTE_WORDS, NEGATIONS, is_grounded, norm
@@ -180,13 +181,20 @@ def _numbers_stated(quote: str) -> set:
     return found
 
 
+def _too_small(v) -> bool:
+    """A nonzero number under 0.0001 in size can't be written the same way in a browser (the signed log's format)."""
+    return v != 0 and abs(v) < 1e-4
+
+
 class Engine:
     """Creates and advances sessions stored under one folder."""
 
     def __init__(self, sessions_dir: Path | None = None):
         self.dir = Path(sessions_dir or os.environ.get("AIRP_SESSIONS_DIR", ROOT / "sessions")).resolve()
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.key = audit_key()
+        self.signer = signing_key()   # Ed25519 key: new logs are public-key signed if it is set
+        # With a signing key the HMAC secret is never loaded here (a fork loads it only to check an HMAC parent).
+        self.key = None if self.signer is not None else audit_key()
 
     # -- storage ------------------------------------------------------------
 
@@ -204,7 +212,7 @@ class Engine:
         if s.get("code_fingerprint") != CODE_FINGERPRINT or fingerprint.compute() != CODE_FINGERPRINT:
             raise StepError("this server is running different code than the session was opened with; "
                             "restart the server (or start a fresh Claude Code session) and open a new session")
-        return s, AuditLog(path / "audit.jsonl", self.key)
+        return s, AuditLog(path / "audit.jsonl", self.key, self.signer)
 
     def _save(self, s: dict) -> None:
         path = self.dir / s["id"] / "session.json"
@@ -253,7 +261,7 @@ class Engine:
              "turns": [], "challenges": [], "initial": None, "final": None, "sign_off": None, "pilot": None}
         (self.dir / s["id"]).mkdir()
         self._save(s)
-        AuditLog(self.dir / s["id"] / "audit.jsonl", self.key).append(
+        AuditLog(self.dir / s["id"] / "audit.jsonl", self.key, self.signer).append(
             "session_started", "system", {"scenario_id": scenario_id, "model": s["model"], "prompt_version": PROMPT_VERSION,
                                           "code_fingerprint": CODE_FINGERPRINT,
                                           "scenario_hash": s["scenario_hash"]})
@@ -529,8 +537,8 @@ class Engine:
                     if c["op"] not in OPS:
                         raise StepError(f"{label}: op must be one of {', '.join(OPS)}")
                     t = c["threshold"]
-                    if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t) or abs(t) > 1e6:
-                        raise StepError(f"{label}: threshold must be a number")
+                    if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t) or abs(t) > 1e6 or _too_small(t):
+                        raise StepError(f"{label}: threshold must be a number (0, or at least 0.0001 in size)")
                     cleaned.append({"metric": c["metric"], "op": c["op"], "threshold": t})
                 else:
                     raise StepError(f"{label}: each condition is {{metric, op, threshold}} or {{event}}")
@@ -564,7 +572,7 @@ class Engine:
         clean_metrics = []
 
         def number(v) -> bool:
-            return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and abs(v) <= 1e6
+            return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and abs(v) <= 1e6 and not _too_small(v)
 
         for m in metrics:
             if not isinstance(m, dict) or m.get("metric") not in known:
@@ -903,7 +911,11 @@ class Engine:
     def _check_parent(self, events: list[dict], expected_head: str | None) -> None:
         if fingerprint.compute() != CODE_FINGERPRINT:
             raise StepError("the code changed after this process started; restart it")
-        problems = verify(events, self.key, expected_head)
+        try:
+            key = self.key or key_for_log(events)   # the HMAC secret, loaded only now and only for an HMAC parent
+        except RuntimeError as exc:
+            raise StepError(f"the parent's audit log can't be checked: {exc}") from None
+        problems = verify(events, key, expected_head)
         if problems:
             raise StepError(f"the parent's audit log failed its check: {problems[0]}")
         started = events[0]["data"] if events and events[0]["event"] == "session_started" else None
@@ -957,7 +969,9 @@ class Engine:
         sid = secrets.token_hex(8)
         while (self.dir / sid).exists():
             sid = secrets.token_hex(8)
-        forked = {**parent, "parent_head": events[-1]["hash"], "cut_seq": events[cut]["seq"],
+        scheme = log_scheme(events)
+        forked = {**parent, "parent_scheme": scheme} | ({"parent_key_id": events[0]["data"].get("key_id")} if scheme == "ed25519" else {})
+        forked = {**forked, "parent_head": events[-1]["hash"], "cut_seq": events[cut]["seq"],
                   "challenge_id": challenge_id}
         if choices is not None:
             if not isinstance(choices, str) or not CHOICES.match(choices):
@@ -966,7 +980,7 @@ class Engine:
             forked["choices"] = choices   # signed into the log, so a fork's file name can be checked against it
         (self.dir / sid).mkdir()
         try:
-            log = AuditLog(self.dir / sid / "audit.jsonl", self.key)
+            log = AuditLog(self.dir / sid / "audit.jsonl", self.key, self.signer)
             log.append(events[0]["event"], events[0]["role"], events[0]["data"])
             log.append("forked_from", "system", forked)
             for e in events[1:cut + 1]:

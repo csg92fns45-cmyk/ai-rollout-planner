@@ -139,7 +139,8 @@ def test_fork_copies_the_log_up_to_the_voiced_challenge(started):
     assert [x["seq"] for x in log] == list(range(len(log)))
     assert log[0]["event"] == "session_started" and log[0]["data"] == parent[0]["data"]
     assert log[1]["event"] == "forked_from" and log[1]["role"] == "system"
-    assert log[1]["data"] == {"parent_session_id": sid, "parent_head": head, "cut_seq": log[1]["data"]["cut_seq"], "challenge_id": 1}
+    assert log[1]["data"] == {"parent_session_id": sid, "parent_head": head, "cut_seq": log[1]["data"]["cut_seq"], "challenge_id": 1,
+                                "parent_scheme": "hmac"}
     cut = log[1]["data"]["cut_seq"]
     assert parent[cut]["event"] == "turn" and parent[cut]["role"] == "interviewer"
     assert [(x["event"], x["data"]) for x in log[2:]] == [(x["event"], x["data"]) for x in parent[1:cut + 1]]

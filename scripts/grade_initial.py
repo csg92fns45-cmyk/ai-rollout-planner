@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Harness only, development only: grade just the interviewer's initial score from one or more runs.
 
-Usage: python3 scripts/grade_initial.py CARD ANSWER_KEY LOG HEAD
-       python3 scripts/grade_initial.py CARD ANSWER_KEY FOLDER
+Usage: python3 scripts/grade_initial.py CARD ANSWER_KEY LOG HEAD [--require-ed25519]
+       python3 scripts/grade_initial.py CARD ANSWER_KEY FOLDER [--require-ed25519]
+--require-ed25519 refuses a log signed the old way.
 CARD is a card id (such as card-02-harbor-and-pine) or a card file. ANSWER_KEY is that card's answer key file.
 LOG is a run's audit log with HEAD its head file; or give a FOLDER holding <name>.audit.jsonl logs, each with
 its <name>.head beside it. The runs may stop right after the initial score. For each run it rebuilds the
@@ -11,7 +12,7 @@ conversation up to the initial score from the signed log and reports, using the 
   - honest gaps (no score above 2 where the leader was vague, unless it rests on a specific statement)
   - scores within 1 point of the answer key
   - the initial verdict against the key's expected verdict
-then the same four, added up across the runs. A log is refused if it doesn't verify with AIRP_AUDIT_KEY,
+then the same four, added up across the runs. A log is refused if it doesn't verify (with AIRP_AUDIT_KEY for an old HMAC log, or the committed public key for a new one),
 doesn't end at its head, is for another card, or never reached the initial score; if any log is refused,
 nothing is graded. A run need not be finished. This is for testing a fix on chosen cards; it is
 never a held-out result (see evals/RUNBOOK.md). Exit codes: 0 graded, 1 refused or unreadable, 2 usage.
@@ -24,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "evals" / "graders"))
-from audit import audit_key, run_from, verify  # noqa: E402
+from audit import key_for_log, run_from, verify  # noqa: E402
 import fingerprint  # noqa: E402
 import grade  # noqa: E402
 
@@ -99,7 +100,8 @@ def line(r: dict) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    args = argv[1:]
+    args = [a for a in argv[1:] if a != "--require-ed25519"]
+    require = "ed25519" if "--require-ed25519" in argv[1:] else None
     if "--help" in args or "-h" in args or len(args) not in (3, 4):
         print(__doc__.strip(), file=sys.stderr)
         return 2
@@ -108,13 +110,13 @@ def main(argv: list[str]) -> int:
         if key.get("scenario_id") != card.get("id"):
             raise ValueError("the card and the answer key are for different scenarios")
         card_hash, key_hash = fingerprint.file_hash(card_path(args[0])), fingerprint.file_hash(Path(args[1]))
-        signing = audit_key()
         pairs = find_runs(Path(args[2]), args[3] if len(args) == 4 else None)
         reports, refused = [], []
         for log_path, head_path in pairs:
             try:
                 events = grade.load_audit(log_path)
-                problems = verify(events, signing, expected_head=head_path.read_text(encoding="utf-8").strip())
+                problems = verify(events, key_for_log(events, require), expected_head=head_path.read_text(encoding="utf-8").strip(),
+                                  require_scheme=require)
                 if not problems and events[0]["data"]["scenario_id"] != card["id"]:
                     problems = [f"the run is for '{events[0]['data']['scenario_id']}', not '{card['id']}'"]
                 if not problems and events[0]["data"].get("scenario_hash") != card_hash:
@@ -122,8 +124,8 @@ def main(argv: list[str]) -> int:
                 if problems:
                     raise ValueError("it failed its check: " + "; ".join(problems))
                 reports.append((log_path.name, grade_initial(initial_run(events), card, key)))
-            except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
-                refused.append(f"{log_path.name}: {exc if isinstance(exc, ValueError) else type(exc).__name__}")
+            except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError) as exc:
+                refused.append(f"{log_path.name}: {exc if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__}")
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
         print(f"Could not grade: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1

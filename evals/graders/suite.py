@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Grade every run in a folder and apply the PRD's pass thresholds across the suite.
 
-Usage: python3 evals/graders/suite.py [--expect N] RUNS_DIR [JUDGED_FILE]
+Usage: python3 evals/graders/suite.py [--expect N] [--require-ed25519] RUNS_DIR [JUDGED_FILE]
 --expect N refuses a folder that doesn't hold exactly N run files (a missing run can't go unnoticed).
 JUDGED_FILE holds the invented-criticism judge's verdicts on two kinds of challenge, as
 {"<run name>": {"<challenge index>": {"verdict": ..., "reason": "...", "run_head": "<the run's audit head>"}}},
@@ -30,7 +30,7 @@ derived from answer_key.json and those choices (branches.py), and its report nam
 with any other label is refused. Eval cards are never forked.
 Every run needs <run name>.audit.jsonl (the server's signed log) and <run name>.head
 (the audit head the harness recorded at export) next to it; a run without them fails.
-Needs AIRP_AUDIT_KEY.
+Needs AIRP_AUDIT_KEY for a log signed the old way. --require-ed25519 refuses any such log (use it for published demo runs and held-out runs).
 Exits 0 only if every threshold is met. Model-graded and human checks are reported separately.
 """
 
@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from branches import BranchError, choices_from_label, derived_key  # noqa: E402
-from grade import ROOT, audit_key_from_env, grade, load, load_audit  # noqa: E402
+from grade import ROOT, grade, key_for_log, load, load_audit  # noqa: E402
 from scenarios import answer_key_for, find_scenario  # noqa: E402
 
 CARDS = ROOT / "evals" / "cards"
@@ -197,6 +197,8 @@ def key_for(path: Path, scenario_file: Path, run: dict | None = None) -> dict:
 def main(argv: list[str]) -> int:
     """Grade a folder of runs and print the suite summary."""
     args, expect = list(argv[1:]), None
+    require = "ed25519" if "--require-ed25519" in args else None
+    args = [a for a in args if a != "--require-ed25519"]
     if "--expect" in args:
         i = args.index("--expect")
         if i + 1 >= len(args) or not args[i + 1].isdigit():
@@ -218,7 +220,6 @@ def main(argv: list[str]) -> int:
         return 1
     path = runs[0]
     try:
-        key = audit_key_from_env()
         reports, heads = [], set()
         for path in runs:
             sid = path.stem
@@ -247,9 +248,10 @@ def main(argv: list[str]) -> int:
                         or parent_head.read_text(encoding="utf-8").strip()[:64] != run["forked_from"]["parent_head"]):
                     raise ValueError(f"its parent run {parent_run} isn't in this folder, or doesn't end where the fork says")
             answer_key = key_for(path, scenario_file, run)
-            report = grade(run, load(scenario_file), answer_key, audit, key if has else None, head)
+            report = grade(run, load(scenario_file), answer_key, audit, key_for_log(audit, require) if has else None, head,
+                           require_scheme=require)
             reports.append(report | {"run": sid, "fork": is_fork, "audit_head": head} | ({"derived_key": answer_key["derived"]} if "derived" in answer_key else {}))
-    except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade {path.name}: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
     try:

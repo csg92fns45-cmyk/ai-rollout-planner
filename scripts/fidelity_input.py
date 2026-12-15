@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "evals" / "graders"))
-from audit import audit_key, finished_problems, verify  # noqa: E402
+from audit import finished_problems, key_for_log, verify  # noqa: E402
 from branches import BranchError  # noqa: E402
 from leader_brief import SCENARIO_ID, load_brief, parse_choice  # noqa: E402
 
@@ -87,7 +87,7 @@ def main(argv: list[str]) -> int:
         lines = Path(args[1]).read_text(encoding="utf-8").splitlines()
         events = [json.loads(line) for line in lines if line.strip()]
         head = Path(args[2]).read_text(encoding="utf-8").strip()
-        problems = verify(events, audit_key(), expected_head=head) + finished_problems(events)
+        problems = verify(events, key_for_log(events), expected_head=head) + finished_problems(events)
         result = build(leader_was_given, events)
     except BranchError as exc:
         print(f"Branch refused: {exc}", file=sys.stderr)

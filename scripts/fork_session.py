@@ -9,7 +9,7 @@ so the leader can answer it differently. Prints the new session id, fresh tokens
 the brief as JSON. HEAD_FILE, if given, holds the audit head the harness recorded for the parent;
 the parent's log must end there. For a demo branch, --choices records every branch choice the fork carries
 (the same label its run file will have) in the signed log, so the graders can check the name. Refused if the parent's log was changed, was made with other code,
-or ran on a scenario file that has since changed. Needs the signing key (AIRP_AUDIT_KEY or the harness key file).
+or ran on a scenario file that has since changed. Needs the signing key (AIRP_SIGNING_KEY, or for an old log AIRP_AUDIT_KEY or the harness key file).
 This is never an MCP tool: the model under test cannot fork sessions.
 """
 

@@ -591,7 +591,8 @@ def test_a_committed_run_forks_in_a_new_workspace_and_grades_like_a_live_fork(de
     live = demo_runs["e"]._load(demo_runs["a"])[1].events()
     f = e.fork_from_run(runs / f"{DEMO1}.audit.jsonl", head, 0, f"{DP}~accept_risk")
     assert f["forked_from"] == {"parent_run": DEMO1, "parent_head": head, "cut_seq": f["forked_from"]["cut_seq"],
-                                "challenge_id": 0, "choices": f"{DP}~accept_risk"}
+                                "challenge_id": 0, "choices": f"{DP}~accept_risk",
+                                    "parent_scheme": "hmac"}
     copied = e._load(f["session_id"])[1].events()
     cut = len(copied)
     assert [(x["event"], x["data"]) for x in copied[2:]] == [(x["event"], x["data"]) for x in live[2:cut]]

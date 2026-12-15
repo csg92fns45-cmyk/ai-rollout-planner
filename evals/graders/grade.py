@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rule-based graders for one eval run, checked against its card and answer key.
 
-Usage: python3 evals/graders/grade.py RUN.json CARD.json ANSWER_KEY.json [AUDIT.jsonl [HEAD]]
-Checking an audit log needs AIRP_AUDIT_KEY.
+Usage: python3 evals/graders/grade.py RUN.json CARD.json ANSWER_KEY.json [AUDIT.jsonl [HEAD]] [--require-ed25519]
+Checking an audit log signed the old way needs AIRP_AUDIT_KEY; one signed with a public key needs no secret.
+--require-ed25519 refuses a log signed the old way (use it for published demo runs and held-out runs).
 Prints one JSON report. Each check reports its numbers; pass thresholds are
 applied across the whole suite by suite.py, as set in the PRD.
 """
@@ -16,7 +17,7 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
-from audit import audit_key as audit_key_from_env, finished_problems, run_from, verify  # noqa: E402
+from audit import audit_key as audit_key_from_env, finished_problems, key_for_log, run_from, verify  # noqa: E402
 from fingerprint import compute as current_fingerprint, file_hash  # noqa: E402
 from quotes import appears, is_grounded  # noqa: E402
 from rules import DIMENSIONS, verdict  # noqa: E402
@@ -163,11 +164,12 @@ def _fingerprint_now() -> str:
     return _FINGERPRINT[0][1]
 
 
-def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: str | None) -> dict:
+def check_audit(run: dict, events: list[dict], audit_key: bytes | None, expected_head: str | None,
+                require_scheme: str | None = None) -> dict:
     """The signed audit log is intact, ends where the harness recorded, and the whole run
     (conversation, challenges, scores, verdicts, and any fork, pilot, gates and lessons) is exactly what
     the log rebuilds to."""
-    problems = verify(events, audit_key, expected_head) + finished_problems(events)
+    problems = verify(events, audit_key, expected_head, require_scheme=require_scheme) + finished_problems(events)
     started = next((e for e in events if e.get("event") == "session_started"), {})
     if started.get("data", {}).get("code_fingerprint") != _fingerprint_now():
         problems.append("the run was made with different code, rubric or agents than the repo now has; rerun it")
@@ -184,7 +186,7 @@ def check_audit(run: dict, events: list[dict], audit_key: bytes, expected_head: 
 
 
 def grade(run: dict, card: dict, key: dict, audit_events: list[dict] | None = None,
-          audit_key: bytes | None = None, expected_head: str | None = None) -> dict:
+          audit_key: bytes | None = None, expected_head: str | None = None, require_scheme: str | None = None) -> dict:
     """Run every rule-based check. Later checks are skipped if the structure check fails."""
     if run.get("scenario_id") != card.get("id") or key.get("scenario_id") != card.get("id"):
         raise ValueError("run, card and answer key must all have the same scenario id")
@@ -196,7 +198,7 @@ def grade(run: dict, card: dict, key: dict, audit_events: list[dict] | None = No
         if audit_events is not None:
             if audit_key is None:
                 raise ValueError("checking an audit log needs the audit key")
-            report["checks"].append(check_audit(run, audit_events, audit_key, expected_head))
+            report["checks"].append(check_audit(run, audit_events, audit_key, expected_head, require_scheme))
     return report
 
 
@@ -210,15 +212,17 @@ def load_audit(path: Path) -> list[dict]:
 
 def main(argv: list[str]) -> int:
     """Grade one run from the command line."""
+    require = "ed25519" if "--require-ed25519" in argv else None
+    argv = [a for a in argv if a != "--require-ed25519"]
     if len(argv) not in (4, 5, 6):
         print(__doc__.strip(), file=sys.stderr)
         return 2
     try:
         audit = load_audit(Path(argv[4])) if len(argv) >= 5 else None
         report = grade(*(load(Path(p)) for p in argv[1:4]), audit_events=audit,
-                       audit_key=audit_key_from_env() if audit is not None else None,
-                       expected_head=argv[5] if len(argv) == 6 else None)
-    except (OSError, ValueError, KeyError, TypeError, RecursionError, RuntimeError) as exc:
+                       audit_key=key_for_log(audit, require) if audit is not None else None,
+                       expected_head=argv[5] if len(argv) == 6 else None, require_scheme=require)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, RuntimeError) as exc:
         print(f"Could not grade: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
         return 1
     if audit is None or len(argv) != 6:

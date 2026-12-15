@@ -143,6 +143,16 @@
           "pattern": "^[a-z0-9-]{3,60}(\\.fork-[a-z0-9_~+-]{1,120})?$",
           "description": "The committed run this was forked from (its file name without .json), when forked from files rather than a live session."
         },
+        "parent_scheme": {
+          "type": "string",
+          "enum": ["hmac", "ed25519"],
+          "description": "How the parent's log was signed."
+        },
+        "parent_key_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "The public key that signed the parent's log (an Ed25519 parent only)."
+        },
         "parent_head": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"

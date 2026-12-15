@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Harness only: replay a recorded session against the current code, then try a call.
 
-Usage: python3 scripts/replay_session.py AUDIT_LOG HEAD_FILE [--until N] [--try CALLS.json] [--unverified]
+Usage: python3 scripts/replay_session.py AUDIT_LOG HEAD_FILE [--until N] [--try CALLS.json] [--unverified] [--require-ed25519]
 Reads a recorded run's audit log and the head file saved with it. Builds a fresh session in a temporary
 folder, signed with a throwaway key made for this one run (it is never saved), and re-issues each recorded
 tool call in order through the engine as it is now: the same turns, scores, challenges, resolutions,
@@ -13,11 +13,12 @@ refuses is listed with its event number and the refusal. That shows what a fix c
                    {"tool": ..., "role": "interviewer" or "leader", "args": {...}}.
                    Tools: save_answers, score_plan, raise_challenge, resolve_challenge, confirm_resolution,
                    sign_off, build_pilot, confirm_pilot, record_gate, sign_gate, record_lessons, export_plan.
+  --require-ed25519 refuse a log signed the old way (with the shared audit key)
   --unverified     replay without AIRP_AUDIT_KEY, checking only the chain (every event follows the one
                    before, and the log ends at the head). That can't tell whether an event's text was changed,
                    so it must be asked for, and a warning is printed.
 How the log is checked: if AIRP_AUDIT_KEY is set, the log's signatures are checked with it. If it isn't,
-the replay refuses unless --unverified is given. The real key is never printed and
+the replay refuses unless --unverified is given. A log signed with a public key needs no key to check. The real key is never printed and
 never used to sign anything here. Nothing is written to the real sessions folder or to any key file.
 Exit codes: 0 the replay ran (refusals are the result, not a failure), 1 the input could not be used, 2 usage.
 """
@@ -31,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
-from audit import AuditLog, state_from, verify  # noqa: E402
+from audit import AuditLog, log_scheme, state_from, verify  # noqa: E402
 from engine import Engine, StepError  # noqa: E402
 from fingerprint import file_hash  # noqa: E402
 
@@ -47,12 +48,14 @@ def read_events(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def check_log(events: list[dict], head: str, real_key: str) -> tuple[list[str], str]:
+def check_log(events: list[dict], head: str, real_key: str, require_scheme: str | None = None) -> tuple[list[str], str]:
     """Problems with the recorded log, and how it was checked ('signed' or 'chain only')."""
     if not events or events[0].get("event") != "session_started":
         return ["the audit log doesn't start with session_started"], "chain only"
-    if len(real_key) >= 32:
-        return verify(events, real_key.encode(), expected_head=head), "signed"
+    if require_scheme == "ed25519" and log_scheme(events) != "ed25519":
+        return verify(events, None, require_scheme=require_scheme), "signed"   # refused: never replayed unverified
+    if log_scheme(events) == "ed25519" or len(real_key) >= 32:   # a public-key log needs no secret
+        return verify(events, real_key.encode(), expected_head=head, require_scheme=require_scheme), "signed"
     problems = verify(events, b"unused-placeholder-key-0123456789", expected_head=head)
     return [p for p in problems if "signature doesn't match" not in p], "chain only"
 
@@ -111,6 +114,7 @@ def replay(events: list[dict], work: Path, until: int | None = None, extra: list
     wanted = events if until is None else [e for e in events if e["seq"] <= until]
     previous = os.environ.get("AIRP_AUDIT_KEY")
     os.environ["AIRP_AUDIT_KEY"] = secrets.token_hex(32)   # throwaway: lives in this process only
+    previous_signing = os.environ.pop("AIRP_SIGNING_KEY", None)   # the scratch session is always throwaway-HMAC
     try:
         engine = Engine(work / "sessions")
         s = engine.start_session(started["scenario_id"], started.get("model") or "replay")
@@ -148,6 +152,8 @@ def replay(events: list[dict], work: Path, until: int | None = None, extra: list
             os.environ.pop("AIRP_AUDIT_KEY", None)
         else:
             os.environ["AIRP_AUDIT_KEY"] = previous
+        if previous_signing is not None:
+            os.environ["AIRP_SIGNING_KEY"] = previous_signing
     return out
 
 
@@ -210,7 +216,8 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     unverified = "--unverified" in args
-    args = [a for a in args if a != "--unverified"]
+    require = "ed25519" if "--require-ed25519" in args else None
+    args = [a for a in args if a not in ("--unverified", "--require-ed25519")]
     if len(args) != 2:
         print(__doc__.strip(), file=sys.stderr)
         return 2
@@ -219,12 +226,12 @@ def main(argv: list[str]) -> int:
         head = Path(args[1]).read_text(encoding="utf-8").strip()
         extra = load_tries(Path(tries)) if tries else None
         real_key = os.environ.get("AIRP_AUDIT_KEY", "")
-        if len(real_key) < 32 and not unverified:
+        if len(real_key) < 32 and not unverified and log_scheme(events) != "ed25519" and require is None:
             print("AIRP_AUDIT_KEY is not set, so the log's signatures can't be checked. Set it, or pass "
                   "--unverified to replay on the hash chain alone (edited event text would not be caught).",
                   file=sys.stderr)
             return 1
-        problems, how = check_log(events, head, real_key)
+        problems, how = check_log(events, head, real_key, require)
         if how == "chain only":
             print("WARNING: unverified replay: signatures not checked.", file=sys.stderr)
         if problems:

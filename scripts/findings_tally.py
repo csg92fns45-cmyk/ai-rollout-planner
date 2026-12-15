@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from audit import audit_key, finished_problems, verify  # noqa: E402
+from audit import finished_problems, key_for_log, verify  # noqa: E402
 from findings_input import build  # noqa: E402
 
 RANK = {"supported": 0, "partly supported": 1, "not supported": 2}
@@ -35,7 +35,6 @@ def short_name(run_stem: str) -> str:
 
 
 def tally(runs_dir: Path, checks_dir: Path, suffix: str = "supported_findings.json", expect: int | None = None) -> dict:
-    key = audit_key()
     runs = sorted(p for p in runs_dir.glob("*.json") if not p.name.endswith(".resume.json"))
     if not runs:
         raise ValueError("no run files found")
@@ -47,7 +46,7 @@ def tally(runs_dir: Path, checks_dir: Path, suffix: str = "supported_findings.js
         stem = run.name.removesuffix(".json")
         log, head = run.with_name(f"{stem}.audit.jsonl"), run.with_name(f"{stem}.head")
         events = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
-        problems = verify(events, key, expected_head=head.read_text(encoding="utf-8").strip()[:64]) + finished_problems(events)
+        problems = verify(events, key_for_log(events), expected_head=head.read_text(encoding="utf-8").strip()[:64]) + finished_problems(events)
         if problems:
             raise ValueError(f"{log.name} failed its check: {problems[0]}")
         if events[-1]["hash"] in heads:

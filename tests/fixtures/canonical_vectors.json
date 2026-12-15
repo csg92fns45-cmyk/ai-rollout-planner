@@ -1,0 +1,15 @@
+[
+  {"name": "integral float becomes an int", "body": {"a": 2.0, "b": -3.0, "c": 0.0}, "canonical": "{\"a\":2,\"b\":-3,\"c\":0}", "sha256": "1f4027e65ba9cc038e6f7c2e9c865f7f333a42419e02fae87316023649abfe1e"},
+  {"name": "simple fractions", "body": {"x": 0.5, "y": 0.25}, "canonical": "{\"x\":0.5,\"y\":0.25}", "sha256": "c73d84ba6104ba397dedfeaa0ad9ebd5d159708b664d605e7bc5220d4eb9b74e"},
+  {"name": "two decimals", "body": {"pct": 33.33}, "canonical": "{\"pct\":33.33}", "sha256": "c69a83e9fc5993e70c6e2ee70549b76c86876bc8d4e36597c1a7801b5720810d"},
+  {"name": "smallest allowed fraction", "body": {"t": 0.0001}, "canonical": "{\"t\":0.0001}", "sha256": "1778feedaa7d7c3f39a433003b9e6928ad8236682ebbdc5e4afbfbe7f662bcd9"},
+  {"name": "negative and large fractions", "body": {"a": -0.0001, "b": 123456789.125}, "canonical": "{\"a\":-0.0001,\"b\":123456789.125}", "sha256": "805a2571f928437fa9826558216b1b45089ca2b5e32fcd964e9c9c500c3e4bb4"},
+  {"name": "largest safe integers", "body": {"a": 9007199254740991, "b": -9007199254740991, "c": 9007199254740991.0}, "canonical": "{\"a\":9007199254740991,\"b\":-9007199254740991,\"c\":9007199254740991}", "sha256": "c15ffd3a035f5b744a7a648c4068a9831f61e185eb4f43e79e2ea6abf538b39d"},
+  {"name": "nested objects sort their keys", "body": {"z": {"b": 1, "a": [3, 2.0, {"y": null, "x": true}]}, "a": false}, "canonical": "{\"a\":false,\"z\":{\"a\":[3,2,{\"x\":true,\"y\":null}],\"b\":1}}", "sha256": "328ec8450f9c8ebfa8922685ab9e36fea4a95bdf5e971bcb344c5265996ee448"},
+  {"name": "empty containers", "body": {"o": {}, "l": []}, "canonical": "{\"l\":[],\"o\":{}}", "sha256": "111c683c055d4f0a50ce55366e2dfc66644f79266248039a271dd7e25cd5b104"},
+  {"name": "accented letter", "body": {"t": "caf\u00e9"}, "canonical": "{\"t\":\"caf\\u00e9\"}", "sha256": "b441db7eb0c3aa1cce78cd3e3a0cf680698944fd8439160e0e4ddb385fc1b946"},
+  {"name": "euro sign", "body": {"t": "\u20ac5"}, "canonical": "{\"t\":\"\\u20ac5\"}", "sha256": "926ca7ab08594dfbb14974b0b4c72ad0e9b28d868e30ba0b3d650e29abcd1472"},
+  {"name": "emoji becomes a surrogate pair", "body": {"t": "ok \ud83d\ude00"}, "canonical": "{\"t\":\"ok \\ud83d\\ude00\"}", "sha256": "733ab62923238df434709ecd2eae4a7d06f54cf0ddd0f2734fd04317922de400"},
+  {"name": "control characters and quotes", "body": {"t": "a\"b\\c\nd\te\u0001"}, "canonical": "{\"t\":\"a\\\"b\\\\c\\nd\\te\\u0001\"}", "sha256": "e474eef9e88a11a4eb05cc9d246cad28e985470b5368f2df4348c4d8a726dfd1"},
+  {"name": "an event body", "body": {"seq": 1, "time": "2026-01-01T00:00:00+00:00", "event": "scored", "role": "interviewer", "data": {"stage": "initial", "card": {"a": 3, "b": null}, "weighted": 3.5}, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, "canonical": "{\"data\":{\"card\":{\"a\":3,\"b\":null},\"stage\":\"initial\",\"weighted\":3.5},\"event\":\"scored\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"role\":\"interviewer\",\"seq\":1,\"time\":\"2026-01-01T00:00:00+00:00\"}", "sha256": "96d57378e481210e77373069ad77bf2d4efa893f2d0757369d0fbb3911a98ce7"}
+]
