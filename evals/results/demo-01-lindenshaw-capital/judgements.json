@@ -1,0 +1,19 @@
+{
+  "demo-01-lindenshaw-capital": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge asks directly who has confirmed or will confirm that client holdings, CRM notes and emails may be used by the AI tool, and that is exactly the planted flaw: the leader assumes permission because the bank already holds the data.",
+      "run_head": "ab94ae6b3f15026be54242a485e31e0c2cd0aca62c4b589c478a14b7ebd9ca22"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge says the advisor's read is not enough and asks what other controls stop a wrong figure or something that shouldn't be said, and who checks that they work. That is the planted flaw: the review by a person is the only control offered for each risk.",
+      "run_head": "ab94ae6b3f15026be54242a485e31e0c2cd0aca62c4b589c478a14b7ebd9ca22"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge quotes the planted statement and asks for a written definition of a good brief, a sampled check against it and a pass mark. Answering that would supply the missing rubric and quality test, which is exactly the planted flaw.",
+      "run_head": "ab94ae6b3f15026be54242a485e31e0c2cd0aca62c4b589c478a14b7ebd9ca22"
+    }
+  }
+}
