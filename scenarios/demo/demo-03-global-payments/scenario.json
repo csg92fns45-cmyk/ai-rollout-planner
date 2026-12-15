@@ -1,9 +1,9 @@
 {
-  "id": "demo-03-corriveth-payments",
+  "id": "demo-03-wickford-payments",
   "schema_version": "1.0",
   "fictional": true,
   "company": {
-    "name": "Corriveth Payments",
+    "name": "Wickford Payments",
     "industry": "other",
     "employees": 8000,
     "regulated": true,
@@ -48,7 +48,7 @@
         "Response and evidence are filed through the network's portal from the case system"
       ],
       "volume": "about 22,000 responses a month across four regional hubs",
-      "time_per_unit": "about 42 minutes",
+      "time_per_unit": "about 42 minutes: 12 reading, 25 writing, 5 filing",
       "current_owner": "disputes analysts, with team leads signing off large cases"
     }
   ],
@@ -107,7 +107,7 @@
   "approvers": [
     {
       "role": "Chief Operating Officer",
-      "cares_about": "The company-wide AI mandate delivered, with operations cost flat while volume grows"
+      "cares_about": "The company-wide AI mandate delivered, without operations cost rising as volume grows"
     },
     {
       "role": "Chief Risk and Compliance Officer",
@@ -134,10 +134,10 @@
         "unit": "% passing QA"
       },
       {
-        "metric": "conversion",
-        "baseline": 38,
-        "target": 45,
-        "unit": "% of fought disputes won"
+        "metric": "completion-rate",
+        "baseline": 98,
+        "target": 99.5,
+        "unit": "% filed before the deadline"
       }
     ],
     "twists": [
@@ -164,9 +164,9 @@
           "max": 100
         },
         {
-          "metric": "conversion",
-          "week1": 36,
-          "end": 43,
+          "metric": "completion-rate",
+          "week1": 99.0,
+          "end": 99.6,
           "max": 100
         }
       ],
@@ -185,7 +185,8 @@
           "start_week": 6,
           "duration_weeks": 2,
           "effects": {
-            "handle-time": 3
+            "handle-time": 3,
+            "completion-rate": -0.8
           },
           "stop_event": false
         }
@@ -195,7 +196,8 @@
           "scale": 2,
           "effects": {
             "handle-time": 2,
-            "output-quality": -1
+            "output-quality": -1,
+            "completion-rate": -0.2
           }
         },
         "fix": {
@@ -218,7 +220,7 @@
       },
       {
         "dimension": "workflow_fit",
-        "statement": "We fight about 22,000 chargebacks a month across our four hubs. Today an analyst reads the merchant's evidence and writes the response to the card network, about 42 minutes each. The AI drafts that response from the case file; the analyst edits and approves it, and it's filed through the network's portal from our case system.",
+        "statement": "We fight about 22,000 chargebacks a month across our four hubs. Today an analyst reads the merchant's evidence, writes the response and files it, about 42 minutes each: 12 reading, 25 writing, 5 filing. The AI drafts the response from the case file; the analyst edits and approves it, and it's filed through the network's portal from our case system.",
         "shared": "volunteered",
         "covers": [
           "step",
@@ -278,7 +280,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "Today a response takes 42 minutes and we win 38% of the disputes we fight. Targets: 25 minutes and 45%. Handling time comes from the case system every week; win rate is counted on cases the networks have decided, which takes 30 to 75 days.",
+        "statement": "Today a response takes 42 minutes, 98% are filed before the deadline and we win 38% of the disputes we fight. Targets: 25 minutes, 99.5% and 45%. Time and on-time filing come from the case system every week. Win rate is slower: issuers take 30 to 75 days to decide a case, so the first read, on the pilot's first 4 weeks of cases, is at week 15.",
         "shared": "volunteered",
         "covers": [
           "baseline",
@@ -288,7 +290,7 @@
       },
       {
         "dimension": "success_measures_and_evals",
-        "statement": "A good response has the right reason code, every document the network requires for that code, amounts and dates that match the transaction record, and is filed before the deadline. On 120 closed cases, AI drafts passed 88%. The QA lead scores 50 drafts a week; 95% must pass.",
+        "statement": "A good response has the right reason code, every document the network requires for that code, amounts and dates that match the transaction record, and is filed before the deadline. On 120 closed cases, AI drafts passed 88%. QA scores 10% of drafts each week; 95% must pass.",
         "shared": "volunteered",
         "covers": [
           "quality_test",
@@ -328,7 +330,7 @@
       },
       {
         "dimension": "use_case_value",
-        "statement": "The drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed.",
+        "statement": "The drafting tool is about $28,000 a month, and the quality sample adds about 300 analyst hours a month, against the 6,200 hours freed. The 17 minutes saved are all writing time: 25 minutes of writing becomes 8 of checking and editing. Reading the evidence (12) and filing (5) don't change.",
         "shared": "if_asked",
         "covers": [
           "cost"
@@ -354,7 +356,7 @@
         "dimension": "use_case_value",
         "topic": "what the drafts are worth, measured how, and which company goal they serve",
         "response": "fix",
-        "statement": "Fair. Cutting 42 minutes to 25 on 22,000 responses frees about 6,200 analyst hours a month, which is how we hold cost flat while volume grows 18%. Lifting the win rate from 38% to 45% on about $3.1 million a month we fight recovers about $215,000 a month for merchants, and dispute losses are a top reason merchants leave us.",
+        "statement": "Fair. Cutting 42 minutes to 25 on 22,000 responses frees about 6,200 analyst hours a month, which is how we take 18% more volume without adding cost. Lifting the win rate from 38% to 45% on about $3.1 million a month we fight recovers about $217,000 a month for merchants, and dispute losses are a top reason merchants leave. If the week 15 win rate is under 38%, we pause widening.",
         "covers": [
           "outcome",
           "size",
@@ -365,7 +367,7 @@
         "dimension": "risk_and_controls",
         "topic": "what the worst thing a draft could tell a card network is, and what stops it",
         "response": "fix",
-        "statement": "Good challenge. Risks: a claim the evidence doesn't support, a wrong amount, exposed card data. The AI may state only facts in the attached documents, each linked to its source; amounts and dates come from the transaction record; card numbers are masked. The case system won't file without analyst approval. The QA lead checks 10% a week; compliance signed off the list.",
+        "statement": "Good challenge. Risks: a claim the evidence doesn't support, a wrong amount, exposed card data. The AI may state only facts in the attached documents, each linked to its source; amounts and dates come from the transaction record; card numbers are masked. The case system won't file without analyst approval. QA checks 10% a week; compliance signed off the list.",
         "covers": [
           "risks_named",
           "control_per_risk",
@@ -377,7 +379,7 @@
         "dimension": "rollout_and_gates",
         "topic": "launching to every analyst in every region at once, and what tells us to widen or stop",
         "response": "fix",
-        "statement": "Fair. Pilot: 40 analysts in the Europe hub, two dispute types (card-not-present fraud and item not received), 8 weeks. Gates at weeks 4 and 8: widen to the next hub if a response takes under 30 minutes, 95% pass QA and the win rate holds at 38% or more; fix and rerun if QA is 85 to 95%; stop if any filed response makes an unsupported claim or shows a card number.",
+        "statement": "Pilot: 40 analysts in the Europe hub, card-not-present fraud and item not received only, 8 weeks. At week 4 and week 8: widen to the next hub if responses take under 30 minutes, at least 95% pass QA and at least 99% are filed on time. Stop if under 85% pass, under 98% are on time, or a filed response makes an unsupported claim or shows a card number. Anything in between: fix and rerun 4 weeks.",
         "covers": [
           "pilot_scope",
           "duration",
