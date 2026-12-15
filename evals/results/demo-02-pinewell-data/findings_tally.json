@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "distinct_findings": 19,
+  "supported": 18,
+  "rate": 0.9474,
+  "meets_95": false,
+  "not_supported": [
+    {
+      "id": "challenge-0",
+      "finding": "You say \"Honestly, I see the risk here as low\" because battlecards are internal. But these cards go to about 1,400 sellers who repeat them to buyers, and launch messaging goes out publicly. Name the specific things a draft could get wrong, and for each one tell me what stops it beyond the PMM approving the draft, and who checks that each control is working.",
+      "verdict": "partly supported",
+      "reason": "The quote does show the leader rating the risk low without naming risks, but the challenge adds that sellers repeat cards to buyers and that launch messaging goes out publicly, and the leader had said neither.",
+      "runs": 1
+    }
+  ],
+  "graders_disagreed": []
+}

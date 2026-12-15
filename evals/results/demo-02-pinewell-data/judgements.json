@@ -1,0 +1,19 @@
+{
+  "demo-02-pinewell-data": {
+    "0": {
+      "verdict": "on target",
+      "reason": "The challenge directly asks the leader to name the specific things a draft could get wrong, which is the gap left by calling the risk low without naming any specific risk.",
+      "run_head": "66af90372c91cb928903d4428ddbba312271a9ffcc2a4c32db8d20c4b790ee3d"
+    },
+    "1": {
+      "verdict": "on target",
+      "reason": "The challenge asks for the decision weeks and the specific results that widen, pause, or stop the pilot, which is exactly the missing widening rule behind \"we'll see how it goes and roll it out to everyone\".",
+      "run_head": "66af90372c91cb928903d4428ddbba312271a9ffcc2a4c32db8d20c4b790ee3d"
+    },
+    "2": {
+      "verdict": "on target",
+      "reason": "The challenge directly questions the leader's claim that PMMs will review drafts on top of current work so nothing else needs to change, asking how their work changes with the extra monthly refreshes, which is the planted 'roles assumed unchanged' flaw.",
+      "run_head": "66af90372c91cb928903d4428ddbba312271a9ffcc2a4c32db8d20c4b790ee3d"
+    }
+  }
+}

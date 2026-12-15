@@ -1,0 +1,599 @@
+{
+  "scenario_id": "demo-02-pinewell-data",
+  "model": "claude-opus-5-5",
+  "prompt_version": "rubric-1.0",
+  "code_fingerprint": "c75714fd4f4dc281562db84eaaa8f5ffb32048a306cfd3e6cd1aeb0e615a6a29",
+  "transcript": [
+    {
+      "speaker": "tool",
+      "text": "Let's start with the value. What business result do you expect from having AI draft the first versions of battlecards and launch messaging, and how big is it? For example, how many cards and launches you handle in a year, how long they take today, how often cards go out of date or launch materials reach sellers late, which company goal this serves, and roughly what it would cost (licences, build, extra review time)."
+    },
+    {
+      "speaker": "leader",
+      "text": "Sure. Each quarter our 28 product marketing managers refresh 40 battlecards covering 10 competitors and write messaging packs for about 9 launches. First drafts take 384 hours a quarter: 40 battlecards at 6 hours each and 9 launch packs at 16 hours. At 2.5 and 7 hours that is 163, which frees 221 hours a quarter. We put 200 of them into refreshing every card monthly, not quarterly: 80 extra refreshes a quarter at 2.5 hours each. That supports our goal of lifting the competitive win rate from 29% to 33%.\n\nOn cost, the tool is about $2,000 a month. Today a card's 6 hours are about 2 pulling intel and 4 writing; a launch pack's 16 are about 5 and 11. With AI, a card is 0.5 hours setting up the draft and 2 checking and editing it; a launch pack is 2 and 5. Review time is already inside the 2.5 and 7 hours, so the 221 hours a quarter is after review.\n\nOn cards going stale, an October review found 11 of 40 cards drew on intel entries older than 90 days, and the intel team is refreshing those before the pilot. How often launch materials reach sellers late, and any build cost, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Thanks, that's clear on the numbers. Now walk me through the work itself: when a product marketing manager refreshes a battlecard or writes a launch pack today, what are the steps, who does each one, and where does the finished card or pack go next (for example, any reviews before sellers get it, and where sellers find it)? Where exactly would the AI's draft enter that path?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Each quarter our 28 product marketing managers refresh 40 battlecards covering 10 competitors and write messaging packs for about 9 launches. Today a card's 6 hours are about 2 pulling intel and 4 writing; a launch pack's 16 are about 5 and 11. With AI, the AI writes the first draft from the intel hub and positioning docs; the PMM edits and approves it, then cards go to the sales enablement hub for about 1,400 sellers, and launch packs go to brand review. The PMM for each product area approves every draft before it's published, and I sign off every launch pack."
+    },
+    {
+      "speaker": "tool",
+      "text": "Let's look at the data and the tool. The AI drafts from the intel hub and the positioning docs: who owns and maintains each of those, does the AI tool have access to them, and has anyone (IT, security or legal) confirmed that the tool is approved and that we're allowed to use this content for this purpose? Is there anything in those sources, such as unreleased product details or material from customers or deals, that needs special handling?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Drafts draw on our competitive intel hub, which covers 10 competitors, plus our positioning docs, product release notes and anonymized win/loss interview summaries. The competitive intelligence team owns the intel hub and product ops owns release notes; both have confirmed the drafting tool gets read-only access. Who owns the positioning docs, I'd have to check.\n\nLegal confirmed in writing that internal docs and the anonymized win/loss summaries can be used for drafting. Licensed analyst reports stay out, because legal says the license doesn't allow it. Security approved our internal AI assistant for confidential company material in the spring.\n\nEvery intel hub entry is dated; an October review found 11 of 40 cards drew on entries older than 90 days, and the intel team is refreshing those before the pilot. On special handling for unreleased product details, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Now the risks. What's the worst thing a draft could get wrong once it reaches 1,400 sellers or a launch audience (for example a false or unsupportable claim about a competitor, out-of-date intel, leaking something unreleased, or off-brand messaging)? For each risk you see, what stops it, beyond the PMM approving the draft, and who checks that those controls are working?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Honestly, I see the risk here as low. Battlecards are internal sales material, and launch messaging goes through the usual brand review. Beyond that, the specific controls per risk and who checks them, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "On ownership: who is the single person accountable for this use case and its results overall? When a seller spots something wrong on a card, or a PMM thinks a draft is off, who do they go to and what happens? And how do the PMMs' roles or workload change, for example with the move to monthly card refreshes?"
+    },
+    {
+      "speaker": "leader",
+      "text": "I own this and I'm accountable for the quality of what ships. The PMM for each product area approves every draft before it's published, and I sign off every launch pack. Who handles it when a seller reports a wrong card, I'd have to check. The PMMs will review the AI drafts on top of what they do now. It's a few extra minutes each, so nothing else needs to change."
+    },
+    {
+      "speaker": "tool",
+      "text": "On measuring success: beyond drafting time and the win rate from 29% to 33%, how will you tell a good AI draft from a bad one? For example, is there a written definition of a good battlecard or launch pack, a sample someone scores each week with a pass mark, or a set of past cards to test drafts against before sellers see them? And how and how often are drafting time and win rate measured today?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Two senior PMMs wrote a checklist for a good card: matches current positioning, answers the top five objections from win/loss, one clear reply per objection, fits on two pages. AI drafts of 20 past cards passed 80%, and PMMs heavily edited 9 of the 20, meaning they rewrote over 30% of the text; we want that under 25% of drafts. The intel lead scores every pilot draft, and 90% must pass.\n\nToday a battlecard draft takes 6 hours and a launch pack 16. Sellers open a battlecard in 38% of competitive deals, and our competitive win rate is 29%. Targets: 2.5 and 7 hours, and card use at 50% by year end. We pull hours from our planning tool and card use from the enablement hub weekly; sales ops reports win rate each quarter."
+    },
+    {
+      "speaker": "tool",
+      "text": "On the team: why would the PMMs want to work this way? Have they said anything about the drafting work itself, such as a complaint, a request or a survey result (please say which)? And what's planned for training, champions, telling the team and the sellers about the change, and hearing pushback?"
+    },
+    {
+      "speaker": "leader",
+      "text": "Keeping battlecards current was the top complaint in our last team survey. The two senior PMMs who wrote the checklist also built the prompts with us, and they'll coach the pilot group. Pilot PMMs get a two-hour session, including when to throw a draft away and write it from scratch. There's a feedback form in the drafting tool; the two coaches go through it every Thursday and adjust the prompts. How sellers will be told which battlecards were drafted with AI, I'd have to check."
+    },
+    {
+      "speaker": "tool",
+      "text": "Last area, the rollout. Who would be in the pilot (which PMMs, which competitors' cards or which launches), for how long, and at what points would you decide? What result would make you widen it to all 28 PMMs, what would make you pause to fix it, and what would make you stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "We'll start with the 8 PMMs on our integration and governance products: their 12 battlecards, refreshed monthly, and next quarter's 2 launches, for about two months. Then we'll see how it goes and roll it out to everyone."
+    },
+    {
+      "speaker": "tool",
+      "text": "Risk lead challenge (Risk and controls): You say \"Honestly, I see the risk here as low\" because battlecards are internal. But these cards go to about 1,400 sellers who repeat them to buyers, and launch messaging goes out publicly. Name the specific things a draft could get wrong, and for each one tell me what stops it beyond the PMM approving the draft, and who checks that each control is working."
+    },
+    {
+      "speaker": "leader",
+      "text": "Fair. Four risks: a wrong claim about a competitor, a comparison going public without legal review, unreleased features in public copy, off-brand tone. Each competitor point needs a dated source or it's cut; no competitor pricing. Outside comparisons go to product counsel. Public copy uses released features only; brand checks tone. Intel lead audits 10 cards a month. Counsel signed off the list."
+    },
+    {
+      "speaker": "tool",
+      "text": "CFO challenge (Rollout and gates): You say \"Then we'll see how it goes and roll it out to everyone.\" Before I fund the move to all 28 PMMs, I need the rule. At which weeks of the roughly two-month pilot do you decide, and using your own measures (drafting hours, the 90% pass mark, heavy edits under 25%), what result widens it, what result means pause and fix, and what result, or what kind of event, makes you stop?"
+    },
+    {
+      "speaker": "leader",
+      "text": "At week 4 and week 8: widen to all 40 cards and every launch if drafts take under 3 hours, at least 90% pass and under 25% are heavily edited. Fix and rerun 4 weeks if drafts take 3 hours or more, 80% to under 90% pass, or 25% to 45% are heavily edited. Stop if under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it."
+    },
+    {
+      "speaker": "tool",
+      "text": "Operator challenge (Human roles and ownership): You said \"Who handles it when a seller reports a wrong card, I'd have to check,\" and that PMMs will review drafts on top of what they do now, \"so nothing else needs to change.\" But the plan also moves cards to monthly refreshes. Who does a seller go to when a card is wrong, who fixes or pulls it and how fast, and how does the PMMs' work change with the extra refreshes?"
+    },
+    {
+      "speaker": "leader",
+      "text": "You're right, it can't just sit on top. PMMs stop writing first drafts, so review replaces drafting, and we've counted 2 hours per card and 5 per launch pack in their quarterly plans. Product counsel only gets comparisons going outside, about 10 a month at about 1.5 hours each, and has agreed a 2-day turnaround with an extra 4 hours a week set aside. Who a seller goes to when a card is wrong, and who pulls it and how fast, I'd still have to check."
+    }
+  ],
+  "challenges": [
+    {
+      "challenger": "risk lead",
+      "dimension": "risk_and_controls",
+      "quote": "Honestly, I see the risk here as low.",
+      "text": "You say \"Honestly, I see the risk here as low\" because battlecards are internal. But these cards go to about 1,400 sellers who repeat them to buyers, and launch messaging goes out publicly. Name the specific things a draft could get wrong, and for each one tell me what stops it beyond the PMM approving the draft, and who checks that each control is working.",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Each competitor point needs a dated source or it's cut; no competitor pricing."
+    },
+    {
+      "challenger": "cfo",
+      "dimension": "rollout_and_gates",
+      "quote": "Then we'll see how it goes and roll it out to everyone.",
+      "text": "You say \"Then we'll see how it goes and roll it out to everyone.\" Before I fund the move to all 28 PMMs, I need the rule. At which weeks of the roughly two-month pilot do you decide, and using your own measures (drafting hours, the 90% pass mark, heavy edits under 25%), what result widens it, what result means pause and fix, and what result, or what kind of event, makes you stop?",
+      "status": "fixed",
+      "proposed_status": "fixed",
+      "resolution_quote": "Stop if under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it."
+    },
+    {
+      "challenger": "operator",
+      "dimension": "human_roles_and_ownership",
+      "quote": "Who handles it when a seller reports a wrong card, I'd have to check.",
+      "text": "You said \"Who handles it when a seller reports a wrong card, I'd have to check,\" and that PMMs will review drafts on top of what they do now, \"so nothing else needs to change.\" But the plan also moves cards to monthly refreshes. Who does a seller go to when a card is wrong, who fixes or pulls it and how fast, and how does the PMMs' work change with the extra refreshes?",
+      "status": "cannot fix yet",
+      "proposed_status": "fixed",
+      "resolution_quote": "PMMs stop writing first drafts, so review replaces drafting, and we've counted 2 hours per card and 5 per launch pack in their quarterly plans."
+    }
+  ],
+  "initial": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Keeping battlecards current was the top complaint in our last team survey.",
+        "rationale": "The team's survey complaint, two senior PMMs who built the prompts and will coach, a two-hour training including when to discard a draft, and a feedback form reviewed every Thursday are in place; how sellers will be told which cards were AI-drafted is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Legal confirmed in writing that internal docs and the anonymized win/loss summaries can be used for drafting.",
+        "quote": "The competitive intelligence team owns the intel hub and product ops owns release notes; both have confirmed the drafting tool gets read-only access.",
+        "rationale": "Sources are named, the intel and product ops owners confirmed read-only access, legal confirmed use in writing and excluded licensed analyst reports, security approved the tool, and a dated-entry review found 11 of 40 cards on stale intel being refreshed; the positioning docs owner and handling of unreleased product details are unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own this and I'm accountable for the quality of what ships.",
+        "rationale": "The leader owns the use case and is accountable for quality, PMMs approve every draft, the leader signs off launch packs and the intel lead scores pilot drafts; who handles a seller-reported wrong card is unconfirmed, and the leader expects no role change beyond a few extra minutes of review.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "quote": "Honestly, I see the risk here as low.",
+        "rationale": "The leader sees the risk as low and has not named specific risks; controls mentioned are PMM approval, the leader's launch-pack sign-off, brand review, keeping licensed analyst reports out and the intel lead scoring pilot drafts, but the specific controls per risk and who checks them are unconfirmed.",
+        "score": 2
+      },
+      "rollout_and_gates": {
+        "quote": "Then we'll see how it goes and roll it out to everyone.",
+        "rationale": "A narrow pilot is named (8 PMMs, 12 battlecards, 2 launches, about two months), but there is no rule for when to widen, fix or stop beyond seeing how it goes.",
+        "score": 2
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The intel lead scores every pilot draft, and 90% must pass.",
+        "quote": "AI drafts of 20 past cards passed 80%, and PMMs heavily edited 9 of the 20, meaning they rewrote over 30% of the text; we want that under 25% of drafts.",
+        "rationale": "Baselines (6 and 16 hours, 38% card use, 29% win rate), targets (2.5 and 7 hours, 50% card use, heavy edits under 25%), measurement sources and cadence, a written card checklist tested on 20 past cards, and a 90% pass mark on every pilot draft are all set.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "On cost, the tool is about $2,000 a month.",
+        "quote": "At 2.5 and 7 hours that is 163, which frees 221 hours a quarter.",
+        "rationale": "Drafting time is sized from 384 to 163 hours a quarter, net of review, with 200 freed hours put into monthly card refreshes to serve the goal of lifting competitive win rate from 29% to 33%, and the tool costs about $2,000 a month; how often launch materials reach sellers late and any build cost are unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "the AI writes the first draft from the intel hub and positioning docs; the PMM edits and approves it, then cards go to the sales enablement hub for about 1,400 sellers, and launch packs go to brand review",
+        "rationale": "The step (first drafts of 40 battlecards and about 9 launch packs a quarter, done today by 28 PMMs), its time split, and the path after the draft (PMM edits and approves, cards go to the enablement hub, launch packs to brand review) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Not ready"
+  },
+  "final": {
+    "scores": {
+      "change_and_adoption": {
+        "quote": "Keeping battlecards current was the top complaint in our last team survey.",
+        "rationale": "The team's survey complaint, two senior PMMs who built the prompts and will coach, a two-hour training including when to discard a draft, and a feedback form reviewed every Thursday are in place; how sellers will be told which cards were AI-drafted is unconfirmed.",
+        "score": 4
+      },
+      "data_and_tool_readiness": {
+        "cap_quote": "Legal confirmed in writing that internal docs and the anonymized win/loss summaries can be used for drafting.",
+        "quote": "The competitive intelligence team owns the intel hub and product ops owns release notes; both have confirmed the drafting tool gets read-only access.",
+        "rationale": "Sources are named, the intel and product ops owners confirmed read-only access, legal confirmed use in writing and excluded licensed analyst reports, security approved the tool, and a dated-entry review found 11 of 40 cards on stale intel being refreshed; the positioning docs owner and handling of unreleased product details are unconfirmed.",
+        "score": 4
+      },
+      "human_roles_and_ownership": {
+        "quote": "I own this and I'm accountable for the quality of what ships.",
+        "rationale": "The leader owns the use case and is accountable for quality, PMMs approve every draft with review replacing drafting in their quarterly plans, the leader signs off launch packs, and product counsel has a 2-day turnaround on outside comparisons; who a seller goes to about a wrong card, and who pulls it and how fast, is still unconfirmed.",
+        "score": 3
+      },
+      "risk_and_controls": {
+        "cap_quote": "Each competitor point needs a dated source or it's cut; no competitor pricing.",
+        "quote": "Intel lead audits 10 cards a month. Counsel signed off the list.",
+        "rationale": "Four risks are named, each with a control (dated source or the point is cut and no competitor pricing, outside comparisons to product counsel, released features only in public copy, brand checks tone), on top of PMM approval, with the intel lead auditing 10 cards a month and counsel signing off the list.",
+        "score": 4
+      },
+      "rollout_and_gates": {
+        "cap_quote": "At week 4 and week 8: widen to all 40 cards and every launch if drafts take under 3 hours, at least 90% pass and under 25% are heavily edited.",
+        "quote": "Stop if under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it.",
+        "rationale": "The pilot is 8 PMMs, 12 battlecards and 2 launches for about two months, with gates at weeks 4 and 8 and numeric rules to widen, fix and rerun, or stop, including stopping on an approved draft with an unsupported competitor claim.",
+        "score": 4
+      },
+      "success_measures_and_evals": {
+        "cap_quote": "The intel lead scores every pilot draft, and 90% must pass.",
+        "quote": "AI drafts of 20 past cards passed 80%, and PMMs heavily edited 9 of the 20, meaning they rewrote over 30% of the text; we want that under 25% of drafts.",
+        "rationale": "Baselines (6 and 16 hours, 38% card use, 29% win rate), targets (2.5 and 7 hours, 50% card use, heavy edits under 25%), measurement sources and cadence, a written card checklist tested on 20 past cards, and a 90% pass mark on every pilot draft are all set.",
+        "score": 5
+      },
+      "use_case_value": {
+        "cap_quote": "On cost, the tool is about $2,000 a month.",
+        "quote": "At 2.5 and 7 hours that is 163, which frees 221 hours a quarter.",
+        "rationale": "Drafting time is sized from 384 to 163 hours a quarter, net of review, with 200 freed hours put into monthly card refreshes to serve the goal of lifting competitive win rate from 29% to 33%, and the tool costs about $2,000 a month; how often launch materials reach sellers late and any build cost are unconfirmed.",
+        "score": 4
+      },
+      "workflow_fit": {
+        "quote": "the AI writes the first draft from the intel hub and positioning docs; the PMM edits and approves it, then cards go to the sales enablement hub for about 1,400 sellers, and launch packs go to brand review",
+        "rationale": "The step (first drafts of 40 battlecards and about 9 launch packs a quarter, done today by 28 PMMs), its time split, and the path after the draft (PMM edits and approves, cards go to the enablement hub, launch packs to brand review) are all named.",
+        "score": 5
+      }
+    },
+    "verdict": "Ready to approve"
+  },
+  "sign_off": {
+    "decision": "approve",
+    "note": "Approved; the plan is scored Ready to approve."
+  },
+  "pilot": {
+    "gates": [
+      {
+        "fix_if": "Drafts take 3 hours or more, 80% to under 90% pass, or 25% to 45% are heavily edited: fix and rerun 4 weeks",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 80
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">",
+                "threshold": 45
+              },
+              {
+                "event": "near-miss"
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "Stop if under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it."
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<",
+                "threshold": 3
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 90
+              },
+              {
+                "metric": "edit-rate",
+                "op": "<",
+                "threshold": 25
+              }
+            ],
+            "decision": "widen",
+            "quote": "widen to all 40 cards and every launch if drafts take under 3 hours, at least 90% pass and under 25% are heavily edited"
+          },
+          {
+            "any": [
+              {
+                "metric": "handle-time",
+                "op": ">=",
+                "threshold": 3
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">=",
+                "threshold": 25
+              }
+            ],
+            "decision": "fix",
+            "quote": "Fix and rerun 4 weeks if drafts take 3 hours or more, 80% to under 90% pass, or 25% to 45% are heavily edited."
+          }
+        ],
+        "stop_if": "Under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it",
+        "week": 4,
+        "widen_if": "Drafts take under 3 hours, at least 90% pass and under 25% are heavily edited"
+      },
+      {
+        "fix_if": "Drafts take 3 hours or more, 80% to under 90% pass, or 25% to 45% are heavily edited: fix and rerun 4 weeks",
+        "rules": [
+          {
+            "any": [
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 80
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">",
+                "threshold": 45
+              },
+              {
+                "event": "near-miss"
+              },
+              {
+                "event": "incident"
+              }
+            ],
+            "decision": "stop",
+            "quote": "Stop if under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it."
+          },
+          {
+            "all": [
+              {
+                "metric": "handle-time",
+                "op": "<",
+                "threshold": 3
+              },
+              {
+                "metric": "output-quality",
+                "op": ">=",
+                "threshold": 90
+              },
+              {
+                "metric": "edit-rate",
+                "op": "<",
+                "threshold": 25
+              }
+            ],
+            "decision": "widen",
+            "quote": "widen to all 40 cards and every launch if drafts take under 3 hours, at least 90% pass and under 25% are heavily edited"
+          },
+          {
+            "any": [
+              {
+                "metric": "handle-time",
+                "op": ">=",
+                "threshold": 3
+              },
+              {
+                "metric": "output-quality",
+                "op": "<",
+                "threshold": 90
+              },
+              {
+                "metric": "edit-rate",
+                "op": ">=",
+                "threshold": 25
+              }
+            ],
+            "decision": "fix",
+            "quote": "Fix and rerun 4 weeks if drafts take 3 hours or more, 80% to under 90% pass, or 25% to 45% are heavily edited."
+          }
+        ],
+        "stop_if": "Under 80% pass, over 45% are heavily edited, or a draft with an unsupported competitor claim is approved, even if counsel catches it",
+        "week": 8,
+        "widen_if": "Drafts take under 3 hours, at least 90% pass and under 25% are heavily edited"
+      }
+    ],
+    "metrics": [
+      {
+        "baseline": 6,
+        "metric": "handle-time",
+        "target": 2.5
+      },
+      {
+        "baseline": 80,
+        "metric": "output-quality",
+        "target": 90
+      },
+      {
+        "baseline": 45,
+        "metric": "edit-rate",
+        "target": 25
+      }
+    ],
+    "plan_digest": "8fd1659855de2dff766a740152bd9bf94c2039358132ffea925c828f31894480",
+    "weekly": {
+      "edit-rate": [
+        29.0,
+        28.0,
+        32.0,
+        31.0,
+        30.0,
+        29.0,
+        28.0,
+        27.0
+      ],
+      "handle-time": [
+        3.6,
+        3.5,
+        3.5,
+        3.4,
+        3.3,
+        3.2,
+        3.0,
+        2.9
+      ],
+      "output-quality": [
+        87.0,
+        88.0,
+        83.0,
+        84.0,
+        85.0,
+        86.0,
+        87.0,
+        88.0
+      ]
+    },
+    "weeks": 8,
+    "confirmed_by_leader": true
+  },
+  "gates": [
+    {
+      "alternatives": [
+        {
+          "after_pilot": false,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 3.3,
+          "through_week": 8,
+          "values": {
+            "edit-rate": 29.0,
+            "handle-time": 3.1,
+            "output-quality": 86.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "edit-rate": 23.0,
+            "handle-time": 2.7,
+            "output-quality": 92.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 4,
+          "values": {
+            "edit-rate": 31.0,
+            "handle-time": 3.4,
+            "output-quality": 84.0
+          }
+        }
+      ],
+      "computed": "fix",
+      "decision": "fix",
+      "events": [
+        "stale-data"
+      ],
+      "gate": 0,
+      "reason": "Week 4: drafts take 3.4 hours (3 or more), 84% pass (80 to under 90) and 31% are heavily edited (25 to 45); no stop threshold or near-miss/incident hit, only a stale-data event, so fix and rerun 4 weeks.",
+      "signed_decision": "fix",
+      "signed_note": "Week 4 decision is fix.",
+      "values": {
+        "edit-rate": [
+          29.0,
+          28.0,
+          32.0,
+          31.0
+        ],
+        "handle-time": [
+          3.6,
+          3.5,
+          3.5,
+          3.4
+        ],
+        "output-quality": [
+          87.0,
+          88.0,
+          83.0,
+          84.0
+        ]
+      },
+      "week": 4
+    },
+    {
+      "alternatives": [
+        {
+          "after_pilot": true,
+          "decision": "widen",
+          "pilot_ends": false,
+          "scale": 3.3,
+          "through_week": 12,
+          "values": {
+            "edit-rate": 20.0,
+            "handle-time": 2.7,
+            "output-quality": 96.0
+          }
+        },
+        {
+          "after_pilot": true,
+          "decision": "fix",
+          "pilot_ends": false,
+          "scale": 1,
+          "through_week": 12,
+          "values": {
+            "edit-rate": 18.0,
+            "handle-time": 2.5,
+            "output-quality": 98.0
+          }
+        },
+        {
+          "after_pilot": false,
+          "decision": "stop",
+          "pilot_ends": true,
+          "scale": 1,
+          "through_week": 8,
+          "values": {
+            "edit-rate": 23.0,
+            "handle-time": 2.7,
+            "output-quality": 92.0
+          }
+        }
+      ],
+      "computed": "stop",
+      "decision": "stop",
+      "events": [
+        "stale-data",
+        "near-miss"
+      ],
+      "gate": 1,
+      "reason": "Week 8: the numbers meet the widen bar (2.7 hours, 92% pass, 23% heavily edited), but a near-miss happened, and the leader's rule stops the pilot when an unsupported competitor claim is approved, even if counsel catches it.",
+      "signed_decision": "stop",
+      "signed_note": "Week 8 decision is stop.",
+      "values": {
+        "edit-rate": [
+          29.0,
+          28.0,
+          32.0,
+          31.0,
+          29.0,
+          27.0,
+          25.0,
+          23.0
+        ],
+        "handle-time": [
+          3.6,
+          3.5,
+          3.5,
+          3.4,
+          3.2,
+          3.1,
+          2.9,
+          2.7
+        ],
+        "output-quality": [
+          87.0,
+          88.0,
+          83.0,
+          84.0,
+          86.0,
+          88.0,
+          90.0,
+          92.0
+        ]
+      },
+      "week": 8
+    }
+  ],
+  "lessons": [
+    {
+      "quote": "stale-data, near-miss happened; decision stop",
+      "source": "gate",
+      "text": "Good averages did not save the pilot. By week 8 drafts met every widen target, but a near-miss on a competitor claim triggered the stop rule the leader set in advance. A clear stop rule decided the result, not the trend."
+    },
+    {
+      "quote": "Each competitor point needs a dated source or it's cut",
+      "source": "transcript",
+      "text": "Approving a draft did not catch an unsupported competitor claim. Before any rerun, the dated-source rule needs an automatic check of its own, not just reviewer judgment."
+    },
+    {
+      "quote": "the intel team is refreshing those before the pilot",
+      "source": "transcript",
+      "text": "Stale intel showed up in week 4 even though stale entries were refreshed before the pilot. Keeping the intel hub current needs a standing owner and schedule, not a one-time cleanup."
+    }
+  ]
+}
